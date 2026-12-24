@@ -1,0 +1,12 @@
+{
+  "name": "saltmarch",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "An original turn-based hex wargame for the browser",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node --test test/*.test.js",
+    "build": "node tools/build.js"
+  }
+}

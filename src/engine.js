@@ -1,0 +1,467 @@
+// Rules engine. State is plain JSON; no DOM. Functions that change state return a list of events for display.
+import { TERRAIN, TYPES, TRUCK, TRAITS, SURNAMES, SCENARIOS, other } from './data.js';
+
+export const key = (x, y) => `${x},${y}`;
+export const unkey = (k) => k.split(',').map(Number);
+const DIRS = [[[1, 0], [0, -1], [-1, -1], [-1, 0], [-1, 1], [0, 1]], [[1, 0], [1, -1], [0, -1], [-1, 0], [0, 1], [1, 1]]];
+const cube = (x, y) => { const q = x - (y - (y & 1)) / 2; return [q, y, -q - y]; };
+export function dist(ax, ay, bx, by) {
+  const a = cube(ax, ay), b = cube(bx, by);
+  return Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]), Math.abs(a[2] - b[2]));
+}
+const maps = {};
+export function getMap(id) {
+  if (maps[id]) return maps[id];
+  const sc = SCENARIOS[id], h = sc.map.length, w = sc.map[0].length;
+  const m = { w, h, t: (x, y) => sc.map[y][x], inside: (x, y) => x >= 0 && y >= 0 && x < w && y < h, road: new Set(), links: [] };
+  m.nb = (x, y) => DIRS[y & 1].map(([a, b]) => [x + a, y + b]).filter(([a, b]) => m.inside(a, b));
+  for (const line of sc.roads) for (let i = 1; i < line.length; i++) {
+    let [x, y] = line[i - 1]; const [tx, ty] = line[i];
+    m.road.add(key(x, y));
+    while (x !== tx || y !== ty) {
+      const d = dist(x, y, tx, ty);
+      const n = m.nb(x, y).filter(([a, b]) => dist(a, b, tx, ty) < d)
+        .sort((p, q) => line_off(p, line[i - 1], line[i]) - line_off(q, line[i - 1], line[i]))[0];
+      m.links.push([x, y, n[0], n[1]]); [x, y] = n; m.road.add(key(x, y));
+    }
+  }
+  return (maps[id] = m);
+}
+const flat = ([x, y]) => [x + (y & 1) / 2, y * 0.866];
+function line_off(p, a, b) {
+  const [px, py] = flat(p), [ax, ay] = flat(a), [bx, by] = flat(b);
+  return Math.abs((bx - ax) * (ay - py) - (ax - px) * (by - ay));
+}
+
+export function rand(s) {
+  s.seed = (s.seed + 0x6d2b79f5) | 0;
+  let t = Math.imul(s.seed ^ (s.seed >>> 15), 1 | s.seed);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
+
+// ---- unit helpers
+export const T = (u) => TYPES[u.type];
+export const isAir = (u) => T(u).mc === 'air';
+export const stars = (u) => Math.min(5, Math.floor(u.exp / 100));
+export const eff = (u) => Math.max(0, u.str - u.supp);
+const has = (u, t) => u.leader?.trait === t;
+export const moveMax = (u) => (u.mounted ? TRUCK.move : T(u).move) + (has(u, 'march') ? 2 : 0);
+export const rangeOf = (u) => T(u).range;
+export const spotOf = (u) => T(u).spot + (has(u, 'eyes') ? 2 : 0);
+export const strCap = (u) => 10 + stars(u);
+export const unitAt = (s, x, y, air) => s.units.find((u) => u.x === x && u.y === y && isAir(u) === !!air);
+export const enemiesNear = (s, u) => s.units.filter((e) => e.side !== u.side && isAir(e) === isAir(u) && dist(u.x, u.y, e.x, e.y) === 1).length;
+export const terrainAt = (s, x, y) => TERRAIN[getMap(s.scn).t(x, y)];
+const onRoad = (s, x, y) => getMap(s.scn).road.has(key(x, y));
+
+export function makeUnit(s, type, x, y, extra = {}) {
+  const t = TYPES[type];
+  const u = { id: s.nextId++, type, side: t.side, x, y, str: 10, supp: 0, exp: 0, ent: 0, ammo: t.ammo, fuel: t.fuel,
+    mp: 0, moved: false, attacked: false, serviced: false, mounted: false, leader: null, kills: 0, ...extra };
+  u.mp = moveMax(u);
+  if (t.mc !== 'air') u.ent = terrainAt(s, x, y).ent;
+  s.units.push(u);
+  return u;
+}
+
+export function newGame({ scn, human = 'R', seed = 1, core = null, campaign = false, prestige = 0 }) {
+  const sc = SCENARIOS[scn];
+  const s = { v: 1, scn, human, campaign, seed: seed | 0, turn: 1, side: sc.start, units: [], owner: {}, nextId: 1,
+    prestige: { R: sc.prestige.R, G: sc.prestige.G }, sky: 'clear', mud: false, wet: 0, result: null, lost: { R: 0, G: 0 } };
+  for (const side of ['R', 'G']) for (const k of sc.owned[side]) s.owner[k] = side;
+  const pool = core ? core.map((c) => ({ ...c })) : [];
+  for (const side of ['R', 'G']) for (const [type, x, y] of sc.units[side]) {
+    let i = -1;
+    if (side === human && pool.length) i = pool.findIndex((c) => TYPES[c.type].cls === TYPES[type].cls);
+    if (i >= 0) { const c = pool.splice(i, 1)[0]; makeUnit(s, c.type, x, y, { exp: c.exp, leader: c.leader, kills: c.kills, str: Math.max(10, c.str) }); }
+    else makeUnit(s, type, x, y);
+  }
+  for (const c of pool) { // veterans without a matching slot arrive near the depots
+    const spot = placesFor(s, human, c.type)[0];
+    if (spot) makeUnit(s, c.type, spot[0], spot[1], { exp: c.exp, leader: c.leader, kills: c.kills, str: Math.max(10, c.str) });
+  }
+  s.prestige[human] += prestige;
+  return s;
+}
+
+// ---- sight
+export function visibleHexes(s, side) {
+  const m = getMap(s.scn), v = new Set();
+  const add = (cx, cy, r) => {
+    for (let y = Math.max(0, cy - r); y <= Math.min(m.h - 1, cy + r); y++)
+      for (let x = Math.max(0, cx - r); x <= Math.min(m.w - 1, cx + r); x++) if (dist(cx, cy, x, y) <= r) v.add(key(x, y));
+  };
+  for (const u of s.units) if (u.side === side) add(u.x, u.y, spotOf(u));
+  for (const k in s.owner) if (s.owner[k] === side) add(...unkey(k), 1);
+  return v;
+}
+export function canSee(s, side, e, vis = visibleHexes(s, side)) {
+  if (e.side === side) return true;
+  if (!vis.has(key(e.x, e.y))) return false;
+  if (isAir(e) || e.attacked || !terrainAt(s, e.x, e.y).hide) return true;
+  return s.units.some((u) => u.side === side && dist(u.x, u.y, e.x, e.y) <= 2) || // cover hides units from distant eyes
+    Object.keys(s.owner).some((k) => s.owner[k] === side && dist(...unkey(k), e.x, e.y) <= 1);
+}
+export function seenEnemies(s, side) {
+  const vis = visibleHexes(s, side);
+  return s.units.filter((e) => e.side !== side && canSee(s, side, e, vis));
+}
+
+// ---- movement
+export function stepCost(s, u, x, y) {
+  if (isAir(u)) return 1;
+  const t = terrainAt(s, x, y), mc = u.mounted ? 'wheel' : T(u).mc;
+  if (onRoad(s, x, y)) return 1;
+  const c = t.cost[mc];
+  if (!c) return Infinity;
+  if (c === 'all') return 'all';
+  if (has(u, 'guide')) return 1;
+  return c + (s.mud && mc !== 'leg' ? 1 : 0);
+}
+const usesFuel = (u) => T(u).fuel > 0;
+export function canMove(u) {
+  if (u.serviced || u.mp <= 0) return false;
+  if (T(u).fixed && u.attacked) return false;
+  if (u.moved && T(u).cls !== 'rec') return false;
+  return !usesFuel(u) || u.fuel > 0;
+}
+export function reachable(s, u, foes = seenEnemies(s, u.side)) {
+  const out = new Map(), m = getMap(s.scn), air = isAir(u);
+  if (!canMove(u)) return out;
+  const mp = usesFuel(u) ? Math.min(u.mp, u.fuel) : u.mp, full = !u.moved;
+  const same = foes.filter((e) => isAir(e) === air);
+  const block = new Set(same.map((e) => key(e.x, e.y))), zoc = new Set();
+  for (const e of same) for (const [a, b] of m.nb(e.x, e.y)) zoc.add(key(a, b));
+  const mates = new Set(s.units.filter((f) => f.side === u.side && f !== u && isAir(f) === air).map((f) => key(f.x, f.y)));
+  const start = key(u.x, u.y), best = new Map([[start, { left: mp, prev: null }]]), open = [start];
+  while (open.length) {
+    open.sort((a, b) => best.get(a).left - best.get(b).left);
+    const k = open.pop(), n = best.get(k), [x, y] = unkey(k);
+    if (n.left <= 0) continue;
+    for (const [a, b] of m.nb(x, y)) {
+      const nk = key(a, b);
+      if (block.has(nk)) continue;
+      const c = stepCost(s, u, a, b);
+      if (c === Infinity) continue;
+      let left;
+      if (c === 'all') { if (k !== start || !full) continue; left = 0; }
+      else { left = n.left - c; if (left < 0) { if (k === start && full) left = 0; else continue; } }
+      if (zoc.has(nk) && !air) left = T(u).cls === 'rec' ? Math.max(0, left - 2) : 0;
+      if (best.has(nk) && best.get(nk).left >= left) continue;
+      best.set(nk, { left, prev: k }); open.push(nk);
+    }
+  }
+  for (const [k, n] of best) {
+    if (k === start || mates.has(k)) continue;
+    const path = []; let p = k;
+    while (p) { path.unshift(unkey(p)); p = best.get(p).prev; }
+    out.set(k, { path, left: n.left });
+  }
+  return out;
+}
+export function canMount(u) { return !!T(u).truck && !u.moved && !u.attacked && !u.serviced; }
+export function toggleMount(u) { if (!canMount(u)) return false; u.mounted = !u.mounted; u.mp = moveMax(u); return true; }
+
+export function moveUnit(s, u, x, y) {
+  const r = reachable(s, u).get(key(x, y)), ev = [];
+  if (!r) return null;
+  const before = new Set(seenEnemies(s, u.side).map((e) => e.id)), air = isAir(u), path = [[u.x, u.y]];
+  let ambush = null, halted = false;
+  for (let i = 1; i < r.path.length; i++) {
+    const [a, b] = r.path[i], foe = s.units.find((e) => e.side !== u.side && e.x === a && e.y === b && isAir(e) === air);
+    if (foe) { ambush = foe; break; }
+    const cur = path[path.length - 1];
+    u.x = a; u.y = b; path.push([a, b]);
+    if (usesFuel(u)) u.fuel = Math.max(0, u.fuel - 1);
+    void cur;
+    // Hidden enemies next to the route stop ground units, if there is room to stop here.
+    if (!air && i < r.path.length - 1 && T(u).cls !== 'rec' && !s.units.some((f) => f !== u && f.x === a && f.y === b && isAir(f) === air) &&
+      s.units.some((e) => e.side !== u.side && !isAir(e) && !before.has(e.id) && dist(e.x, e.y, a, b) === 1)) { halted = true; break; }
+  }
+  while (path.length > 1 && s.units.some((f) => f !== u && f.x === u.x && f.y === u.y && isAir(f) === air)) { // never stop on a friend
+    path.pop(); [u.x, u.y] = path[path.length - 1];
+  }
+  u.moved = true; u.mp = T(u).cls === 'rec' && !ambush ? r.left : 0;
+  if (!air) u.ent = Math.min(terrainAt(s, u.x, u.y).ent, 2);
+  ev.push({ t: 'move', id: u.id, path });
+  if (halted) ev.push({ t: 'note', id: u.id, text: 'Contact' });
+  if (!air) capture(s, u, ev);
+  if (ambush) {
+    ambush.attacked = true; u.mp = 0; u.attacked = true;
+    ev.push({ t: 'note', id: u.id, text: 'Ambush' });
+    if (ambush.ammo > 0 && attackValue(ambush, u) > 0) fight(s, ambush, u, ev, { surprise: true });
+    ambush.attacked = false;
+  }
+  ev.revealed = !!ambush || halted || seenEnemies(s, u.side).some((e) => !before.has(e.id));
+  checkEnd(s, ev);
+  return ev;
+}
+function capture(s, u, ev) {
+  const k = key(u.x, u.y);
+  if (!s.owner[k] || s.owner[k] === u.side) return;
+  s.owner[k] = u.side;
+  const obj = SCENARIOS[s.scn].objectives.includes(k), gain = obj ? 100 : 40;
+  s.prestige[u.side] += gain;
+  ev.push({ t: 'capture', id: u.id, k, side: u.side, gain });
+}
+
+// ---- combat
+export const bodyOf = (u) => (u.mounted ? 'soft' : T(u).body);
+export function attackValue(a, d) { return a.mounted ? 0 : T(a)[bodyOf(d)]; }
+export function canAttack(s, a, d) {
+  if (!d || a.side === d.side || a.attacked || a.serviced || a.mounted || a.ammo <= 0) return false;
+  if (T(a).fixed && a.moved) return false;
+  if (attackValue(a, d) <= 0) return false;
+  if (isAir(a) && s.sky === 'rain') return false;
+  return dist(a.x, a.y, d.x, d.y) <= (isAir(a) || isAir(d) && T(a).cls !== 'aa' ? 1 : rangeOf(a));
+}
+export const targets = (s, a) => seenEnemies(s, a.side).filter((d) => canAttack(s, a, d));
+const isGun = (u) => T(u).cls === 'art';
+
+function odds(s, from, to, ctx) {
+  const tt = T(to), ft = T(from), ter = terrainAt(s, to.x, to.y), ranged = ctx.ranged;
+  const close = !isAir(from) && !isAir(to) && ter.close && !ranged;
+  let atk = attackValue(from, to) + stars(from);
+  if (close && (ft.cls === 'inf' || ft.cls === 'eng')) atk += 3;
+  if (ctx.defending && ft.cls === 'at') atk += 2; // anti-tank guns are better waiting than attacking
+  let def = to.mounted ? (isAir(from) ? TRUCK.airdef : TRUCK.def) : isAir(from) ? tt.airdef : close ? (tt.body === 'hard' || tt.armored ? tt.close : tt.close) : tt.def;
+  def += stars(to) + (has(to, 'shield') ? 2 : 0);
+  if (!isAir(to) && !ctx.defending) {
+    let e = to.mounted ? 0 : to.ent;
+    if (ft.cls === 'eng') e *= 0.25; else if (has(from, 'breaker')) e *= 0.5;
+    def += e;
+  }
+  if (!isAir(to) && ter.wet && !onRoad(s, to.x, to.y)) def -= 4;
+  if (ctx.rugged && ctx.defending) def -= 4;
+  if (to.ammo <= 0) def -= 1;
+  let hit = Math.min(0.92, Math.max(0.04, 0.42 + 0.045 * (atk - def)));
+  if (isAir(from) !== isAir(to) && s.sky === 'cloud') hit *= 0.5;
+  if (!isAir(from) && ranged && s.sky === 'rain') hit *= 0.6;
+  const killShare = isGun(from) ? 0.3 : ft.cls === 'atk' ? 0.55 : 0.6;
+  return { kill: hit * killShare, supp: hit * (1 - killShare) * (isGun(from) ? 1.1 : 0.7) };
+}
+function initiative(s, u, foe, ctx) {
+  if (ctx.surprised || (ctx.rugged && !ctx.defending)) return 0;
+  let i = T(u).init + Math.floor(stars(u) / 2) + (has(u, 'quick') ? 3 : 0);
+  const t = isAir(u) ? null : terrainAt(s, foe.x, foe.y);
+  if (t?.close && T(u).body === 'hard') i = Math.min(i, 3); // tanks lose their reach in towns and woods
+  if (u.mounted) i = 0;
+  return i;
+}
+// One exchange of fire on small tallies {str, supp}. rng === null gives the average outcome.
+function volley(s, from, to, fs, ts, ctx, rng) {
+  const p = odds(s, from, to, ctx), shots = Math.max(0, fs.str - fs.supp);
+  let k = 0, q = 0;
+  if (!rng) { k = shots * p.kill; q = shots * p.supp; }
+  else for (let i = 0; i < shots; i++) { const r = rng(); if (r < p.kill) k++; else if (r < p.kill + p.supp) q++; }
+  k = Math.min(k, ts.str); ts.str -= k; ts.supp = Math.min(ts.str, ts.supp + q);
+  return [k, q];
+}
+export function supporters(s, a, d, viewer = null) {
+  if (isGun(a) || dist(a.x, a.y, d.x, d.y) > 1) return [];
+  const vis = viewer && visibleHexes(s, viewer);
+  return s.units.filter((u) => u !== d && u.side === d.side && !u.mounted && u.ammo > 0 && eff(u) > 0 && dist(u.x, u.y, d.x, d.y) <= 1 &&
+    (!viewer || canSee(s, viewer, u, vis)) && attackValue(u, a) > 0 && (isAir(a)
+      ? (T(u).cls === 'aa' || (T(u).cls === 'ftr' && s.sky !== 'rain'))
+      : !isAir(d) && ((isGun(u) && dist(u.x, u.y, a.x, a.y) <= rangeOf(u)) || (T(u).cls === 'at' && bodyOf(a) === 'hard' && dist(u.x, u.y, a.x, a.y) <= 2))));
+}
+export function ruggedChance(a, d, ranged) {
+  if (ranged || isAir(a) || isAir(d) || d.mounted) return 0;
+  const e = T(a).cls === 'eng' || has(a, 'breaker') ? d.ent / 3 : d.ent;
+  return Math.min(0.6, 0.05 * e * (stars(d) + 2) / (stars(a) + 2));
+}
+const isRanged = (a, d) => isGun(a) || dist(a.x, a.y, d.x, d.y) > 1;
+function canReply(a, d) { return !isRanged(a, d) && d.ammo > 0 && attackValue(d, a) > 0; }
+
+export function forecast(s, a, d) {
+  const A = { str: a.str, supp: a.supp }, D = { str: d.str, supp: d.supp }, ranged = isRanged(a, d);
+  const sup = supporters(s, a, d, a.side);
+  for (const g of sup) volley(s, g, a, g, A, { ranged: dist(g.x, g.y, a.x, a.y) > 1, defending: true }, null);
+  const A2 = { ...A }, D2 = { ...D };
+  exchange(s, a, d, A2, D2, { ranged }, null);
+  return { loss: a.str - A2.str, dmg: d.str - D2.str, pin: Math.max(0, D2.supp - d.supp), left: D2.str - D2.supp,
+    support: sup, rugged: ruggedChance(a, d, ranged), overrun: canOverrun(s, a, d) };
+}
+function exchange(s, a, d, A, D, ctx, rng) {
+  const ca = { ...ctx }, cd = { ...ctx, defending: true, surprised: ctx.surprise }, reply = canReply(a, d);
+  const ia = initiative(s, a, d, ca) + (rng ? Math.floor(rng() * 3) : 1), id = initiative(s, d, d, cd) + (rng ? Math.floor(rng() * 3) : 1);
+  if (!reply || ia > id) { volley(s, a, d, A, D, ca, rng); if (reply) volley(s, d, a, D, A, cd, rng); }
+  else if (id > ia) { volley(s, d, a, D, A, cd, rng); volley(s, a, d, A, D, ca, rng); }
+  else { const A0 = { ...A }; volley(s, a, d, A, D, ca, rng); volley(s, d, a, { str: d.str, supp: d.supp }, A, cd, rng); void A0; }
+}
+export function canOverrun(s, a, d) {
+  return T(a).cls === 'tank' && !isAir(d) && !terrainAt(s, d.x, d.y).close && dist(a.x, a.y, d.x, d.y) === 1 && eff(d) <= 2 && d.str <= 5 && eff(a) >= 5;
+}
+function gainExp(s, u, n, ev) {
+  const was = stars(u); u.exp = Math.min(599, u.exp + Math.round(n));
+  if (stars(u) > was) {
+    ev.push({ t: 'star', id: u.id, n: stars(u) });
+    if (!u.leader && rand(s) < 0.35) {
+      const tr = Object.keys(TRAITS).filter((t) => !(isAir(u) && (t === 'guide' || t === 'breaker')));
+      const names = SURNAMES[u.side];
+      u.leader = { name: names[Math.floor(rand(s) * names.length)], trait: tr[Math.floor(rand(s) * tr.length)] };
+      ev.push({ t: 'leader', id: u.id });
+    }
+  }
+}
+function remove(s, u, by, ev, how) {
+  s.units.splice(s.units.indexOf(u), 1); s.lost[u.side]++;
+  if (by) { by.kills++; s.prestige[by.side] += Math.round(T(u).cost / 10); }
+  ev.push({ t: 'gone', id: u.id, x: u.x, y: u.y, how });
+}
+function settle(s, u, tally, foe, ev) {
+  const lost = u.str - tally.str;
+  u.str = tally.str; u.supp = Math.min(tally.str, tally.supp);
+  ev.push({ t: 'hit', id: u.id, lost, str: u.str, supp: u.supp });
+  if (lost && foe) gainExp(s, foe, lost * (4 + stars(u) * 2 + T(u).cost / 100), ev);
+  if (u.str <= 0) { remove(s, u, foe, ev, 'destroyed'); return false; }
+  return true;
+}
+function fight(s, a, d, ev, opt = {}) {
+  const rng = () => rand(s), ranged = isRanged(a, d);
+  if (!opt.surprise) for (const g of supporters(s, a, d)) {
+    if (eff(a) <= 0) break;
+    const A = { str: a.str, supp: a.supp };
+    ev.push({ t: 'fire', id: g.id, to: a.id, support: true });
+    volley(s, g, a, g, A, { ranged: dist(g.x, g.y, a.x, a.y) > 1, defending: true }, rng);
+    g.ammo--;
+    if (!settle(s, a, A, g, ev)) return;
+  }
+  const rugged = !opt.surprise && rand(s) < ruggedChance(a, d, ranged);
+  if (rugged) ev.push({ t: 'note', id: d.id, text: 'Rugged defence' });
+  const A = { str: a.str, supp: a.supp }, D = { str: d.str, supp: d.supp }, reply = canReply(a, d);
+  exchange(s, a, d, A, D, { ranged, rugged, surprise: opt.surprise }, rng);
+  a.ammo--; ev.push({ t: 'fire', id: a.id, to: d.id });
+  if (reply) { d.ammo--; ev.push({ t: 'fire', id: d.id, to: a.id }); }
+  if (d.ent > 0) d.ent--;
+  const da = settle(s, d, D, a, ev), aa = settle(s, a, A, d, ev);
+  if (da && aa && !isAir(d) && !ranged && !opt.surprise && eff(d) <= 0) fallBack(s, d, a, ev);
+}
+function fallBack(s, d, a, ev) {
+  const m = getMap(s.scn);
+  const spots = m.nb(d.x, d.y).filter(([x, y]) => !unitAt(s, x, y, false) && typeof stepCost(s, d, x, y) === 'number' && stepCost(s, d, x, y) < 9 &&
+    dist(x, y, a.x, a.y) > 1).sort((p, q) => dist(q[0], q[1], a.x, a.y) - dist(p[0], p[1], a.x, a.y) || rand(s) - 0.5);
+  if (!spots.length) { remove(s, d, a, ev, 'surrendered'); return; }
+  const from = [d.x, d.y]; [d.x, d.y] = spots[0]; d.ent = 0;
+  ev.push({ t: 'move', id: d.id, path: [from, spots[0]], retreat: true });
+}
+export function attack(s, a, d) {
+  if (!canAttack(s, a, d)) return null;
+  const ev = [];
+  if (canOverrun(s, a, d) && !supporters(s, a, d).length) {
+    a.ammo--; ev.push({ t: 'fire', id: a.id, to: d.id }, { t: 'note', id: a.id, text: 'Overrun' });
+    gainExp(s, a, d.str * 6, ev); remove(s, d, a, ev, 'overrun'); // keeps its attack for this turn
+  } else { a.attacked = true; fight(s, a, d, ev); }
+  if (a.ent > 0) a.ent--;
+  checkEnd(s, ev);
+  return ev;
+}
+
+// ---- supply, replacements, purchases
+export function supplyRate(s, u) {
+  if (isAir(u)) return airBase(s, u) ? 1 : 0;
+  return [1, 0.5, 0.25][enemiesNear(s, u)] ?? 0;
+}
+const airBase = (s, u) => Object.keys(s.owner).some((k) => { const [x, y] = unkey(k); return s.owner[k] === u.side && getMap(s.scn).t(x, y) === 'a' && dist(x, y, u.x, u.y) <= 1; });
+const fresh = (u) => !u.moved && !u.attacked && !u.serviced;
+export function canSupply(s, u) { return fresh(u) && supplyRate(s, u) > 0 && (u.ammo < T(u).ammo || u.fuel < T(u).fuel); }
+export function supply(s, u) {
+  if (!canSupply(s, u)) return false;
+  refill(s, u); u.serviced = true; return true;
+}
+function refill(s, u) {
+  const r = supplyRate(s, u), t = T(u);
+  u.ammo = Math.min(t.ammo, u.ammo + Math.ceil(t.ammo * r)); u.fuel = Math.min(t.fuel, u.fuel + Math.ceil(t.fuel * r));
+}
+export function reinforcePlan(s, u) {
+  const room = strCap(u) - u.str, rate = supplyRate(s, u);
+  if (!fresh(u) || room <= 0 || rate <= 0) return null;
+  const elite = u.str >= 10, per = Math.max(1, Math.ceil(T(u).cost / 14)) * (elite ? 2 : 1);
+  const n = Math.min(elite ? 1 : Math.min(10 - u.str, Math.max(1, Math.floor(6 * rate))), Math.floor(s.prestige[u.side] / per));
+  return n > 0 ? { n, cost: n * per, elite } : null;
+}
+export function reinforce(s, u) {
+  const p = reinforcePlan(s, u);
+  if (!p) return false;
+  s.prestige[u.side] -= p.cost;
+  if (!p.elite) u.exp = Math.round(u.exp * u.str / (u.str + p.n)); // recruits thin out experience
+  u.str += p.n; refill(s, u); u.serviced = true; return true;
+}
+export function placesFor(s, side, type) {
+  const m = getMap(s.scn), air = TYPES[type].mc === 'air', out = [];
+  const foes = s.units.filter((e) => e.side !== side && !isAir(e));
+  for (const k in s.owner) {
+    if (s.owner[k] !== side) continue;
+    const [x, y] = unkey(k), t = m.t(x, y);
+    if (air ? t !== 'a' : t !== 't') continue;
+    if (foes.some((e) => dist(e.x, e.y, x, y) <= 1)) continue;
+    for (const [a, b] of [[x, y], ...m.nb(x, y)])
+      if (!unitAt(s, a, b, air) && (air || (m.t(a, b) !== 'w' && m.t(a, b) !== 's' && m.t(a, b) !== 'm')) && !out.some((o) => o[0] === a && o[1] === b)) out.push([a, b]);
+  }
+  return out;
+}
+export const UNIT_LIMIT = 24;
+export function buy(s, side, type, x, y) {
+  if (s.prestige[side] < TYPES[type].cost || s.units.filter((u) => u.side === side).length >= UNIT_LIMIT) return null;
+  if (!placesFor(s, side, type).some((p) => p[0] === x && p[1] === y)) return null;
+  s.prestige[side] -= TYPES[type].cost;
+  return makeUnit(s, type, x, y, { serviced: true });
+}
+export function upgrades(s, u) {
+  if (!fresh(u) || supplyRate(s, u) < 1) return [];
+  if (!isAir(u) && s.owner[key(u.x, u.y)] !== u.side) return [];
+  return Object.entries(TYPES).filter(([id, t]) => t.side === u.side && t.cls === T(u).cls && id !== u.type)
+    .map(([id, t]) => ({ id, cost: Math.max(20, t.cost - Math.round(T(u).cost / 2)) }));
+}
+export function upgrade(s, u, id) {
+  const o = upgrades(s, u).find((q) => q.id === id);
+  if (!o || o.cost > s.prestige[u.side]) return false;
+  s.prestige[u.side] -= o.cost; u.type = id; u.ammo = T(u).ammo; u.fuel = T(u).fuel; u.mounted = false; u.serviced = true;
+  return true;
+}
+export function disband(s, u) { s.units.splice(s.units.indexOf(u), 1); }
+
+// ---- turn flow
+export function endTurn(s) {
+  const ev = [];
+  if (s.result) return ev;
+  for (const u of s.units) u.supp = 0;
+  for (const u of s.units.filter((q) => q.side === s.side)) {
+    if (isAir(u)) { if (u.fuel <= 0 && !airBase(s, u)) remove(s, u, null, ev, 'out of fuel'); continue; }
+    if (!u.moved && !u.mounted) u.ent = Math.min(terrainAt(s, u.x, u.y).ent + 4, u.ent + 1);
+  }
+  if (s.side !== SCENARIOS[s.scn].start) {
+    s.turn++; rollWeather(s, ev);
+    if (s.turn > SCENARIOS[s.scn].turns) { s.turn--; finish(s, ev, true); return ev; }
+  }
+  s.side = other(s.side); s.prestige[s.side] += SCENARIOS[s.scn].income[s.side];
+  for (const u of s.units) if (u.side === s.side) {
+    u.moved = u.attacked = u.serviced = u.mounted = false; u.mp = moveMax(u);
+    if (isAir(u) && airBase(s, u)) refill(s, u);
+  }
+  ev.push({ t: 'turn', side: s.side, turn: s.turn });
+  return ev;
+}
+function rollWeather(s, ev) {
+  const r = rand(s), was = s.sky;
+  s.sky = was === 'clear' ? (r < 0.78 ? 'clear' : 'cloud') : was === 'cloud' ? (r < 0.45 ? 'clear' : r < 0.7 ? 'cloud' : 'rain') : (r < 0.55 ? 'cloud' : 'rain');
+  s.wet = Math.max(0, Math.min(3, s.wet + (s.sky === 'rain' ? 1 : -1))); s.mud = s.wet >= 1;
+  if (s.sky !== was) ev.push({ t: 'weather', sky: s.sky });
+}
+function checkEnd(s, ev) {
+  if (s.result) return;
+  const sc = SCENARIOS[s.scn], att = sc.attacker, def = other(att);
+  if (sc.objectives.every((k) => s.owner[k] === att) || !s.units.some((u) => u.side === def)) finish(s, ev, false, att);
+  else if (!s.units.some((u) => u.side === att && !isAir(u))) finish(s, ev, false, def);
+}
+function finish(s, ev, timeUp, winner) {
+  const sc = SCENARIOS[s.scn], def = other(sc.attacker);
+  winner = timeUp ? def : winner;
+  let grade;
+  if (winner === sc.attacker) grade = s.turn <= sc.turns * 0.65 ? 'Decisive' : s.turn <= sc.turns * 0.85 ? 'Clear' : 'Narrow';
+  else { const held = sc.objectives.filter((k) => s.owner[k] === def).length / sc.objectives.length; grade = held >= 1 ? 'Decisive' : held >= 0.5 ? 'Clear' : 'Narrow'; }
+  s.result = { winner, grade }; ev.push({ t: 'end' });
+}
+export const GRADE_BONUS = { Decisive: 300, Clear: 180, Narrow: 80 };
+export function coreOf(s) { return s.units.filter((u) => u.side === s.human).map(({ type, exp, leader, kills, str }) => ({ type, exp, leader, kills, str })); }
