@@ -76,7 +76,7 @@ const DRAW = {
   g_87(c, P) { DRAW.plane(c, P, { span: 29, sweep: [-1, -8], body: 5, glass: 9, nose: '#d9b33c', crank: true, guns: true }); },
 };
 
-const cache = {}, SZ = 84, Q = 3, BIG = 100; // sprite canvas, its resolution, and its size on the map
+const cache = {}, SZ = 84, Q = 3, BIG = 122; // sprite canvas, its resolution, and its size on the map
 function sprite(type, mounted) {
   const id = type + (mounted ? '+' : ''); if (cache[id]) return cache[id];
   const t = TYPES[type], P = PAINT[t.side], make = () => { const v = document.createElement('canvas'); v.width = v.height = SZ * Q; return v; };
@@ -88,9 +88,9 @@ function sprite(type, mounted) {
 export function drawPiece(c, u, x, y, o = {}) {
   const t = TYPES[u.type], S = SIDES[t.side], air = t.mc === 'air', sp = sprite(u.type, u.mounted), stamp = (im, dx, dy) => c.drawImage(im, dx - BIG / 2, dy - BIG / 2, BIG, BIG);
   c.save(); c.translate(x, y); if (o.scale) c.scale(o.scale, o.scale);
-  if (!air) { c.beginPath(); c.ellipse(0, 3, 29, 23, 0, 0, 7); c.fillStyle = o.selected ? 'rgba(255,196,84,.5)' : S.color + '55'; c.fill(); c.lineWidth = o.selected ? 3.6 : 2.2; c.strokeStyle = o.selected ? '#ffb02e' : S.color; c.stroke(); }
-  else if (o.selected) { c.beginPath(); c.ellipse(0, 0, 32, 28, 0, 0, 7); c.lineWidth = 3.6; c.strokeStyle = '#ffb02e'; c.stroke(); }
-  c.globalAlpha = 0.42; if (air) stamp(sp.dark, 12, 17); else stamp(sp.dark, 2.6, 3.2);
+  if (!air) { c.beginPath(); c.ellipse(0, 3, 33, 26, 0, 0, 7); c.fillStyle = o.selected ? 'rgba(255,196,84,.5)' : S.color + '55'; c.fill(); c.lineWidth = o.selected ? 3.6 : 2.2; c.strokeStyle = o.selected ? '#ffb02e' : S.color; c.stroke(); }
+  else if (o.selected) { c.beginPath(); c.ellipse(0, 0, 36, 31, 0, 0, 7); c.lineWidth = 3.6; c.strokeStyle = '#ffb02e'; c.stroke(); }
+  c.globalAlpha = 0.42; if (air) stamp(sp.dark, 13, 19); else stamp(sp.dark, 3.4, 4.2);
   c.globalAlpha = 1; stamp(sp.art, 0, 0); if (o.done) { c.globalAlpha = 0.38; stamp(sp.dark, 0, 0); c.globalAlpha = 1; }
   if (!o.plain) {
     c.beginPath(); c.roundRect(-13, 17, 26, 16, 3); c.fillStyle = 'rgba(8,16,16,.5)'; c.fill(); c.beginPath(); c.roundRect(-14, 15.5, 26, 16, 3); c.fillStyle = u.supp > 0 ? '#d56a0c' : o.done ? S.dark : S.color; c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 1.2; c.stroke();
@@ -103,7 +103,12 @@ export function drawPiece(c, u, x, y, o = {}) {
   }
   c.restore();
 }
+export function drawWreck(c, type, x, y, angle) {
+  const sp = sprite(type, false); c.save(); c.translate(x, y); c.rotate(angle); c.drawImage(sp.art, -BIG / 2, -BIG / 2, BIG, BIG);
+  c.globalAlpha = 0.76; c.drawImage(sp.dark, -BIG / 2, -BIG / 2, BIG, BIG); c.globalAlpha = 0.6; c.fillStyle = '#7b4524'; for (const [a, b, r] of [[-9, 4, 5], [7, -5, 4], [1, 8, 3]]) { c.beginPath(); c.ellipse(a, b, r, r * 0.6, 0.5, 0, 7); c.fill(); }
+  c.restore();
+}
 export function icon(type, size = 56) {
   const cv = document.createElement('canvas'); cv.width = cv.height = size * 2; cv.style.width = cv.style.height = size + 'px'; cv.style.flex = 'none'; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', CLASSES[TYPES[type].cls].name);
-  const c = cv.getContext('2d'); c.scale(size * 2 / 68, size * 2 / 68); drawPiece(c, { type, str: 10, supp: 0, exp: 0 }, 34, 33, { plain: true }); return cv;
+  const c = cv.getContext('2d'); c.scale(size * 2 / 76, size * 2 / 76); drawPiece(c, { type, str: 10, supp: 0, exp: 0 }, 38, 37, { plain: true }); return cv;
 }

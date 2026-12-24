@@ -4,11 +4,12 @@ import * as E from './engine.js';
 import { aiTurn } from './ai.js';
 import { R, center, worldSize, hexAt, hexPath, paintMap } from './map.js';
 import { drawPiece, icon } from './pieces.js';
+import { drawFx, drawSmoke, drawMark } from './effects.js';
 
 const $ = (id) => document.getElementById(id), cv = $('map'), ctx = cv.getContext('2d');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let s = null, ground = null, sel = null, reach = new Map(), tgts = [], hover = null, aim = null, undo = null, busy = false, placing = null, sound = true, game = 0;
-let cam = { x: 0, y: 0, z: 1 }, shown = new Map(), vis = new Set(), fx = [], dirty = true;
+let cam = { x: 0, y: 0, z: 1 }, shown = new Map(), vis = new Set(), fx = [], dirty = true, scars = null, shake = 0, last = 0;
 const store = { get(k) { try { return JSON.parse(localStorage.getItem('saltmarch.' + k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem('saltmarch.' + k, JSON.stringify(v)); } catch { /* private mode */ } } };
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 const wait = (ms) => new Promise((r) => setTimeout(r, calm ? Math.min(ms, 60) : ms));
@@ -45,6 +46,21 @@ function look(x, y, force) {
 }
 const toHex = (px, py) => hexAt(E.getMap(s.scn), px / cam.z + cam.x, py / cam.z + cam.y);
 
+// ---- lasting marks on the ground, saved with the battle
+const DECAL = 1.4, snowy = () => s.scn === 'kurgans';
+function rescar() {
+  const [w, h] = worldSize(E.getMap(s.scn)); scars = document.createElement('canvas'); scars.width = w * DECAL; scars.height = h * DECAL;
+  const c = scars.getContext('2d'); c.scale(DECAL, DECAL); for (const m of s.marks ||= []) drawMark(c, m, snowy()); dirty = true;
+}
+function mark(m) {
+  s.marks.push(m);
+  if (s.marks.length > 320) { const i = s.marks.findIndex((q) => q.k !== 'wreck'); s.marks.splice(Math.max(0, i), 40); rescar(); } else drawMark(scars.getContext('2d'), m, snowy());
+  dirty = true;
+}
+const dry = (x, y) => !'ws'.includes(E.getMap(s.scn).t(x, y)), paved = (x, y) => E.getMap(s.scn).road.has(E.key(x, y));
+const jitter = (n) => (Math.random() - 0.5) * n;
+function crater([x, y], hex, r) { if (dry(...hex)) mark({ k: 'crater', x: Math.round(x + jitter(40)), y: Math.round(y + jitter(34)), r: r + Math.random() * 3 }); }
+
 // ---- drawing
 function sync() {
   shown = new Map(); vis = E.visibleHexes(s, s.human);
@@ -53,11 +69,14 @@ function sync() {
 }
 function frame() {
   requestAnimationFrame(frame);
+  const fires = s && !calm ? (s.marks || []).filter((m) => m.k === 'wreck' && s.turn - m.turn < 2) : [];
+  if (fires.length && performance.now() - last > 60) dirty = true;
   if (!s || $('game').hidden || (!dirty && !fx.length)) return;
-  dirty = false; const now = performance.now(), d = cv.width / cv.clientWidth, m = E.getMap(s.scn), sc = SCENARIOS[s.scn], c = ctx;
+  dirty = false; const now = last = performance.now(), d = cv.width / cv.clientWidth, m = E.getMap(s.scn), sc = SCENARIOS[s.scn], c = ctx;
   c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = '#468a9a'; c.fillRect(0, 0, cv.width, cv.height);
-  c.setTransform(d * cam.z, 0, 0, d * cam.z, -cam.x * d * cam.z, -cam.y * d * cam.z);
-  const [w, h] = worldSize(m); c.drawImage(ground, 0, 0, w, h);
+  const jolt = calm ? 0 : Math.max(0, shake - now) / 45, jx = Math.sin(now / 17) * jolt, jy = Math.cos(now / 13) * jolt;
+  c.setTransform(d * cam.z, 0, 0, d * cam.z, (jx - cam.x * cam.z) * d, (jy - cam.y * cam.z) * d);
+  const [w, h] = worldSize(m); c.drawImage(ground, 0, 0, w, h); if (scars) c.drawImage(scars, 0, 0, w, h);
   c.strokeStyle = '#12343b'; c.lineWidth = 3; c.strokeRect(1, 1, w - 2, h - 2);
   c.beginPath(); for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) if (!vis.has(E.key(x, y))) hexPath(c, x, y, R + 0.4); c.fillStyle = 'rgba(12,24,32,.36)'; c.fill();
   if (reach.size) { c.beginPath(); for (const k of reach.keys()) hexPath(c, ...E.unkey(k), R - 2); c.fillStyle = 'rgba(255,250,214,.27)'; c.fill(); c.strokeStyle = 'rgba(255,250,214,.9)'; c.lineWidth = 1.5; c.stroke(); }
@@ -70,6 +89,7 @@ function frame() {
   }
   if (sel && hover && reach.has(hover) && !busy) { const p = reach.get(hover).path; c.beginPath(); p.forEach(([x, y]) => c.lineTo(...center(x, y))); c.strokeStyle = '#fff'; c.lineWidth = 5; c.setLineDash([3, 9]); c.lineCap = 'round'; c.stroke(); c.setLineDash([]); }
   for (const t of tgts) { c.beginPath(); hexPath(c, t.x, t.y, R - 1); c.fillStyle = 'rgba(226,98,14,.38)'; c.fill(); c.strokeStyle = '#e2620e'; c.lineWidth = 4; c.stroke(); }
+  for (const m of fires) if (vis.has(m.hex)) drawSmoke(c, m.x, m.y, now, m.x, s.turn === m.turn ? 1 : 0.55); // under the units, so their numbers stay readable
   const list = [...shown.values()].sort((a, b) => E.isAir(a) - E.isAir(b) || a.px[1] - b.px[1]);
   for (const u of list) {
     const air = E.isAir(u), shared = list.some((q) => q.id !== u.id && q.x === u.x && q.y === u.y), own = u.side === s.human && mine();
@@ -80,13 +100,12 @@ function frame() {
   fx = fx.filter((f) => now - f.t < f.ms);
   for (const f of fx) {
     const q = (now - f.t) / f.ms; if (q < 0) continue;
-    if (f.kind === 'shot') { const x = f.a[0] + (f.b[0] - f.a[0]) * q, y = f.a[1] + (f.b[1] - f.a[1]) * q - (f.arc ? Math.sin(q * Math.PI) * 50 : 0); c.strokeStyle = '#ffdc7a'; c.lineWidth = 4; c.lineCap = 'round'; c.beginPath(); c.moveTo(x, y); c.lineTo(x - (f.b[0] - f.a[0]) * 0.09, y - (f.b[1] - f.a[1]) * 0.09); c.stroke(); }
-    if (f.kind === 'burst') { for (let i = 0; i < 9; i++) { const a = i * 2.4, r = f.r * (0.3 + q) * (0.5 + (i % 3) * 0.25); c.globalAlpha = 1 - q; c.fillStyle = i % 3 === 0 ? '#fff3b8' : i % 3 === 1 ? '#f0831e' : '#54504a'; c.beginPath(); c.arc(f.a[0] + Math.cos(a) * r, f.a[1] + Math.sin(a) * r, f.r * 0.32 * (1 - q * 0.4), 0, 7); c.fill(); } c.globalAlpha = 1; }
+    if (f.kind !== 'text') drawFx(c, f, q);
     if (f.kind === 'text') { c.globalAlpha = Math.min(1, 2 - q * 2); c.font = '800 19px "Alegreya Sans","Trebuchet MS",sans-serif'; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.lineWidth = 5; c.strokeStyle = '#fff'; c.strokeText(f.text, f.a[0], f.a[1] - 26 - q * 24); c.fillStyle = f.color || '#a3240f'; c.fillText(f.text, f.a[0], f.a[1] - 26 - q * 24); c.globalAlpha = 1; }
   }
   if (fx.length) dirty = true;
 }
-const add = (f) => { fx.push({ t: performance.now(), ms: 500, ...f }); dirty = true; };
+const add = (f) => { fx.push({ t: performance.now(), ms: 500, seed: Math.random() * 99, ...f }); dirty = true; };
 const say = (a, text, color) => add({ kind: 'text', a: [...a], text, color, ms: 1300 });
 
 // ---- playback of engine events
@@ -104,16 +123,32 @@ async function play(ev, id = game) {
       for (let i = 1; i < e.path.length; i++) {
         const a = center(...e.path[i - 1]), b = center(...e.path[i]), t0 = performance.now();
         for (;;) { const q = Math.min(1, (performance.now() - t0) / ms); u.px = [a[0] + (b[0] - a[0]) * q, a[1] + (b[1] - a[1]) * q]; dirty = true; if (q >= 1) break; await new Promise(requestAnimationFrame); }
+        const rolls = !E.isAir(u) && (u.mounted || E.T(u).mc !== 'leg'), [p, q] = [e.path[i - 1], e.path[i]];
+        if (rolls && dry(...p) && dry(...q) && !(paved(...p) && paved(...q))) { const o = jitter(8); mark({ k: 'track', x: Math.round(a[0] + o), y: Math.round(a[1] + o), x2: Math.round(b[0] + o), y2: Math.round(b[1] + o), w: E.T(u).mc === 'track' ? 11 : 6 }); }
         [u.x, u.y] = e.path[i];
       }
       if (e.retreat) say(u.px, 'Falls back', '#12343b');
       if (real && u.side !== s.human && !E.canSee(s, s.human, real, after)) shown.delete(u.id);
     } else if (e.t === 'fire') {
       const b = shown.get(e.to); if (!b && !u) continue;
-      if (u && b) { add({ kind: 'shot', a: [...u.px], b: [...b.px], ms: 230, arc: E.dist(u.x, u.y, b.x, b.y) > 1 }); if (e.support) say(u.px, 'Support fire', '#12343b'); }
-      noise('shot'); await wait(230); if (b) add({ kind: 'burst', a: [...b.px], r: 17, ms: 380 });
+      const cls = u && E.T(u).cls, light = ['inf', 'eng', 'rec', 'ftr', 'aa'].includes(cls), heavy = cls === 'art' || cls === 'atk', ms = light ? 420 : heavy ? 400 : 260;
+      if (u && b) { add({ kind: light ? 'burstfire' : 'shot', a: [...u.px], b: [...b.px], ms, arc: cls === 'art' }); if (e.support) say(u.px, 'Support fire', '#12343b'); }
+      noise('shot'); await wait(ms * 0.9);
+      if (b) {
+        const n = heavy ? 4 : light ? 1 : 2, low = !E.isAir(b);
+        for (let i = 0; i < n; i++) { const p = [b.px[0] + jitter(heavy ? 44 : 20), b.px[1] + jitter(heavy ? 36 : 18)]; add({ kind: 'burst', a: p, r: heavy ? 21 : light ? 10 : 17, ms: heavy ? 900 : 560, snow: snowy() }); if (low && !light) crater(p, [b.x, b.y], heavy ? 6 : 3.5); if (heavy) { noise('boom'); await wait(90); } }
+        if (heavy) shake = performance.now() + 170;
+      }
     } else if (e.t === 'hit' && u) { u.str = e.str; u.supp = e.supp; if (e.lost) say(u.px, '−' + e.lost); dirty = true; await wait(260); }
-    else if (e.t === 'gone' && u) { shown.delete(e.id); add({ kind: 'burst', a: [...u.px], r: 34, ms: 650 }); noise('boom'); say(u.px, e.how[0].toUpperCase() + e.how.slice(1)); await wait(450); }
+    else if (e.t === 'gone' && u) {
+      shown.delete(e.id); if (e.how !== 'overrun') say(u.px, e.how[0].toUpperCase() + e.how.slice(1)); dirty = true;
+      if (e.how !== 'surrendered') {
+        for (const [dx, dy, r] of [[0, 0, 40], [-13, 8, 24], [15, -7, 26]]) add({ kind: 'burst', a: [u.px[0] + dx, u.px[1] + dy], r, ms: 1150, snow: snowy() });
+        shake = performance.now() + 260; noise('boom');
+        if (dry(u.x, u.y)) { crater(u.px, [u.x, u.y], 7); if (!E.isAir(u) && !['inf', 'eng'].includes(E.T(u).cls)) mark({ k: 'wreck', type: u.type, x: Math.round(u.px[0] + jitter(14)), y: Math.round(u.px[1] + jitter(12)), a: jitter(1.6), turn: s.turn, hex: E.key(u.x, u.y) }); }
+      }
+      await wait(500);
+    }
     else if (e.t === 'note' && u) { say(u.px, e.text, '#12343b'); await wait(350); }
     else if (e.t === 'star' && u && u.side === s.human) say(u.px, 'Experience up', '#1f7a48');
     else if (e.t === 'leader' && real && real.side === s.human) { toast(`${real.leader.name} takes command: ${TRAITS[real.leader.trait].text}`); await wait(700); }
@@ -183,7 +218,7 @@ async function go(x, y) {
   if (!(await run(ev))) return; undo = ev.revealed || ev.some((e) => e.t === 'capture') ? null : snap; refresh();
 }
 async function strike(d) { const ev = E.attack(s, sel, d); if (!ev) return; undo = null; if (await run(ev)) refresh(); }
-function doUndo() { if (!undo || !mine()) return; const id = sel?.id; s = JSON.parse(undo); undo = null; sel = s.units.find((u) => u.id === id); store.set('save', s); refresh(); }
+function doUndo() { if (!undo || !mine()) return; const id = sel?.id; s = JSON.parse(undo); undo = null; rescar(); sel = s.units.find((u) => u.id === id); store.set('save', s); refresh(); }
 function after(ok) { if (ok) { undo = null; store.set('save', s); refresh(); } }
 const doSupply = () => sel && mine() && after(E.supply(s, sel)), doReinforce = () => sel && mine() && after(E.reinforce(s, sel)), doMount = () => sel && mine() && after(E.toggleMount(sel));
 function next() {
@@ -237,7 +272,7 @@ function finale() {
 
 // ---- starting
 function begin(state) {
-  game++; s = state; busy = false; sel = null; undo = null; placing = null; fx = []; $('title').hidden = true; $('game').hidden = false; ground = paintMap(s.scn);
+  game++; s = state; busy = false; sel = null; undo = null; placing = null; fx = []; $('title').hidden = true; $('game').hidden = false; ground = paintMap(s.scn); rescar();
   cam.z = Math.max(0.85, Math.min(1.1, cv.clientWidth / 1250)); size(); const f = s.units.find((u) => u.side === s.human); if (f) look(...E.unkey(SCENARIOS[s.scn].objectives[0]), true); refresh(null); if (f && cam.z > minZoom()) look(f.x, f.y);
   if (s.side !== s.human && !s.result) enemy();
 }

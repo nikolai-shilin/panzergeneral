@@ -1,7 +1,7 @@
 // Packs the game into one HTML file, dist/saltmarch.html, that opens by double-click.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 const read = (f) => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
-const mods = ['data', 'engine', 'ai', 'map', 'pieces', 'ui'];
+const mods = ['data', 'engine', 'ai', 'map', 'pieces', 'effects', 'ui'];
 const js = mods.map((m) => {
   const names = [];
   const src = read(`src/${m}.js`)

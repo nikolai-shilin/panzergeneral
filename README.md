@@ -20,6 +20,7 @@ There is nothing to install. Running the tests and the build needs Node 20 or la
 | `src/engine.js` | Every rule. Plain JSON state, seeded random numbers, no browser code. |
 | `src/ai.js` | The computer opponent. It sees only what its own units see. |
 | `src/map.js`, `src/pieces.js` | The landscape and the unit miniatures, drawn in code. |
+| `src/effects.js` | Flashes, explosions, smoke, wrecks, craters and tracks. |
 | `src/ui.js` | Input, animation, panels and saved games. |
 | `docs/design.md` | Genre research and the decisions made from it. |
 
