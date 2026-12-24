@@ -59,8 +59,8 @@ function frame() {
   c.setTransform(d * cam.z, 0, 0, d * cam.z, -cam.x * d * cam.z, -cam.y * d * cam.z);
   const [w, h] = worldSize(m); c.drawImage(ground, 0, 0, w, h);
   c.strokeStyle = '#12343b'; c.lineWidth = 3; c.strokeRect(1, 1, w - 2, h - 2);
-  c.beginPath(); for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) if (!vis.has(E.key(x, y))) hexPath(c, x, y, R + 0.4); c.fillStyle = 'rgba(18,48,58,.27)'; c.fill();
-  if (reach.size) { c.beginPath(); for (const k of reach.keys()) hexPath(c, ...E.unkey(k), R - 2); c.fillStyle = 'rgba(255,255,255,.34)'; c.fill(); c.strokeStyle = 'rgba(255,255,255,.95)'; c.lineWidth = 1.5; c.stroke(); }
+  c.beginPath(); for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) if (!vis.has(E.key(x, y))) hexPath(c, x, y, R + 0.4); c.fillStyle = 'rgba(12,24,32,.36)'; c.fill();
+  if (reach.size) { c.beginPath(); for (const k of reach.keys()) hexPath(c, ...E.unkey(k), R - 2); c.fillStyle = 'rgba(255,250,214,.27)'; c.fill(); c.strokeStyle = 'rgba(255,250,214,.9)'; c.lineWidth = 1.5; c.stroke(); }
   if (placing) { c.beginPath(); for (const [x, y] of placing.spots) hexPath(c, x, y, R - 3); c.fillStyle = 'rgba(255,200,61,.55)'; c.fill(); }
   for (const k in s.owner) { // ownership pennants
     const [x, y] = E.unkey(k), [a, b] = center(x, y), obj = sc.objectives.includes(k);
@@ -68,7 +68,7 @@ function frame() {
     c.strokeStyle = '#12343b'; c.lineWidth = 2; c.beginPath(); c.moveTo(a - 25, b - 6); c.lineTo(a - 25, b - 31); c.stroke();
     c.fillStyle = SIDES[s.owner[k]].color; c.beginPath(); c.moveTo(a - 25, b - 31); c.lineTo(a - 6, b - 26); c.lineTo(a - 25, b - 20); c.fill();
   }
-  if (sel && hover && reach.has(hover) && !busy) { const p = reach.get(hover).path; c.beginPath(); p.forEach(([x, y]) => c.lineTo(...center(x, y))); c.strokeStyle = '#12343b'; c.lineWidth = 5; c.setLineDash([3, 9]); c.lineCap = 'round'; c.stroke(); c.setLineDash([]); }
+  if (sel && hover && reach.has(hover) && !busy) { const p = reach.get(hover).path; c.beginPath(); p.forEach(([x, y]) => c.lineTo(...center(x, y))); c.strokeStyle = '#fff'; c.lineWidth = 5; c.setLineDash([3, 9]); c.lineCap = 'round'; c.stroke(); c.setLineDash([]); }
   for (const t of tgts) { c.beginPath(); hexPath(c, t.x, t.y, R - 1); c.fillStyle = 'rgba(226,98,14,.38)'; c.fill(); c.strokeStyle = '#e2620e'; c.lineWidth = 4; c.stroke(); }
   const list = [...shown.values()].sort((a, b) => E.isAir(a) - E.isAir(b) || a.px[1] - b.px[1]);
   for (const u of list) {

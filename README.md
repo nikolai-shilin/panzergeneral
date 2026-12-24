@@ -19,7 +19,7 @@ There is nothing to install. Running the tests and the build needs Node 20 or la
 | `src/data.js` | Terrain, units, leaders and battles. Start here to change balance or add a battle. |
 | `src/engine.js` | Every rule. Plain JSON state, seeded random numbers, no browser code. |
 | `src/ai.js` | The computer opponent. It sees only what its own units see. |
-| `src/map.js`, `src/pieces.js` | The chart and the unit blocks, drawn in code. |
+| `src/map.js`, `src/pieces.js` | The landscape and the unit miniatures, drawn in code. |
 | `src/ui.js` | Input, animation, panels and saved games. |
 | `docs/design.md` | Genre research and the decisions made from it. |
 

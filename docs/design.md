@@ -28,7 +28,7 @@ Panzer General II (SSI, 1997) and the open community documentation around it, to
 ## What is our own
 
 - The setting: three invented battles on tidal lagoons, where wading is slow and dangerous and one causeway carries the road.
-- The look: a printed coastal chart with depth lines and contours, and wooden blocks with plan-view silhouettes.
+- The look: a sunlit landscape seen straight down from the air, with autumn, winter and spring palettes, and painted miniatures in plan view. Everything is drawn in code.
 - The interface, unit values, combat formula, leader traits, maps and writing.
 
 ## Known limits
