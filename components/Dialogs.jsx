@@ -35,7 +35,7 @@ function Body({ play }) {
     <h3>Heights</h3><p>Terrain Tiles on AWS, processed by Mapzen: SRTM and GMTED2010 courtesy of the U.S. Geological Survey; ETOPO1 from the U.S. National Oceanic and Atmospheric Administration; produced using Copernicus data and information funded by the European Union, EU-DEM layers.</p>
     <h3>Ground</h3><p>Contains modified Copernicus Sentinel data 2018 to 2020. Land cover © ESA WorldCover project, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, CC BY 4.0.</p>
     <h3>Places</h3><p>Village positions © OpenStreetMap contributors, Overture Maps Foundation, under the ODbL.</p>
-    <h3>Models and weather</h3><p>Vehicles, guns, aircraft and ships were modelled for this game from published dimensions. The sky, clouds, sea, rain, trees, building method and the human figure come from the owner’s sailing game Up and down. The figure’s body is from MakeHuman, CC0.</p>
+    <h3>Models and weather</h3><p>Vehicles, guns, aircraft and ships were modelled for this game from published dimensions and by comparison with photographs on Wikimedia Commons. No photograph is used in the game itself. The sky, clouds, sea, rain, trees, building method and the human figure come from the owner’s sailing game Up and down. The figure’s body is from MakeHuman, CC0.</p>
     <h3>History</h3><p>Start lines, dates, weather and reinforcements follow the record, simplified to fit the map. Officers’ names are invented.</p><Close /></>;
   return null;
 }

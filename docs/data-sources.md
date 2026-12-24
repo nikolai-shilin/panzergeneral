@@ -8,6 +8,7 @@ The same credits are shown in the game under "Sources and credits".
 | Ground colour | Sentinel-2 L2A, scenes listed in `tools/terrain/areas.json` | Copernicus terms: "Contains modified Copernicus Sentinel data 2018 to 2020" |
 | Land cover | [ESA WorldCover 2021 v200](https://worldcover2021.esa.int/download) | CC BY 4.0, "© ESA WorldCover project / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium" |
 | Village positions | OpenStreetMap contributors, through Overture Maps | ODbL. Used to lay out the hex maps |
+| Vehicles, guns, aircraft, ships | Modelled for this game, after photographs on Wikimedia Commons listed in [vehicle-photos.md](vehicle-photos.md) | The photographs were only looked at; none is in the game |
 | Human figure | MakeHuman body, by way of ryc-regatta's `crew.bin` | CC0 body; posed again here by `tools/figures/bake.mjs` |
 | Sky, sea, cloud, rain, trees, building method | ryc-regatta, the owner's own project | `atmosphere.js` and `ocean.js` are copied unchanged |
 | Fonts | Sofia Sans, from Google Fonts | SIL Open Font License |
