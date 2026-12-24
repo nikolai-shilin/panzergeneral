@@ -1,5 +1,6 @@
 import { CLASSES, TRAITS } from '../lib/game/data';
 import * as E from '../lib/game/engine';
+import { MODELS } from '../lib/three/models';
 
 export function Portrait({ play, type }) { const src = play.stage.portrait(type); return src ? <img className="portrait" src={src} alt="" width="300" height="176" /> : null; }
 const Num = ({ n, children }) => <div><dt>{children}</dt><dd>{n}</dd></div>;
@@ -7,7 +8,7 @@ export default function Card({ play }) {
   const v = play.busy && play.info && play.stage.get(play.info.id)?.u, u = v ? { ...play.info, str: v.str, supp: v.supp } : play.info; if (!u || (play.busy && !v)) return null; const { s } = play, t = E.T(u), own = u.side === s.human, st = E.stars(u), p = own && E.reinforcePlan(s, u), afloat = t.mc === 'sea';
   return (
     <section className="card" aria-label={t.name}>
-      <Portrait play={play} type={u.type} />
+      {MODELS[u.type] ? <button className="closer" aria-label={`Look closer at the ${t.name}`} onClick={() => play.show('closer')}><Portrait play={play} type={u.type} /><span>Look closer</span></button> : <Portrait play={play} type={u.type} />}
       <div className="who"><h2>{t.name}</h2><p>{CLASSES[t.cls].name}{st ? `, ${st}-star veterans` : ''}{E.isAir(u) ? '' : `, ${E.terrainAt(s, u.x, u.y).name.toLowerCase()}`}</p>{u.leader && <p>{u.leader.name}: {TRAITS[u.leader.trait].text}</p>}</div>
       <dl className="nums">
         <Num n={u.str + (u.supp ? ` (${u.supp} pinned)` : '')}>Strength</Num><Num n={E.isAir(u) || afloat ? '–' : u.ent}>Dug in</Num><Num n={own ? `${u.ammo}/${t.ammo}` : '?'}>Ammo</Num><Num n={!t.fuel ? '–' : own ? `${u.fuel}/${t.fuel}` : '?'}>Fuel</Num>

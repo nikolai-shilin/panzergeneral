@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { CLASSES, SCENARIOS, TYPES, nationOf, other } from '../lib/game/data';
 import * as E from '../lib/game/engine';
 import { Portrait } from './Card';
@@ -19,11 +19,18 @@ function Shop({ play, items, pick }) {
   const have = play.s.supply[play.s.human], full = play.dialog === 'reserves' && play.s.units.filter((u) => u.side === play.s.human).length >= E.UNIT_LIMIT;
   return <div className="shop">{items.map(({ id, cost }) => <button key={id} disabled={cost > have || full} onClick={() => pick(id)}><Portrait play={play} type={id} /><b>{TYPES[id].name}</b><span>{CLASSES[TYPES[id].cls].name}, {cost}</span></button>)}</div>;
 }
+// one vehicle on its own, to turn with a finger, the mouse or the arrow keys
+function Closer({ play, type }) {
+  const cv = useRef(null), [ready, setReady] = useState(false), snow = play.s.scn === 'bastogne';
+  useEffect(() => { let v, gone = false; import('../lib/three/viewer').then(({ Viewer }) => { if (gone) return; v = new Viewer(cv.current, type, snow); setReady(true); }); return () => { gone = true; v?.dispose(); }; }, [type, snow]);
+  return <div className="stand"><canvas ref={cv} tabIndex={0} role="img" aria-label={`${TYPES[type].name}. Drag or use the arrow keys to turn it.`} />{!ready && <p role="status">Bringing it up</p>}</div>;
+}
 function Body({ play }) {
   const { s, dialog } = play, sc = s && SCENARIOS[s.scn], shut = () => play.show(null), Close = ({ children = 'Close' }) => <div className="row"><button className="go" onClick={shut}>{children}</button></div>;
   if (dialog === 'briefing') return <><h2>{sc.title}</h2><p className="when">{sc.date}</p><p>{s.human === sc.attacker ? sc.brief : sc.briefDef}</p><p>You command the {nationOf(s.scn, s.human).name}. The battle lasts {sc.turns} turns.</p><div className="row"><button className="go" onClick={shut}>Take command</button><button onClick={() => play.show('help')}>How to play</button></div></>;
   if (dialog === 'help') return <><h2>How to play</h2>{HELP.map(([a, b]) => <div key={a}><h3>{a}</h3><p>{b}</p></div>)}<Close /></>;
   if (dialog === 'menu') return <><h2>{sc.title}</h2><div className="list"><button className="go" onClick={shut}>Back to the battle</button><button onClick={() => play.show('briefing')}>Briefing</button><button onClick={() => play.show('help')}>How to play</button><button onClick={() => play.toggle('sound')}>Sound: {play.sound ? 'on' : 'off'}</button><button onClick={() => play.toggle('fast')}>Speed: {play.fast ? 'fast' : 'normal'}</button><button onClick={() => { shut(); play.stage.frameAll(); }}>See the whole map</button><button onClick={() => play.show('credits')}>Sources and credits</button><button onClick={() => play.start(s.scn, s.human)}>Restart the battle</button><button onClick={() => play.showTitle(s.scn)}>Leave to the title</button></div><p>The battle is saved in this browser after every order.</p></>;
+  if (dialog === 'closer' && play.info) return <><h2>{E.T(play.info).name}</h2><Closer play={play} type={play.info.type} /><p className="when">Drag to turn it, pinch or scroll to come closer.</p><Close /></>;
   if (dialog === 'reserves') return <><h2>Reserves</h2><p>You have {s.supply[s.human]} supply. New units arrive in or beside your towns{sc.ports?.[s.human] ? ' or in the surf' : ''}, aircraft at your map edge, and can act next turn.{s.units.filter((u) => u.side === s.human).length >= E.UNIT_LIMIT ? ' You already have as many units as you can command.' : ''}</p><Shop play={play} items={sc.pool[s.human].map((id) => ({ id, cost: TYPES[id].cost }))} pick={(id) => play.order(id)} /><Close /></>;
   if (dialog === 'reequip' && play.sel) return <><h2>Re-equip the {E.T(play.sel).name}</h2><p>The crews keep their experience. This uses the unit’s turn.</p><Shop play={play} items={E.upgrades(s, play.sel)} pick={(id) => play.reequip(id)} /><Close /></>;
   if (dialog === 'finale') {
