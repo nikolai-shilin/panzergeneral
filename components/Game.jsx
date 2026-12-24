@@ -1,0 +1,41 @@
+'use client';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { Session, store } from '../lib/play/session';
+import { Stage } from '../lib/three/stage';
+import { attach } from '../lib/play/input';
+import Title from './Title';
+import Hud from './Hud';
+import Card from './Card';
+import Odds from './Odds';
+import Dialogs from './Dialogs';
+
+export default function Game() {
+  const cv = useRef(null), labels = useRef(null), [play, setPlay] = useState(null), [broken, setBroken] = useState(false);
+  useEffect(() => {
+    let stage; const phone = matchMedia('(pointer: coarse)').matches || innerWidth < 700;
+    try { stage = new Stage(cv.current, labels.current, { phone }); } catch (e) { console.error(e); setBroken(true); return undefined; }
+    const p = new Session(stage), off = attach(cv.current, p); setPlay(p); globalThis.hardground = p; p.showTitle(store.get('save')?.scn || 'prokhorovka');
+    return () => { off(); p.game++; stage.dispose(); };
+  }, []);
+  return (
+    <main className="game">
+      <canvas ref={cv} aria-label="The battlefield" />
+      <div ref={labels} className="labels off" aria-hidden="true" />
+      {broken && <div className="notice" role="alert"><h1>Hard Ground</h1><p>This game draws in 3D and needs WebGL 2, which this browser does not offer or has switched off.</p></div>}
+      {play && <Panels play={play} />}
+    </main>
+  );
+}
+
+function Panels({ play }) {
+  useSyncExternalStore(play.subscribe, play.version, () => 0);
+  return (
+    <>
+      {play.title ? <Title play={play} /> : play.s && !play.loading && <><Hud play={play} /><Card play={play} /><Odds play={play} /></>}
+      {play.loading && !play.title && <div className="loading" role="status">Loading the map</div>}
+      {play.failed && <div className="notice" role="alert"><p>{play.failed}</p><button className="go" onClick={() => play.showTitle()}>Try again</button></div>}
+      <div className={`toast${play.toastText ? ' on' : ''}`} role="status">{play.toastText}</div>
+      {play.dialog && <Dialogs play={play} key={play.dialog} />}
+    </>
+  );
+}

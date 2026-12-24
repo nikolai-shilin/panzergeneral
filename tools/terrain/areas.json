@@ -1,0 +1,31 @@
+{
+ "prokhorovka": {
+  "west": 36.553,
+  "north": 51.049,
+  "hexKm": 0.7,
+  "zoom": 13,
+  "scenes": [
+   "37/U/CS/2018/6/S2A_37UCS_20180621_1_L2A",
+   "37/U/CS/2019/6/S2B_37UCS_20190611_1_L2A"
+  ]
+ },
+ "omaha": {
+  "west": -0.932,
+  "north": 49.392,
+  "hexKm": 0.4,
+  "zoom": 14,
+  "scenes": [
+   "30/U/XV/2020/5/S2B_30UXV_20200531_0_L2A"
+  ]
+ },
+ "bastogne": {
+  "west": 5.58,
+  "north": 50.056,
+  "hexKm": 0.9,
+  "zoom": 13,
+  "scenes": [
+   "31/U/FR/2020/2/S2A_31UFR_20200207_0_L2A",
+   "31/U/FR/2020/3/S2A_31UFR_20200328_0_L2A"
+  ]
+ }
+}

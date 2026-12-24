@@ -1,0 +1,9 @@
+import { Sofia_Sans, Sofia_Sans_Extra_Condensed } from 'next/font/google';
+import './globals.css';
+
+const body = Sofia_Sans({ subsets: ['latin', 'latin-ext'], variable: '--body', display: 'swap' });
+const head = Sofia_Sans_Extra_Condensed({ subsets: ['latin', 'latin-ext'], weight: ['600', '800'], variable: '--head', display: 'swap' });
+const text = 'A turn-based 3D wargame of three Second World War battles on real terrain: Prokhorovka, Omaha Beach and Bastogne.';
+export const metadata = { title: 'Hard Ground', description: text, other: { 'claude:search': text } };
+export const viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#1b211c' };
+export default function Layout({ children }) { return <html lang="en" className={`${body.variable} ${head.variable}`}><body>{children}</body></html>; }

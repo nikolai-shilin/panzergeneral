@@ -1,29 +1,36 @@
-# Saltmarch
+# Hard Ground
 
-An original turn-based hex wargame for the browser, set on the salt lagoons north of Crimea in 1943 and 1944. It belongs to the same genre as the classic "general" games of the 1990s, with its own name, battles, art, code and unit numbers.
+An original turn-based hex wargame in 3D for the browser. It puts three battles of the Second World War on the real ground where they were fought: Prokhorovka (12 July 1943), Omaha Beach (6 June 1944) and Bastogne (19 to 26 December 1944). It belongs to the same genre as the classic "general" games of the 1990s, with its own name, maps, art, code and unit numbers.
 
-## Play
+Built with Next.js, React and Three.js.
+
+## Run it
 
 ```
-npm start          # then open http://localhost:8080
-npm run build      # or pack everything into dist/saltmarch.html and open that file
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # writes a static site to out/ that works from any folder or host
 npm test           # rules tests, including computer against computer games
 ```
 
-There is nothing to install. Running the tests and the build needs Node 20 or later, and `npm start` uses Python 3.
+Needs Node 20 or later. There is no server side: the whole game runs in the browser and saves there.
 
 ## Where things are
 
-| File | What it holds |
+| Path | What it holds |
 | --- | --- |
-| `src/data.js` | Terrain, units, leaders and battles. Start here to change balance or add a battle. |
-| `src/engine.js` | Every rule. Plain JSON state, seeded random numbers, no browser code. |
-| `src/ai.js` | The computer opponent. It sees only what its own units see. |
-| `src/map.js`, `src/pieces.js` | The landscape and the unit miniatures, drawn in code. |
-| `src/effects.js` | Flashes, explosions, smoke, wrecks, craters and tracks. |
-| `src/ui.js` | Input, animation, panels and saved games. |
-| `docs/design.md` | Genre research and the decisions made from it. |
+| `lib/game/data.js` | Terrain, units, leaders and the three battles. Start here to change balance or add a battle. |
+| `lib/game/engine.js`, `ai.js` | Every rule, and the computer opponent. Plain JSON state, no browser code. |
+| `lib/three/land.js` | The ground, woods, hedges, villages, roads and field works. |
+| `lib/three/sky.js`, `sea.js` | Sun, clouds, rain, snow and the sea. `atmosphere.js` and `ocean.js` are ryc-regatta's files, unchanged. |
+| `lib/three/models.js`, `build.js` | The vehicles, guns, aircraft and ships, built from their dimensions. |
+| `lib/three/soldiers.js`, `pieces.js` | Soldiers, and how a unit stands on the map at each strength. |
+| `lib/three/effects.js`, `stage.js` | Smoke, fire and tracers; the camera, picking, labels and played moves. |
+| `lib/play/` | A battle being played: orders, saving, input, sound. |
+| `components/`, `app/` | The panels and the page. |
+| `public/terrain/`, `public/models/` | Built by `tools/terrain/build.py` and `tools/figures/bake.mjs`. |
+| `docs/` | [Design](docs/design.md), [the battles](docs/battles.md), [data sources and licences](docs/data-sources.md). |
 
 ## Adding a battle
 
-Add an entry to `SCENARIOS` in `src/data.js`: 14 rows of 22 terrain letters, roads, towns, objectives and starting units. Add its id to `CAMPAIGN` to list it on the title screen. `npm test` checks that nothing overlaps or starts in the water.
+Add an area to `tools/terrain/areas.json` and run the terrain tool, then add an entry to `SCENARIOS` in `lib/game/data.js` (14 rows of 22 terrain letters laid over the real map, roads, places, objectives, units, weather by turn) and its id to `BATTLES`. Give it a place on the globe in `PLACES` (`lib/three/sky.js`) and a season and relief in `lib/three/land.js`. `npm test` checks that nothing overlaps or starts in the water.

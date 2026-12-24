@@ -1,12 +1,19 @@
 {
-  "name": "saltmarch",
-  "version": "0.1.0",
+  "name": "hard-ground",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "An original turn-based hex wargame for the browser",
+  "description": "An original turn-based hex wargame in 3D, on real terrain",
   "scripts": {
-    "start": "python3 -m http.server 8080",
-    "test": "node --test test/*.test.js",
-    "build": "node tools/build.js"
+    "dev": "next dev",
+    "build": "next build && node tools/relative.mjs",
+    "start": "npx serve out",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0"
   }
 }
