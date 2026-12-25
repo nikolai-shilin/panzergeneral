@@ -12,6 +12,6 @@ The same credits are shown in the game under "Sources and credits".
 | Flags | [Soviet Union, 1936 to 1955](https://commons.wikimedia.org/wiki/File:Flag_of_the_Soviet_Union_(1936_–_1955).svg) (rotemliss); [United States, 48 stars, 1912 to 1959](https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States_(1912-1959).svg) (jacobolus); [German war flag, 1933 to 1935](https://commons.wikimedia.org/wiki/File:War_Ensign_of_Germany_(1933–1935).svg) (Greentubing) | Public domain. The German flag of 1935 to 1945 carried a swastika and is not used; this is the last war flag without one |
 | Human figure | MakeHuman body, by way of ryc-regatta's `crew.bin` | CC0 body; posed again here by `tools/figures/bake.mjs` |
 | Sky, sea, cloud, rain, trees, building method | ryc-regatta, the owner's own project | `atmosphere.js` and `ocean.js` are copied unchanged |
-| Fonts | Sofia Sans, from Google Fonts | SIL Open Font License |
+| Fonts | Sofia Sans and Saira Stencil, from Google Fonts | SIL Open Font License |
 
 There are twelve areas, one for each battle. The satellite pictures are recent, so fields, woods and streets differ from the 1940s, and rivers follow their course today; on the Omaha bluffs most of today's trees are left out. The snow in the Ardennes is painted on from the land cover, because no cloudless snow picture of Bastogne was found. Heights are stretched so that the relief can be read.

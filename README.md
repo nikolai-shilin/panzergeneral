@@ -31,13 +31,15 @@ Needs Node 20 or later. There is no server side: the whole game runs in the brow
 | `lib/three/sky.js`, `sea.js` | Sun, clouds, rain, snow and the sea. `atmosphere.js` and `ocean.js` are ryc-regatta's files, unchanged. |
 | `lib/three/tanks.js`, `cars.js`, `guns.js`, `planes.js`, `ships.js` | The vehicles, guns, aircraft and ships, shaped from dimensions and photographs (`docs/vehicle-photos.md`). |
 | `lib/three/build.js`, `parts.js`, `finish.js`, `models.js` | Modelling helpers, shared fittings, edges and baked shading, and the paint: wear, welds, panel joints, reflections, mud and snow. |
+| `lib/three/paint.js` | The painted look: light in steps, ink outlines, tone. |
 | `lib/three/viewer.js`, `stand.js` | "Look closer": one model on its own, to turn and zoom, and the field or sea it stands in. |
 | `lib/three/soldiers.js`, `pieces.js` | Soldiers and vehicle crews, and how a unit stands on the map at each strength. |
 | `lib/three/effects.js`, `stage.js` | Smoke, fire and tracers; the camera, picking, labels and played moves. |
 | `lib/play/` | A battle being played: orders, saving, input, sound. |
 | `components/`, `app/` | The panels and the page. |
+| `public/art/` | A picture of each battle, taken from the game by `tools/art/paint.mjs`. |
 | `public/terrain/`, `public/models/` | Built by `tools/terrain/build.py` and `tools/figures/bake.mjs`. |
-| `docs/` | [Design](docs/design.md), [the battles](docs/battles.md), [data sources and licences](docs/data-sources.md). |
+| `docs/` | [Design](docs/design.md), [the look](docs/style.md), [the battles](docs/battles.md), [data sources and licences](docs/data-sources.md). |
 
 ## Adding a battle
 
