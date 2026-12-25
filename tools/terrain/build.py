@@ -17,7 +17,7 @@ from rasterio.vrt import WarpedVRT
 from rasterio.enums import Resampling
 
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, '..', '..', 'public', 'terrain')
-COLS, ROWS, MARGIN, FAR = 22, 14, 3, 16  # hexes; hexes of detailed scenery round the board; hexes of distant scenery
+MARGIN, FAR = 3, 16  # hexes; hexes of detailed scenery round the board; hexes of distant scenery
 S2 = 'https://sentinel-cogs.s3.us-west-2.amazonaws.com/'
 S3 = math.sqrt(3)
 get = lambda u: urllib.request.urlopen(u, timeout=40).read()
@@ -25,7 +25,7 @@ get = lambda u: urllib.request.urlopen(u, timeout=40).read()
 def frame(a, margin=MARGIN):
     """Bounds of the board plus a margin of hexes. One hex is hexKm across its flats; rows are 0.866 of that apart."""
     km, kx, ky = a['hexKm'], 111.32 * math.cos(math.radians(a['north'] - 0.08)), 111.13
-    W, H, m = (COLS + 0.5) * km, ((ROWS - 1) * 1.5 + 2) / S3 * km, margin * km
+    W, H, m = (a['cols'] + 0.5) * km, ((a['rows'] - 1) * 1.5 + 2) / S3 * km, margin * km
     return dict(w=W + 2 * m, h=H + 2 * m, west=a['west'] - m / kx, east=a['west'] + (W + m) / kx, north=a['north'] + m / ky, south=a['north'] - (H + m) / ky)
 
 def height(f, w, h, z=11):
@@ -67,10 +67,10 @@ def colour(a, f, w, h):
 def blur(x, r):
     return gaussian_filter(x.astype(np.float32), r)
 
-def grade(name, C, L):
+def grade(style, C, L):
     """Season and light. The pictures are modern, so this only sets the mood: it adds nothing that is not there."""
     lum = C @ np.array([0.3, 0.59, 0.11], np.float32); mean = blur(lum, 40)
-    if name == 'bastogne':                                          # December: open ground under snow, the woods dark
+    if style == 'bastogne':                                         # December: open ground under snow, the woods dark
         wood, town = blur((L == 10) * 1.0, 1.2)[..., None], blur((L == 50) * 1.0, 1.5)[..., None]
         d = np.clip((lum - mean) / 26, -1, 1)[..., None]; snow = np.array([222, 228, 236], np.float32) + d * 17
         fir = np.array([62, 72, 74], np.float32) + np.clip(lum - 38, -20, 40)[..., None] * 0.9
@@ -91,12 +91,12 @@ def shore(H, L):
 b64 = lambda a: base64.b64encode(a.tobytes()).decode()
 def build(name, a):
     os.makedirs(OUT, exist_ok=True); meta = dict(hexKm=a['hexKm'])
-    for part, margin, tw, gw, lw in (('near', MARGIN, 2048, 288, 512), ('far', FAR, 1024, 192, 256)):
+    for part, margin, tw, gw, lw in (('near', MARGIN, 2560, 400, 640), ('far', FAR, 1024, 192, 256)):
         f = frame(a, margin); r = f['h'] / f['w']; th, gh, lh = round(tw * r), round(gw * r), round(lw * r)
         L = cover(f, tw, th); H = height(f, gw, gh, a['zoom'] - (0 if part == 'near' else 2)); C = colour(a, f, tw, th)
-        if name == 'omaha': H = shore(H, L)
+        if a.get('sea'): H = shore(H, L)
         lo, step = float(H.min()), max(0.01, float(np.ptp(H)) / 65000)
-        grade(name, C, L).save(os.path.join(OUT, f'{name}-{part}.jpg'), quality=86, optimize=True)
+        grade(a['style'], C, L).save(os.path.join(OUT, f'{name}-{part}.jpg'), quality=80, optimize=True)
         small = np.asarray(Image.fromarray(L).resize((lw, lh), Image.NEAREST))
         meta[part] = dict(margin=margin, gw=gw, gh=gh, lo=round(lo, 2), step=step, height=b64(((H - lo) / step).astype('<u2')), cw=lw, ch=lh, cover=b64(small))
         print(name, part, 'height', round(lo), round(float(H.max())), 'cover', dict(zip(*[x.tolist() for x in np.unique(L, return_counts=True)])), flush=True)
@@ -104,4 +104,4 @@ def build(name, a):
 
 if __name__ == '__main__':
     A = json.load(open(os.path.join(HERE, 'areas.json')))
-    for n in sys.argv[1:] or A: build(n, A[n])
+    with ThreadPoolExecutor(3) as ex: list(ex.map(lambda n: build(n, A[n]), sys.argv[1:] or A))

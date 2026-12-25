@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { SCENARIOS, TYPES, TERRAIN } from '../lib/game/data.js';
+import { BATTLES, CAMPAIGNS, SCENARIOS, TYPES, TERRAIN, clock } from '../lib/game/data.js';
+import { SKILLS, TRAITS, fits, newLeader } from '../lib/game/skills.js';
+import * as K from '../lib/game/campaign.js';
 import * as E from '../lib/game/engine.js';
 import { aiTurn } from '../lib/game/ai.js';
 
@@ -8,20 +10,20 @@ const field = (seed = 1) => { const s = E.newGame({ scn: 'prokhorovka', seed });
 
 test('battle data is consistent', () => {
   for (const [id, sc] of Object.entries(SCENARIOS)) {
-    assert.equal(sc.map.length, 14); assert.equal(sc.sky.length, sc.turns);
-    for (const r of sc.map) { assert.equal(r.length, 22, `${id}: ${r}`); for (const c of r) assert.ok(TERRAIN[c]); }
+    assert.ok(sc.map.length >= 20 && sc.map[0].length >= 32, id); assert.equal(sc.sky.length, sc.turns, id); assert.ok(sc.sun.lat && clock(id, sc.turns));
+    for (const r of sc.map) { assert.equal(r.length, sc.map[0].length, `${id}: ${r}`); for (const c of r) assert.ok(TERRAIN[c]); }
     const seen = new Set(), owned = [...sc.owned.A, ...sc.owned.G], other = { A: 'G', G: 'A' };
     for (const side of ['A', 'G']) for (const [list, start] of [[sc.units[side], true], ...sc.waves.filter((w) => w.side === side).map((w) => [w.units, false])]) for (const [t, x, y] of list) {
       const T = TYPES[t], c = sc.map[y][x]; assert.equal(T.side, side, t); assert.equal(T.nat, sc.nation[side], t);
       const k = E.key(x, y) + (T.mc === 'air');
       if (start) { assert.ok(!seen.has(k), `${id} stack at ${k}`); seen.add(k); }
-      if (T.mc === 'sea') assert.equal(c, 'w'); else if (T.mc !== 'air') assert.ok(c !== 'w' && (c !== 's' || sc.ports), `${id} ${t} in water at ${x},${y}`);
+      if (T.mc === 'sea') assert.equal(c, 'w'); else if (T.mc !== 'air') assert.ok(!'wr'.includes(c) && (c !== 's' || sc.ports), `${id} ${t} in water at ${x},${y}`);
     }
     for (const t of [...sc.pool.A, ...sc.pool.G]) assert.ok(TYPES[t], t);
-    for (const k of owned) assert.ok('th'.includes(E.getMap(id).t(...E.unkey(k))), `${id} ${k}`);
+    for (const k of owned) assert.ok(!'wsmr'.includes(E.getMap(id).t(...E.unkey(k))), `${id} ${k}`);
     for (const k of sc.objectives) { assert.ok(sc.owned[other[sc.attacker]].includes(k), k); assert.ok(sc.names[k]); }
     for (const k of sc.ports?.A || []) assert.equal(E.getMap(id).t(...E.unkey(k)), 's');
-    for (const line of sc.roads) for (const [x, y] of line) assert.ok(x < 22 && y < 14);
+    for (const line of sc.roads) for (const [x, y] of line) assert.ok(E.getMap(id).inside(x, y), `${id} ${x},${y}`);
     for (const k of E.getMap(id).road) assert.ok(!'sw'.includes(E.getMap(id).t(...E.unkey(k))), `${id} road in water ${k}`);
   }
 });
@@ -43,8 +45,8 @@ test('zones of control stop tanks', () => {
 });
 
 test('troops wade one hex of surf a turn, and destroyers stay at sea', () => {
-  const s = E.newGame({ scn: 'omaha' }), foes = [], inf = s.units.find((u) => u.x === 14 && u.y === 8), dd = s.units.find((u) => u.type === 'u_dd');
-  for (const k of E.reachable(s, inf, foes).keys()) if (E.getMap('omaha').t(...E.unkey(k)) === 's') assert.equal(E.dist(14, 8, ...E.unkey(k)), 1);
+  const s = E.newGame({ scn: 'omaha' }), foes = [], inf = s.units.find((u) => u.x === 26 && u.y === 10), dd = s.units.find((u) => u.type === 'u_dd');
+  for (const k of E.reachable(s, inf, foes).keys()) if (E.getMap('omaha').t(...E.unkey(k)) === 's') assert.equal(E.dist(26, 10, ...E.unkey(k)), 1);
   for (const k of E.reachable(s, dd, foes).keys()) assert.ok('ws'.includes(E.getMap('omaha').t(...E.unkey(k))));
 });
 
@@ -104,34 +106,83 @@ test('anti-tank guns cover neighbours against armour only', () => {
 
 test('taking every objective wins, running out of time loses', () => {
   const s = E.newGame({ scn: 'prokhorovka' }); s.units = s.units.filter((u) => u.side === 'A' || u.type === 'g_222');
-  s.owner['10,6'] = s.owner['3,4'] = s.owner['5,11'] = 'A';
-  const r = E.makeUnit(s, 'r_rifle', 11, 4); E.moveUnit(s, r, 10, 4);
+  s.owner['15,10'] = s.owner['8,8'] = s.owner['10,15'] = 'A';
+  const r = E.makeUnit(s, 'r_rifle', 16, 8); E.moveUnit(s, r, 15, 8);
   assert.deepEqual(s.result, { winner: 'A', grade: 'Decisive' });
   const q = E.newGame({ scn: 'prokhorovka' }); for (let i = 0; i < 40 && !q.result; i++) E.endTurn(q);
   assert.equal(q.result.winner, 'G');
 });
 
-test('computer against computer finishes legally and repeatably', () => {
-  const run = (scn, seed) => {
-    const s = E.newGame({ scn, seed });
+for (const scn of BATTLES) test(`computer against computer finishes legally and repeatably: ${scn}`, () => {
+  const run = (seed) => {
+    const s = E.newGame({ scn, seed, human: null });
     for (let i = 0; i < 80 && !s.result; i++) {
       for (const ev of aiTurn(s)) assert.ok(Array.isArray(ev));
       const spots = new Set();
       for (const u of s.units) {
         const k = E.key(u.x, u.y) + E.isAir(u); assert.ok(!spots.has(k), `stack ${k}`); spots.add(k);
-        assert.ok(u.str > 0 && u.str <= 15 && u.ammo >= 0 && u.fuel >= 0);
+        assert.ok(u.str > 0 && u.str <= 15 && u.ammo >= 0 && u.fuel >= 0 && E.points(u) === 0);
         if (!E.isAir(u)) assert.equal(E.getMap(scn).t(u.x, u.y) === 'w' && E.T(u).mc !== 'sea', false);
       }
       E.endTurn(s);
     }
     assert.ok(s.result); return s;
   };
-  for (const scn of Object.keys(SCENARIOS)) assert.deepEqual(run(scn, 7), run(scn, 7));
+  assert.deepEqual(run(7), run(7));
+});
+
+test('a river takes a whole turn to ford, and wheels need a bridge', () => {
+  const s = E.newGame({ scn: 'kharkov' }); s.units = []; const m = E.getMap('kharkov'); let x, y;
+  for (let b = 1; b < m.h - 1 && x == null; b++) for (let a = 1; a < m.w - 1; a++) if (m.t(a, b) === 'r' && !m.road.has(E.key(a, b)) && m.nb(a, b).some(([p, q]) => m.t(p, q) === '.')) { [x, y] = [a, b]; break; }
+  const [a, b] = m.nb(x, y).find(([p, q]) => m.t(p, q) === '.'), foot = E.makeUnit(s, 'r_rifle', a, b); assert.equal(E.reachable(s, foot).get(E.key(x, y)).left, 0);
+  const car = E.makeUnit(s, 'r_ba64', a, b); s.units = [car]; assert.ok(!E.reachable(s, car).has(E.key(x, y)));
+});
+
+test('a star teaches a skill, and every skill does what it says', () => {
+  const s = field(), a = E.makeUnit(s, 'r_t34', 3, 7), d = E.makeUnit(s, 'g_gren', 4, 7), dmg = () => E.forecast(s, a, d).dmg, loss = () => E.forecast(s, a, d).loss; d.ent = 0;
+  assert.equal(E.learn(a, 'aim'), false); a.exp = 400; assert.equal(E.points(a), 3); const was = [dmg(), loss(), E.moveMax(a), E.ammoMax(a)];
+  assert.ok(E.learn(a, 'aim')); assert.ok(dmg() > was[0]); assert.ok(E.learn(a, 'grit')); assert.ok(loss() < was[1]); assert.ok(E.learn(a, 'stride')); assert.equal(E.moveMax(a), was[2] + 1); assert.equal(E.learn(a, 'aim'), false); assert.equal(E.learn(d, 'fire'), false);
+  const v = E.makeUnit(s, 'r_m30', 10, 2, { exp: 240 }); assert.equal(E.points(v), 0); assert.equal(Object.values(v.skills).reduce((p, q) => p + q, 0), 2);
+});
+
+test('leaders bring three skills their troops can use, and those skills work', () => {
+  let n = 0; const rnd = () => ((n = (n * 16807 + 11) % 2147483647) / 2147483647);
+  for (const id in TYPES) for (let i = 0; i < 20; i++) { const l = newLeader(TYPES[id].nat, TYPES[id].cls, rnd); assert.ok(l.skills.length === 3 || TYPES[id].cls === 'nav', id); assert.equal(new Set(l.skills).size, l.skills.length); for (const k of l.skills) assert.ok(TRAITS[k] && fits(k, TYPES[id].cls), `${id} ${k}`); }
+  const lead = (...skills) => ({ name: 'Test', rank: 'Major', arm: 'armor', skills });
+  let s = field(), t = E.makeUnit(s, 'r_t34', 3, 7), d = E.makeUnit(s, 'g_gren', 5, 7); assert.equal(E.reachable(s, t).get('4,7').left, 0); t.leader = lead('ghost'); assert.ok(E.reachable(s, t).get('4,7').left > 0);
+  t.leader = null; t.x = 4; const plain = E.forecast(s, t, d).dmg, mate = E.makeUnit(s, 'r_rifle', 3, 7); mate.leader = lead('inspire'); assert.ok(E.forecast(s, t, d).dmg > plain);
+  s = field(); t = E.makeUnit(s, 'r_t34', 3, 7, { leader: lead('again') }); d = E.makeUnit(s, 'g_222', 4, 7); E.makeUnit(s, 'g_gren', 20, 2); d.str = 1; d.type = 'g_lefh'; s.sky = 'clear';
+  for (let i = 0; i < 9 && s.units.includes(d); i++) { t.attacked = false; t.ammo = 8; E.attack(s, t, d); } assert.equal(s.units.includes(d), false); assert.equal(t.attacked, false);
+  const sky = E.makeUnit(s, 'r_il2', 5, 6), foe = E.makeUnit(s, 'g_gren', 5, 5); s.sky = 'rain'; assert.equal(E.canAttack(s, sky, foe), false); sky.leader = lead('weather'); assert.ok(E.canAttack(s, sky, foe));
+});
+
+test('a campaign army keeps its units, experience, skills and leaders from battle to battle', () => {
+  for (const id in CAMPAIGNS) for (const side of ['A', 'G']) {
+    let C = K.startCampaign(id, side, 3); assert.ok(C.core.length >= 9, id + side); const hero = C.core[0].cid;
+    for (let n = 0; C.phase !== 'over'; n++) {
+      assert.ok(n < 5); C = JSON.parse(JSON.stringify(C)); K.teachAll(C); assert.ok(C.core.every((u) => E.points(u) === 0)); const before = C.core.length, s = K.prepare(C), own = s.units.filter((u) => u.side === side);
+      assert.equal(own.filter((u) => u.cid).length, before); assert.ok(own.length <= E.UNIT_LIMIT); assert.equal(new Set(s.units.map((u) => E.key(u.x, u.y) + E.isAir(u))).size, s.units.length);
+      for (const u of own) { const t = E.getMap(s.scn).t(u.x, u.y); assert.ok(E.isAir(u) || (E.T(u).mc === 'sea') === (t === 'w'), `${s.scn} ${u.type} in ${t}`); const c = C.core.find((q) => q.cid === u.cid); if (c) assert.deepEqual([u.type, u.exp, u.skills, u.leader], [c.type, c.exp, c.skills, c.leader]); }
+      const star = own.find((u) => u.cid === hero) || own.find((u) => u.cid); star.kills += 2; star.dealt = 12; const exp = star.exp; s.result = { winner: side, grade: 'Clear' }; const r = K.conclude(C, s), now = C.core.find((u) => u.cid === star.cid);
+      assert.ok(r.won && now.exp >= Math.min(899, exp + 45 + 24 + 24)); if (!n) assert.ok(C.core.some((u) => u.leader), 'the first battle finds a leader'); assert.ok(!C.core.some((u) => u.lent)); assert.equal(C.stage, n + 1);
+    }
+    assert.equal(C.log.length, 4); assert.equal(K.ending(C), 0);
+  }
+});
+
+test('between battles: replacements, new units, officers, defeat and another try', () => {
+  const C = K.startCampaign('normandy', 'A', 5), u = C.core.find((q) => q.type === 'u_rifle'); C.bank = 1000; u.str = 5; u.exp = 200;
+  assert.ok(K.fill(C, u, true)); assert.deepEqual([u.str, u.exp], [10, 200]); u.str = 5; assert.ok(K.fill(C, u)); assert.equal(u.exp, 100);
+  const n = K.recruit(C, 'u_m4'); assert.ok(C.core.includes(n)); assert.equal(K.recruit(C, 'r_t34'), null);
+  const o = { name: 'Tully', rank: 'Major', arm: 'foot', skills: ['ghost', 'march', 'eyes'] }; C.officers.push(o); assert.equal(K.assign(C, n, o), false); assert.ok(K.assign(C, u, o)); assert.equal(C.officers.length, 0); assert.ok(K.relieve(C, u)); assert.equal(C.officers.length, 1);
+  const army = JSON.stringify(C.core), lose = () => { const s = K.prepare(C); s.result = { winner: 'G', grade: 'Clear' }; K.conclude(C, s); };
+  lose(); assert.equal(C.phase, 'refit'); assert.ok(K.retry(C)); assert.equal(C.stage, 0); assert.equal(JSON.stringify(C.core), army); lose(); lose(); assert.equal(C.phase, 'over'); assert.equal(K.ending(C), 2);
+  for (const k in SKILLS) assert.ok(SKILLS[k].for.length && SKILLS[k].max > 0);
 });
 
 test('a point on the ground finds the hex it lies in', async () => {
-  const { center, hexAt, HEX } = await import('../lib/three/land.js');
-  for (let y = 0; y < 14; y++) for (let x = 0; x < 22; x++) {
+  const { center, hexAt, HEX, setBoard } = await import('../lib/three/land.js'); setBoard(36, 22);
+  for (let y = 0; y < 22; y++) for (let x = 0; x < 36; x++) {
     const [a, b] = center(x, y);
     for (let i = 0; i < 12; i++) assert.deepEqual(hexAt(a + Math.cos(i / 6 * Math.PI) * HEX * 0.48, b + Math.sin(i / 6 * Math.PI) * HEX * 0.48), [x, y]);
   }

@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { Session, store } from '../lib/play/session';
+import { Session } from '../lib/play/session';
+import { sceneOf } from '../lib/game/campaign';
 import { Stage } from '../lib/three/stage';
 import { attach } from '../lib/play/input';
 import Title from './Title';
@@ -14,7 +15,7 @@ export default function Game() {
   useEffect(() => {
     let stage; const phone = matchMedia('(pointer: coarse)').matches || innerWidth < 700;
     try { stage = new Stage(cv.current, labels.current, { phone }); } catch (e) { console.error(e); setBroken(true); return undefined; }
-    const p = new Session(stage), off = attach(cv.current, p); setPlay(p); globalThis.hardground = p; p.showTitle(store.get('save')?.scn || 'prokhorovka');
+    const p = new Session(stage), off = attach(cv.current, p); setPlay(p); globalThis.hardground = p; p.showTitle(p.camp && p.camp.phase !== 'over' ? sceneOf(p.camp) : 'cherkasskoye');
     return () => { off(); p.game++; stage.dispose(); };
   }, []);
   return (

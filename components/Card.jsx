@@ -1,4 +1,6 @@
-import { CLASSES, TRAITS } from '../lib/game/data';
+import { CLASSES } from '../lib/game/data';
+import { TRAITS } from '../lib/game/skills';
+import { Badge, Learned, Stars } from './Skills';
 import * as E from '../lib/game/engine';
 import { MODELS } from '../lib/three/models';
 
@@ -9,9 +11,11 @@ export default function Card({ play }) {
   return (
     <section className="card" aria-label={t.name}>
       {MODELS[u.type] ? <button className="closer" aria-label={`Look closer at the ${t.name}`} onClick={() => play.show('closer')}><Portrait play={play} type={u.type} /><span>Look closer</span></button> : <Portrait play={play} type={u.type} />}
-      <div className="who"><h2>{t.name}</h2><p>{CLASSES[t.cls].name}{st ? `, ${st}-star veterans` : ''}{E.isAir(u) ? '' : `, ${E.terrainAt(s, u.x, u.y).name.toLowerCase()}`}</p>{u.leader && <p>{u.leader.name}: {TRAITS[u.leader.trait].text}</p>}</div>
+      <div className="who"><h2>{t.name}</h2><p>{u.name ? `${u.name}, ` : ''}{u.name ? CLASSES[t.cls].name.toLowerCase() : CLASSES[t.cls].name}{E.isAir(u) ? '' : `, ${E.terrainAt(s, u.x, u.y).name.toLowerCase()}`}{own && u.lent ? ', on loan for this battle' : ''}</p>
+        <div className="merit"><Stars n={st} /><Learned u={u} />{own && play.mine && E.points(u) > 0 && <button className="go" onClick={() => play.show('skill')}>Choose a skill</button>}</div>
+        {u.leader && <button className="led" onClick={() => { play.met = u; play.show('leader'); }}><Badge leader={u.leader} nat={t.nat} /><span><b>{u.leader.rank} {u.leader.name}</b>{u.leader.skills.map((k) => TRAITS[k].name).join(', ')}</span></button>}</div>
       <dl className="nums">
-        <Num n={u.str + (u.supp ? ` (${u.supp} pinned)` : '')}>Strength</Num><Num n={E.isAir(u) || afloat ? '–' : u.ent}>Dug in</Num><Num n={own ? `${u.ammo}/${t.ammo}` : '?'}>Ammo</Num><Num n={!t.fuel ? '–' : own ? `${u.fuel}/${t.fuel}` : '?'}>Fuel</Num>
+        <Num n={u.str + (u.supp ? ` (${u.supp} pinned)` : '')}>Strength</Num><Num n={E.isAir(u) || afloat ? '–' : u.ent}>Dug in</Num><Num n={own ? `${u.ammo}/${E.ammoMax(u)}` : '?'}>Ammo</Num><Num n={!t.fuel ? '–' : own ? `${u.fuel}/${t.fuel}` : '?'}>Fuel</Num>
         <Num n={t.soft || '–'}>Against men</Num><Num n={t.hard || '–'}>Against armour</Num><Num n={t.air || '–'}>Against aircraft</Num><Num n={`${t.def}, close ${t.close}`}>Defence</Num>
       </dl>
       {own && play.mine ? (

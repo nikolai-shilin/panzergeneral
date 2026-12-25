@@ -1,0 +1,50 @@
+{
+ "prokhorovka": [
+  ".....mm...............",
+  "..h.mm..........tt....",
+  "...mm...........tt....",
+  "..mmt........b........",
+  "mm.t......t...b.......",
+  ".........d.h..b...f...",
+  ".........dh..t.....t..",
+  ".............f........",
+  "........h.ff...f......",
+  ".......hfff...........",
+  "....f...ffff..........",
+  "....ft...t............",
+  ".................ft...",
+  ".......ffff.......f..."
+ ],
+ "omaha": [
+  "fhwwwwwwwwwwwwwwwwwwww",
+  ".hwwwwwwwwwwwwwwwwwwww",
+  "g.hhwwwwwwwwwwwwwwwwww",
+  "f.ghswwwwwwwwwwwwwwwww",
+  ".g..gbessswwwwwwwwwwww",
+  "g..gt.hessswwwwwwwwwww",
+  ".g.g..ghbesssswwwwwwww",
+  "g..g.g.g.teessswwwwwww",
+  ".gt.g..g.hhbeesssswwww",
+  "g..g.g..g.gfhbeessswww",
+  ".g..g.g..t.gffhbheesss",
+  "g.g..g.g..g.fgfhh..hhe",
+  ".g.g..g.g.g.g..f.t.g.g",
+  "g..g.g..g..g.t.g.g..t."
+ ],
+ "bastogne": [
+  "..f....ft...t..f...ff.",
+  "..ff......ff.tff...f..",
+  ".......tfffff.ff...f..",
+  "...f....f.f.fff.......",
+  "....t...t.h...t....f..",
+  ".........t.t...t......",
+  "..ff...h......t.......",
+  "...f.t....t.t.......f.",
+  "....ff....t........fff",
+  "...ff.ff....t..t...fff",
+  ".....t........f..f...f",
+  ".......f......ffffff.f",
+  "....t...t.t..fffffff.f",
+  "...f.......t.ff.f..ff."
+ ]
+}
