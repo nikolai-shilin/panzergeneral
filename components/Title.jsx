@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CAMPAIGNS, SCENARIOS, campaignOf, nationOf } from '../lib/game/data';
+import { CAMPAIGNS, SCENARIOS, campaignOf, flagOf, nationOf } from '../lib/game/data';
 import { sceneOf } from '../lib/game/campaign';
 import { Road } from './Army';
 
@@ -19,7 +19,7 @@ export default function Title({ play }) {
         {Object.entries(CAMPAIGNS).map(([k, c]) => <div key={k}><h2>{c.title}</h2>{c.battles.map((b) => <button key={b} role="radio" aria-checked={b === play.pick} onClick={() => see(b)}><b>{SCENARIOS[b].title}</b><span>{SCENARIOS[b].date}</span>{b === play.pick && <em>{SCENARIOS[b].lead}</em>}</button>)}</div>)}
       </div>}
       <div className="sides" role="radiogroup" aria-label="Your side">
-        {['A', 'G'].map((s) => <button key={s} role="radio" aria-checked={s === side} onClick={() => setSide(s)}><i style={{ background: nationOf(play.pick, s).color }} />{nationOf(play.pick, s).name}{single && <small>{sc.attacker === s ? 'attacks' : 'defends'}</small>}</button>)}
+        {['A', 'G'].map((s) => <button key={s} role="radio" aria-checked={s === side} onClick={() => setSide(s)}><img src={flagOf(play.pick, s)} alt="" />{nationOf(play.pick, s).name}{single && <small>{sc.attacker === s ? 'attacks' : 'defends'}</small>}</button>)}
       </div>
       <button className={(single ? save : going) ? 'wide' : 'go wide'} disabled={play.loading} onClick={() => (single ? play.start(play.pick, side) : start())}>{play.loading ? 'Loading the map' : single ? `Fight ${sc.title}` : `Begin ${CAMPAIGNS[id].title}`}</button>
       <p className="links"><button onClick={() => play.show('help')}>How to play</button><button onClick={() => play.show('credits')}>Sources and credits</button></p>

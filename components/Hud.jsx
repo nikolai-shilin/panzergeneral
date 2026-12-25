@@ -1,4 +1,4 @@
-import { SCENARIOS, clock, nationOf } from '../lib/game/data';
+import { SCENARIOS, clock, nationOf, flagOf } from '../lib/game/data';
 import { unkey } from '../lib/game/engine';
 import Minimap from './Minimap';
 
@@ -24,7 +24,7 @@ export default function Hud({ play }) {
       </header>
       <aside className="goals">
         <p>{s.human === sc.attacker ? `Take all ${COUNT[sc.objectives.length]}` : 'Hold at least one'}</p>
-        {sc.objectives.map((k) => <button key={k} aria-label={`${sc.names[k]}, held by ${nationOf(s.scn, s.owner[k]).name}. Show it`} onClick={() => play.stage.look(...unkey(k), { force: true, clear: play.clear })}><i style={{ background: nationOf(s.scn, s.owner[k]).color }} />{sc.names[k]}</button>)}
+        {sc.objectives.map((k) => <button key={k} aria-label={`${sc.names[k]}, held by ${nationOf(s.scn, s.owner[k]).name}. Show it`} onClick={() => play.stage.look(...unkey(k), { force: true, clear: play.clear })}><img src={flagOf(s.scn, s.owner[k])} alt="" />{sc.names[k]}</button>)}
       </aside>
       <aside className="mini"><Minimap play={play} /></aside>
       {!play.info && play.mine && <button className="nextunit" onClick={() => play.next()}>Next unit</button>}

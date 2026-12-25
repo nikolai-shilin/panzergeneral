@@ -9,6 +9,7 @@ The same credits are shown in the game under "Sources and credits".
 | Land cover | [ESA WorldCover 2021 v200](https://worldcover2021.esa.int/download) | CC BY 4.0, "© ESA WorldCover project / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium" |
 | Village positions | OpenStreetMap contributors, through Overture Maps | ODbL. Used to lay out the hex maps |
 | Vehicles, guns, aircraft, ships | Modelled for this game, after photographs on Wikimedia Commons listed in [vehicle-photos.md](vehicle-photos.md) | The photographs were only looked at; none is in the game |
+| Flags | [Soviet Union, 1936 to 1955](https://commons.wikimedia.org/wiki/File:Flag_of_the_Soviet_Union_(1936_–_1955).svg) (rotemliss); [United States, 48 stars, 1912 to 1959](https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States_(1912-1959).svg) (jacobolus); [German war flag, 1933 to 1935](https://commons.wikimedia.org/wiki/File:War_Ensign_of_Germany_(1933–1935).svg) (Greentubing) | Public domain. The German flag of 1935 to 1945 carried a swastika and is not used; this is the last war flag without one |
 | Human figure | MakeHuman body, by way of ryc-regatta's `crew.bin` | CC0 body; posed again here by `tools/figures/bake.mjs` |
 | Sky, sea, cloud, rain, trees, building method | ryc-regatta, the owner's own project | `atmosphere.js` and `ocean.js` are copied unchanged |
 | Fonts | Sofia Sans, from Google Fonts | SIL Open Font License |
