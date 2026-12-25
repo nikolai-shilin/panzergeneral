@@ -12,7 +12,7 @@ export default function Minimap({ play, onGo }) {
     if (pic.current?.scn !== scn) { const im = new Image(); im.scn = scn; im.onload = () => { last = ''; }; im.src = `./terrain/${scn}-near.jpg`; pic.current = im; }
     const draw = () => {
       const st = play.stage, b = play.s; if (stop || !b || !st.scene) return; const v = st.view, sig = [v.x, v.z, v.d, v.yaw, v.tilt, play.v, pic.current.complete].map((n) => (typeof n === 'number' ? n.toFixed(1) : n)).join(); if (sig === last) return; last = sig;
-      const W = c.width, H = c.height, im = pic.current, sc = SCENARIOS[scn]; g.fillStyle = '#39443a'; g.fillRect(0, 0, W, H);
+      const W = c.width, H = c.height, im = pic.current, sc = SCENARIOS[scn]; g.fillStyle = '#3f4347'; g.fillRect(0, 0, W, H);
       if (im.complete && im.naturalWidth) { const q = im.naturalWidth / (BOARD[0] + 2 * MARGIN); g.drawImage(im, MARGIN * q, MARGIN * q, BOARD[0] * q, BOARD[1] * q, 0, 0, W, H); g.fillStyle = sc.snow ? '#2030401a' : '#10180f55'; g.fillRect(0, 0, W, H); }
       const at = (x, y) => center(x, y).map((n) => n * k), ink = { A: nationOf(scn, 'A').color, G: '#9fb4c8' };
       for (const o of sc.objectives) { const [x, y] = at(...E.unkey(o)); g.fillStyle = ink[b.owner[o]]; g.strokeStyle = '#fff6d8'; g.lineWidth = W / 130; g.beginPath(); g.moveTo(x, y - W / 32); g.lineTo(x + W / 32, y); g.lineTo(x, y + W / 32); g.lineTo(x - W / 32, y); g.closePath(); g.fill(); g.stroke(); }
