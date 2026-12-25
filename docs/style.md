@@ -12,7 +12,7 @@ Sober and close to life: true shapes and proportions, worn field paint, natural 
 
 ## Interface
 
-- Flat **gray** panels and controls with a 1 px dark edge and small corners; light gray paper for orders and reports (`.sheet.paper`: briefing, result, help, credits). No bevels, tilts, stamps or stencil letters.
+- Flat **dark gray** panels (`--steel` #1f2224) and controls with a 1 px dark edge and small corners; mid gray paper for orders and reports (`.sheet.paper`: briefing, result, help, credits). No bevels, tilts, stamps or stencil letters.
 - **Amber** only for the main action, **red** only for an attack. Unit tags carry a dark shade of the army's colour.
 - Colours are the variables at the top of `app/globals.css`. Type: Sofia Sans Extra Condensed for titles, numbers and labels, Sofia Sans for text.
 - Icons are solid shapes in `lib/play/symbols.js`, drawn by `components/Icon.jsx`: `SIGNS` for unit classes (32 by 20), `ICONS` (24 by 24), and `SKILL_ICON` for skills. An icon never stands without a word or a label for screen readers.

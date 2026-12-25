@@ -5,5 +5,5 @@ const body = Sofia_Sans({ subsets: ['latin', 'latin-ext'], variable: '--body', d
 const head = Sofia_Sans_Extra_Condensed({ subsets: ['latin', 'latin-ext'], weight: ['600', '800'], variable: '--head', display: 'swap' });
 const text = 'A turn-based 3D wargame of the Second World War on real terrain: six campaigns, from Poland in 1939 to the Ardennes in 1945.';
 export const metadata = { title: 'Hard Ground', description: text, other: { 'claude:search': text } };
-export const viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#34383b' };
+export const viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#1f2224' };
 export default function Layout({ children }) { return <html lang="en" className={`${body.variable} ${head.variable}`}><body>{children}</body></html>; }
