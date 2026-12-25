@@ -1,4 +1,4 @@
-import { SCENARIOS, clock, nationOf } from '../lib/game/data';
+import { SCENARIOS, clock, nationOf, flagOf } from '../lib/game/data';
 import { unkey } from '../lib/game/engine';
 
 export const skyName = (s) => (s.scn === 'bastogne' ? { clear: 'Clear, frost', cloud: 'Low cloud', rain: 'Snowing' } : { clear: 'Clear', cloud: 'Overcast', rain: 'Rain' })[s.sky] + (s.mud ? (s.scn === 'bastogne' ? ', deep snow' : ', mud') : '');
@@ -20,7 +20,7 @@ export default function Hud({ play }) {
       </header>
       <aside className="goals">
         <p>{s.human === sc.attacker ? 'Take all four' : 'Hold at least one'}</p>
-        {sc.objectives.map((k) => <button key={k} aria-label={`${sc.names[k]}, held by ${nationOf(s.scn, s.owner[k]).name}. Show it`} onClick={() => play.stage.look(...unkey(k), { force: true, clear: play.clear })}><i style={{ background: nationOf(s.scn, s.owner[k]).color }} />{sc.names[k]}</button>)}
+        {sc.objectives.map((k) => <button key={k} aria-label={`${sc.names[k]}, held by ${nationOf(s.scn, s.owner[k]).name}. Show it`} onClick={() => play.stage.look(...unkey(k), { force: true, clear: play.clear })}><img src={flagOf(s.scn, s.owner[k])} alt="" />{sc.names[k]}</button>)}
       </aside>
       {!play.info && play.mine && <button className="nextunit" onClick={() => play.next()}>Next unit</button>}
     </>

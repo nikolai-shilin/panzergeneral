@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BATTLES, SCENARIOS, nationOf } from '../lib/game/data';
+import { BATTLES, SCENARIOS, nationOf, flagOf } from '../lib/game/data';
 import { store } from '../lib/play/session';
 
 export default function Title({ play }) {
@@ -13,7 +13,7 @@ export default function Title({ play }) {
         {BATTLES.map((id) => <button key={id} role="radio" aria-checked={id === play.pick} onClick={() => id !== play.pick && play.showTitle(id)}><b>{SCENARIOS[id].title}</b><span>{SCENARIOS[id].date}</span>{id === play.pick && <em>{SCENARIOS[id].lead}</em>}</button>)}
       </div>
       <div className="sides" role="radiogroup" aria-label="Your side">
-        {['A', 'G'].map((s) => <button key={s} role="radio" aria-checked={s === side} onClick={() => setSide(s)}><i style={{ background: nationOf(play.pick, s).color }} />{nationOf(play.pick, s).name}<small>{sc.attacker === s ? 'attacks' : 'defends'}</small></button>)}
+        {['A', 'G'].map((s) => <button key={s} role="radio" aria-checked={s === side} onClick={() => setSide(s)}><img src={flagOf(play.pick, s)} alt="" />{nationOf(play.pick, s).name}<small>{sc.attacker === s ? 'attacks' : 'defends'}</small></button>)}
       </div>
       <button className={save ? 'wide' : 'go wide'} disabled={play.loading} onClick={() => play.start(play.pick, side)}>{play.loading ? 'Loading the map' : `Fight ${sc.title}`}</button>
       <p className="links"><button onClick={() => play.show('help')}>How to play</button><button onClick={() => play.show('credits')}>Sources and credits</button></p>
