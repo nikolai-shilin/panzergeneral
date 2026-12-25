@@ -14,7 +14,7 @@ test('battle data is consistent', () => {
     for (const r of sc.map) { assert.equal(r.length, sc.map[0].length, `${id}: ${r}`); for (const c of r) assert.ok(TERRAIN[c]); }
     const seen = new Set(), owned = [...sc.owned.A, ...sc.owned.G], other = { A: 'G', G: 'A' };
     for (const side of ['A', 'G']) for (const [list, start] of [[sc.units[side], true], ...sc.waves.filter((w) => w.side === side).map((w) => [w.units, false])]) for (const [t, x, y] of list) {
-      const T = TYPES[t], c = sc.map[y][x]; assert.equal(T.side, side, t); assert.equal(T.nat, sc.nation[side], t);
+      const T = TYPES[t], c = sc.map[y][x]; assert.equal(T.side, side, t); assert.ok(T.nat === sc.nation[side] || (side === 'A' && sc.allies?.includes(T.nat)), t);
       const k = E.key(x, y) + (T.mc === 'air');
       if (start) { assert.ok(!seen.has(k), `${id} stack at ${k}`); seen.add(k); }
       if (T.mc === 'sea') assert.equal(c, 'w'); else if (T.mc !== 'air') assert.ok(!'wr'.includes(c) && (c !== 's' || sc.ports), `${id} ${t} in water at ${x},${y}`);
@@ -157,16 +157,16 @@ test('leaders bring three skills their troops can use, and those skills work', (
 });
 
 test('a campaign army keeps its units, experience, skills and leaders from battle to battle', () => {
-  for (const id in CAMPAIGNS) for (const side of ['A', 'G']) {
+  for (const id in CAMPAIGNS) for (const side of CAMPAIGNS[id].only ? [CAMPAIGNS[id].only] : ['A', 'G']) {
     let C = K.startCampaign(id, side, 3); assert.ok(C.core.length >= 9, id + side); const hero = C.core[0].cid;
     for (let n = 0; C.phase !== 'over'; n++) {
-      assert.ok(n < 5); C = JSON.parse(JSON.stringify(C)); K.teachAll(C); assert.ok(C.core.every((u) => E.points(u) === 0)); const before = C.core.length, s = K.prepare(C), own = s.units.filter((u) => u.side === side);
+      assert.ok(n < 6); C = JSON.parse(JSON.stringify(C)); K.teachAll(C); assert.ok(C.core.every((u) => E.points(u) === 0)); const before = C.core.length, s = K.prepare(C), own = s.units.filter((u) => u.side === side);
       assert.equal(own.filter((u) => u.cid).length, before); assert.ok(own.length <= E.UNIT_LIMIT); assert.equal(new Set(s.units.map((u) => E.key(u.x, u.y) + E.isAir(u))).size, s.units.length);
       for (const u of own) { const t = E.getMap(s.scn).t(u.x, u.y); assert.ok(E.isAir(u) || (E.T(u).mc === 'sea') === (t === 'w'), `${s.scn} ${u.type} in ${t}`); const c = C.core.find((q) => q.cid === u.cid); if (c) assert.deepEqual([u.type, u.exp, u.skills, u.leader], [c.type, c.exp, c.skills, c.leader]); }
       const star = own.find((u) => u.cid === hero) || own.find((u) => u.cid); star.kills += 2; star.dealt = 12; const exp = star.exp; s.result = { winner: side, grade: 'Clear' }; const r = K.conclude(C, s), now = C.core.find((u) => u.cid === star.cid);
       assert.ok(r.won && now.exp >= Math.min(899, exp + 45 + 24 + 24)); if (!n) assert.ok(C.core.some((u) => u.leader), 'the first battle finds a leader'); assert.ok(!C.core.some((u) => u.lent)); assert.equal(C.stage, n + 1);
     }
-    assert.equal(C.log.length, 4); assert.equal(K.ending(C), 0);
+    assert.equal(C.log.length, CAMPAIGNS[id].battles.length); assert.equal(K.ending(C), 0);
   }
 });
 

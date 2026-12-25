@@ -16,7 +16,7 @@ export default function Game() {
   useEffect(() => {
     let stage; const phone = matchMedia('(pointer: coarse)').matches || innerWidth < 700;
     try { stage = new Stage(cv.current, labels.current, { phone }); } catch (e) { console.error(e); setBroken(true); return undefined; }
-    const p = new Session(stage), off = attach(cv.current, p); setPlay(p); globalThis.hardground = p; p.showTitle(p.camp && p.camp.phase !== 'over' ? sceneOf(p.camp) : 'cherkasskoye');
+    const p = new Session(stage), off = attach(cv.current, p); setPlay(p); globalThis.hardground = p; p.showTitle(p.camp && p.camp.phase !== 'over' ? sceneOf(p.camp) : 'mokra');
     return () => { off(); p.game++; stage.dispose(); };
   }, []);
   return (

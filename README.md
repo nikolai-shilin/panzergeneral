@@ -1,6 +1,6 @@
 # Hard Ground
 
-An original turn-based hex wargame in 3D for the browser. It puts twelve battles of the Second World War on the real ground where they were fought, in three campaigns of four: Kursk to Kharkov (July and August 1943), Normandy (June to August 1944) and the Ardennes (December 1944 and January 1945). One army goes through a campaign, and its units gain experience, skills and leaders on the way. Every battle can also be played on its own. It belongs to the same genre as the classic "general" games of the 1990s, with its own name, maps, art, code and unit numbers.
+An original turn-based hex wargame in 3D for the browser. It puts 25 battles of the Second World War on the real ground where they were fought, in six campaigns: Poland (September 1939), Norway to Greece (April 1940 to April 1941), Russia (June to December 1941), Kursk to Kharkov (July and August 1943), Normandy (June to August 1944) and the Ardennes (December 1944 and January 1945). One army goes through a campaign, and its units gain experience, skills and leaders on the way. Every battle can also be played on its own. It belongs to the same genre as the classic "general" games of the 1990s, with its own name, maps, art, code and unit numbers.
 
 Built with Next.js, React and Three.js.
 
@@ -21,8 +21,8 @@ Needs Node 20 or later. There is no server side: the whole game runs in the brow
 
 | Path | What it holds |
 | --- | --- |
-| `lib/game/data.js` | Terrain, unit types and the three campaigns. Start here to change balance. |
-| `lib/game/battles/` | The twelve battles, one file for each campaign. |
+| `lib/game/data.js` | Terrain, unit types and the six campaigns. Start here to change balance. |
+| `lib/game/battles/` | The battles, one file for each campaign. |
 | `lib/game/maps.js` | The hex maps and rivers, written by `tools/terrain/hexmap.py`. |
 | `lib/game/skills.js` | Experience, unit skills, leaders and their superior skills. |
 | `lib/game/campaign.js` | The army between battles: what a result earns, losses, recruits, leaders. |

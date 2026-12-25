@@ -24,13 +24,13 @@ Panzer General II (SSI, 1997) and the open community documentation around it, to
 | Supply points | Earned each turn, for captures and for destroyed units. Spent on units, replacements and new equipment. |
 | Experience | Five stars. Each star brings one skill to choose from eleven, with up to three grades each. |
 | Leaders | A new star may bring an officer with three superior skills, out of fourteen. The first always suits the officer's own arm. |
-| Campaigns | Four battles in a row with one army of up to 24 units. See below. |
+| Campaigns | Four or five battles in a row with one army of up to 24 units. See below. |
 | Rivers | Slow to cross. A road crosses on a bridge. |
 | Reinforcements | Fresh units arrive on the turns that history sent them. |
 
 ## What is our own
 
-- The setting: twelve real battles on real terrain, each with its own light, season and weather, turn by turn. See `battles.md`.
+- The setting: 25 real battles on real terrain, each with its own light, season and weather, turn by turn. See `battles.md`.
 - The look: hand-painted miniatures and a gray steel interface, described in [the look](style.md). A 3D landscape you can turn and zoom, with formations that thin out as a unit loses strength. All models were made for this game or come from the owner's sailing game.
 - The interface, unit values, combat formula, skills, leaders, hex maps and writing.
 

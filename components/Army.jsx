@@ -8,7 +8,7 @@ import { Icon, Pips, Sign } from './Icon';
 
 const T = (u) => TYPES[u.type], many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
 const Step = ({ exp }) => { const n = starsAt(exp), from = n ? STARS[n - 1] : 0, to = STARS[n]; return <span className="exp" title={to ? `${exp} of ${to} experience for the next star` : `${exp} experience`}><i style={{ width: `${to ? (exp - from) / (to - from) * 100 : 100}%` }} /></span>; };
-export function Road({ C, id = C?.id }) { return <ol className="road">{CAMPAIGNS[id].battles.map((b, i) => { const q = C?.log[i]; return <li key={b} style={{ backgroundImage: `url(./art/${b}.jpg)` }} className={q ? (q.won ? 'won' : 'lost') : C && i === C.stage && C.phase !== 'over' ? 'now' : ''}><b>{SCENARIOS[b].title}</b>{q && <Icon n={q.won ? 'medal' : 'close'} />}<span>{q ? `${q.grade} ${q.won ? 'victory' : 'defeat'}` : SCENARIOS[b].date}</span></li>; })}</ol>; }
+export function Road({ C, id = C?.id }) { return <ol className="road" style={{ '--n': CAMPAIGNS[id].battles.length }}>{CAMPAIGNS[id].battles.map((b, i) => { const q = C?.log[i]; return <li key={b} style={{ backgroundImage: `url(./art/${b}.jpg)` }} className={q ? (q.won ? 'won' : 'lost') : C && i === C.stage && C.phase !== 'over' ? 'now' : ''}><b>{SCENARIOS[b].title}</b>{q && <Icon n={q.won ? 'medal' : 'close'} />}<span>{q ? `${q.grade} ${q.won ? 'victory' : 'defeat'}` : SCENARIOS[b].date}</span></li>; })}</ol>; }
 
 // Between two battles: replacements, skills, leaders, new units
 export function Army({ play }) {

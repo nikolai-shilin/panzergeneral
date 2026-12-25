@@ -90,7 +90,7 @@ def layout(n, river, look=None):
             s = share[x, y]; u = centre(x, y); t = '.'
             if rel[y, x] >= max(top, 4): t = 'h'
             if a.get('bocage') and t == '.' and s[10] > 0.13 and (x * 7 + y * 5) % 9 < 7: t = 'g'
-            if s[10] > (0.42 if a.get('bocage') else 0.5): t = 'f'
+            if s[10] > a.get('woods', 0.42 if a.get('bocage') else 0.5): t = 'f'
             if a.get('marshBelow') is not None and mean[y, x] < a['marshBelow'] and s[50] < 0.25: t = 'm'
             if s[90] > 0.35: t = 'm'
             if s[80] > 0.5: t = 'w'
