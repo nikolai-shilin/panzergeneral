@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import { MODELS, model } from '../lib/three/models.js';
 import { useFigures } from '../lib/three/soldiers.js';
 
-useFigures(JSON.parse(fs.readFileSync(new URL('../public/models/figures.json', import.meta.url)))); // crews are part of the models
+useFigures(JSON.parse(fs.readFileSync(new URL('../public/models/figures-2.json', import.meta.url)))); // crews are part of the models
 
 for (const id of Object.keys(MODELS)) test(`model ${id}`, () => {
   const fine = model(id), plain = model(id, true), tris = (m) => (m.body.attributes.position.count + (m.turret?.attributes.position.count || 0)) / 3;

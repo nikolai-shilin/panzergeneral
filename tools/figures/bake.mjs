@@ -1,4 +1,4 @@
-// Poses the ryc-regatta sailor (a MakeHuman body, CC0, dressed in Blender) as a soldier and writes public/models/figures.json.
+// Poses the ryc-regatta sailor (a MakeHuman body, CC0, dressed in Blender) as a soldier and writes public/models/figures-2.json.
 //   node tools/figures/bake.mjs ../ryc-regatta
 // Only the body, clothes, boots and hands are taken. The modern helmet, cap and glasses are left out; helmets, webbing
 // and weapons are made in lib/three/soldiers.js. Model frame: metres, x forward, y up, z to the right, feet at y = 0.
@@ -69,5 +69,5 @@ for (const name of ['near', 'far']) {
   }
   out.levels[name] = lv;
 }
-fs.mkdirSync('public/models', { recursive: true }); fs.writeFileSync('public/models/figures.json', JSON.stringify(out));
+fs.mkdirSync('public/models', { recursive: true }); fs.writeFileSync('public/models/figures-2.json', JSON.stringify(out));
 console.log(Object.entries(out.levels).map(([k, l]) => `${k}: ${l.n} points`).join(', '));
