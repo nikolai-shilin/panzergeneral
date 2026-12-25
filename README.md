@@ -13,6 +13,8 @@ npm run build      # writes a static site to out/ that works from any folder or 
 npm test           # rules tests, including computer against computer games
 ```
 
+On Vercel, `vercel.json` runs plain `next build`: Vercel serves the scripts itself from `/_next/`, so `tools/relative.mjs`, which renames that folder for other hosts, would leave the page blank there.
+
 Needs Node 20 or later. There is no server side: the whole game runs in the browser and saves there.
 
 ## Where things are
