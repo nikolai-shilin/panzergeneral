@@ -1,11 +1,12 @@
 'use client';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Session } from '../lib/play/session';
+import { SCENARIOS } from '../lib/game/data';
 import { sceneOf } from '../lib/game/campaign';
 import { Stage } from '../lib/three/stage';
 import { attach } from '../lib/play/input';
 import Title from './Title';
-import Hud from './Hud';
+import Hud, { Banner } from './Hud';
 import Card from './Card';
 import Odds from './Odds';
 import Dialogs from './Dialogs';
@@ -33,7 +34,8 @@ function Panels({ play }) {
   return (
     <>
       {play.title ? <Title play={play} /> : play.s && !play.loading && <><Hud play={play} /><Card play={play} /><Odds play={play} /></>}
-      {play.loading && !play.title && <div className="loading" role="status">Loading the map</div>}
+      {play.loading && !play.title && <div className="loading" role="status" style={{ backgroundImage: `url(./art/${play.stage.scn || play.pick}.jpg)` }}><p><b>{SCENARIOS[play.stage.scn || play.pick].title}</b>Loading the map</p></div>}
+      {play.banner && <Banner banner={play.banner} />}
       {play.failed && <div className="notice" role="alert"><p>{play.failed}</p><button className="go" onClick={() => play.showTitle()}>Try again</button></div>}
       <div className={`toast${play.toastText ? ' on' : ''}`} role="status">{play.toastText}</div>
       {play.dialog && <Dialogs play={play} key={play.dialog} />}
