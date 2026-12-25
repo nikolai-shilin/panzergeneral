@@ -24,6 +24,10 @@ const POSES = {
   kneel: { y: 0.5, lean: 0.1, curl: 0.1, turn: -0.3, feet: [[V(0.3, 0.08, -0.16), 0], [V(-0.4, 0.13, 0.14), -1.2]], grip: V(0.26, 0.98, 0.1), fore: V(0.54, 1.0, 0.04) },
   prone: { y: 0.17, lean: 1.42, curl: -0.25, feet: [[V(-0.84, 0.1, -0.2), -1.35], [V(-0.82, 0.1, 0.24), -1.35]], grip: V(0.66, 0.24, 0.1), fore: V(0.92, 0.27, 0.02) },
   crew: { y: 0.52, lean: 0.3, curl: 0.15, feet: [[V(0.28, 0.08, -0.17), 0], [V(-0.36, 0.13, 0.15), -1.2]], grip: V(0.5, 0.84, 0.16), fore: V(0.5, 0.86, -0.14), empty: true },
+  // crews and passengers: on a bench with the rifle between the knees, standing with it across the chest, at a gun or a wheel
+  sit: { y: 0.52, lean: 0.1, curl: 0.16, feet: [[V(0.44, 0.08, -0.15), 0], [V(0.36, 0.08, 0.15), 0]], grip: V(0.44, 0.62, 0.08), fore: V(0.41, 0.9, -0.05) },
+  wait: { y: 0.875, lean: 0.03, curl: 0.12, turn: 0.1, feet: [[V(0.08, 0.08, -0.14), 0], [V(-0.08, 0.08, 0.14), 0]], grip: V(0.2, 1.02, 0.14), fore: V(0.25, 1.28, -0.12) },
+  serve: { y: 0.86, lean: 0.08, curl: 0.12, feet: [[V(0.14, 0.08, -0.16), 0], [V(-0.18, 0.08, 0.16), 0]], grip: V(0.42, 1.24, 0.13), fore: V(0.42, 1.24, -0.13), empty: true },
 };
 
 function skin(p) {
@@ -53,7 +57,7 @@ for (const name of ['near', 'far']) {
   const P = a(Int16Array, L.p, 3), I = a(Uint16Array, L.i, 1, L.ni), R = a(Uint8Array, L.r, 1), C = a(Uint8Array, L.c, 3), si = a(Uint8Array, L.si, 4), sw = a(Uint8Array, L.sw, 4), N = a(Int8Array, L.nn, 3);
   const map = new Map(), idx = [];
   for (const part of WANT) { if (!L.parts[part] || (part.startsWith('glove') && L.parts.hand_l)) continue; const [s, c] = L.parts[part]; for (let i = s; i < s + c; i++) { if (!map.has(I[i])) map.set(I[i], map.size); idx.push(map.get(I[i])); } }
-  const vs = [...map.keys()], lv = { n: vs.length, index: b64(Uint16Array.from(idx)), region: b64(Uint8Array.from(vs, (v) => R[v])), shade: b64(Uint8Array.from(vs, (v) => Math.round((C[v * 3] + C[v * 3 + 1] + C[v * 3 + 2]) / 3))), poses: {} };
+  const vs = [...map.keys()], lv = { n: vs.length, index: b64(Uint16Array.from(idx)), region: b64(Uint8Array.from(vs, (v) => R[v])), shade: b64(Uint8Array.from(vs, (v) => Math.round((C[v * 3] + C[v * 3 + 1] + C[v * 3 + 2]) / 3))), rest: b64(Int16Array.from(vs.flatMap((v) => [0, 1, 2].map((q) => Math.round(P[v * 3 + q] / 3.2767))))), poses: {} }; // rest: the unposed body, by which belts, straps and boots are laid out
   for (const [k, p] of Object.entries(POSES)) {
     const { M } = skin(p), pos = new Int16Array(vs.length * 3), nor = new Int8Array(vs.length * 3), v = V(), w = V(), s = V();
     vs.forEach((o, i) => {
