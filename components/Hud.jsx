@@ -19,7 +19,7 @@ export default function Hud({ play }) {
         </dl>
         <nav>
           <button onClick={() => play.show('menu')}><Icon n="menu" />Menu</button>
-          <button className="maponly" onClick={() => play.show('map')}><Icon n="map" />Map</button>
+          <button onClick={() => play.show('map')}><Icon n="map" />Map</button>
           <button disabled={!play.mine} onClick={() => play.show('reserves')}><Icon n="truck" />Reserves</button>
           <button className="go" disabled={!play.mine} onClick={() => play.endTurn()}><Icon n="end" />{ours ? 'End turn' : 'Enemy turn'}</button>
         </nav>

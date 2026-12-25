@@ -13,7 +13,7 @@ export default function Card({ play }) {
   return (
     <section className={`card ${t.nat}`} aria-label={t.name}>
       {MODELS[u.type] ? <button className="closer" aria-label={`Look closer at the ${t.name}`} onClick={() => play.show('closer')}><Portrait play={play} type={u.type} /><span><Icon n="eye" />Look closer</span></button> : <Portrait play={play} type={u.type} />}
-      <div className="who"><h2><Sign cls={t.cls} />{t.name}</h2><p>{u.name ? `${u.name}, ` : ''}{u.name ? CLASSES[t.cls].name.toLowerCase() : CLASSES[t.cls].name}{E.isAir(u) ? '' : `, ${E.terrainAt(s, u.x, u.y).name.toLowerCase()}`}{own && u.lent ? ', on loan for this battle' : ''}</p>
+      <div className="who"><h2><Sign type={u.type} />{t.name}</h2><p>{u.name ? `${u.name}, ` : ''}{u.name ? CLASSES[t.cls].name.toLowerCase() : CLASSES[t.cls].name}{E.isAir(u) ? '' : `, ${E.terrainAt(s, u.x, u.y).name.toLowerCase()}`}{own && u.lent ? ', on loan for this battle' : ''}</p>
         <div className="merit"><Stars n={st} /><Learned u={u} />{own && play.mine && E.points(u) > 0 && <button className="go" onClick={() => play.show('skill')}><Icon n="star" />Choose a skill</button>}</div>
         {u.leader && <button className="led" onClick={() => { play.met = u; play.show('leader'); }}><Badge leader={u.leader} nat={t.nat} /><span><b>{u.leader.rank} {u.leader.name}</b>{u.leader.skills.map((k) => TRAITS[k].name).join(', ')}</span></button>}</div>
       <div className="life"><b>{u.str}</b><span>Strength{u.supp ? <em>{u.supp} pinned</em> : null}</span><Pips n={u.str} pinned={u.supp || 0} /></div>

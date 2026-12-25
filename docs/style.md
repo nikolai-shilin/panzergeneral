@@ -13,12 +13,20 @@ Sober and close to life: true shapes and proportions, worn field paint, natural 
 ## Interface
 
 - Flat **dark gray** panels (`--steel` #1f2224) and controls with a 1 px dark edge and small corners; mid gray paper for orders and reports (`.sheet.paper`: briefing, result, help, credits). No bevels, tilts, stamps or stencil letters.
-- **Amber** only for the main action, **red** only for an attack. Unit tags carry a dark shade of the army's colour.
+- **Amber** only for the main action, **red** only for an attack. On maps and unit tags our own side is **blue** and the enemy **red**, whichever army you lead.
 - Colours are the variables at the top of `app/globals.css`. Type: Sofia Sans Extra Condensed for titles, numbers and labels, Sofia Sans for text.
-- Icons are solid shapes in `lib/play/symbols.js`, drawn by `components/Icon.jsx`: `SIGNS` for unit classes (32 by 20), `ICONS` (24 by 24), and `SKILL_ICON` for skills. An icon never stands without a word or a label for screen readers.
+- Icons are solid shapes in `lib/play/symbols.js`, drawn by `components/Icon.jsx`: `ICONS` (24 by 24), and `SKILL_ICON` for skills. An icon never stands without a word or a label for screen readers.
 
 ## Adding things
 
 - **A battle** needs `public/art/<battle id>.jpg`. Build, then run `node tools/art/paint.mjs <battle id>` and look at the picture. `<battle id>:3.6:1` tries another angle and another group of armour.
-- **An army** needs a coat in `COATS`, a tag colour in `globals.css` (`.tag.XX`), a portrait background in `backdrop()` in `stage.js`, and a flag in `public/flags/`.
+- **An army** needs a coat in `COATS`, a portrait background in `backdrop()` in `stage.js`, and a flag in `public/flags/`.
+- **A unit type** gets its map symbol from its class; an exception goes in `ONE` in `lib/play/mapsigns.js`.
 - **A skill** needs an entry in `SKILL_ICON`.
+
+## Map markings
+
+- Units carry the symbols of [FM 21-30](https://collections.nlm.nih.gov/catalog/nlm:nlmuid-1308032R-bk), *Conventional Signs, Military Symbols, and Abbreviations*, US War Department, October 1943 (public domain): chart 13 for the arm, chart 14 for the size, charts 26 to 40 for how they combine, chart 17 for the front line, paragraph 24 for blue and red. One set for every army, though each had its own.
+- Size: a battalion (II) by default, a company or battery (I) for guns and Tigers, a section (two dots) for a machine-gun nest.
+- Ours, not the manual's: the warship, the attack arrows and the rings round objectives. "TD" was for tank destroyers; we use it for every anti-tank unit.
+- The staff map (`lib/play/staffmap.js`) draws a sheet from the real heights, land cover, rivers and roads, with a kilometre grid. The grid numbers are ours. The front line runs midway between the nearest units, and only counts enemies you can see. Arrows show attacks of this turn and the last, for this sitting only: they are not saved.

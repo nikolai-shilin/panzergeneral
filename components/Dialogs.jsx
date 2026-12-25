@@ -4,7 +4,8 @@ import * as E from '../lib/game/engine';
 import { learnable } from '../lib/game/skills';
 import { Portrait } from './Card';
 import { Army, Debrief, Epilogue, Verdict } from './Army';
-import { Icon, Sign } from './Icon';
+import { Icon, Sign, Symbol } from './Icon';
+import { ARMS, SIZES } from '../lib/play/mapsigns';
 import { skyIcon, skyName } from './Hud';
 import { Leader, Lessons } from './Skills';
 import Minimap from './Minimap';
@@ -27,7 +28,7 @@ const HELP = [
 
 function Shop({ play, items, pick }) {
   const have = play.s.supply[play.s.human], full = play.dialog === 'reserves' && play.s.units.filter((u) => u.side === play.s.human).length >= E.UNIT_LIMIT;
-  return <div className="shop">{items.map(({ id, cost }) => <button key={id} disabled={cost > have || full} onClick={() => pick(id)}><Portrait play={play} type={id} /><b><Sign cls={TYPES[id].cls} />{TYPES[id].name}</b><span>{CLASSES[TYPES[id].cls].name}</span><em><Icon n="crate" />{cost}</em></button>)}</div>;
+  return <div className="shop">{items.map(({ id, cost }) => <button key={id} disabled={cost > have || full} onClick={() => pick(id)}><Portrait play={play} type={id} /><b><Sign type={id} />{TYPES[id].name}</b><span>{CLASSES[TYPES[id].cls].name}</span><em><Icon n="crate" />{cost}</em></button>)}</div>;
 }
 // one vehicle on its own, to turn with a finger, the mouse or the arrow keys
 function Closer({ play, type }) {
@@ -43,11 +44,11 @@ function Body({ play }) {
   if (dialog === 'debrief') return <Debrief play={play} />;
   if (dialog === 'epilogue') return <Epilogue play={play} />;
   if (dialog === 'replace') return <><h2>Start again?</h2><p>You have a campaign under way: {CAMPAIGNS[play.camp.id].title}, battle {play.camp.stage + 1}. A new one takes its place, and that army is gone.</p><div className="row"><button className="go" onClick={shut}>Keep my campaign</button><button onClick={() => { shut(); play.enlist(...play.want); }}>Start the new one</button></div></>;
-  if (dialog === 'map') return <><h2>{sc.title}</h2><Minimap play={play} onGo={shut} /><p className="when">Tap a place to go there.</p><Close /></>;
+  if (dialog === 'map') return <><h2>{sc.title}</h2><Minimap play={play} onGo={shut} /><p className="when">Drag to see more, tap a place to go there.</p><Close /></>;
   if (dialog === 'leader') { const m = play.met, t = TYPES[m.type]; return <><h2>{play.onMet ? 'A leader steps forward' : 'Leader'}</h2><Leader leader={m.leader} nat={t.nat} /><p>{play.onMet ? 'Takes command' : 'In command'} of the {t.name}{m.name ? `, ${m.name}` : ''}. {play.onMet ? `${m.leader.skills.length} superior skills, in force from now on.` : ''}</p><Close>{play.onMet ? 'Carry on' : 'Close'}</Close></>; }
   if (dialog === 'skill' && play.sel) return <><h2>Choose a skill</h2><p>The {E.T(play.sel).name} has earned {E.points(play.sel) > 1 ? `${E.points(play.sel)} skills` : 'a skill'}.</p><Lessons u={play.sel} list={learnable(play.sel, E.T(play.sel).cls)} pick={(k) => play.teach(k)} /><Close>Later</Close></>;
   if (dialog === 'briefing') return <><header className="verdict" style={{ backgroundImage: `url(./art/${s.scn}.jpg)` }}><h2>{sc.title}</h2><p className="date">{sc.date}</p></header><ul className="facts"><li><img src={flagOf(s.scn, s.human)} alt="" />{nationOf(s.scn, s.human).name}</li><li><Icon n={s.human === sc.attacker ? 'target' : 'shield'} />{s.human === sc.attacker ? 'Attack' : 'Defend'}</li><li><Icon n="clock" />{sc.turns} turns</li><li><Icon n={skyIcon(s)} />{skyName(s)}</li></ul><p>{s.human === sc.attacker ? sc.brief : sc.briefDef}</p>{s.campaign && <p>Your own army fights at the front. Units marked as on loan go home afterwards.</p>}<div className="row"><button className="go" onClick={shut}>Take command</button><button onClick={() => play.show('help')}>How to play</button></div></>;
-  if (dialog === 'help') return <><h2>How to play</h2>{HELP.map(([a, b, i]) => <div key={a} className="tip"><Icon n={i} /><h3>{a}</h3><p>{b}</p></div>)}<Close /></>;
+  if (dialog === 'help') return <><h2>How to play</h2>{HELP.map(([a, b, i]) => <div key={a} className="tip"><Icon n={i} /><h3>{a}</h3><p>{b}</p></div>)}<h3>Map symbols</h3><p>Units carry the symbols of a wartime staff map, from the US Army manual FM 21-30 of October 1943. Your side is blue and the enemy red. The marks above the frame give the size of the unit. Stars over a unit show its experience, a diamond its leader.</p><ul className="symbols">{Object.entries(ARMS).map(([k, a]) => <li key={k}><Symbol arm={k} />{a.name}</li>)}{Object.entries(SIZES).map(([k, [name]]) => <li key={k}><Symbol arm="inf" size={k} />{name}</li>)}</ul><Close /></>;
   if (dialog === 'menu') return <><h2>{sc.title}</h2><div className="list"><button className="go" onClick={shut}><Icon n="next" />Back to the battle</button><button onClick={() => play.show('briefing')}><Icon n="flag" />Briefing</button><button onClick={() => play.show('help')}><Icon n="book" />How to play</button><button onClick={() => play.toggle('sound')}><Icon n={play.sound ? 'sound' : 'mute'} />Sound: {play.sound ? 'on' : 'off'}</button><button onClick={() => play.toggle('fast')}><Icon n="fast" />Speed: {play.fast ? 'fast' : 'normal'}</button><button onClick={() => { shut(); play.stage.frameAll(); }}><Icon n="map" />See the whole map</button><button onClick={() => play.show('credits')}><Icon n="eye" />Sources and credits</button>{s.result && s.campaign ? <button onClick={() => play.show('debrief')}><Icon n="medal" />Go on with the campaign</button> : <button onClick={() => play.restart()}><Icon n="undo" />Restart the battle</button>}<button onClick={() => play.showTitle(s.scn)}><Icon n="door" />Leave to the title</button></div><p>The battle is saved in this browser after every order.</p></>;
   if (dialog === 'closer' && play.info) return <><h2>{E.T(play.info).name}</h2><Closer play={play} type={play.info.type} /><p className="when">Drag to turn it, pinch or scroll to come closer.</p><Close /></>;
   if (dialog === 'reserves') return <><h2>Reserves</h2><p>You have {s.supply[s.human]} supply. New units arrive in or beside your towns{sc.ports?.[s.human] ? ' or in the surf' : ''}, aircraft at your map edge, and can act next turn.{s.units.filter((u) => u.side === s.human).length >= E.UNIT_LIMIT ? ' You already have as many units as you can command.' : ''}</p><Shop play={play} items={sc.pool[s.human].map((id) => ({ id, cost: TYPES[id].cost }))} pick={(id) => play.order(id)} /><Close /></>;
@@ -62,6 +63,7 @@ function Body({ play }) {
     <h3>Ground</h3><p>Contains modified Copernicus Sentinel data 2018 to 2020. Land cover © ESA WorldCover project, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, CC BY 4.0.</p>
     <h3>Places</h3><p>Village positions and rivers © OpenStreetMap contributors, Overture Maps Foundation, under the ODbL.</p>
     <h3>Models and weather</h3><p>Vehicles, guns, aircraft and ships were modelled for this game from published dimensions and by comparison with photographs on Wikimedia Commons. No photograph is used in the game itself. The flags are public domain drawings from Wikimedia Commons: the Soviet flag of 1936, the American flag with 48 stars, and the German war flag of 1933 to 1935, the last one without a swastika. The sky, clouds, sea, rain, trees, building method and the human figure come from the owner’s sailing game Up and down. The figure’s body is from MakeHuman, CC0.</p>
+    <h3>Map symbols</h3><p>Redrawn from the US War Department’s manual FM 21-30, Conventional Signs, Military Symbols, and Abbreviations, October 1943, in the public domain. Each army of the time had its own signs; the game uses this one set for all. The warship, the attack arrows and the objective rings are our own.</p>
     <h3>History</h3><p>Start lines, dates, weather and reinforcements follow the record, simplified to fit the map. Officers’ names are invented. Rivers follow their course today.</p><Close /></>;
   return null;
 }

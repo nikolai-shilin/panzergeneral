@@ -189,8 +189,13 @@ test('a point on the ground finds the hex it lies in', async () => {
   assert.equal(hexAt(-20, 10), null);
 });
 test('every unit type has a model or is drawn as soldiers, and every battle has its map files', async () => {
-  const { MODELS } = await import('../lib/three/models.js'), fs = await import('node:fs'), { TYPES: ALL, SCENARIOS: S, CLASSES: C } = await import('../lib/game/data.js'), { SIGNS } = await import('../lib/play/symbols.js');
+  const { MODELS } = await import('../lib/three/models.js'), fs = await import('node:fs'), { TYPES: ALL, SCENARIOS: S } = await import('../lib/game/data.js'), { ARMS, armOf, signSvg } = await import('../lib/play/mapsigns.js');
   for (const id in ALL) assert.ok(MODELS[id] || ['inf', 'eng'].includes(ALL[id].cls), id);
-  for (const c in C) assert.ok(SIGNS[c], c);
+  for (const id in ALL) { assert.ok(ARMS[armOf(id)], id); assert.match(signSvg(id), /^<svg.*<\/svg>$/); }
   for (const id in S) for (const f of ['.json', '-near.jpg', '-far.jpg']) assert.ok(fs.existsSync(new URL(`../public/terrain/${id}${f}`, import.meta.url)), id + f);
+});
+test('the front line keeps our side on its left and stays between the two', async () => {
+  const { contour, front } = await import('../lib/play/staffmap.js');
+  const f = new Float32Array(100).map((_, i) => i % 10), [l] = contour(f, 10, 10, 4.5); assert.equal(contour(f, 10, 10, 4.5).length, 1); assert.equal(l.length, 10); assert.ok(l.every(([x]) => Math.abs(x - 4.5) < 1e-6));
+  const own = [[100, 100], [100, 200]], foe = [[200, 100], [200, 200]], [run] = front(own, foe, 5, 300, 300); assert.ok(run.every(([x]) => Math.abs(x - 150) < 6)); assert.deepEqual(front(own, [], 5, 300, 300), []);
 });
