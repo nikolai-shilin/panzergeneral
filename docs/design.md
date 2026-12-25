@@ -31,7 +31,7 @@ Panzer General II (SSI, 1997) and the open community documentation around it, to
 ## What is our own
 
 - The setting: 25 real battles on real terrain, each with its own light, season and weather, turn by turn. See `battles.md`.
-- The look: hand-painted miniatures and a gray steel interface, described in [the look](style.md). A 3D landscape you can turn and zoom, with formations that thin out as a unit loses strength. All models were made for this game or come from the owner's sailing game.
+- The look: true to life in shape and paint, with a plain gray interface, described in [the look](style.md). A 3D landscape you can turn and zoom, with formations that thin out as a unit loses strength. All models were made for this game or come from the owner's sailing game.
 - The interface, unit values, combat formula, skills, leaders, hex maps and writing.
 
 ## Campaigns

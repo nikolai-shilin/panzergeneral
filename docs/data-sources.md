@@ -13,6 +13,6 @@ The same credits are shown in the game under "Sources and credits".
 | Flags of Poland, France and Britain | Drawn for this game from their published proportions and colours | Our own drawings |
 | Human figure | MakeHuman body, by way of ryc-regatta's `crew.bin` | CC0 body; posed again here by `tools/figures/bake.mjs` |
 | Sky, sea, cloud, rain, trees, building method | ryc-regatta, the owner's own project | `atmosphere.js` and `ocean.js` are copied unchanged |
-| Fonts | Sofia Sans and Saira Stencil, from Google Fonts | SIL Open Font License |
+| Fonts | Sofia Sans, from Google Fonts | SIL Open Font License |
 
 There are 25 areas, one for each battle. The satellite pictures are recent, so fields, woods and streets differ from the 1940s, and rivers follow their course today; on the Omaha bluffs most of today's trees are left out. The snow in the Ardennes is painted on from the land cover, because no cloudless snow picture of Bastogne was found. Heights are stretched so that the relief can be read.

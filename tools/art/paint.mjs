@@ -33,8 +33,8 @@ for (const arg of process.argv.slice(2)) {
     for (let i = 0; i < 10; i++) { s.step(0.08); await new Promise((r) => setTimeout(r, 120)); } return u.type;
   }, [+yaw, n]);
   const shot = (await page.screenshot({ type: 'png' })).toString('base64');
-  // lighter and richer than the game, so that it reads as a small picture
-  const jpg = await page.evaluate(async (b) => { const i = new Image(); i.src = 'data:image/png;base64,' + b; await i.decode(); const c = document.createElement('canvas'); c.width = 640; c.height = 360; const g = c.getContext('2d'); g.filter = 'brightness(1.28) saturate(1.2) contrast(1.06)'; g.drawImage(i, 0, 0); return c.toDataURL('image/jpeg', 0.78).split(',')[1]; }, shot);
+  // a little lighter than the game, so that it reads as a small picture
+  const jpg = await page.evaluate(async (b) => { const i = new Image(); i.src = 'data:image/png;base64,' + b; await i.decode(); const c = document.createElement('canvas'); c.width = 640; c.height = 360; const g = c.getContext('2d'); g.filter = 'brightness(1.16) saturate(0.95) contrast(1.08)'; g.drawImage(i, 0, 0); return c.toDataURL('image/jpeg', 0.78).split(',')[1]; }, shot);
   writeFileSync(join(art, scn + '.jpg'), Buffer.from(jpg, 'base64')); console.log(scn, type);
 }
 await browser.close(); server.close();

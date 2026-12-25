@@ -12,7 +12,7 @@ export default function Title({ play }) {
   const start = () => { if (going) { play.want = [id, side]; play.show('replace'); } else play.enlist(id, side); };
   return (
     <section className="title">
-      <h1><span>Hard</span><Icon n="star" /><span>Ground</span></h1>
+      <h1>Hard Ground</h1>
       <div className="tabs" role="tablist">{[['campaign', 'Campaigns', 'flag'], ['single', 'Single battles', 'target']].map(([k, n, i]) => <button key={k} role="tab" aria-selected={tab === k} onClick={() => turn(k)}><Icon n={i} />{n}</button>)}</div>
       {!single && going && <button className="go wide" disabled={play.loading} onClick={() => play.resume()}>Continue {CAMPAIGNS[C.id].title}<small>{C.phase === 'battle' ? 'In battle at' : 'Before'} {SCENARIOS[now].title}, battle {C.stage + 1} of {CAMPAIGNS[C.id].battles.length}</small></button>}
       {single && save && <button className="go wide" onClick={() => play.begin(save)}>Continue {SCENARIOS[save.scn].title}, turn {save.turn}</button>}
