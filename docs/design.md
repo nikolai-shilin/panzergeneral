@@ -22,17 +22,31 @@ Panzer General II (SSI, 1997) and the open community documentation around it, to
 | Recon | Moves in several bounds and is slowed, not stopped, by enemies. |
 | Supply | Ammunition and fuel, reduced for each enemy next door. |
 | Supply points | Earned each turn, for captures and for destroyed units. Spent on units, replacements and new equipment. |
-| Experience and leaders | Five stars. A new star may bring a leader with one of six traits. |
+| Experience | Five stars. Each star brings one skill to choose from eleven, with up to three grades each. |
+| Leaders | A new star may bring an officer with three superior skills, out of fourteen. The first always suits the officer's own arm. |
+| Campaigns | Four battles in a row with one army of up to 24 units. See below. |
+| Rivers | Slow to cross. A road crosses on a bridge. |
 | Reinforcements | Fresh units arrive on the turns that history sent them. |
 
 ## What is our own
 
-- The setting: three real battles on real terrain, each with its own light, season and weather, turn by turn. See `battles.md`.
+- The setting: twelve real battles on real terrain, each with its own light, season and weather, turn by turn. See `battles.md`.
 - The look: a 3D landscape you can turn and zoom, with formations that thin out as a unit loses strength. All models were made for this game or come from the owner's sailing game.
-- The interface, unit values, combat formula, leader traits, hex maps and writing.
+- The interface, unit values, combat formula, skills, leaders, hex maps and writing.
+
+## Campaigns
+
+- The army keeps its strength, experience, skills and leaders from one battle to the next. Units marked as on loan belong to one battle only.
+- Every unit gains experience for the result: 60, 45 or 30 for a decisive, clear or narrow victory, and 15, 10 or 5 for a defeat. It gains more for what it did: units destroyed, places taken and damage done.
+- A victory brings more supply and a better chance of a new leader. The first battle always finds one.
+- Between battles supply buys new units, better equipment and replacements. Recruits are cheap and thin out experience. Trained men cost double and do not.
+- A destroyed unit may come back as a cadre at strength 3. Its leader may survive and take over another unit of the same arm.
+- A defeat can be fought again, or accepted. Two accepted defeats end the campaign.
+- The enemy gains experience with every stage too.
 
 ## Known limits
 
-- Single battles, no campaign linking them.
-- No paratroop drops, bridging or deployment phase.
-- In computer against computer games of twelve seeds each, the attacker wins a little under half at Prokhorovka, two thirds at Omaha and a quarter at Bastogne. It needs human play to tune.
+- No paratroop drops, bridge building or deployment phase.
+- The campaigns run in a straight line. A result changes the army and the ending, not which battle comes next.
+- Balance has only been measured with the computer on both sides, ten games for each battle. The attacker won 1 of 10 at Cherkasskoye, 3 at Prokhorovka, 2 at Belgorod, 2 at Kharkov, 8 at Omaha, 2 at Carentan, 6 at Saint-Lô, 5 at Mortain, 3 at Saint-Vith, 2 at Bastogne, 8 at Celles and 9 at Houffalize. The computer defends better than it attacks. It needs human play to tune.
+- The frame rate has not been measured on a real phone or graphics card.
