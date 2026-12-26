@@ -1,12 +1,11 @@
-import { nationOf } from '../lib/game/data';
 import { T } from '../lib/game/engine';
 import { Icon, Sign } from './Icon';
 
 const about = (n) => (n < 0.5 ? 'under 1' : `about ${Math.round(n)}`);
 export default function Odds({ play }) {
-  const a = play.aim, me = play.sel; if (!a || !me || !a.at) return null; const { d, f, confirm } = a, { s } = play, W = 250, st = play.stage;
-  const Bar = ({ u, lost, pin }) => <div className="bar" aria-hidden="true"><i style={{ width: `${Math.max(0, u.str - lost - pin) * 6.6}%`, background: nationOf(s.scn, u.side).color }} /><i style={{ width: `${pin * 6.6}%`, background: '#e0a04a' }} /><i style={{ width: `${lost * 6.6}%`, background: '#0c0f0d' }} /></div>;
-  const x = a.at[0] + 46 + W < st.w ? a.at[0] + 46 : a.at[0] - 46 - W, style = { width: W, left: Math.max(8, Math.min(st.w - W - 8, x)), top: Math.max(76, Math.min(st.h - 260, a.at[1] - 90)) };
+  const a = play.aim, me = play.sel; if (!a || !me || !a.at) return null; const { d, f, confirm } = a, { s } = play, W = 196, st = play.stage;
+  const Bar = ({ u, lost, pin }) => <div className="bar" aria-hidden="true"><i style={{ width: `${Math.max(0, u.str - lost - pin) * 6.6}%`, background: u.side === s.human ? '#4a78ad' : '#b04a3e' }} /><i style={{ width: `${pin * 6.6}%`, background: '#e0a04a' }} /><i style={{ width: `${lost * 6.6}%`, background: '#0c0f0d' }} /></div>;
+  const x = a.at[0] + 102 + W < st.w ? a.at[0] + 46 : a.at[0] - 46 - W, style = { width: W, left: Math.max(8, Math.min(st.w - W - 56, x)), top: Math.max(56, Math.min(st.h - 220, a.at[1] - 90)) };
   return (
     <section className="odds" style={style} aria-label="Expected result">
       {f.overrun && !f.support.length ? <><b>Overrun {T(d).name}</b><p>The unit is broken. Your tanks roll through it and can attack again.</p></> : <>

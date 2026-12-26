@@ -1,35 +1,55 @@
 import { SCENARIOS, clock, nationOf, flagOf } from '../lib/game/data';
-import { unkey } from '../lib/game/engine';
+import * as E from '../lib/game/engine';
 import { Icon } from './Icon';
-import Minimap from './Minimap';
 
 const COUNT = ['none', 'one', 'two', 'three', 'four', 'five', 'six'];
 export const skyName = (s) => (SCENARIOS[s.scn].snow ? { clear: 'Clear, frost', cloud: 'Low cloud', rain: 'Snowing' } : { clear: 'Clear', cloud: 'Overcast', rain: 'Rain' })[s.sky] + (s.mud ? (SCENARIOS[s.scn].snow ? ', deep snow' : ', mud') : '');
 export const skyIcon = (s) => ({ clear: 'sun', cloud: 'cloud', rain: SCENARIOS[s.scn].snow ? 'snow' : 'rain' })[s.sky];
+const FLYING = { clear: 'Aircraft can strike', cloud: 'Air attacks halved', rain: 'Aircraft grounded' };
+
+// The buttons at the right edge, from top to bottom. The same list is on the Controls screen. [icon, name, key, what it does, when it can be used]
+export const buttons = (play) => {
+  const { s, sel, mine } = play, p = mine && sel && E.reinforcePlan(s, sel), air = play.layer === 'air';
+  return [
+    { id: 'next', i: 'next', name: 'Next unit', key: 'N', tip: 'goes to the next unit without orders', off: !mine, go: () => play.next() },
+    { id: 'supply', i: 'crate', name: 'Resupply', key: 'S', tip: 'ammunition and fuel for the selected unit', off: !mine || !sel || !E.canSupply(s, sel), go: () => play.resupply() },
+    { id: 'plus', i: 'plus', name: p ? `${p.elite ? 'Overstrength' : 'Replacements'} +${p.n} for ${p.cost}` : 'Replacements', label: 'Replacements', key: 'R', tip: 'brings the selected unit back up to strength, for supply', off: !p, go: () => play.reinforce() },
+    { id: 'truck', i: 'truck', name: sel?.mounted ? 'Dismount' : 'Load on trucks', label: 'Trucks', key: 'M', tip: 'loads the selected unit on trucks, or unloads it', off: !mine || !sel || !E.T(sel).truck || !E.canMount(sel), go: () => play.mount() },
+    { id: 'undo', i: 'undo', name: 'Undo move', key: 'U', tip: 'takes the last move back, if it revealed nothing', off: !mine || !play.undo, go: () => play.takeBack() },
+    { id: 'layer', i: air ? 'plane' : 'armour', name: air ? 'Clicks take aircraft' : 'Clicks take ground units', label: 'Air or ground', key: 'A', tip: 'which one a click takes when an aircraft is over a ground unit', on: air, go: () => play.swapLayer() },
+    { id: 'goals', i: 'flag', name: play.goals ? 'Hide objectives' : 'Show objectives', label: 'Objectives', key: 'O', tip: 'shows or hides the objectives', on: play.goals, go: () => play.showGoals() },
+    { id: 'map', i: 'map', name: 'Map', key: 'V', tip: 'the staff map of the whole battlefield', go: () => play.show('map') },
+    { id: 'reserves', i: 'men', name: 'Reserves', key: 'B', tip: 'buy new units', off: !mine, go: () => play.show('reserves') },
+    { id: 'keys', i: 'keys', name: 'Controls', key: 'K', tip: 'this screen', go: () => play.show('keys') },
+    { id: 'menu', i: 'menu', name: 'Menu', key: 'Esc', tip: 'briefing, sound, speed, how to play', go: () => play.show('menu') },
+    { id: 'end', i: 'end', name: s.side === s.human || s.result ? 'End turn' : 'Enemy turn', label: 'End turn', key: 'E', tip: 'ends your turn', off: !mine, go: () => play.endTurn() },
+  ];
+};
+
+// one line on the map: time, weather and supply, then what is under the pointer or selected
+function Strip({ play }) {
+  const { s } = play, sc = SCENARIOS[s.scn], h = play.hover ? E.unkey(play.hover) : play.info ? [play.info.x, play.info.y] : null, u = h && !play.busy && (play.hover ? play.at(...h) : play.info);
+  return (
+    <header className="strip">
+      <p><b>{clock(s.scn, s.turn)}</b><span>{play.mine || s.result || s.side === s.human ? `Turn ${s.turn} of ${sc.turns}` : 'Enemy turn'}</span><span title={FLYING[s.sky]}><Icon n={skyIcon(s)} />{skyName(s)}</span><span title="Supply"><Icon n="crate" />{s.supply[s.human]}<i className="hush">supply</i></span></p>
+      {h && !play.busy && <p className="where">{u ? <><b>{E.T(u).name} {u.str}</b> </> : null}{sc.names[h.join()] || E.terrainAt(s, ...h).name} ({h.join(', ')})</p>}
+    </header>
+  );
+}
 
 export default function Hud({ play }) {
-  const { s } = play, sc = SCENARIOS[s.scn], ours = s.side === s.human || s.result;
+  const { s } = play, sc = SCENARIOS[s.scn];
   return (
     <>
-      <header className="top">
-        <dl>
-          <div><Icon n="clock" /><dt>{clock(s.scn, s.turn)}</dt><dd>Turn {s.turn} of {sc.turns}</dd></div>
-          <div className="sky"><Icon n={skyIcon(s)} /><dt>{skyName(s)}</dt><dd>{s.sky === 'clear' ? 'Aircraft can strike' : s.sky === 'cloud' ? 'Air attacks halved' : 'Aircraft grounded'}</dd></div>
-          <div><Icon n="crate" /><dt>{s.supply[s.human]}</dt><dd>Supply</dd></div>
-        </dl>
-        <nav>
-          <button onClick={() => play.show('menu')}><Icon n="menu" />Menu</button>
-          <button onClick={() => play.show('map')}><Icon n="map" />Map</button>
-          <button disabled={!play.mine} onClick={() => play.show('reserves')}><Icon n="truck" />Reserves</button>
-          <button className="go" disabled={!play.mine} onClick={() => play.endTurn()}><Icon n="end" />{ours ? 'End turn' : 'Enemy turn'}</button>
-        </nav>
-      </header>
-      <aside className="goals">
+      <Strip play={play} />
+      {play.goals && <aside className="goals">
         <p>{s.human === sc.attacker ? `Take all ${COUNT[sc.objectives.length]}` : 'Hold at least one'}</p>
-        {sc.objectives.map((k) => <button key={k} className={s.owner[k] === s.human ? 'held' : ''} aria-label={`${sc.names[k]}, held by ${nationOf(s.scn, s.owner[k]).name}. Show it`} onClick={() => play.stage.look(...unkey(k), { force: true, clear: play.clear })}><img src={flagOf(s.scn, s.owner[k])} alt="" />{sc.names[k]}</button>)}
-      </aside>
-      <aside className="mini"><Minimap play={play} /></aside>
-      {!play.info && play.mine && <button className="nextunit" onClick={() => play.next()}><Icon n="next" />Next unit</button>}
+        {sc.objectives.map((k) => <button key={k} aria-label={`${sc.names[k]}, held by ${nationOf(s.scn, s.owner[k]).name}. Show it`} onClick={() => play.stage.look(...E.unkey(k), { force: true, clear: play.clear })}><img src={flagOf(s.scn, s.owner[k])} alt="" />{sc.names[k]}</button>)}
+      </aside>}
+      <nav className="tools" aria-label="Orders">
+        {play.canLearn && <button className="on" data-tip="Choose a skill  L" aria-label="Choose a skill" onClick={() => play.show('skill')}><Icon n="star" /></button>}
+        {buttons(play).map((b) => <button key={b.id} className={b.id === 'end' ? 'end' : b.on ? 'on' : ''} disabled={b.off} data-tip={`${b.name}  ${b.key}`} aria-label={b.name} aria-pressed={b.id === 'goals' ? !!b.on : undefined} onClick={(e) => { if (e.detail) e.currentTarget.blur(); b.go(); }}><Icon n={b.i} /></button>)}
+      </nav>
     </>
   );
 }

@@ -14,8 +14,11 @@ Sober and close to life: true shapes and proportions, worn field paint, natural 
 
 - Flat **dark gray** panels (`--steel` #1f2224) and controls with a 1 px dark edge and small corners; mid gray paper for orders and reports (`.sheet.paper`: briefing, result, help, credits). No bevels, tilts, stamps or stencil letters.
 - **Amber** only for the main action, **red** only for an attack. On maps and unit tags our own side is **blue** and the enemy **red**, whichever army you lead.
+- **The map comes first.** In a battle there are no bars and no frame: one line of text at the top, and a column of small icon buttons at the right edge (`buttons()` in `components/Hud.jsx`, which the Controls screen also lists). The unit panel is small and opens only by a right click, a long press, a second tap or the I key. Objectives, the staff map and the hex grid are off until asked for.
+- **Hex borders** are drawn only around the selected unit (pale) and what it can attack (red). Where it can go is lighter ground without edges. The shader is at the end of `ground()` in `lib/three/land.js`.
+- **Unit tags** are small and half see-through: sign, strength, a thin strength line, stars above. **Flags** lie flat on the ground beside the town, without a pole.
 - Colours are the variables at the top of `app/globals.css`. Type: Sofia Sans Extra Condensed for titles, numbers and labels, Sofia Sans for text.
-- Icons are solid shapes in `lib/play/symbols.js`, drawn by `components/Icon.jsx`: `ICONS` (24 by 24), and `SKILL_ICON` for skills. An icon never stands without a word or a label for screen readers.
+- Icons are solid shapes in `lib/play/symbols.js`, drawn by `components/Icon.jsx`: `ICONS` (24 by 24), and `SKILL_ICON` for skills. An icon never stands without a word or a label for screen readers; the buttons at the right edge show their name and key when pointed at.
 
 ## Adding things
 

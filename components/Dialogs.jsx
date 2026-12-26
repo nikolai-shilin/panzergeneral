@@ -6,12 +6,12 @@ import { Portrait } from './Card';
 import { Army, Debrief, Epilogue, Verdict } from './Army';
 import { Icon, Sign, Symbol } from './Icon';
 import { ARMS, SIZES } from '../lib/play/mapsigns';
-import { skyIcon, skyName } from './Hud';
+import { buttons, skyIcon, skyName } from './Hud';
 import { Leader, Lessons } from './Skills';
 import Minimap from './Minimap';
 
 const HELP = [
-  ['Orders', 'Select a unit. Hexes with a pale frame are where it can go and red striped ones are what it can attack. Each unit moves once and attacks once, in either order. Towed guns do one or the other. Recon can move in several bounds.', 'next'],
+  ['Orders', 'Select a unit. The lighter ground is where it can go, and a red border marks what it can attack. Each unit moves once and attacks once, in either order. Towed guns do one or the other. Recon can move in several bounds.', 'next'],
   ['Before you attack', 'Point at a target, or tap it, to see the expected losses. Artillery first, then infantry or engineers, is the usual way into a town. Pinned strength does not shoot back.', 'target'],
   ['Digging in', 'Units that stay put dig in deeper each turn, and every attack on them wears it down. Attacking a dug-in unit risks a rugged defence. Engineers ignore most of it.', 'spade'],
   ['Cover', 'Artillery next to an attacked unit fires on the attacker first. Anti-tank guns do the same against armour, and anti-air guns and fighters against aircraft.', 'shield'],
@@ -23,8 +23,22 @@ const HELP = [
   ['Supply', 'Units that have not moved or attacked can resupply or take replacements. Enemies next door cut the amount. Aircraft refit within two hexes of the map edge they came from.', 'crate'],
   ['Weather', 'Low cloud halves air attacks. Rain and snow ground aircraft and slow everything on wheels and tracks. The weather follows what happened on the day, turn by turn.', 'cloud'],
   ['The beach', 'Coming ashore takes a whole turn, and troops in the surf are very exposed. Destroyers stay in the water and reach five hexes.', 'boot'],
-  ['Looking around', 'Drag to move, scroll or pinch to zoom. Turn the view with the right mouse button, or twist two fingers.', 'eye'],
-  ['Keys', 'N next unit, S resupply, R replacements, M trucks, U undo, E end turn, arrows to move the view, Q and W to turn it, plus and minus to zoom.', 'menu']];
+  ['Controls', 'Right click a unit, or keep a finger on it, for its panel. The buttons at the right edge give the orders. The Controls screen lists every key, mouse and touch action.', 'keys']];
+
+// [what it does, mouse or trackpad, touch screen]
+const MOVES = [
+  ['Select a unit, move it, attack', 'Click', 'Tap. For an attack tap Attack, or the target again'],
+  ['Open the panel of a unit', 'Right click, or two-finger click on a trackpad', 'Keep a finger on it, or tap it again'],
+  ['Close the panel, drop the selection', 'Click empty ground, or Esc', 'Tap empty ground'],
+  ['See the expected losses', 'Point at a target', 'Tap a target once'],
+  ['Move the view', 'Drag, or the arrow keys', 'Drag with one finger'],
+  ['Zoom', 'Wheel or two-finger scroll, or +\u00a0and\u00a0−', 'Pinch'],
+  ['Turn the view', 'Drag with the right button, or Q\u00a0and\u00a0W', 'Twist two fingers']];
+function Controls({ play }) {
+  return <><h2>Controls</h2>
+    <table className="moves"><thead><tr><th /><th><Icon n="mouse" />Mouse and trackpad</th><th><Icon n="hand" />Touch</th></tr></thead><tbody>{MOVES.map(([a, m, t]) => <tr key={a}><th>{a}</th><td>{m}</td><td>{t}</td></tr>)}</tbody></table>
+    <h3>Buttons and keys</h3><ul className="keys">{[...buttons(play), { id: 'info', i: 'eye', name: 'Unit panel', key: 'I', tip: 'opens or closes the panel of the selected unit' }, { id: 'grid', i: 'hex', name: 'Hex grid', key: 'G', tip: 'thin lines between all hexes' }, { id: 'skill', i: 'star', name: 'Choose a skill', key: 'L', tip: 'when the selected unit has earned one' }].map((b) => <li key={b.id}><Icon n={b.i} /><p><b>{b.label || b.name}</b>{b.tip}</p><kbd>{b.key}</kbd></li>)}</ul></>;
+}
 
 function Shop({ play, items, pick }) {
   const have = play.s.supply[play.s.human], full = play.dialog === 'reserves' && play.s.units.filter((u) => u.side === play.s.human).length >= E.UNIT_LIMIT;
@@ -49,7 +63,8 @@ function Body({ play }) {
   if (dialog === 'skill' && play.sel) return <><h2>Choose a skill</h2><p>The {E.T(play.sel).name} has earned {E.points(play.sel) > 1 ? `${E.points(play.sel)} skills` : 'a skill'}.</p><Lessons u={play.sel} list={learnable(play.sel, E.T(play.sel).cls)} pick={(k) => play.teach(k)} /><Close>Later</Close></>;
   if (dialog === 'briefing') return <><header className="verdict" style={{ backgroundImage: `url(./art/${s.scn}.jpg)` }}><h2>{sc.title}</h2><p className="date">{sc.date}</p></header><ul className="facts"><li><img src={flagOf(s.scn, s.human)} alt="" />{nationOf(s.scn, s.human).name}</li><li><Icon n={s.human === sc.attacker ? 'target' : 'shield'} />{s.human === sc.attacker ? 'Attack' : 'Defend'}</li><li><Icon n="clock" />{sc.turns} turns</li><li><Icon n={skyIcon(s)} />{skyName(s)}</li></ul><p>{s.human === sc.attacker ? sc.brief : sc.briefDef}</p>{s.campaign && <p>Your own army fights at the front. Units marked as on loan go home afterwards.</p>}<div className="row"><button className="go" onClick={shut}>Take command</button><button onClick={() => play.show('help')}>How to play</button></div></>;
   if (dialog === 'help') return <><h2>How to play</h2>{HELP.map(([a, b, i]) => <div key={a} className="tip"><Icon n={i} /><h3>{a}</h3><p>{b}</p></div>)}<h3>Map symbols</h3><p>Units carry the symbols of a wartime staff map, from the US Army manual FM 21-30 of October 1943. Your side is blue and the enemy red. The marks above the frame give the size of the unit. Stars over a unit show its experience, a diamond its leader.</p><ul className="symbols">{Object.entries(ARMS).map(([k, a]) => <li key={k}><Symbol arm={k} />{a.name}</li>)}{Object.entries(SIZES).map(([k, [name]]) => <li key={k}><Symbol arm="inf" size={k} />{name}</li>)}</ul><Close /></>;
-  if (dialog === 'menu') return <><h2>{sc.title}</h2><div className="list"><button className="go" onClick={shut}><Icon n="next" />Back to the battle</button><button onClick={() => play.show('briefing')}><Icon n="flag" />Briefing</button><button onClick={() => play.show('help')}><Icon n="book" />How to play</button><button onClick={() => play.toggle('sound')}><Icon n={play.sound ? 'sound' : 'mute'} />Sound: {play.sound ? 'on' : 'off'}</button><button onClick={() => play.toggle('fast')}><Icon n="fast" />Speed: {play.fast ? 'fast' : 'normal'}</button><button onClick={() => { shut(); play.stage.frameAll(); }}><Icon n="map" />See the whole map</button><button onClick={() => play.show('credits')}><Icon n="eye" />Sources and credits</button>{s.result && s.campaign ? <button onClick={() => play.show('debrief')}><Icon n="medal" />Go on with the campaign</button> : <button onClick={() => play.restart()}><Icon n="undo" />Restart the battle</button>}<button onClick={() => play.showTitle(s.scn)}><Icon n="door" />Leave to the title</button></div><p>The battle is saved in this browser after every order.</p></>;
+  if (dialog === 'keys') return <><Controls play={play} /><Close /></>;
+  if (dialog === 'menu') return <><h2>{sc.title}</h2><div className="list"><button className="go" onClick={shut}><Icon n="next" />Back to the battle</button><button onClick={() => play.show('briefing')}><Icon n="flag" />Briefing</button><button onClick={() => play.show('help')}><Icon n="book" />How to play</button><button onClick={() => play.show('keys')}><Icon n="keys" />Controls</button><button onClick={() => play.toggle('sound')}><Icon n={play.sound ? 'sound' : 'mute'} />Sound: {play.sound ? 'on' : 'off'}</button><button onClick={() => play.toggle('fast')}><Icon n="fast" />Speed: {play.fast ? 'fast' : 'normal'}</button><button onClick={() => play.toggle('grid')}><Icon n="hex" />Hex grid: {play.grid ? 'on' : 'off'}</button><button onClick={() => { shut(); play.stage.frameAll(); }}><Icon n="map" />See the whole map</button><button onClick={() => play.show('credits')}><Icon n="eye" />Sources and credits</button>{s.result && s.campaign ? <button onClick={() => play.show('debrief')}><Icon n="medal" />Go on with the campaign</button> : <button onClick={() => play.restart()}><Icon n="undo" />Restart the battle</button>}<button onClick={() => play.showTitle(s.scn)}><Icon n="door" />Leave to the title</button></div><p>The battle is saved in this browser after every order.</p></>;
   if (dialog === 'closer' && play.info) return <><h2>{E.T(play.info).name}</h2><Closer play={play} type={play.info.type} /><p className="when">Drag to turn it, pinch or scroll to come closer.</p><Close /></>;
   if (dialog === 'reserves') return <><h2>Reserves</h2><p>You have {s.supply[s.human]} supply. New units arrive in or beside your towns{sc.ports?.[s.human] ? ' or in the surf' : ''}, aircraft at your map edge, and can act next turn.{s.units.filter((u) => u.side === s.human).length >= E.UNIT_LIMIT ? ' You already have as many units as you can command.' : ''}</p><Shop play={play} items={sc.pool[s.human].map((id) => ({ id, cost: TYPES[id].cost }))} pick={(id) => play.order(id)} /><Close /></>;
   if (dialog === 'reequip' && play.sel) return <><h2>Re-equip the {E.T(play.sel).name}</h2><p>The crews keep their experience. This uses the unit’s turn.</p><Shop play={play} items={E.upgrades(s, play.sel)} pick={(id) => play.reequip(id)} /><Close /></>;
