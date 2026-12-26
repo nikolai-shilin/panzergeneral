@@ -1,7 +1,7 @@
 """Lays the hex grid over the real ground and writes lib/game/maps.js. Needs: pip install rasterio numpy pillow scipy pyarrow shapely
 
   python tools/terrain/hexmap.py             all areas
-  python tools/terrain/hexmap.py --look DIR  also writes a picture of each: the satellite view, the grid and the letters
+  python tools/terrain/hexmap.py --look DIR        also writes a picture of each: the satellite view, the grid and the letters
 
 What a hex is comes from the land cover and the heights inside it; places come from areas.json by latitude and longitude, rivers from
 Overture Maps. Areas with "keep" have a middle drawn by hand (handmade.json), laid in at that column and row. "set" in areas.json
@@ -93,7 +93,7 @@ def layout(n, river, look=None):
             if s[10] > a.get('woods', 0.42 if a.get('bocage') else 0.5): t = 'f'
             if a.get('marshBelow') is not None and mean[y, x] < a['marshBelow'] and s[50] < 0.25: t = 'm'
             if s[90] > 0.35: t = 'm'
-            if s[80] > 0.5: t = 'w'
+            if s[80] > 0.5: t = 'r' if a.get('narrow') else 'w'  # narrow: a river that a dam has widened since
             for c, r in city.values():
                 if math.dist(c, u) <= r and s[50] > 0.3: t = 't'
             grid[y][x] = t
@@ -121,6 +121,8 @@ def layout(n, river, look=None):
         names[f'{p[0]},{p[1]}'] = k; grid[p[1]][p[0]] = 't'
     for k, at in a.get('heights', {}).items():
         p = hex_at(a, *unit(a, *at)); names[f'{p[0]},{p[1]}'] = k; grid[p[1]][p[0]] = 'h'
+    for k, at in a.get('posts', {}).items():  # strongpoints and airfields that are no village
+        p = hex_at(a, *unit(a, *at)); names[f'{p[0]},{p[1]}'] = k; grid[p[1]][p[0]] = 'b'
     for t, l in a.get('set', {}).items():
         for k in l: x, y = map(int, k.split(',')); grid[y][x] = t
     if look: picture(n, a, grid, names, lines, look)

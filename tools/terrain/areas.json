@@ -2252,5 +2252,1966 @@
    "Istra": 1.2
   },
   "woods": 0.8
+ },
+ "kock": {
+  "west": 22.098,
+  "north": 51.7883,
+  "hexKm": 0.9,
+  "cols": 32,
+  "rows": 22,
+  "zoom": 13,
+  "style": "prokhorovka",
+  "places": {
+   "Kock": [
+    51.6384,
+    22.4478
+   ],
+   "Adamów": [
+    51.7437,
+    22.2624
+   ],
+   "Annopol": [
+    51.6698,
+    22.3854
+   ],
+   "Burzec": [
+    51.788,
+    22.261
+   ],
+   "Bystrzyca": [
+    51.7745,
+    22.3138
+   ],
+   "Charlejów": [
+    51.6559,
+    22.2769
+   ],
+   "Czarna": [
+    51.7094,
+    22.2628
+   ],
+   "Ferdynandów": [
+    51.6643,
+    22.2028
+   ],
+   "Glinne": [
+    51.7586,
+    22.2814
+   ],
+   "Gułów": [
+    51.7432,
+    22.2209
+   ],
+   "Hordzież": [
+    51.7076,
+    22.332
+   ],
+   "Helenów": [
+    51.6879,
+    22.19
+   ],
+   "Krasew": [
+    51.7656,
+    22.4619
+   ],
+   "Lipiny": [
+    51.7071,
+    22.1589
+   ],
+   "Oszczepalin": [
+    51.7524,
+    22.4131
+   ],
+   "Poizdów": [
+    51.6366,
+    22.346
+   ],
+   "Ruda": [
+    51.6928,
+    22.3719
+   ],
+   "Serokomla": [
+    51.6993,
+    22.3335
+   ],
+   "Talczyn": [
+    51.685,
+    22.4125
+   ],
+   "Wojcieszków": [
+    51.7694,
+    22.3157
+   ],
+   "Wola Gułowska": [
+    51.7006,
+    22.209
+   ],
+   "Wola Okrzejska": [
+    51.749,
+    22.1354
+   ],
+   "Wola Osowińska": [
+    51.7302,
+    22.464
+   ],
+   "Krzówka": [
+    51.6653,
+    22.2422
+   ],
+   "Zakępie": [
+    51.7208,
+    22.2921
+   ],
+   "Wola Bukowska": [
+    51.6778,
+    22.3701
+   ],
+   "Budziska": [
+    51.669,
+    22.2273
+   ],
+   "Turzystwo": [
+    51.7035,
+    22.1889
+   ],
+   "Konorzatka": [
+    51.7092,
+    22.251
+   ]
+  },
+  "rivers": [
+   "Czarna",
+   "Bystrzyca",
+   "Mała Bystrzyca",
+   "Tyśmienica"
+  ],
+  "scenes": [
+   "34/U/EC/2020/9/S2B_34UEC_20200921_1_L2A",
+   "34/U/FC/2020/9/S2B_34UFC_20200921_1_L2A"
+  ],
+  "woods": 0.55
+ },
+ "maleme": {
+  "west": 23.7668,
+  "north": 35.5605,
+  "hexKm": 0.7,
+  "cols": 34,
+  "rows": 20,
+  "zoom": 13,
+  "style": "italy",
+  "places": {
+   "Maleme": [
+    35.5222,
+    23.8473
+   ],
+   "Tavronitis": [
+    35.5281,
+    23.8202
+   ],
+   "Pirgos": [
+    35.527,
+    23.845
+   ],
+   "Platanias": [
+    35.5169,
+    23.9102
+   ],
+   "Agia Marina": [
+    35.5193,
+    23.9289
+   ],
+   "Galatas": [
+    35.4983,
+    23.9628
+   ],
+   "Chania": [
+    35.514,
+    24.018
+   ],
+   "Alikianos": [
+    35.4539,
+    23.9103
+   ],
+   "Kontomari": [
+    35.5072,
+    23.8562
+   ],
+   "Modi": [
+    35.5055,
+    23.8782
+   ],
+   "Gerani": [
+    35.5189,
+    23.885
+   ],
+   "Voukolies": [
+    35.4668,
+    23.8
+   ],
+   "Daratsos": [
+    35.5001,
+    23.9747
+   ],
+   "Stalos": [
+    35.5034,
+    23.935
+   ],
+   "Vlacheronitissa": [
+    35.5123,
+    23.8256
+   ],
+   "Polemarchi": [
+    35.5095,
+    23.8144
+   ],
+   "Vrises": [
+    35.492,
+    23.8899
+   ],
+   "Perivolia": [
+    35.4847,
+    23.9933
+   ],
+   "Mournies": [
+    35.4826,
+    24.0119
+   ],
+   "Patellari": [
+    35.4898,
+    23.9066
+   ],
+   "Neo Chorio": [
+    35.4685,
+    23.8074
+   ],
+   "Manoliopoulo": [
+    35.4697,
+    23.8563
+   ],
+   "Kyparissos": [
+    35.4948,
+    23.8451
+   ],
+   "Agia": [
+    35.4724,
+    23.931
+   ]
+  },
+  "rivers": [
+   "Ταυρωνίτης",
+   "Ποταμός Κερίτης"
+  ],
+  "scenes": [
+   "34/S/GE/2018/5/S2A_34SGE_20180531_1_L2A"
+  ],
+  "sea": true,
+  "heights": {
+   "Hill 107": [
+    35.5195,
+    23.832
+   ]
+  },
+  "posts": {
+   "Maleme airfield": [
+    35.531,
+    23.828
+   ]
+  },
+  "woods": 0.62
+ },
+ "yelnya": {
+  "west": 32.9433,
+  "north": 54.6583,
+  "hexKm": 0.9,
+  "cols": 32,
+  "rows": 22,
+  "zoom": 13,
+  "style": "prokhorovka",
+  "places": {
+   "Yelnya": [
+    54.565,
+    33.18
+   ],
+   "Pronino": [
+    54.5633,
+    33.3139
+   ],
+   "Sharapovo": [
+    54.5689,
+    33.133
+   ],
+   "Bityakovo": [
+    54.5349,
+    33.1141
+   ],
+   "Bogodilovo": [
+    54.6358,
+    33.1038
+   ],
+   "Vasilki": [
+    54.5537,
+    33.2335
+   ],
+   "Volkovo-Yegorye": [
+    54.546,
+    33.0182
+   ],
+   "Guryevo": [
+    54.6403,
+    33.076
+   ],
+   "Danino": [
+    54.5505,
+    33.2061
+   ],
+   "Leonidovo": [
+    54.5596,
+    33.0821
+   ],
+   "Petrovo": [
+    54.5659,
+    33.0266
+   ],
+   "Petryanino": [
+    54.6471,
+    33.1753
+   ],
+   "Sadki": [
+    54.6358,
+    33.0472
+   ],
+   "Seliba": [
+    54.5548,
+    33.1576
+   ],
+   "Ustinovo": [
+    54.6564,
+    33.1773
+   ],
+   "Kholmy": [
+    54.5856,
+    33.247
+   ],
+   "Chemuty": [
+    54.5255,
+    33.3189
+   ],
+   "Shuyarovo": [
+    54.5406,
+    33.17
+   ],
+   "Shcheplevo": [
+    54.5258,
+    33.0699
+   ],
+   "Bolshaya Nezhoda": [
+    54.6135,
+    33.0168
+   ],
+   "Koloplinka": [
+    54.5683,
+    33.3388
+   ],
+   "Selyeshnya": [
+    54.578,
+    33.3875
+   ],
+   "Klemyatino": [
+    54.6,
+    33.28
+   ],
+   "Ushakovo": [
+    54.545,
+    33.28
+   ]
+  },
+  "rivers": [
+   "Десна",
+   "Устром"
+  ],
+  "scenes": [
+   "36/U/WF/2022/8/S2A_36UWF_20220825_0_L2A",
+   "36/U/VF/2022/8/S2A_36UVF_20220825_0_L2A"
+  ],
+  "woods": 0.72
+ },
+ "kyiv": {
+  "west": 30.0183,
+  "north": 50.6868,
+  "hexKm": 1.4,
+  "cols": 32,
+  "rows": 22,
+  "zoom": 13,
+  "style": "prokhorovka",
+  "places": {
+   "Kyiv": [
+    50.452,
+    30.51
+   ],
+   "Vyshhorod": [
+    50.5824,
+    30.4851
+   ],
+   "Hostomel": [
+    50.5883,
+    30.2591
+   ],
+   "Bucha": [
+    50.5503,
+    30.2107
+   ],
+   "Irpin": [
+    50.5207,
+    30.2449
+   ],
+   "Novi Petrivtsi": [
+    50.622,
+    30.4446
+   ],
+   "Stari Petrivtsi": [
+    50.6523,
+    30.408
+   ],
+   "Moshchun": [
+    50.6046,
+    30.3081
+   ],
+   "Horenka": [
+    50.5596,
+    30.3123
+   ],
+   "Pushcha-Vodytsia": [
+    50.54,
+    30.355
+   ],
+   "Sviatoshyn": [
+    50.457,
+    30.36
+   ],
+   "Priorka": [
+    50.505,
+    30.45
+   ],
+   "Syrets": [
+    50.478,
+    30.425
+   ],
+   "Vorzel": [
+    50.5457,
+    30.1563
+   ],
+   "Nemishaieve": [
+    50.568,
+    30.1015
+   ],
+   "Ozera": [
+    50.6247,
+    30.2097
+   ],
+   "Havrylivka": [
+    50.6748,
+    30.2069
+   ],
+   "Blystavytsia": [
+    50.5996,
+    30.1757
+   ],
+   "Mykhailivka": [
+    50.5042,
+    30.1489
+   ],
+   "Dmytrivka": [
+    50.4575,
+    30.1699
+   ],
+   "Zabuchchia": [
+    50.4976,
+    30.1719
+   ],
+   "Pohreby": [
+    50.5546,
+    30.6425
+   ],
+   "Huta-Mezhyhirska": [
+    50.6756,
+    30.3104
+   ],
+   "Kotsiubynske": [
+    50.4905,
+    30.3338
+   ]
+  },
+  "rivers": [
+   "Ірпінь",
+   "Дніпро"
+  ],
+  "scenes": [
+   "35/U/QS/2019/8/S2A_35UQS_20190824_1_L2A",
+   "35/U/QR/2019/8/S2A_35UQR_20190824_1_L2A",
+   "35/U/PS/2019/8/S2A_35UPS_20190824_1_L2A",
+   "35/U/PR/2019/8/S2A_35UPR_20190824_1_L2A"
+  ],
+  "city": {
+   "Kyiv": 1.6
+  },
+  "woods": 0.66
+ },
+ "chambois": {
+  "west": -0.0277,
+  "north": 48.8735,
+  "hexKm": 0.5,
+  "cols": 34,
+  "rows": 22,
+  "zoom": 13,
+  "style": "omaha",
+  "places": {
+   "Chambois": [
+    48.804,
+    0.106
+   ],
+   "Trun": [
+    48.8431,
+    0.0331
+   ],
+   "Saint-Lambert-sur-Dive": [
+    48.8201,
+    0.0755
+   ],
+   "Mont-Ormel": [
+    48.84,
+    0.1546
+   ],
+   "Coudehard": [
+    48.8433,
+    0.1334
+   ],
+   "Tournai-sur-Dive": [
+    48.8125,
+    0.0459
+   ],
+   "Aubry-en-Exmes": [
+    48.7921,
+    0.0681
+   ],
+   "Bailleul": [
+    48.8,
+    -0.0037
+   ],
+   "Coulonces": [
+    48.8357,
+    0.0078
+   ],
+   "Neauphe-sur-Dive": [
+    48.8432,
+    0.0702
+   ],
+   "Écorches": [
+    48.8673,
+    0.0924
+   ],
+   "Fel": [
+    48.8021,
+    0.1017
+   ],
+   "Champosoult": [
+    48.8707,
+    0.17
+   ],
+   "Survie": [
+    48.8432,
+    0.1987
+   ],
+   "Omméel": [
+    48.806,
+    0.1448
+   ],
+   "Louvières-en-Auge": [
+    48.8704,
+    0.0312
+   ],
+   "Guêprei": [
+    48.8358,
+    -0.0088
+   ],
+   "Villedieu-lès-Bailleul": [
+    48.8149,
+    0.0182
+   ],
+   "Moissy": [
+    48.8139,
+    0.0946
+   ],
+   "Magny": [
+    48.8335,
+    0.0432
+   ],
+   "Les Hayettes": [
+    48.837,
+    0.1427
+   ],
+   "Hordouseaux": [
+    48.852,
+    0.146
+   ]
+  },
+  "rivers": [
+   "La Dives"
+  ],
+  "scenes": [
+   "30/U/YV/2020/8/S2B_30UYV_20200806_1_L2A"
+  ],
+  "heights": {
+   "Hill 262": [
+    48.837,
+    0.143
+   ]
+  },
+  "bocage": true
+ },
+ "krinkelt": {
+  "west": 6.1375,
+  "north": 50.4872,
+  "hexKm": 0.6,
+  "cols": 32,
+  "rows": 22,
+  "zoom": 13,
+  "style": "bastogne",
+  "places": {
+   "Krinkelt": [
+    50.4318,
+    6.295
+   ],
+   "Rocherath": [
+    50.4465,
+    6.297
+   ],
+   "Büllingen": [
+    50.4076,
+    6.2578
+   ],
+   "Bütgenbach": [
+    50.4267,
+    6.2054
+   ],
+   "Wirtzfeld": [
+    50.4284,
+    6.2619
+   ],
+   "Mürringen": [
+    50.4068,
+    6.3093
+   ],
+   "Hünningen": [
+    50.3946,
+    6.2915
+   ],
+   "Elsenborn": [
+    50.4573,
+    6.2214
+   ],
+   "Berg": [
+    50.4371,
+    6.2165
+   ],
+   "Nidrum": [
+    50.4444,
+    6.1968
+   ],
+   "Weywertz": [
+    50.4353,
+    6.1646
+   ],
+   "Udenbreth": [
+    50.417,
+    6.3889
+   ],
+   "Hollerath": [
+    50.4561,
+    6.4038
+   ],
+   "Ramscheid": [
+    50.4447,
+    6.3981
+   ],
+   "Schoppen": [
+    50.3909,
+    6.1759
+   ],
+   "Miescheid": [
+    50.4288,
+    6.383
+   ],
+   "Dom Bütgenbach": [
+    50.417,
+    6.225
+   ]
+  },
+  "rivers": [
+   "Holzwarche",
+   "Die Warche",
+   "Warche",
+   "Schwalmbach",
+   "Olef"
+  ],
+  "scenes": [
+   "31/U/GR/2021/6/S2A_31UGR_20210601_1_L2A",
+   "31/U/GS/2021/6/S2A_31UGS_20210601_1_L2A"
+  ]
+ },
+ "sidirezegh": {
+  "west": 23.8128,
+  "north": 31.9681,
+  "hexKm": 1.3,
+  "cols": 34,
+  "rows": 22,
+  "zoom": 12,
+  "style": "desert",
+  "places": {
+   "El Adem": [
+    31.872,
+    23.915
+   ]
+  },
+  "rivers": [],
+  "scenes": [
+   "34/S/GA/2019/11/S2B_34SGA_20191104_1_L2A",
+   "35/S/KR/2019/11/S2B_35SKR_20191104_1_L2A"
+  ],
+  "heights": {
+   "Sidi Rezegh": [
+    31.825,
+    24.105
+   ],
+   "Ed Duda": [
+    31.885,
+    24.045
+   ],
+   "Belhamed": [
+    31.862,
+    24.105
+   ],
+   "Point 175": [
+    31.812,
+    24.185
+   ]
+  },
+  "posts": {
+   "Airfield": [
+    31.805,
+    24.1
+   ],
+   "Bir el Haiad": [
+    31.765,
+    23.965
+   ],
+   "Tobruk Gate": [
+    31.955,
+    24.02
+   ],
+   "Bir el Chleta": [
+    31.8,
+    24.27
+   ]
+  }
+ },
+ "knightsbridge": {
+  "west": 23.4126,
+  "north": 32.0533,
+  "hexKm": 1.3,
+  "cols": 34,
+  "rows": 24,
+  "zoom": 12,
+  "style": "desert",
+  "places": {
+   "Acroma": [
+    32.04,
+    23.699
+   ]
+  },
+  "rivers": [],
+  "scenes": [
+   "34/S/GA/2022/6/S2A_34SGA_20220626_0_L2A",
+   "34/S/FA/2022/5/S2B_34SFA_20220515_0_L2A",
+   "34/S/GA/2019/8/S2A_34SGA_20190814_1_L2A"
+  ],
+  "heights": {
+   "Rigel Ridge": [
+    31.925,
+    23.655
+   ],
+   "Hagiag er Raml": [
+    31.925,
+    23.76
+   ]
+  },
+  "posts": {
+   "Knightsbridge": [
+    31.895,
+    23.62
+   ],
+   "Bir el Harmat": [
+    31.815,
+    23.565
+   ],
+   "El Adem Box": [
+    31.86,
+    23.865
+   ],
+   "Sidi Muftah": [
+    31.865,
+    23.455
+   ],
+   "Eluet et Tamar": [
+    31.975,
+    23.51
+   ]
+  }
+ },
+ "alamein": {
+  "west": 28.6014,
+  "north": 30.9557,
+  "hexKm": 1.1,
+  "cols": 34,
+  "rows": 22,
+  "zoom": 12,
+  "style": "desert",
+  "places": {
+   "El Alamein": [
+    30.823,
+    28.955
+   ],
+   "Sidi Abd el Rahman": [
+    30.945,
+    28.735
+   ]
+  },
+  "rivers": [],
+  "scenes": [
+   "35/R/PQ/2019/10/S2A_35RPQ_20191004_1_L2A",
+   "35/R/PP/2019/10/S2A_35RPP_20191004_1_L2A"
+  ],
+  "sea": true,
+  "heights": {
+   "Kidney Ridge": [
+    30.835,
+    28.765
+   ],
+   "Point 29": [
+    30.895,
+    28.8
+   ],
+   "Miteirya Ridge": [
+    30.775,
+    28.8
+   ],
+   "Tel el Aqqaqir": [
+    30.855,
+    28.7
+   ]
+  },
+  "posts": {
+   "Tel el Eisa": [
+    30.872,
+    28.86
+   ],
+   "Outpost Snipe": [
+    30.818,
+    28.75
+   ]
+  }
+ },
+ "tebaga": {
+  "west": 9.4516,
+  "north": 33.9131,
+  "hexKm": 1.3,
+  "cols": 32,
+  "rows": 22,
+  "zoom": 12,
+  "style": "desert",
+  "places": {
+   "El Hamma": [
+    33.8894,
+    9.7997
+   ],
+   "Ben Ghilouf": [
+    33.8811,
+    9.6192
+   ]
+  },
+  "rivers": [
+   "Oued El Hamma",
+   "Oued el Merteba"
+  ],
+  "scenes": [
+   "32/S/NC/2019/5/S2B_32SNC_20190506_2_L2A"
+  ]
+ },
+ "primosole": {
+  "west": 14.7862,
+  "north": 37.507,
+  "hexKm": 1.0,
+  "cols": 32,
+  "rows": 22,
+  "zoom": 13,
+  "style": "italy",
+  "places": {
+   "Catania": [
+    37.492,
+    15.075
+   ],
+   "Primosole": [
+    37.392,
+    15.055
+   ],
+   "Gerbini": [
+    37.465,
+    14.86
+   ],
+   "Fontanarossa": [
+    37.466,
+    15.065
+   ],
+   "San Leonardo": [
+    37.345,
+    15.075
+   ]
+  },
+  "rivers": [
+   "Fiume Dittaino",
+   "Fiume Simeto",
+   "Fiume Gornalunga"
+  ],
+  "scenes": [
+   "33/S/VB/2022/6/S2B_33SVB_20220626_0_L2A",
+   "33/S/WB/2021/5/S2B_33SWB_20210519_1_L2A"
+  ],
+  "sea": true,
+  "heights": {
+   "Johnny I": [
+    37.383,
+    15.04
+   ]
+  }
+ },
+ "salerno": {
+  "west": 14.7887,
+  "north": 40.6343,
+  "hexKm": 1.1,
+  "cols": 32,
+  "rows": 24,
+  "zoom": 13,
+  "style": "italy",
+  "places": {
+   "Battipaglia": [
+    40.6093,
+    14.9821
+   ],
+   "Bellizzi": [
+    40.6202,
+    14.9485
+   ],
+   "Eboli": [
+    40.6175,
+    15.0569
+   ],
+   "Altavilla": [
+    40.5302,
+    15.131
+   ],
+   "Albanella": [
+    40.4784,
+    15.1166
+   ],
+   "Serre": [
+    40.5825,
+    15.1856
+   ],
+   "Persano": [
+    40.5468,
+    15.0493
+   ],
+   "Aversana": [
+    40.5567,
+    14.9256
+   ],
+   "Capaccio Scalo": [
+    40.427,
+    14.998
+   ],
+   "Cioffi": [
+    40.5487,
+    14.9888
+   ],
+   "Gromola": [
+    40.4733,
+    14.9894
+   ],
+   "Matinella": [
+    40.5021,
+    15.0664
+   ],
+   "Tobacco Factory": [
+    40.578,
+    14.995
+   ],
+   "Belvedere": [
+    40.6,
+    14.925
+   ],
+   "Borgo Carillia": [
+    40.5341,
+    15.0616
+   ],
+   "Ponte Barizzo": [
+    40.505,
+    15.02
+   ]
+  },
+  "rivers": [
+   "Fiume Calore",
+   "Fiume Sele",
+   "Tusciano"
+  ],
+  "scenes": [
+   "33/T/VE/2020/5/S2B_33TVE_20200507_1_L2A",
+   "33/T/WE/2020/5/S2A_33TWE_20200522_0_L2A",
+   "33/T/VF/2020/5/S2A_33TVF_20200522_0_L2A",
+   "33/T/WF/2022/6/S2A_33TWF_20220601_0_L2A"
+  ],
+  "sea": true,
+  "heights": {
+   "Hill 424": [
+    40.528,
+    15.145
+   ]
+  },
+  "woods": 0.6
+ },
+ "ortona": {
+  "west": 14.2715,
+  "north": 42.3722,
+  "hexKm": 0.6,
+  "cols": 32,
+  "rows": 22,
+  "zoom": 13,
+  "style": "italy",
+  "places": {
+   "Ortona": [
+    42.3496,
+    14.4039
+   ],
+   "San Vito": [
+    42.296,
+    14.4445
+   ],
+   "Tollo": [
+    42.348,
+    14.3181
+   ],
+   "Crecchio": [
+    42.2985,
+    14.3269
+   ],
+   "Canosa Sannita": [
+    42.2955,
+    14.3007
+   ],
+   "Miglianico": [
+    42.3592,
+    14.2921
+   ],
+   "Giuliano Teatino": [
+    42.2935,
+    14.2761
+   ],
+   "San Leonardo": [
+    42.318,
+    14.403
+   ],
+   "Villa Rogatti": [
+    42.3,
+    14.375
+   ],
+   "Casa Berardi": [
+    42.325,
+    14.385
+   ],
+   "Villa Grande": [
+    42.33,
+    14.345
+   ],
+   "San Tommaso": [
+    42.334,
+    14.375
+   ],
+   "San Nicola": [
+    42.348,
+    14.357
+   ]
+  },
+  "rivers": [
+   "Torrente Moro",
+   "Arielli",
+   "Fiume Riccio",
+   "Foro"
+  ],
+  "scenes": [
+   "33/T/VG/2020/4/S2B_33TVG_20200410_1_L2A"
+  ],
+  "sea": true,
+  "woods": 0.6
+ },
+ "cassino": {
+  "west": 13.6659,
+  "north": 41.5272,
+  "hexKm": 0.6,
+  "cols": 34,
+  "rows": 22,
+  "zoom": 13,
+  "style": "italy",
+  "places": {
+   "Cassino": [
+    41.491,
+    13.833
+   ],
+   "Aquino": [
+    41.494,
+    13.704
+   ],
+   "Piedimonte": [
+    41.5048,
+    13.752
+   ],
+   "Pignataro": [
+    41.4392,
+    13.7862
+   ],
+   "Sant'Angelo": [
+    41.4455,
+    13.8321
+   ],
+   "Villa Santa Lucia": [
+    41.5124,
+    13.77
+   ],
+   "Cervaro": [
+    41.4812,
+    13.9051
+   ],
+   "Caira": [
+    41.522,
+    13.815
+   ],
+   "Piumarola": [
+    41.4678,
+    13.7676
+   ],
+   "Trocchio": [
+    41.45,
+    13.885
+   ]
+  },
+  "rivers": [
+   "Liri",
+   "Gari",
+   "Fiume Rapido",
+   "Forma di Aquino"
+  ],
+  "scenes": [
+   "33/T/UF/2019/6/S2B_33TUF_20190612_0_L2A",
+   "33/T/UG/2019/6/S2B_33TUG_20190612_0_L2A",
+   "33/T/VF/2019/6/S2B_33TVF_20190612_0_L2A",
+   "33/T/VG/2019/6/S2B_33TVG_20190612_1_L2A"
+  ],
+  "heights": {
+   "Monastery Hill": [
+    41.49,
+    13.814
+   ],
+   "Point 593": [
+    41.4985,
+    13.8
+   ]
+  },
+  "woods": 0.6
+ },
+ "kalach": {
+  "west": 43.0506,
+  "north": 48.9218,
+  "hexKm": 1.4,
+  "cols": 34,
+  "rows": 22,
+  "zoom": 13,
+  "style": "prokhorovka",
+  "places": {
+   "Kalach": [
+    48.688,
+    43.53
+   ],
+   "Golubinskaya": [
+    48.8476,
+    43.5648
+   ],
+   "Kachalin": [
+    48.7485,
+    43.199
+   ],
+   "Kamyshi": [
+    48.7369,
+    43.5052
+   ],
+   "Malogolubinsky": [
+    48.9023,
+    43.5969
+   ],
+   "Mayorovskiy": [
+    48.8958,
+    43.1851
+   ],
+   "Svetlyy Log": [
+    48.698,
+    43.3191
+   ],
+   "Popov": [
+    48.6998,
+    43.1813
+   ],
+   "Lozhki": [
+    48.7543,
+    43.3795
+   ],
+   "Ostrov": [
+    48.727,
+    43.2059
+   ],
+   "Plesistovskiy": [
+    48.8383,
+    43.1367
+   ],
+   "Ryumino": [
+    48.8112,
+    43.592
+   ],
+   "Skvorin": [
+    48.8195,
+    43.2416
+   ],
+   "Berezov": [
+    48.72,
+    43.42
+   ]
+  },
+  "rivers": [
+   "Лиска",
+   "Дон"
+  ],
+  "scenes": [
+   "38/U/LV/2020/8/S2B_38ULV_20200825_1_L2A",
+   "38/U/LU/2022/7/S2B_38ULU_20220706_0_L2A",
+   "38/U/MV/2020/8/S2B_38UMV_20200825_1_L2A",
+   "38/U/MU/2020/8/S2B_38UMU_20200825_1_L2A"
+  ],
+  "narrow": true
+ },
+ "stalingrad": {
+  "west": 44.354,
+  "north": 48.8161,
+  "hexKm": 0.75,
+  "cols": 32,
+  "rows": 24,
+  "zoom": 13,
+  "style": "prokhorovka",
+  "places": {
+   "Central Station": [
+    48.7125,
+    44.514
+   ],
+   "Red October": [
+    48.764,
+    44.565
+   ],
+   "Barrikady": [
+    48.781,
+    44.589
+   ],
+   "Tractor Factory": [
+    48.803,
+    44.612
+   ],
+   "Mamayev Workers": [
+    48.752,
+    44.525
+   ],
+   "Gorodishche": [
+    48.806,
+    44.475
+   ],
+   "Gumrak": [
+    48.782,
+    44.385
+   ],
+   "Razgulyayevka": [
+    48.783,
+    44.43
+   ],
+   "Grain Elevator": [
+    48.686,
+    44.491
+   ],
+   "Ferry Landing": [
+    48.706,
+    44.529
+   ],
+   "Sadovaya": [
+    48.683,
+    44.455
+   ],
+   "Krasnaya Sloboda": [
+    48.7,
+    44.59
+   ],
+   "Opytnaya": [
+    48.733,
+    44.4
+   ],
+   "Yelshanka": [
+    48.677,
+    44.475
+   ]
+  },
+  "rivers": [
+   "Царица",
+   "Мокрая Мечетка"
+  ],
+  "scenes": [
+   "38/U/MV/2018/8/S2B_38UMV_20180816_1_L2A",
+   "38/U/MU/2018/8/S2B_38UMU_20180816_1_L2A"
+  ],
+  "heights": {
+   "Mamayev Kurgan": [
+    48.7423,
+    44.537
+   ]
+  },
+  "city": {
+   "Central Station": 1.8,
+   "Red October": 1.2,
+   "Barrikady": 1.2,
+   "Tractor Factory": 1.2,
+   "Mamayev Workers": 1.1
+  }
+ },
+ "verkhnekumsky": {
+  "west": 43.154,
+  "north": 48.2227,
+  "hexKm": 1.4,
+  "cols": 32,
+  "rows": 24,
+  "zoom": 13,
+  "style": "bastogne",
+  "places": {
+   "Verkhne-Kumsky": [
+    48.09,
+    43.4386
+   ],
+   "Zalivsky": [
+    47.9781,
+    43.4605
+   ],
+   "Gromoslavka": [
+    48.197,
+    43.6203
+   ],
+   "Nizhne-Kumsky": [
+    48.2166,
+    43.4875
+   ],
+   "Generalovsky": [
+    48.0044,
+    43.2215
+   ],
+   "Oktyabrsky": [
+    47.9686,
+    43.6531
+   ],
+   "Ivanovka": [
+    48.192,
+    43.6958
+   ],
+   "Shestakov": [
+    47.99,
+    43.62
+   ],
+   "Vodyansky": [
+    47.9757,
+    43.4128
+   ],
+   "Vodyanoi": [
+    48.06,
+    43.57
+   ],
+   "Sogotskot": [
+    48.13,
+    43.42
+   ],
+   "Dorofeyevsky": [
+    47.983,
+    43.3297
+   ],
+   "Vasilyevka": [
+    48.18,
+    43.74
+   ],
+   "Chernomorov": [
+    48.175,
+    43.36
+   ],
+   "Pokhlebin": [
+    48.03,
+    43.24
+   ]
+  },
+  "rivers": [
+   "Мышкова",
+   "Аксай Есауловский"
+  ],
+  "scenes": [
+   "38/U/LU/2022/7/S2B_38ULU_20220706_0_L2A",
+   "38/U/MU/2018/6/S2B_38UMU_20180617_1_L2A"
+  ]
+ },
+ "tatsinskaya": {
+  "west": 41.0348,
+  "north": 48.3981,
+  "hexKm": 1.3,
+  "cols": 32,
+  "rows": 22,
+  "zoom": 13,
+  "style": "bastogne",
+  "places": {
+   "Tatsinskaya": [
+    48.197,
+    41.275
+   ],
+   "Skosyrskaya": [
+    48.345,
+    41.45
+   ],
+   "Maslov": [
+    48.315,
+    41.1501
+   ],
+   "Kovylkin": [
+    48.2446,
+    41.4754
+   ],
+   "Lugovoi": [
+    48.2991,
+    41.4118
+   ],
+   "Mikhailov": [
+    48.2411,
+    41.177
+   ],
+   "Sholokhovsky": [
+    48.2826,
+    41.0465
+   ],
+   "Ignatenko": [
+    48.314,
+    41.171
+   ],
+   "Potapov": [
+    48.2848,
+    41.1545
+   ],
+   "Babovnya": [
+    48.2179,
+    41.4227
+   ],
+   "Uglegorsky": [
+    48.241,
+    41.2544
+   ],
+   "Gremuchy": [
+    48.2584,
+    41.1825
+   ],
+   "Alexeyev": [
+    48.2636,
+    41.4877
+   ],
+   "Komissarov": [
+    48.2647,
+    41.1497
+   ]
+  },
+  "rivers": [
+   "Быстрая",
+   "Сухая"
+  ],
+  "scenes": [
+   "37/U/FP/2019/6/S2B_37UFP_20190615_1_L2A",
+   "37/U/GP/2019/6/S2B_37UGP_20190615_1_L2A"
+  ],
+  "posts": {
+   "Tatsinskaya airfield": [
+    48.185,
+    41.32
+   ]
+  }
+ },
+ "bobruisk": {
+  "west": 28.9444,
+  "north": 53.2231,
+  "hexKm": 1.3,
+  "cols": 34,
+  "rows": 22,
+  "zoom": 13,
+  "style": "prokhorovka",
+  "places": {
+   "Bobruisk": [
+    53.138,
+    29.225
+   ],
+   "Slabodka": [
+    53.1156,
+    29.1115
+   ],
+   "Sychkava": [
+    53.2034,
+    29.1065
+   ],
+   "Telusha": [
+    53.0589,
+    29.4015
+   ],
+   "Bartniki": [
+    53.1141,
+    29.5663
+   ],
+   "Gorbatsevichi": [
+    53.0997,
+    29.0146
+   ],
+   "Vishnevka": [
+    53.0065,
+    29.1871
+   ],
+   "Domanovo": [
+    53.0217,
+    29.2625
+   ],
+   "Khimy": [
+    53.1629,
+    29.3994
+   ],
+   "Plyosy": [
+    53.064,
+    29.471
+   ],
+   "Mikhalevo": [
+    53.1141,
+    29.5376
+   ],
+   "Pavlovichi": [
+    53.1746,
+    29.5514
+   ],
+   "Ivanovka": [
+    53.0923,
+    29.4591
+   ],
+   "Yeloviki": [
+    53.1848,
+    29.1847
+   ],
+   "Dumanovshchina": [
+    53.1865,
+    29.311
+   ],
+   "Kovali": [
+    53.0478,
+    29.5286
+   ],
+   "Sloboda": [
+    53.1419,
+    29.4228
+   ],
+   "Kamenka": [
+    53.1034,
+    29.0908
+   ],
+   "Titovka": [
+    53.125,
+    29.31
+   ]
+  },
+  "rivers": [
+   "Бярэзіна",
+   "Ала",
+   "Бабруйка"
+  ],
+  "scenes": [
+   "35/U/PU/2018/8/S2B_35UPU_20180824_1_L2A",
+   "35/U/PV/2018/8/S2B_35UPV_20180824_1_L2A"
+  ],
+  "woods": 0.62
+ },
+ "studzianki": {
+  "west": 21.0848,
+  "north": 51.8183,
+  "hexKm": 0.9,
+  "cols": 34,
+  "rows": 22,
+  "zoom": 13,
+  "style": "prokhorovka",
+  "places": {
+   "Studzianki": [
+    51.688,
+    21.326
+   ],
+   "Warka": [
+    51.7851,
+    21.1834
+   ],
+   "Magnuszew": [
+    51.7624,
+    21.3828
+   ],
+   "Grabnowola": [
+    51.6658,
+    21.3235
+   ],
+   "Rozniszew": [
+    51.795,
+    21.315
+   ],
+   "Chodków": [
+    51.6686,
+    21.386
+   ],
+   "Trzebień": [
+    51.735,
+    21.38
+   ],
+   "Grabów nad Pilicą": [
+    51.7257,
+    21.2265
+   ],
+   "Boska Wola": [
+    51.7116,
+    21.1549
+   ],
+   "Basinów": [
+    51.6933,
+    21.3541
+   ],
+   "Aleksandrów": [
+    51.7668,
+    21.3272
+   ],
+   "Chmielew": [
+    51.8144,
+    21.3436
+   ],
+   "Kłoda": [
+    51.7055,
+    21.4309
+   ],
+   "Ostrów": [
+    51.7467,
+    21.3992
+   ],
+   "Wilczkowice": [
+    51.665,
+    21.45
+   ],
+   "Dębowola": [
+    51.7062,
+    21.364
+   ],
+   "Lipinki": [
+    51.7367,
+    21.2864
+   ],
+   "Celinów": [
+    51.7048,
+    21.3358
+   ],
+   "Paprotnia": [
+    51.697,
+    21.2821
+   ],
+   "Ryczywół": [
+    51.695,
+    21.41
+   ],
+   "Grabowska Wola": [
+    51.7183,
+    21.2685
+   ]
+  },
+  "rivers": [
+   "Wisła",
+   "Pilica",
+   "Radomka"
+  ],
+  "scenes": [
+   "34/U/EC/2019/8/S2B_34UEC_20190828_1_L2A",
+   "34/U/DC/2019/8/S2B_34UDC_20190828_1_L2A"
+  ],
+  "woods": 0.66
+ },
+ "seelow": {
+  "west": 14.2539,
+  "north": 52.6333,
+  "hexKm": 0.9,
+  "cols": 32,
+  "rows": 22,
+  "zoom": 13,
+  "style": "omaha",
+  "places": {
+   "Seelow": [
+    52.5318,
+    14.3807
+   ],
+   "Küstrin": [
+    52.585,
+    14.645
+   ],
+   "Alt Tucheband": [
+    52.5372,
+    14.5118
+   ],
+   "Golzow": [
+    52.5743,
+    14.4929
+   ],
+   "Gorgast": [
+    52.5682,
+    14.5515
+   ],
+   "Gusow": [
+    52.5712,
+    14.3544
+   ],
+   "Manschnow": [
+    52.5569,
+    14.5538
+   ],
+   "Reitwein": [
+    52.5015,
+    14.5828
+   ],
+   "Sachsendorf": [
+    52.5061,
+    14.477
+   ],
+   "Werbig": [
+    52.5618,
+    14.3834
+   ],
+   "Zechin": [
+    52.6097,
+    14.4529
+   ],
+   "Platkow": [
+    52.5836,
+    14.3246
+   ],
+   "Genschmar": [
+    52.6129,
+    14.5112
+   ],
+   "Friedersdorf": [
+    52.5101,
+    14.3948
+   ],
+   "Dolgelin": [
+    52.4952,
+    14.406
+   ],
+   "Diedersdorf": [
+    52.5109,
+    14.3286
+   ],
+   "Rathstock": [
+    52.5216,
+    14.5415
+   ],
+   "Hathenow": [
+    52.5056,
+    14.5353
+   ],
+   "Buschdorf": [
+    52.5949,
+    14.4198
+   ],
+   "Kietz": [
+    52.5693,
+    14.6133
+   ],
+   "Neu Tucheband": [
+    52.545,
+    14.475
+   ],
+   "Lietzen": [
+    52.4829,
+    14.3653
+   ],
+   "Hackenow": [
+    52.5267,
+    14.4694
+   ],
+   "Friedrichsaue": [
+    52.5989,
+    14.4671
+   ]
+  },
+  "rivers": [
+   "Oder",
+   "Odra/Oder",
+   "Oder/Odra",
+   "Alte Oder",
+   "Warta",
+   "Letschiner Hauptgraben"
+  ],
+  "scenes": [
+   "33/U/VU/2019/4/S2B_33UVU_20190419_1_L2A"
+  ],
+  "heights": {
+   "Reitwein Spur": [
+    52.485,
+    14.565
+   ]
+  }
+ },
+ "berlin": {
+  "west": 13.2091,
+  "north": 52.5653,
+  "hexKm": 0.75,
+  "cols": 34,
+  "rows": 22,
+  "zoom": 13,
+  "style": "omaha",
+  "places": {
+   "Reichstag": [
+    52.5186,
+    13.376
+   ],
+   "Tempelhof": [
+    52.468,
+    13.386
+   ],
+   "Anhalter Station": [
+    52.502,
+    13.382
+   ],
+   "Zoo Station": [
+    52.507,
+    13.333
+   ],
+   "Alexanderplatz": [
+    52.5219,
+    13.4135
+   ],
+   "Friedrichshain": [
+    52.515,
+    13.454
+   ],
+   "Neukölln": [
+    52.481,
+    13.435
+   ],
+   "Treptow": [
+    52.491,
+    13.463
+   ],
+   "Lichtenberg": [
+    52.514,
+    13.498
+   ],
+   "Wedding": [
+    52.549,
+    13.358
+   ],
+   "Moabit": [
+    52.528,
+    13.343
+   ],
+   "Charlottenburg": [
+    52.516,
+    13.304
+   ],
+   "Karlshorst": [
+    52.481,
+    13.527
+   ],
+   "Schöneweide": [
+    52.457,
+    13.51
+   ],
+   "Weissensee": [
+    52.555,
+    13.463
+   ],
+   "Humboldthain": [
+    52.5445,
+    13.385
+   ],
+   "Mariendorf": [
+    52.44,
+    13.387
+   ],
+   "Marzahn": [
+    52.545,
+    13.563
+   ],
+   "Steglitz": [
+    52.457,
+    13.322
+   ],
+   "Halensee": [
+    52.497,
+    13.29
+   ],
+   "Pankow": [
+    52.563,
+    13.403
+   ],
+   "Köpenick": [
+    52.446,
+    13.575
+   ],
+   "Kreuzberg": [
+    52.496,
+    13.412
+   ]
+  },
+  "rivers": [
+   "Spree",
+   "Landwehrkanal",
+   "Teltowkanal",
+   "Treptower Spree",
+   "Dahme",
+   "Alter Berlin-Spandauer Schifffahrtskanal"
+  ],
+  "scenes": [
+   "33/U/UU/2019/4/S2B_33UUU_20190419_1_L2A",
+   "33/U/VU/2019/4/S2B_33UVU_20190419_1_L2A"
+  ],
+  "city": {
+   "Reichstag": 3.2,
+   "Anhalter Station": 2.6,
+   "Alexanderplatz": 3,
+   "Kreuzberg": 2,
+   "Wedding": 1.6,
+   "Neukölln": 1.6,
+   "Moabit": 1.8,
+   "Charlottenburg": 1.5,
+   "Friedrichshain": 1.6
+  },
+  "woods": 0.72
  }
 }

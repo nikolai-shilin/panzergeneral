@@ -14,7 +14,7 @@ export default function Title({ play }) {
     <section className="title">
       <h1>Hard Ground</h1>
       <div className="tabs" role="tablist">{[['campaign', 'Campaigns', 'flag'], ['single', 'Single battles', 'target']].map(([k, n, i]) => <button key={k} role="tab" aria-selected={tab === k} onClick={() => turn(k)}><Icon n={i} />{n}</button>)}</div>
-      {!single && going && <button className="go wide" disabled={play.loading} onClick={() => play.resume()}>Continue {CAMPAIGNS[C.id].title}<small>{C.phase === 'battle' ? 'In battle at' : 'Before'} {SCENARIOS[now].title}, battle {C.stage + 1} of {CAMPAIGNS[C.id].battles.length}</small></button>}
+      {!single && going && <button className="go wide" disabled={play.loading} onClick={() => play.resume()}>Continue {CAMPAIGNS[C.id].title}<small>{C.phase === 'battle' ? 'In battle at' : 'Before'} {SCENARIOS[now].title}, battle {C.stage + 1} of {C.battles.length}</small></button>}
       {single && save && <button className="go wide" onClick={() => play.begin(save)}>Continue {SCENARIOS[save.scn].title}, turn {save.turn}</button>}
       {!single ? <div ref={list} className="battles long" role="radiogroup" aria-label="Campaign">
         {Object.entries(CAMPAIGNS).map(([k, c]) => <div key={k} className="camp"><button role="radio" aria-checked={k === id} onClick={() => see(c.battles[0])}><Art scn={c.battles[1]} /><b>{c.title}</b><span>{c.date}</span>{k === id && <em>{c.lead}</em>}</button>{k === id && <Road id={k} />}</div>)}
