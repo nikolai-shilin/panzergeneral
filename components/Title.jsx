@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { CAMPAIGNS, SCENARIOS, campaignOf, flagOf, nationOf } from '../lib/game/data';
 import { sceneOf } from '../lib/game/campaign';
-import { Road, RoadKey } from './Road';
+import { Theatre } from './Theatre';
 import { Icon } from './Icon';
 
 export const Art = ({ scn }) => <img className="art" src={`./art/${scn}.jpg`} alt="" width="640" height="360" />;
@@ -17,7 +17,7 @@ export default function Title({ play }) {
       {!single && going && <button className="go wide" disabled={play.loading} onClick={() => play.resume()}>Continue {CAMPAIGNS[C.id].title}<small>{C.phase === 'battle' ? 'In battle at' : 'Before'} {SCENARIOS[now].title}, battle {C.stage + 1}</small></button>}
       {single && save && <button className="go wide" onClick={() => play.begin(save)}>Continue {SCENARIOS[save.scn].title}, turn {save.turn}</button>}
       {!single ? <div ref={list} className="battles long" role="radiogroup" aria-label="Campaign">
-        {Object.entries(CAMPAIGNS).map(([k, c]) => <div key={k} className="camp"><button role="radio" aria-checked={k === id} onClick={() => see(c.battles[0])}><Art scn={c.battles[1]} /><b>{c.title}</b><span>{c.date}, {c.battles.length} battles</span>{k === id && <em>{c.lead}</em>}</button>{k === id && <><Road id={k} side={side} /><RoadKey /></>}</div>)}
+        {Object.entries(CAMPAIGNS).map(([k, c]) => <div key={k} className="camp"><button role="radio" aria-checked={k === id} onClick={() => see(c.battles[0])}><Art scn={c.battles[1]} /><b>{c.title}</b><span>{c.date}, {c.battles.length} battles</span>{k === id && <em>{c.lead}</em>}</button>{k === id && <button className="peek" aria-label={`Map of the campaign ${c.title}`} onClick={() => { play.look = side; play.show('theatre'); }}><Theatre id={k} side={side} mini /><span><Icon n="map" />Campaign map</span></button>}</div>)}
       </div> : <div ref={list} className="battles few" role="radiogroup" aria-label="Battle">
         {Object.entries(CAMPAIGNS).map(([k, c]) => <div key={k}><h2>{c.title}</h2>{c.battles.map((b) => <button key={b} role="radio" aria-checked={b === play.pick} onClick={() => see(b)}><Art scn={b} /><b>{SCENARIOS[b].title}</b><span>{SCENARIOS[b].date}</span>{b === play.pick && <em>{SCENARIOS[b].lead}</em>}</button>)}</div>)}
       </div>}

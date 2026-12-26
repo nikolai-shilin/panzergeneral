@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { CAMPAIGNS, CLASSES, SCENARIOS, TYPES, flagOf, nationOf, other } from '../lib/game/data';
+import { CAMPAIGNS, CLASSES, SCENARIOS, TYPES, campaignOf, flagOf, nationOf, other } from '../lib/game/data';
 import * as E from '../lib/game/engine';
 import { learnable } from '../lib/game/skills';
 import { Portrait } from './Card';
@@ -9,6 +9,7 @@ import { ARMS, SIZES } from '../lib/play/mapsigns';
 import { buttons, skyIcon, skyName } from './Hud';
 import { Leader, Lessons } from './Skills';
 import { Workshop } from './Workshop';
+import { Theatre } from './Theatre';
 import Minimap from './Minimap';
 
 const HELP = [
@@ -59,6 +60,7 @@ const STAY = ['finale', 'briefing', 'army', 'debrief', 'epilogue'];
 function Body({ play }) {
   const { s, dialog } = play, sc = s && SCENARIOS[s.scn], shut = () => play.show(null), Close = ({ children = 'Close' }) => <div className="row"><button className="go" onClick={shut}>{children}</button></div>;
   if (dialog === 'army') return <Army play={play} />;
+  if (dialog === 'theatre') { const id = campaignOf(play.pick), c = CAMPAIGNS[id]; return <><h2>{c.title}</h2><p className="when">{c.date}, {c.battles.length} battles. Tap a battle to see where it leads.</p><Theatre key={id} id={id} side={play.look} /><Close /></>; }
   if (dialog === 'debrief') return <Debrief play={play} />;
   if (dialog === 'epilogue') return <Epilogue play={play} />;
   if (dialog === 'replace') return <><h2>Start again?</h2><p>You have a campaign under way: {CAMPAIGNS[play.camp.id].title}, battle {play.camp.stage + 1}. A new one takes its place, and that army is gone.</p><div className="row"><button className="go" onClick={shut}>Keep my campaign</button><button onClick={() => { shut(); play.enlist(...play.want); }}>Start the new one</button></div></>;
@@ -80,6 +82,7 @@ function Body({ play }) {
     <p>The maps are the real places, drawn from open data. The satellite pictures are recent, so some fields, woods and buildings differ from the 1940s. Heights are exaggerated to make the relief readable.</p>
     <h3>Heights</h3><p>Terrain Tiles on AWS, processed by Mapzen: SRTM and GMTED2010 courtesy of the U.S. Geological Survey; ETOPO1 from the U.S. National Oceanic and Atmospheric Administration; produced using Copernicus data and information funded by the European Union, EU-DEM layers.</p>
     <h3>Ground</h3><p>Contains modified Copernicus Sentinel data 2018 to 2020. Land cover © ESA WorldCover project, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, CC BY 4.0.</p>
+    <h3>Campaign maps</h3><p>Relief from the same height data. Coasts, rivers and lakes from Natural Earth, in the public domain.</p>
     <h3>Places</h3><p>Village positions and rivers © OpenStreetMap contributors, Overture Maps Foundation, under the ODbL.</p>
     <h3>Models and weather</h3><p>Vehicles, guns, aircraft and ships were modelled for this game from published dimensions and by comparison with photographs on Wikimedia Commons. No photograph is used in the game itself. The flags are public domain drawings from Wikimedia Commons: the Soviet flag of 1936, the American flag with 48 stars, and the German war flag of 1933 to 1935, the last one without a swastika. The sky, clouds, sea, rain, trees, building method and the human figure come from the owner’s sailing game Up and down. The figure’s body is from MakeHuman, CC0.</p>
     <h3>Map symbols</h3><p>Redrawn from the US War Department’s manual FM 21-30, Conventional Signs, Military Symbols, and Abbreviations, October 1943, in the public domain. Each army of the time had its own signs; the game uses this one set for all. The warship, the attack arrows and the objective rings are our own.</p>

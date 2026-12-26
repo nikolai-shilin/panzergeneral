@@ -5,7 +5,7 @@ import * as K from '../lib/game/campaign';
 import { strengthOf } from '../lib/play/mapsigns';
 import { Portrait } from './Card';
 import { Badge, Leader, Learned, Lessons, Stars } from './Skills';
-import { Road, RoadKey } from './Road';
+import { Theatre } from './Theatre';
 import { Fitted, Workshop } from './Workshop';
 import { Icon, Pips, Sign } from './Icon';
 
@@ -23,8 +23,8 @@ export function Army({ play }) {
   if (buying === 'swap' && u) return <Workshop play={play} u={u} have={C.bank} types={K.swaps(C, u)} extras={K.fits(u)} onType={(id) => order((k, c) => k.swap(c, u, id))} onExtra={(id) => order((k, c) => k.fitOut(c, u, id))} back={() => setBuying(null)} />;
   const plain = u && K.fillPlan(C, u), fine = u && K.fillPlan(C, u, true);
   return <>
-    <h2>{CAMPAIGNS[C.id].title}</h2><Road C={C} /><RoadKey />
-    {ways.length > 1 ? <><h3>Where next?</h3><p>{C.log.at(-1).won ? 'The victory' : 'The defeat'} at {SCENARIOS[C.log.at(-1).scn].title} leaves you a choice.</p>
+    <h2>{CAMPAIGNS[C.id].title}</h2><Theatre C={C} busy={play.loading} onChoose={(b) => play.choose(b)} />
+    {ways.length > 1 ? <><h3>Where next?</h3><p>{C.log.at(-1).won ? 'The victory' : 'The defeat'} at {SCENARIOS[C.log.at(-1).scn].title} leaves you a choice. Pick a place on the map or here.</p>
       <div className="ways" role="radiogroup" aria-label="Where next?">{ways.map((b) => { const q = SCENARIOS[b]; return <button key={b} role="radio" aria-checked={b === scn} disabled={play.loading} onClick={() => b !== scn && play.choose(b)}><img src={`./art/${b}.jpg`} alt="" width="640" height="360" /><b>{q.title}</b><span>{q.date}</span><span><Icon n={q.attacker === C.side ? 'target' : 'shield'} />{q.attacker === C.side ? 'You attack' : 'You defend'}, {q.turns} turns</span><em>{q.lead}</em><small>{rest(C.id, b)}</small></button>; })}</div></>
       : <p>Next: <b>{sc.title}</b>, {sc.date}. {sc.lead} The {nationOf(scn, C.side).name} {sc.attacker === C.side ? 'attack' : 'defend'}.</p>}
     <div className="bank"><p><Icon n="crate" /><b>{C.bank}</b> supply</p><p><Icon n="armour" /><b>{C.core.length}</b>{C.core.length > K.CORE_LIMIT ? " units" : ` of ${K.CORE_LIMIT} units`}</p>
@@ -75,6 +75,6 @@ export function Debrief({ play }) {
 
 export function Epilogue({ play }) {
   const C = play.camp, c = CAMPAIGNS[C.id], end = K.ending(C), best = [...C.core].sort((a, b) => b.kills - a.kills || b.exp - a.exp)[0], nat = c.nation[C.side], sum = (k) => C.log.reduce((a, q) => a + q[k], 0);
-  return <><h2><Icon n={end === 2 ? 'close' : 'medal'} />{['A triumph', 'The campaign is over', 'The campaign is lost'][end]}</h2><Road C={C} /><p>{c.epilogue[C.side][end]}</p><p>Your army destroyed {many(sum('destroyed'), 'unit')} and lost {many(sum('lost'), 'unit')} for good.{best?.kills ? ` Its best was the ${T(best).name}${best.name ? ` of the ${best.name}` : ''}, with ${best.kills} destroyed and ${many(starsAt(best.exp), 'star')}.` : ''}</p>
+  return <><h2><Icon n={end === 2 ? 'close' : 'medal'} />{['A triumph', 'The campaign is over', 'The campaign is lost'][end]}</h2><Theatre C={C} /><p>{c.epilogue[C.side][end]}</p><p>Your army destroyed {many(sum('destroyed'), 'unit')} and lost {many(sum('lost'), 'unit')} for good.{best?.kills ? ` Its best was the ${T(best).name}${best.name ? ` of the ${best.name}` : ''}, with ${best.kills} destroyed and ${many(starsAt(best.exp), 'star')}.` : ''}</p>
     {best?.leader && <Leader leader={best.leader} nat={nat} />}<div className="row"><button className="go" onClick={() => play.leave()}>Back to the title</button>{C.again && <button onClick={() => play.again()}>Fight the last battle again</button>}</div></>;
 }
