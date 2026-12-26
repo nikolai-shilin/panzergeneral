@@ -2,43 +2,48 @@ import { useState } from 'react';
 import { CAMPAIGNS, CLASSES, SCENARIOS, TYPES, nationOf } from '../lib/game/data';
 import { ARMS, STARS, TRAITS, armOf, starsAt } from '../lib/game/skills';
 import * as K from '../lib/game/campaign';
+import { strengthOf } from '../lib/play/mapsigns';
 import { Portrait } from './Card';
 import { Badge, Leader, Learned, Lessons, Stars } from './Skills';
+import { Road, RoadKey } from './Road';
+import { Fitted, Workshop } from './Workshop';
 import { Icon, Pips, Sign } from './Icon';
 
 const T = (u) => TYPES[u.type], many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
 const Step = ({ exp }) => { const n = starsAt(exp), from = n ? STARS[n - 1] : 0, to = STARS[n]; return <span className="exp" title={to ? `${exp} of ${to} experience for the next star` : `${exp} experience`}><i style={{ width: `${to ? (exp - from) / (to - from) * 100 : 100}%` }} /></span>; };
-export function Road({ C, id = C?.id, list = C?.battles || CAMPAIGNS[id].battles }) { return <ol className="road" style={{ '--n': list.length, '--few': list.length > 4 ? 3 : list.length }}>{list.map((b, i) => { const q = C?.log[i]; return <li key={b} style={{ backgroundImage: `url(./art/${b}.jpg)` }} className={q ? (q.won ? 'won' : 'lost') : C && i === C.stage && C.phase !== 'over' ? 'now' : ''}><b>{SCENARIOS[b].title}</b>{q && <Icon n={q.won ? 'medal' : 'close'} />}<span>{q ? `${q.grade} ${q.won ? 'victory' : 'defeat'}` : SCENARIOS[b].date}</span></li>; })}</ol>; }
 
+const rest = (id, b) => { const n = K.ahead(id, b); return n ? `Up to ${many(n, 'more battle')} after it` : 'The last battle of the campaign'; };
 // Between two battles: replacements, skills, leaders, new units
 export function Army({ play }) {
   const C = play.camp, [cid, setCid] = useState(null), [buying, setBuying] = useState(null), scn = K.sceneOf(C), sc = SCENARIOS[scn], nat = sc.nation[C.side], u = C.core.find((q) => q.cid === cid), order = (f) => play.army(f);
-  const learners = C.core.filter((q) => K.lessons(q).length), short = C.core.filter((q) => q.str < 10), pairs = C.officers.map((o) => ({ o, fit: C.core.filter((q) => !q.leader && armOf(T(q).cls) === o.arm) }));
+  const ways = K.options(C), learners = C.core.filter((q) => K.lessons(q).length), short = C.core.filter((q) => q.str < 10), pairs = C.officers.map((o) => ({ o, fit: C.core.filter((q) => !q.leader && armOf(T(q).cls) === o.arm) }));
   const need = short.reduce((a, q) => a + (10 - q.str) * Math.max(1, Math.ceil(T(q).cost / 14)), 0);
   const Shop = ({ items, pick }) => <div className="shop">{items.map(({ id, cost }) => <button key={id} disabled={cost > C.bank} onClick={() => pick(id)}><Portrait play={play} type={id} /><b><Sign type={id} />{TYPES[id].name}</b><span>{CLASSES[TYPES[id].cls].name}</span><em><Icon n="crate" />{cost}</em></button>)}</div>;
   if (buying === 'new') return <><h2>New units</h2><p>You have {C.bank} supply. New units begin without experience and stay with your army.{C.core.length >= K.CORE_LIMIT ? ' Your army is as large as you can command.' : ''}</p><Shop items={C.core.length >= K.CORE_LIMIT ? [] : K.poolOf(C).map((id) => ({ id, cost: TYPES[id].cost }))} pick={(id) => { const n = order((k, c) => k.recruit(c, id)); setBuying(null); if (n) setCid(n.cid); }} /><div className="row"><button className="go" onClick={() => setBuying(null)}>Back to the army</button></div></>;
-  if (buying === 'swap' && u) return <><h2>Re-equip the {T(u).name}</h2><p>You have {C.bank} supply. The crews keep their experience, skills and leader.</p><Shop items={K.swaps(C, u)} pick={(id) => { order((k, c) => k.swap(c, u, id)); setBuying(null); }} /><div className="row"><button className="go" onClick={() => setBuying(null)}>Back to the army</button></div></>;
-  const plain = u && K.fillPlan(C, u), fine = u && K.fillPlan(C, u, true), swaps = u ? K.swaps(C, u) : [];
+  if (buying === 'swap' && u) return <Workshop play={play} u={u} have={C.bank} types={K.swaps(C, u)} extras={K.fits(u)} onType={(id) => order((k, c) => k.swap(c, u, id))} onExtra={(id) => order((k, c) => k.fitOut(c, u, id))} back={() => setBuying(null)} />;
+  const plain = u && K.fillPlan(C, u), fine = u && K.fillPlan(C, u, true);
   return <>
-    <h2>{CAMPAIGNS[C.id].title}</h2><Road C={C} />
-    <p>Next: <b>{sc.title}</b>, {sc.date}. {sc.lead} The {nationOf(scn, C.side).name} {sc.attacker === C.side ? 'attack' : 'defend'}.</p>
-    <div className="bank"><p><Icon n="crate" /><b>{C.bank}</b> supply</p><p><Icon n="armour" /><b>{C.core.length}</b> of {K.CORE_LIMIT} units</p>
+    <h2>{CAMPAIGNS[C.id].title}</h2><Road C={C} /><RoadKey />
+    {ways.length > 1 ? <><h3>Where next?</h3><p>{C.log.at(-1).won ? 'The victory' : 'The defeat'} at {SCENARIOS[C.log.at(-1).scn].title} leaves you a choice.</p>
+      <div className="ways" role="radiogroup" aria-label="Where next?">{ways.map((b) => { const q = SCENARIOS[b]; return <button key={b} role="radio" aria-checked={b === scn} disabled={play.loading} onClick={() => b !== scn && play.choose(b)}><img src={`./art/${b}.jpg`} alt="" width="640" height="360" /><b>{q.title}</b><span>{q.date}</span><span><Icon n={q.attacker === C.side ? 'target' : 'shield'} />{q.attacker === C.side ? 'You attack' : 'You defend'}, {q.turns} turns</span><em>{q.lead}</em><small>{rest(C.id, b)}</small></button>; })}</div></>
+      : <p>Next: <b>{sc.title}</b>, {sc.date}. {sc.lead} The {nationOf(scn, C.side).name} {sc.attacker === C.side ? 'attack' : 'defend'}.</p>}
+    <div className="bank"><p><Icon n="crate" /><b>{C.bank}</b> supply</p><p><Icon n="armour" /><b>{C.core.length}</b>{C.core.length > K.CORE_LIMIT ? " units" : ` of ${K.CORE_LIMIT} units`}</p>
       {short.length > 0 && <button disabled={C.bank < 5} onClick={() => order((k, c) => { for (const q of [...short].sort((a, b) => b.exp - a.exp)) k.fill(c, q); })}>Fill every unit with recruits, {Math.min(need, C.bank)}</button>}
       {learners.length > 0 && <button onClick={() => order((k, c) => k.teachAll(c))}><Icon n="star" />Choose skills for me</button>}
       <button onClick={() => setBuying('new')}><Icon n="plus" />New unit</button></div>
     {(learners.length > 0 || pairs.length > 0) && <p className="todo">{[learners.length > 0 && `${many(learners.length, 'unit has', 'units have')} a skill to choose`, pairs.length > 0 && `${many(pairs.length, 'officer is', 'officers are')} waiting for a command`].filter(Boolean).join('. ')}.</p>}
     <div className="army">
       <ul className="roll">{C.core.map((q) => <li key={q.cid}><button aria-pressed={q === u} onClick={() => setCid(q === u ? null : q.cid)}>
-        <Portrait play={play} type={q.type} /><span className="what"><b><Sign type={q.type} />{T(q).name}</b><small>{q.name || 'New unit'}</small><Stars n={starsAt(q.exp)} /></span>
+        <Portrait play={play} type={q.type} /><span className="what"><b><Sign type={q.type} />{T(q).name}</b><small>{q.name || 'New unit'}</small><Stars n={starsAt(q.exp)} /><Step exp={q.exp} />{q.fit?.length > 0 && <small className="up"><Icon n="wrench" />{many(q.fit.length, 'upgrade')}</small>}</span>
         <span className="side"><b className={q.str < 6 ? 'weak' : ''}>{q.str}<Pips n={q.str} /></b>{q.leader && <Badge leader={q.leader} nat={nat} />}{K.lessons(q).length > 0 && <em>Skill</em>}</span></button>
         {q === u && <div className="detail">
-          <p>{many(u.kills, 'unit')} destroyed, {u.exp} experience</p><Step exp={u.exp} /><Learned u={u} />
+          <p>{strengthOf(u.type)}. {many(u.wars || 0, 'battle')}, {many(u.kills, 'unit')} destroyed, {u.exp} experience{starsAt(u.exp) < STARS.length ? `, next star at ${STARS[starsAt(u.exp)]}` : ''}</p><Step exp={u.exp} /><Fitted u={u} /><Learned u={u} />
           {u.leader && <Leader leader={u.leader} nat={nat} />}
           {K.lessons(u).length > 0 && <><h3>Choose a skill</h3><Lessons u={u} list={K.lessons(u)} pick={(k) => order((q2, c) => q2.teach(c, u, k))} /></>}
           <div className="row">
             {u.str < 10 && <button disabled={!plain} onClick={() => order((k, c) => k.fill(c, u))}>{plain ? `Recruits +${plain.n} for ${plain.cost}, experience falls to ${plain.exp}` : 'Recruits: not enough supply'}</button>}
             {u.str < 10 && u.exp > 0 && fine && <button onClick={() => order((k, c) => k.fill(c, u, true))}>Trained men +{fine.n} for {fine.cost}, experience stays</button>}
-            {swaps.length > 0 && <button onClick={() => setBuying('swap')}>Re-equip</button>}
+            <button onClick={() => setBuying('swap')}><Icon n="wrench" />Upgrade</button>
             {K.candidates(C, u).map((o) => <button key={o.name} onClick={() => order((k, c) => k.assign(c, u, o))}>Give the command to {o.name}: {o.skills.map((t) => TRAITS[t].name.toLowerCase()).join(', ')}</button>)}
             {u.leader && <button onClick={() => order((k, c) => k.relieve(c, u))}>Free {u.leader.name} for another unit</button>}
             {C.core.length > 1 && <button onClick={() => { order((k, c) => k.dismiss(c, u)); setCid(null); }}>Disband</button>}
@@ -54,15 +59,17 @@ export const Verdict = ({ won, grade, scn, title }) => <header className={`verdi
 
 // After a battle: what it did to each unit
 export function Debrief({ play }) {
-  const C = play.camp, r = C.report, sc = SCENARIOS[r.scn], nat = sc.nation[C.side], find = (cid) => C.core.find((u) => u.cid === cid), over = C.phase === 'over', list = r.units.filter((q) => find(q.cid)).sort((a, b) => b.gain - a.gain), led = r.leaders.map(find).filter((u) => u?.leader);
+  const C = play.camp, r = C.report, sc = SCENARIOS[r.scn], nat = sc.nation[C.side], find = (cid) => C.core.find((u) => u.cid === cid), over = C.phase === 'over', next = K.options(C), list = r.units.filter((q) => find(q.cid)).sort((a, b) => b.gain - a.gain), led = r.leaders.map(find).filter((u) => u?.leader);
   const line = (q) => `${TYPES[q.type].name}${q.name ? `, ${q.name}` : ''}${q.leader ? `. ${q.leader} ${q.alive ? 'got out' : 'was killed'}` : ''}`;
   return <><Verdict won={r.won} grade={r.grade} scn={r.scn} title={sc.title} /><p>{sc.after}</p>
     {led.length > 0 && <><h3>{led.length > 1 ? 'New leaders' : 'A new leader'}</h3>{led.map((u) => <div key={u.cid}><Leader leader={u.leader} nat={nat} /><p className="when">Commands the {T(u).name}{u.name ? `, ${u.name}` : ''}.</p></div>)}</>}
+    {r.units.some((q) => q.joined) && <><h3>New in your army</h3><p>These units fought beside you and stay for the campaign.</p><ul className="plain">{r.units.filter((q) => q.joined && find(q.cid)).map((q) => { const u = find(q.cid); return <li key={q.cid}>{T(u).name}{u.name ? `, ${u.name}` : ''}</li>; })}</ul></>}
     <h3>Experience</h3><p>Every unit gains {r.bonus} for the result, and more for what it did itself.</p>
     <ul className="gains">{list.map((q) => { const u = find(q.cid); return <li key={q.cid}><span><b>{T(u).name}</b> <small>{u.name || (q.fresh ? 'joined in this battle' : '')}</small></span><Stars n={q.to} /><span className="gain">{q.gain < 0 ? '−' : '+'}{Math.abs(q.gain)}{q.to > q.from && !q.fresh ? <em> new star</em> : ''}</span></li>; })}</ul>
     {r.back.length > 0 && <><h3>Broken, but still with you</h3><p>What is left of them came back at strength 3.</p><ul className="plain">{r.back.map((q) => <li key={q.cid}>{line(q)}</li>)}</ul></>}
     {r.lost.length > 0 && <><h3>Lost</h3><ul className="plain">{r.lost.map((q, i) => <li key={i}>{line(q)}</li>)}</ul></>}
     <p>Supply for the army: {r.supply} for the result and {r.kept} left over from the battle.</p>
+    {!over && next.length > 0 && <p><b>{r.won ? 'The victory' : 'The defeat'} opens the way to {next.map((b) => SCENARIOS[b].title).join(' or ')}.</b>{next.length > 1 ? ' You choose.' : ''}</p>}
     <div className="row"><button className="go" onClick={() => play.show(over ? 'epilogue' : 'army')}>{over ? 'How the campaign ended' : 'See to the army'}</button>{C.again && <button onClick={() => play.again()}>Fight this battle again</button>}<button onClick={() => play.show(null)}>Look at the map</button></div></>;
 }
 

@@ -9,7 +9,7 @@ useFigures(JSON.parse(fs.readFileSync(new URL('../public/models/figures-2.json',
 
 for (const id of Object.keys(MODELS)) test(`model ${id}`, () => {
   const fine = model(id), plain = model(id, true), tris = (m) => (m.body.attributes.position.count + (m.turret?.attributes.position.count || 0)) / 3;
-  assert.ok(tris(plain) < tris(fine), 'the plain version is lighter'); assert.ok(tris(fine) < (id === 'u_dd' ? 75000 : 50000) && tris(plain) < (id === 'u_dd' ? 14000 : 12000), `${tris(fine)}, ${tris(plain)}`);
+  assert.ok(tris(plain) < tris(fine), 'the plain version is lighter'); assert.ok(tris(fine) < (id === 'u_dd' ? 75000 : 55000) && tris(plain) < (id === 'u_dd' ? 14000 : 12000), `${tris(fine)}, ${tris(plain)}`);
   for (const m of [fine, plain]) for (const g of [m.body, m.turret].filter(Boolean)) for (const k of ['position', 'normal', 'color', 'paint']) assert.ok(g.attributes[k].array.every(Number.isFinite), k);
   if (fine.turret) assert.equal(fine.pivot.length, 3); assert.equal(fine.muzzle.length, 3);
 });

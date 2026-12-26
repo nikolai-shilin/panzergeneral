@@ -12,6 +12,8 @@ export default function Odds({ play }) {
         <b><Sign type={d.type} />{T(d).name}</b><p className={f.dmg >= 0.5 ? 'hit' : ''}>loses {about(f.dmg)}{f.pin >= 0.5 ? `, ${Math.round(f.pin)} pinned` : ''}</p><Bar u={d} lost={f.dmg} pin={Math.min(f.pin, d.str - f.dmg)} />
         <b><Sign type={me.type} />Your {T(me).name}</b><p className={f.loss >= 0.5 ? 'hurt' : ''}>{f.loss < 0.05 ? 'no return fire' : `loses ${about(f.loss)}`}</p><Bar u={me} lost={f.loss} pin={0} /></>}
       {f.support.length > 0 && <p>Covered by {f.support.map((u) => T(u).name).join(', ')}</p>}
+      {f.flank && <p className="hit">Caught from two sides</p>}
+      {f.alone && <p className="hurt">Tanks without infantry in close country</p>}
       {f.rugged >= 0.05 && <p>{Math.round(f.rugged * 100)}% risk of a rugged defence</p>}
       {confirm && <button className="fire" onClick={() => play.strike(d)}><Icon n="target" />Attack</button>}
     </section>
