@@ -27,7 +27,8 @@ export function Theatre({ C, id = C?.id, side = C?.side || CAMPAIGNS[id].side ||
   const c = CAMPAIGNS[id], t = THEATRES[id], foe = side === 'A' ? 'G' : 'A', box = useRef(null), going = C && C.phase !== 'over', now = going ? sceneOf(C) : null, ways = going ? options(C) : [], way = C ? C.battles : [], log = Object.fromEntries((C?.log || []).map((q) => [q.scn, q]));
   const [see, setSee] = useState(now || c.battles[0]), pins = useMemo(() => pinsOf(id), [id]), at = Object.fromEntries(pins.map((p) => [p.b, p])), last = C?.log.at(-1)?.scn, from = c.battles.indexOf(last);
   useEffect(() => { if (now) setSee(now); }, [now]);
-  useEffect(() => { const b = box.current, p = at[see]; if (b && p) b.scrollTo({ left: p.x / W * b.scrollWidth - b.clientWidth / 2, behavior: 'smooth' }); }, [see]); // eslint-disable-line
+  const moved = useRef(false); // the first time straight there, once the dialog has its size
+  useEffect(() => { const f = setTimeout(() => { const b = box.current, p = at[see]; if (b && p) b.scrollTo({ left: p.x / W * b.scrollWidth - b.clientWidth / 2, top: p.y / t.high * b.scrollHeight - b.clientHeight / 2, behavior: moved.current ? 'smooth' : 'instant' }); moved.current = true; }, 60); return () => clearTimeout(f); }, [see]); // eslint-disable-line
   const state = (b) => (log[b] ? (log[b].won ? 'won' : 'lost') : b === now ? 'now' : ways.includes(b) ? 'open' : from >= 0 && c.battles.indexOf(b) < from ? 'past' : 'later');
   const lines = c.battles.flatMap((a) => [...new Set([...leads(id, a, 'A'), ...leads(id, a, 'G')])].map((b) => {
     const win = leads(id, a, side).includes(b), loss = leads(id, a, foe).includes(b), p = at[a], q = at[b], went = way.some((r, n) => r === a && way[n + 1] === b), dx = q.x - p.x, dy = q.y - p.y, l = Math.hypot(dx, dy) || 1, bow = Math.min(60, l * 0.16) * (win && loss ? 0 : win ? -1 : 1);

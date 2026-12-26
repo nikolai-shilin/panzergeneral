@@ -1,6 +1,6 @@
 {
 "poland":{"least":9,"towns":2,"names":[["GERMANY",15.6,51.6,"land"],["EAST PRUSSIA",21.2,54.1,"land"],["POLAND",20.6,51.95,"land"],["SLOVAKIA",19.6,48.95,"land"],["Baltic Sea",18.4,54.95,"sea"]]},
-"europe":{"towns":1,"high":1500,"names":[["NORWAY",8.6,60.6,"land"],["SWEDEN",15,60,"land"],["BRITAIN",-1.6,52.8,"land"],["FRANCE",1.9,47.2,"land"],["GERMANY",10.2,51.4,"land"],["ITALY",12.6,43.1,"land"],["GREECE",21.6,39.5,"land"],["YUGOSLAVIA",19.2,44,"land"],["North Sea",3.5,56,"sea"],["Mediterranean Sea",16.5,36,"sea"]]},
+"europe":{"towns":1,"high":2400,"names":[["NORWAY",8.6,60.6,"land"],["SWEDEN",15,60,"land"],["BRITAIN",-1.6,52.8,"land"],["FRANCE",1.9,47.2,"land"],["GERMANY",10.2,51.4,"land"],["ITALY",12.6,43.1,"land"],["GREECE",21.6,39.5,"land"],["YUGOSLAVIA",19.2,44,"land"],["North Sea",3.5,56,"sea"],["Mediterranean Sea",16.5,36,"sea"]]},
 "russia":{"towns":1,"names":[["LITHUANIA",24.1,55.7,"land"],["BELARUS",28.2,53.6,"land"],["UKRAINE",30.2,49.4,"land"],["RUSSIA",35.4,56.5,"land"],["POLAND",22.2,51.6,"land"]]},
 "africa":{"towns":2,"desert":true,"names":[["TUNISIA",9.4,34.5,"land"],["LIBYA",17,30,"land"],["EGYPT",28.2,29.4,"land"],["SICILY",14.2,37.6,"land"],["Mediterranean Sea",19.5,34.2,"sea"]]},
 "stalingrad":{"towns":2,"names":[["Don Steppe",43.2,49.4,"land"],["UKRAINE",37.6,49.4,"land"]]},
