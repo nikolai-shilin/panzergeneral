@@ -1,0 +1,234 @@
+# battle | articles (Wikipedia, English)
+# side: formation=battalions[flag]; flag: none = the formation is named in the article and its battalions follow from the normal make-up
+# of such a formation, less what stood outside the map; s = the number of battalions itself is in the article; e = our estimate
+mokra | Battle of Mokra
+A: Volhynian Cavalry Brigade=6; 30th Infantry Division, a battalion and armoured trains=2e
+G: 4th Panzer Division=9; 1st Panzer Division, part=2; 31st Infantry Division, part=3
+mlawa | Battle of Mława
+A: 20th Infantry Division=10; 8th Infantry Division=9; Mazowiecka Cavalry Brigade=4
+G: Panzer Division Kempf=6; 11th Infantry Division=11; 61st Infantry Division=10; 1st Infantry Division, part=6; 12th Infantry Division, part=4
+piotrkow | Battle of Piotrków Trybunalski; Battle of Tomaszów Mazowiecki
+A: 19th Infantry Division=10; 29th Infantry Division, part=5; 13th Infantry Division=10; 2nd Tank Battalion=1; 2nd Legions' Infantry Regiment=3
+G: 1st Panzer Division=10; 4th Panzer Division=9; 31st Infantry Division, part=5
+bzura | Battle of the Bzura
+A: 14th Infantry Division=10; 17th Infantry Division=10; 25th Infantry Division=10; Podolska Cavalry Brigade=4; Wielkopolska Cavalry Brigade=5; 26th Infantry Division, part=4
+G: 24th Infantry Division=11; 30th Infantry Division=11; Leibstandarte=3; 4th Panzer Division, part=5; 10th Infantry Division, part=4
+tomaszow | Battle of Tomaszów Lubelski
+A: Warsaw Armoured Motorized Brigade=4; 21st Infantry Division=4; 23rd Infantry Division=6; 55th Infantry Division=4; Kraków Cavalry Brigade=3; 6th Infantry Division, part=5
+G: 2nd Panzer Division=9; 4th Light Division=6; 45th Infantry Division, part=6; 27th Infantry Division, part=5
+warsaw | Siege of Warsaw (1939)
+A: 20th Infantry Division=9; 5th Infantry Division=7; 8th Infantry Division=5; 13th Infantry Division=5; 25th Infantry Division=6; 15th Infantry Division=7; workers' and city battalions=6e
+G: 4th Panzer Division=9; 31st Infantry Division=10; 10th Infantry Division=10; 18th Infantry Division=10; 19th Infantry Division=10; 46th Infantry Division=10e
+kock | Battle of Kock (1939)
+A: 50th Infantry Division=6; 60th Infantry Division=8; Cavalry Division Zaza=6; Podlaska Cavalry Brigade=4
+G: 13th Motorised Infantry Division=9; 29th Motorised Infantry Division=9
+kvam | Åndalsnes landings; Norwegian campaign
+A: 15th Infantry Brigade=3; 148th Infantry Brigade, remnants=1; Norwegian dragoons and ski troops=1e
+G: 196th Infantry Division, part=4; tanks and motorised machine guns, two companies=1e; engineers and mountain troops=1e
+hannut | Battle of Hannut
+A: 3rd DLM=8; 2nd DLM=8
+G: 3rd Panzer Division=9; 4th Panzer Division=10; 35th Infantry Division, part=4; 18th Infantry Division, part=4
+sedan | Battle of Sedan (1940)
+A: 55th Infantry Division=10; 71st Infantry Division=6; 213th Infantry Regiment=3; 205th Infantry Regiment=3; 7th Tank Battalion=1; 4th Tank Battalion=1
+G: 1st Panzer Division=10; 10th Panzer Division=10; 2nd Panzer Division=9; Großdeutschland=4; assault engineers=2e
+stonne | Battle of Sedan (1940)
+A: 3rd Motorised Infantry Division=7; 3rd Armoured Division=5; tank battalions with the infantry=2e
+G: Großdeutschland=5; 10th Panzer Division, part=6; 16th Infantry Division, part=6e; 24th Infantry Division, part=5e
+arras | Battle of Arras (1940)
+A: 6th Durham Light Infantry=1s; 8th Durham Light Infantry=1s; 4th Royal Tank Regiment=1s; 7th Royal Tank Regiment=1s; 3rd DLM, part=3; 13th Infantry Brigade and the garrison=5
+G: 7th Panzer Division=9; SS Division Totenkopf, part=5; 5th Panzer Division, part=3
+vevi | Battle of Vevi (1941)
+A: infantry battalions=8s; machine gun battalion=1s; 1st Armoured Brigade, part=2; Greek troops on the flanks=3e
+G: Leibstandarte=5; 9th Panzer Division, part=5; 73rd Infantry Division, part=2e
+thermopylae | Battle of Thermopylae (1941); Battle of Greece
+A: 5th New Zealand Brigade=3; 6th New Zealand Brigade=3; 19th Australian Brigade=4; 1st Armoured Brigade, part=1; engineers and carriers=2e
+G: 5th Panzer Division=8; 6th Mountain Division=7; 2nd Panzer Division, part=3
+maleme | Battle of Maleme; Battle of Crete
+A: 5th New Zealand Brigade=5; 28th (Maori) Battalion=1s; 20th Battalion=1s; Greek regiments=2; 10th New Zealand Brigade=3e
+G: Assault Regiment=4s; 100th Mountain Regiment=3; 85th Mountain Regiment=3; 3rd Parachute Regiment, part=2e
+raseiniai | Battle of Raseiniai
+A: 3rd Mechanized Corps=6; 2nd Tank Division=8; 12th Mechanized Corps, part=8; 48th Rifle Division=8; 125th Rifle Division=8
+G: 6th Panzer Division=9; 1st Panzer Division=9; 269th Infantry Division=9; 290th Infantry Division, part=5; 36th Motorised Infantry Division, part=3e
+dubno | Battle of Brody (1941)
+A: 8th Mechanized Corps=20; 34th Tank Division=9; 19th Mechanized Corps=14; 36th Rifle Corps=18; 15th Mechanized Corps, part=8
+G: 11th Panzer Division=9; 16th Panzer Division=9; 57th Infantry Division=10; 75th Infantry Division=10; 111th Infantry Division=10; 44th Infantry Division, part=5; 299th Infantry Division, part=5e
+smolensk | Battle of Smolensk (1941)
+A: 16th Army=20; 129th Rifle Division=8e; 152nd Rifle Division=9e; 5th Mechanized Corps, part=6; 57th Tank Division=4e
+G: 29th Motorised Infantry Division=10; 7th Panzer Division, part=5; 17th Panzer Division, part=5; 71st Motorised Regiment=3e; 137th Infantry Division, part=5e
+yelnya | Yelnya offensive
+A: 100th Rifle Division=10; 107th Rifle Division=10; 19th Rifle Division=10; 102nd Tank Division=6; 103rd Rifle Division=8; 309th Rifle Division=8; 120th Rifle Division=8; 106th Rifle Division=8; 303rd Rifle Division=8
+G: 78th Infantry Division=10; 292nd Infantry Division=10; 268th Infantry Division=10; 137th Infantry Division=10; 15th Infantry Division, part=5
+mtsensk | Battle of Moscow; 1st Guards Tank Brigade; 1st Guards Special Rifle Corps
+A: 4th Tank Brigade=3; 11th Tank Brigade=3; 6th Guards Rifle Division=9; 5th Airborne Corps=6; NKVD and Tula cadets=2e
+G: 4th Panzer Division=9; 3rd Panzer Division, part=4e; motorised infantry of the corps=4e
+tula | Battle of Moscow
+A: 50th Army, three weak rifle divisions=15; Tula Workers' Regiment and NKVD=4e; 32nd Tank Brigade=3e; 413th Rifle Division=9e; 112th Tank Division=4e; 1st Guards Cavalry Corps, part=6e
+G: 3rd Panzer Division=8; 4th Panzer Division=8; 17th Panzer Division=8; Großdeutschland=5e; 296th Infantry Division=9e; 31st Infantry Division, part=5e
+istra | 9th Guards Rifle Division; Battle of Moscow
+A: 9th Guards Rifle Division=9; 18th Rifle Division=7; 17th Tank Brigade=3; 40th Rifle Brigade=4; 36th Rifle Brigade=4; 146th Tank Brigade=3
+G: 10th Panzer Division=8; SS Division Reich=9; 11th Panzer Division, part=5; 252nd Infantry Division=9; 87th Infantry Division, part=4e
+sidirezegh | Operation Crusader; Operation Crusader order of battle
+A: 7th Armoured Brigade=3; 22nd Armoured Brigade=3; 4th Armoured Brigade=3; 7th Support Group=3; 5th South African Infantry Brigade=3; 2nd New Zealand Division=11; 70th Infantry Division, part=9; 1st Army Tank Brigade=3; 32nd Army Tank Brigade=4
+G: 15th Panzer Division=6; 21st Panzer Division=6; Afrika zbV Division=7; Ariete=7; Bologna=6; Pavia, part=4; Trieste, part=4
+knightsbridge | Battle of Gazala
+A: 1st Armoured Division=11; 7th Armoured Division=8; 201st Guards Brigade=3; 1st Army Tank Brigade=3; 32nd Army Tank Brigade=3; 150th Infantry Brigade=4; 5th Indian Infantry Division, part=8; 1st South African Division, part=5
+G: 15th Panzer Division=7; 21st Panzer Division=7; 90th Light Division=7; Ariete=7; Trieste=7; recce battalions=3e
+alamhalfa | Battle of Alam el Halfa
+A: 44th Infantry Division=10; 22nd Armoured Brigade=5; 10th Armoured Division=8; 23rd Armoured Brigade=3; 2nd New Zealand Division=7; 7th Armoured Division, part=4
+G: 15th Panzer Division=7; 21st Panzer Division=7; 90th Light Division=7; Ariete=7; Littorio=7; Trieste, part=3; Ramcke Parachute Brigade, part=2
+alamein | Second Battle of El Alamein order of battle; Second Battle of El Alamein
+A: 9th Australian Division=11; 51st Infantry Division=12; 2nd New Zealand Division=10; 1st South African Division=10; 1st Armoured Division=8; 10th Armoured Division=11; 23rd Armoured Brigade=4; 4th Indian Infantry Division, part=5
+G: 164th Light Division=10; Trento=7; Bologna, part=4; 15th Panzer Division=7; 21st Panzer Division=7; Littorio=7; 90th Light Division=8; Trieste=7; Ramcke Parachute Brigade, part=2
+thala | Battle of Kasserine Pass
+A: 26th Armoured Brigade=5; 1st Armored Division, Combat Command B=5; 26th Infantry Regiment=3; 16th Infantry Regiment=3; 19th Combat Engineer Regiment=2; 39th Infantry Regiment, part=1; 34th Infantry Division, part=6; 1st Guards Brigade=3; French troops=3e
+G: 10th Panzer Division, half=5; 21st Panzer Division=6; Afrika Korps battle group=4; Centauro, part=4
+tebaga | Operation Supercharge II; Battle of the Mareth Line
+A: 2nd New Zealand Division=8; 8th Armoured Brigade=4; 1st Armoured Division=9; Free French and King's Dragoon Guards=4
+G: 21st Panzer Division=6; 164th Light Division=5; 15th Panzer Division, part=4; Raggruppamento Sahariano=8
+voronezh | Battle of Voronezh (1942)
+A: 40th Army, part=14; 60th Army, part=24; 17th Tank Corps=9e; 18th Tank Corps=11e; 25th Tank Corps, part=6e; NKVD regiments=6e
+G: 24th Panzer Division=9; Großdeutschland=11; 16th Motorised Infantry Division=9e; 3rd Motorised Infantry Division=9e; 57th Infantry Division, part=5e; 168th Infantry Division, part=5e
+kalach | Battle of Kalach; Battle of Stalingrad
+A: 62nd Army, five divisions=40; 1st Tank Army=18; 64th Army, part=9
+G: 16th Panzer Division=9e; 24th Panzer Division=9e; 3rd Motorised Infantry Division=9e; 60th Motorised Infantry Division=9e; 113th Infantry Division=7e; 71st Infantry Division=7e; 297th Infantry Division=7e; 76th Infantry Division, part=4e
+stalingrad | Battle of Stalingrad; 62nd Army (Soviet Union)
+A: 62nd Army on 14 September=26; 13th Guards Rifle Division=9; 95th Rifle Division=9e; 284th Rifle Division=9e; 193rd Rifle Division=9e; 37th Guards Rifle Division=9e; 39th Guards Rifle Division, part=4e; 308th Rifle Division=9e; 138th Rifle Division=7e; tank brigades=5e
+G: 71st Infantry Division=7; 295th Infantry Division=7; 389th Infantry Division=7; 76th Infantry Division, part=3e; 94th Infantry Division=7; 24th Panzer Division=8; 14th Panzer Division=8; 29th Motorised Infantry Division=9; 100th Jäger Division=8; 305th Infantry Division=7; pioneer battalions flown in=5
+verkhnekumsky | Operation Winter Storm
+A: 4th Mechanized Corps=13; 51st Army, part=18; 13th Tank Corps=7; 2nd Guards Army, part=18; 235th Tank Brigade=2e
+G: 6th Panzer Division=9; 23rd Panzer Division=6; 17th Panzer Division=7; Romanian troops=6
+tatsinskaya | Tatsinskaya Raid; Operation Little Saturn
+A: 24th Tank Corps=12; 25th Tank Corps, part=5e; 1st Guards Mechanized Corps, part=5e
+G: airfield and alarm units=5e; 6th Panzer Division=8; 11th Panzer Division=8; 306th Infantry Division, part=5e; 579th Regiment=2e
+kharkov43 | Third Battle of Kharkov
+A: 3rd Tank Army=26; 69th Army, part=18; 62nd Guards Rifle Division=8e; 19th Rifle Division=7e; 17th NKVD Brigade=3; 86th Tank Brigade=2e; 1st Czechoslovak Battalion=1e
+G: Leibstandarte=10; Das Reich=10; Totenkopf=10; 6th Panzer Division, part=5; 11th Panzer Division, part=5; 320th Infantry Division, part=5
+cherkasskoye | Battle of Kursk; Battle of Kursk order of battle
+A: 67th Guards Rifle Division=10; 71st Guards Rifle Division, part=6; 90th Guards Rifle Division=10; 27th Anti-Tank Brigade=3; tank regiments=2; 3rd Mechanized Corps=12
+G: Großdeutschland=11; 11th Panzer Division=8; 3rd Panzer Division=8; 167th Infantry Division, part=3; 39th Panzer Regiment=2; 332nd Infantry Division, part=5
+ponyri | Battle of Kursk; Battle of Kursk order of battle
+A: 307th Rifle Division=10; 81st Rifle Division=10; 13th Army, other divisions=10; 3rd Tank Corps=9; 4th Guards Airborne Division=10e; 3rd Guards Airborne Division, part=5e; 129th Tank Brigade=2
+G: 292nd Infantry Division=7; 86th Infantry Division=7; 9th Panzer Division=6; 18th Panzer Division=6; 10th Panzergrenadier Division=8; 78th Assault Division=7; 4th Panzer Division, part=4; Ferdinand battalions=2
+prokhorovka | Battle of Prokhorovka
+A: 18th Tank Corps=11; 29th Tank Corps=11; 2nd Guards Tank Corps, part=6; 9th Guards Airborne Division=10; 52nd Guards Rifle Division=8; 95th Guards Rifle Division, part=6; 5th Guards Mechanized Corps, part=6
+G: Leibstandarte=10; Das Reich=10; Totenkopf=10; 167th Infantry Division, part=3
+belgorod | Belgorod–Kharkov offensive operation
+A: 5th Guards Army, part=36; 6th Guards Army, part=18; 1st Tank Army, part=16; 5th Guards Tank Army, part=16; 53rd Army, part=18; 69th Army, part=12
+G: 167th Infantry Division=7; 6th Panzer Division=6; 19th Panzer Division=6; 168th Infantry Division=6; 198th Infantry Division, part=5; 332nd Infantry Division, part=4
+kharkov | Belgorod–Kharkov offensive operation
+A: 53rd Army=45; 69th Army=30; 5th Guards Tank Army, part=14; 7th Guards Army, part=18; 57th Army, part=18
+G: 6th Panzer Division=5; 168th Infantry Division=5; 198th Infantry Division=6; 106th Infantry Division=6; 320th Infantry Division=6; 282nd Infantry Division=6; Das Reich, part=5; 3rd Panzer Division=5
+kyiv | Battle of Kiev (1943)
+A: 38th Army=60; 3rd Guards Tank Army=33; 60th Army, part=18; 5th Guards Tank Corps=10; 1st Czechoslovak Brigade=3
+G: 88th Infantry Division=6e; 68th Infantry Division=6; 75th Infantry Division=6e; 7th Panzer Division=6; 82nd Infantry Division=5e; 208th Infantry Division, part=5e; 20th Panzergrenadier Division, part=5e; 25th Panzer Division, part=4
+brusilov | Battle of Kiev (1943); Zhitomir–Berdichev offensive
+A: 38th Army, part=30; 1st Guards Tank Army, part=16; 3rd Guards Tank Army, part=24; 1st Guards Cavalry Corps, part=8
+G: Leibstandarte=10; 1st Panzer Division=8; 7th Panzer Division=6; 19th Panzer Division=6; 25th Panzer Division=6; Das Reich battle group=3; 68th Infantry Division=5
+primosole | Operation Fustian
+A: 1st Parachute Brigade=4; 151st Infantry Brigade=4; 168th Infantry Brigade=3; 44th Royal Tank Regiment=1; 4th Armoured Brigade, part=2; 3rd Commando=1e
+G: 3rd Fallschirmjäger Regiment=3; 4th Fallschirmjäger Regiment, part=2; machine gun and pioneer battalions=2; 213th Coastal Division, part=4; Italian Arditi=1e
+salerno | Allied invasion of Italy
+A: 46th Infantry Division=11; 56th Infantry Division=11; 36th Infantry Division=11; 45th Infantry Division=10; 7th Armoured Division, part=4; Commandos and Rangers=5; 82nd Airborne Division, part=6; tank regiments=4e
+G: 16th Panzer Division=9; 29th Panzergrenadier Division=9; 26th Panzer Division=7; Hermann Göring Division=6; 15th Panzergrenadier Division=8; 3rd Panzergrenadier Division, part=2
+ortona | Battle of Ortona; Moro River Campaign
+A: 1st Canadian Infantry Division=11; 1st Canadian Armoured Brigade, part=2; 17th Indian Infantry Brigade, part=3
+G: 1st Parachute Division=9; 90th Panzergrenadier Division=7
+aprilia | Battle of Anzio; Anzio order of battle
+A: 1st Infantry Division=11; 45th Infantry Division=10; 56th Infantry Division, part=6; 1st Armored Division, part=5; 3rd Infantry Division, part=4; 504th Parachute Infantry, part=1
+G: 65th Infantry Division=6; 3rd Panzergrenadier Division=8; 715th Infantry Division=6; 114th Jäger Division=5; Infantry Lehr Regiment=3; 4th Parachute Division, part=6; 26th Panzer Division=7; 29th Panzergrenadier Division=8; Hermann Göring Division, part=4
+cassino | Battle of Monte Cassino
+A: 3rd Carpathian Rifle Division=7; 5th Kresowa Infantry Division=7; 2nd Polish Armoured Brigade=3; 4th Infantry Division=10; 78th Infantry Division=10; 8th Indian Infantry Division, part=6; 6th Armoured Division, part=5; 26th Armoured Brigade=3; 1st Guards Brigade=3
+G: 1st Parachute Division=9; 44th Infantry Division, part=4; 5th Mountain Division, part=3; 90th Panzergrenadier Division=7; 15th Panzergrenadier Division, part=3; machine gun battalion=1
+coriano | Battle of Rimini (1944); Gothic Line order of battle; Battle of Gemmano
+A: 1st Armoured Division=9; 5th Canadian Armoured Division=9; 4th Infantry Division=11; 56th Infantry Division=11; 46th Infantry Division, part=6; 1st Canadian Infantry Division=11; 3rd Greek Mountain Brigade=3; 25th Tank Brigade=3; 2nd New Zealand Division, part=3
+G: 29th Panzergrenadier Division=8; 1st Parachute Division=8; 26th Panzer Division=7; 98th Infantry Division=7; 71st Infantry Division=6; 162nd Infantry Division=6; 278th Infantry Division, part=4; 356th Infantry Division, part=4
+omaha | Omaha Beach
+A: 116th Infantry=3; 16th Infantry=3; 115th Infantry=3; 18th Infantry=3; 26th Infantry=3; Rangers=2; 741st Tank Battalion=1; 743rd Tank Battalion=1; engineers=4
+G: 352nd Infantry Division, part=6; 716th Infantry Division, part=2; 439th Ost-Battalion=1
+lafiere | Mission Boston; American airborne landings in Normandy
+A: 505th Parachute Infantry Regiment=3; 507th Parachute Infantry Regiment=3; 508th Parachute Infantry Regiment=3; 325th Glider Infantry Regiment=3; 746th Tank Battalion=1; 90th Infantry Division, part=3; 8th Infantry Regiment, part=2
+G: 1057th Grenadier Regiment=3; 1058th Grenadier Regiment=2; 100th Panzer Replacement Battalion=1; 1049th Grenadier Regiment, part=2e; 7th Army Sturm Battalion=1e
+carentan | Battle of Carentan
+A: airborne infantry battalions=11s; tank battalion=1s; armoured infantry battalion=1s; engineer battalion=1e
+G: parachute battalions=2s; infantry battalions=2s; panzergrenadier battalions=2s; panzer battalion=1s; SS engineers and Ost troops=1e
+cherbourg | Battle of Cherbourg
+A: 4th Infantry Division=10; 9th Infantry Division=10; 79th Infantry Division=10; 4th Cavalry Group=2; tank battalions=2e
+G: 709th Infantry Division=9; 243rd Infantry Division=5; 77th Infantry Division, part=2; 91st Infantry Division, part=2; naval and fortress troops=6e
+saintlo | Battle of Saint-Lô
+A: 29th Infantry Division=10; 35th Infantry Division=10; 2nd Infantry Division, part=6; 30th Infantry Division, part=4; tank battalions=3e
+G: 352nd Infantry Division, with battle groups=8; 3rd Parachute Division=9; Panzer Lehr, part=3; 266th and 353rd battle groups=3
+mortain | Operation Lüttich
+A: 30th Infantry Division=10; 9th Infantry Division, part=6; 4th Infantry Division, part=4; 3rd Armored Division, part=5; 2nd Armored Division, part=5; 35th Infantry Division, part=6; tank battalions=2e
+G: 2nd Panzer Division=8; 116th Panzer Division=7; 2nd SS Panzer Division=9; 1st SS Panzer Division, part=5; 17th SS Panzergrenadier Division, part=3
+chambois | Falaise pocket; Hill 262
+A: 1st Polish Armoured Division=9; 4th Canadian Armoured Division=9; 90th Infantry Division=10; French 2nd Armoured Division, part=3; 3rd Canadian Infantry Division, part=4
+G: 2nd SS Panzer Division, part=4; 9th SS Panzer Division, part=4; 10th SS Panzer Division, part=3; 12th SS Panzer Division, part=3; 116th Panzer Division, part=4; 2nd Panzer Division, part=3; 1st SS Panzer Division, part=3; 3rd Parachute Division=5; 353rd Infantry Division=3; other infantry divisions, remnants=12
+nijmegen | Battle of Nijmegen; Operation Market Garden order of battle
+A: 504th Parachute Infantry Regiment=3; 505th Parachute Infantry Regiment=3; 508th Parachute Infantry Regiment=3; 325th Glider Infantry Regiment=3; Guards Armoured Division=9; 43rd Infantry Division, part=5; 8th Armoured Brigade, part=2
+G: 10th SS Panzer Division=6; 406th Division=8; 3rd Parachute Division, part=3; 5th Parachute Division, part=3; garrison and training battalions=4e
+oosterbeek | Battle of Arnhem
+A: 1st Parachute Brigade=3; 4th Parachute Brigade=3; 1st Airlanding Brigade=3; glider pilots=2; reconnaissance and engineers=2; 1st Polish Parachute Brigade=3; 4th Dorsets=1; XXX Corps tanks=1e
+G: 9th SS Panzer Division=6; Division von Tettau=7; 16th SS Training Battalion=1; Kampfgruppe Lippert=2; 10th SS Panzer Division, part=3; Kampfgruppe Knaust=1; tanks and engineers sent in=3; Luftwaffe and police battalions=5e
+overloon | Battle of Overloon
+A: 3rd Infantry Division=11; 11th Armoured Division=8; 6th Guards Tank Brigade=3; 7th Armored Division=8
+G: 107th Panzer Brigade=2; 180th Infantry Division, part=5; Kampfgruppe Walther=5e; parachute regiments=4e
+goch | Operation Veritable
+A: 15th Infantry Division=11; 53rd Infantry Division=11; 51st Infantry Division=12; 43rd Infantry Division=11; 2nd Canadian Infantry Division, part=7; 6th Guards Tank Brigade=3; 34th Armoured Brigade=3; 8th Armoured Brigade=4
+G: 84th Infantry Division=7; 7th Parachute Division=8; 116th Panzer Division=7; 15th Panzergrenadier Division=7; 6th Parachute Division, part=6; 180th Infantry Division, part=5; 2nd Parachute Regiment=3
+hamminkeln | Operation Varsity; Operation Plunder
+A: 6th Airborne Division=11; 17th Airborne Division=12; 15th Infantry Division=11; 1st Commando Brigade=4; 53rd Infantry Division, part=5; 51st Infantry Division, part=5; 6th Guards Armoured Brigade=3; amphibious tanks and engineers=4e
+G: 84th Infantry Division=5; 7th Parachute Division=6; 8th Parachute Division, part=4; 180th Infantry Division, part=5; 47th Panzer Corps, part=6; anti-aircraft and Volkssturm battalions=8e
+clervaux | Battle of Clervaux; Battle of the Bulge order of battle
+A: 110th Infantry Regiment=3; 109th Infantry Regiment, part=1; 112th Infantry Regiment, part=1; 707th Tank Battalion=1; 9th Armored Division, part=3; 103rd Engineer Battalion=1
+G: 2nd Panzer Division=8; 26th Volksgrenadier Division=8; Panzer Lehr=8; 116th Panzer Division, part=3; 560th Volksgrenadier Division, part=2; 5th Parachute Division, part=3
+krinkelt | Battle of Elsenborn Ridge; Battle of the Bulge order of battle
+A: 99th Infantry Division=10; 2nd Infantry Division=10; 1st Infantry Division, part=4; 741st Tank Battalion=1; 9th Infantry Division, part=3
+G: 277th Volksgrenadier Division=8; 12th SS Panzer Division=9; 12th Volksgrenadier Division=8; 3rd Panzergrenadier Division=7; 3rd Parachute Division, part=4; 326th Volksgrenadier Division, part=4
+saintvith | Battle of St. Vith
+A: 7th Armored Division=10; 9th Armored Division, Combat Command B=4; 424th Infantry Regiment=3; 112th Infantry Regiment=3; 106th Infantry Division, other=2; 14th Cavalry Group=2; engineer battalions=3
+G: 18th Volksgrenadier Division=8; 62nd Volksgrenadier Division=8; Führer Begleit Brigade=5; 9th SS Panzer Division, part=5; 1st SS Panzer Division, part=4; 2nd SS Panzer Division, part=2
+bastogne | Siege of Bastogne
+A: 101st Airborne Division=13; 10th Armored Division, Combat Command B=4; 9th Armored Division, Combat Command R=2; tank destroyers and engineers=3; 4th Armored Division=9
+G: 26th Volksgrenadier Division=8; Panzer Lehr=8; 2nd Panzer Division, part=5; 15th Panzergrenadier Division=8; 5th Parachute Division=8; 1st SS Panzer Division, part=4e
+manhay | Battle of the Bulge
+A: 3rd Armored Division, part=6; 7th Armored Division, part=6; 82nd Airborne Division, part=6; 75th Infantry Division=10; 325th Glider Infantry Regiment=3; 517th Parachute Infantry Regiment=3; 289th Infantry Regiment, counted above=0
+G: 2nd SS Panzer Division=9; 560th Volksgrenadier Division=7; 9th SS Panzer Division, part=5; 12th SS Panzer Division, part=5; Führer Begleit Brigade=4
+celles | Battle of the Bulge; Battle of the Bulge order of battle
+A: 2nd Armored Division=11; 29th Armoured Brigade=4; 84th Infantry Division, part=6; 4th Cavalry Group=2
+G: 2nd Panzer Division=8; Panzer Lehr=7; 9th Panzer Division, part=5; 116th Panzer Division, part=4
+houffalize | Battle of the Bulge; Battle of the Bulge order of battle
+A: 2nd Armored Division=11; 84th Infantry Division=10; 11th Armored Division=8; 3rd Armored Division=10; 83rd Infantry Division, part=5; 101st Airborne Division, part=6; 17th Airborne Division, part=5
+G: 116th Panzer Division=6; 560th Volksgrenadier Division=5; 2nd Panzer Division=6; 2nd SS Panzer Division, part=4; 15th Panzergrenadier Division=6; 9th SS Panzer Division, part=4; 26th Volksgrenadier Division, part=4
+debrecen | Battle of Debrecen
+A: 6th Guards Tank Army=20; Cavalry Mechanized Group Pliyev=26; 53rd Army, part=18; 27th Army, part=18
+G: 1st Panzer Division=7; 23rd Panzer Division=7; 13th Panzer Division=6; Feldherrnhalle=6; 76th Infantry Division=6; Hungarian divisions=12
+szekesfehervar | Operation Konrad III; Siege of Budapest
+A: 4th Guards Army=60; 18th Tank Corps=11; 1st Guards Mechanized Corps=13; 5th Guards Cavalry Corps=12; 133rd Rifle Corps=18; 23rd Tank Corps=11
+G: 1st Panzer Division=7; 3rd Panzer Division=7; 3rd SS Panzer Division=9; 5th SS Panzer Division=8; 23rd Panzer Division, part=4e; 1st Cavalry Division, part=5e; Hungarian units=4
+budapest | Siege of Budapest
+A: Budapest Group, three rifle corps=50; 7th Romanian Corps=18; 37th Rifle Corps=18; 10th Guards Rifle Corps=18; assault engineers=5e
+G: 8th SS Cavalry Division=8; 22nd SS Cavalry Division=7; 13th Panzer Division=7; Feldherrnhalle=7; Hungarian 10th Infantry Division=8; Hungarian 12th Infantry Division=6; Hungarian 1st Armoured Division=5; police, students and other battalions=10e
+balaton | Operation Spring Awakening
+A: 26th Army=60; 4th Guards Army, part=18; 18th Tank Corps=11; 23rd Tank Corps=11; 27th Army, part=45; 1st Guards Mechanized Corps=12; 5th Guards Cavalry Corps=12
+G: 1st SS Panzer Division=9; 12th SS Panzer Division=9; 2nd SS Panzer Division=9; 9th SS Panzer Division=9; 3rd Panzer Division=7; 1st Panzer Division=7; 23rd Panzer Division=7; 44th Infantry Division=7; cavalry divisions=12; Hungarian 25th Infantry Division=7
+vienna | Vienna offensive
+A: 4th Guards Army=45; 6th Guards Tank Army=26; 9th Guards Army, part=36; 1st Guards Mechanized Corps=12
+G: 2nd SS Panzer Division=7; 3rd SS Panzer Division=7; 6th Panzer Division=6; Führer Grenadier Division=6; 12th SS Panzer Division, part=3; Volkssturm and alarm battalions=15e
+bobruisk | Bobruysk offensive; Operation Bagration
+A: 65th Army, part=50; 1st Guards Tank Corps=11; 3rd Army, part=36; 9th Tank Corps=11; 48th Army, part=36; Cavalry Mechanized Group Pliyev, part=8
+G: 36th Infantry Division=6; 35th Infantry Division=6; 296th Infantry Division=6; 134th Infantry Division=6; 6th Infantry Division=6; 383rd Infantry Division=6; 45th Infantry Division=5; 20th Panzer Division=7; 707th Security Division=5
+studzianki | Battle of Studzianki
+A: 1st Armoured Brigade=5; 3rd Infantry Division, part=5e; 47th Guards Rifle Division=8; 35th Guards Rifle Division=8; 57th Guards Rifle Division, part=5; 11th Tank Corps, part=3e; 170th Tank Brigade, part=1e
+G: Hermann Göring Division=10; 19th Panzer Division=8; 45th Grenadier Division=7; 17th Infantry Division, part=3e
+poznan | Battle of Poznań (1945)
+A: 74th Guards Rifle Division=9; 82nd Guards Rifle Division=9; 27th Guards Rifle Division=9; 39th Guards Rifle Division, part=5e; 117th Rifle Division=9; 312th Rifle Division=9; tank and gun regiments=4; assault engineer brigade=4; Polish volunteers=2
+G: fortress and officer school battalions=16; Volkssturm=8; police, Luftwaffe and other alarm units=6
+seelow | Battle of the Seelow Heights
+A: 8th Guards Army=80; 5th Shock Army, part=45; 1st Guards Tank Army=40; 69th Army, part=30; tank regiments with the infantry=8e; assault engineers=9e
+G: 20th Panzergrenadier Division=8; 9th Parachute Division=9; Müncheberg=6; 303rd Infantry Division=8; 169th Infantry Division=7; 25th Panzergrenadier Division, part=5; 18th Panzergrenadier Division=8; Kurmark, part=4; 712th Infantry Division, part=4
+halbe | Battle of Halbe
+A: 3rd Guards Army=50; 28th Army, part=27; 3rd Guards Tank Army, part=10; 69th Army=50; 33rd Army=40; 3rd Army=45; 4th Guards Tank Army, part=8
+G: 21st Panzer Division=5; Kurmark=6; 32nd SS Volunteer Grenadier Division=5; 35th SS Police Division=4; 10th SS Panzer Division, part=4; 712th Infantry Division=5; 342nd Infantry Division=5; 275th Infantry Division=4; 214th Infantry Division=4; other remnants=16
+berlin | Battle of Berlin; Battle in Berlin
+A: 8th Guards Army=80; 5th Shock Army=80; 3rd Shock Army=80; 1st Guards Tank Army=35; 2nd Guards Tank Army=35; 3rd Guards Tank Army=33; 28th Army, part=27; 1st Polish Infantry Division=10
+G: Müncheberg=4; 11th SS Panzergrenadier Division Nordland=5; 18th Panzergrenadier Division=6; 9th Parachute Division=4; 20th Panzergrenadier Division=3; Charlemagne and other SS=5; police, naval and youth battalions=12e; Volkssturm=40

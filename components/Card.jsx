@@ -5,7 +5,7 @@ import { Icon, Pips } from './Icon';
 import * as E from '../lib/game/engine';
 import { MODELS } from '../lib/three/models';
 import { STARS, starsAt } from '../lib/game/skills';
-import { strengthOf } from '../lib/play/mapsigns';
+import { scaleOf, strengthOf } from '../lib/play/mapsigns';
 import { Fitted } from './Workshop';
 
 export function Portrait({ play, type }) { const src = play.stage.portrait(type); return src ? <img className="portrait" src={src} alt="" width="300" height="176" /> : null; }
@@ -18,7 +18,7 @@ export default function Card({ play }) {
   return (
     <section className={`card ${t.nat}`} aria-label={t.name}>
       {MODELS[u.type] ? <button className="closer" aria-label={`Look closer at the ${t.name}`} title="Look closer" onClick={() => play.show('closer')}><Portrait play={play} type={u.type} /></button> : <Portrait play={play} type={u.type} />}
-      <div className="who"><h2>{t.name}</h2><p>{u.name || CLASSES[t.cls].name}</p><p className="size">{strengthOf(u.type)}</p><Stars n={E.stars(u)} />{own && s.campaign && <p className="size">{u.lent ? 'Beside your army for this battle' : `Your army${u.wars ? `, ${u.wars} ${u.wars === 1 ? 'battle' : 'battles'} behind it` : ''}`}</p>}</div>
+      <div className="who"><h2>{t.name}</h2><p>{u.name || CLASSES[t.cls].name}</p><p className="size">{strengthOf(u.type, scaleOf(s.scn, u.type))}</p><Stars n={E.stars(u)} />{own && s.campaign && <p className="size">{u.lent ? 'Beside your army for this battle' : `Your army${u.wars ? `, ${u.wars} ${u.wars === 1 ? 'battle' : 'battles'} behind it` : ''}`}</p>}</div>
       <div className="life"><b>{u.str}</b><Pips n={u.str} pinned={u.supp || 0} />{u.supp ? <em>{u.supp} pinned</em> : null}</div>
       <dl className="nums">
         <Num i="shell" n={own ? `${u.ammo}/${E.ammoMax(u)}` : '?'}>Ammo</Num><Num i="fuel" n={!t.fuel ? '–' : own ? `${u.fuel}/${E.fuelMax(u)}` : '?'}>Fuel</Num><Num i="spade" n={still ? '–' : u.ent}>Dug in</Num><Num i="shield" title={`${q('def')}, in close fighting ${q('close')}`} n={`${q('def')}/${q('close')}`}>Defence</Num>
