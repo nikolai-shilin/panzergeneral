@@ -27,6 +27,7 @@ Needs Node 20 or later. There is no server side: the whole game runs in the brow
 | `lib/game/skills.js` | Experience, unit skills, leaders and their superior skills. |
 | `lib/game/campaign.js` | The army between battles: what a result earns, losses, recruits, leaders. |
 | `lib/game/engine.js`, `ai.js` | Every rule, and the computer opponent. Plain JSON state, no browser code. |
+| `lib/three/ground.js` | Repaints the satellite picture as calm, bright fields when a battle loads. |
 | `lib/three/land.js`, `scenery.js` | The ground, woods, hedges, villages, roads and field works; the trees, houses and churches themselves. |
 | `lib/three/sky.js`, `sea.js` | Sun, clouds, rain, snow and the sea. `atmosphere.js` and `ocean.js` are ryc-regatta's files, unchanged. |
 | `lib/three/tanks.js`, `cars.js`, `guns.js`, `planes.js`, `ships.js` | The vehicles, guns, aircraft and ships, shaped from dimensions and photographs (`docs/vehicle-photos.md`). |

@@ -1,12 +1,12 @@
 # The look
 
-Sober and close to life: true shapes and proportions, worn field paint, natural light, dry summer greens, pale desert or cold winter light, and a plain gray interface. On 25 December 2026 the game had a painted miniature style with ink outlines for a few hours; it was dropped because it looked like a cartoon. The art is our own.
+Sober and close to life: true shapes and proportions, worn field paint, natural light, bright summer fields, pale desert or cold winter light, and a plain gray interface. On 25 December 2026 the game had a painted miniature style with ink outlines for a few hours; it was dropped because it looked like a cartoon. The art is our own.
 
 ## Models and land
 
 - **Proportions are real.** No enlarged heads, turrets, guns or hands, and no outlines.
 - **Paint** is `COATS` in `models.js`: muted service colours for each army and season. The shader fades and streaks them, wears the edges to primer and steel, and adds dust, mud and snow. `DESERT_` coats and the desert dress in `soldiers.js` are for battles in the desert and those marked `hot`.
-- **Land.** `land.js` evens out the satellite picture, takes out white, orange and emerald, and keeps to dry greens and browns. Near and far land use the same limits. Tree colours are in `woods()`, house colours in `LOOKS` in `scenery.js`.
+- **Land.** Bright, natural and calm: big clean fields, tidy woods, pale roads, blue-green rivers. `ground.js` repaints the satellite picture when a battle loads: it smooths away small clutter, keeps the field edges, and gives each field a colour from a short list (`FIELDS`, `OTHER`) by how green or bare it is. Near and far land use the same lists, so a new map needs no work. Keep lone trees and scattered houses few. Tree colours are in `woods()`, house colours in `LOOKS` in `scenery.js`. Since 26 December 2026; it replaced the muted land of the day before.
 - **Air.** The haze in `sky.js` starts closer when the camera is low, which gives depth.
 - **Hex marks** are a fine line and a faint wash, so that the ground stays in sight.
 
