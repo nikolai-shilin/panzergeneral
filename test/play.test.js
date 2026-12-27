@@ -8,7 +8,7 @@ import * as E from '../lib/game/engine.js';
 function setUp() {
   let at = [0, 0]; const nop = () => {}, stage = { w: 1280, h: 760, land: { uGrid: { value: 0 }, show: nop }, flags: { set: nop }, sync: nop, look: nop, pick: () => at, hexSpot: () => [0, 0] };
   const p = new Session(stage); p.title = false; p.s = E.newGame({ scn: 'prokhorovka', human: 'A' }); p.refresh(null);
-  p.unglance(); const s = p.s, own = s.units.filter((u) => u.side === 'A'), tank = own.find((u) => !E.isAir(u) && E.canMove(u)), plane = own.find((u) => E.isAir(u)) || Object.assign({}, tank, { id: 9999, type: 'r_yak' });
+  const s = p.s, own = s.units.filter((u) => u.side === 'A'), tank = own.find((u) => !E.isAir(u) && E.canMove(u)), plane = own.find((u) => E.isAir(u)) || Object.assign({}, tank, { id: 9999, type: 'r_yak' });
   if (!s.units.includes(plane)) s.units.push(plane); plane.x = tank.x; plane.y = tank.y; p.refresh(null);
   return { p, s, tank, plane, to: (x, y) => { at = [x, y]; } };
 }
@@ -54,18 +54,17 @@ test('a touchpad is told apart from a mouse wheel', () => {
 const rest = () => new Promise((ok) => setTimeout(ok, 400));
 test('a click on an aircraft takes it, whatever hex is behind it and whatever the air and ground button says', () => {
   const { p, tank, plane, to } = setUp(); let on = null; p.stage.planeAt = () => on; p.select(tank); const [far] = [...p.reach.keys()].map(E.unkey); to(...far);
-  on = plane.id; assert.equal(p.point(0, 0), 'pointer'); assert.equal(p.over, plane); p.click(0, 0); assert.equal(p.sel, plane); on = null; to(tank.x, tank.y); p.click(0, 0); assert.equal(p.sel, tank); p.unglance();
+  on = plane.id; assert.equal(p.point(0, 0), 'pointer'); assert.equal(p.over, plane); p.click(0, 0); assert.equal(p.sel, plane); on = null; to(tank.x, tank.y); p.click(0, 0); assert.equal(p.sel, tank);
 });
 test('an enemy aircraft that cannot be attacked does not stand in the way of a move', () => {
   const { p, s, tank, to } = setUp(), foe = s.units.find((u) => u.side === 'G' && E.isAir(u)); assert.ok(foe); p.stage.planeAt = () => foe.id; p.select(tank); p.tgts = []; const far = [...p.reach.keys()].map(E.unkey).find(([x, y]) => !p.at(x, y)); to(...far);
   let went = null; p.go = (...h) => { went = h; }; p.click(0, 0); assert.deepEqual(went, far); to(0, 0); p.reach = new Map(); p.inspect(0, 0); assert.equal(p.info, foe); assert.ok(p.panel);
 });
-test('the details of a unit show while the mouse rests on it, and go with a click, a move of the view or another hex', async () => {
-  const { p, s, tank, plane, to } = setUp(); s.units.splice(s.units.indexOf(plane), 1); p.refresh(null); const none = [...Array(20).keys()].map((x) => [x, 0]).find(([x, y]) => !p.at(x, y));
-  to(tank.x, tank.y); p.point(0, 0); assert.equal(p.glance, null); await rest(); assert.equal(p.glance, tank); assert.ok(!p.panel); assert.equal(p.sel, null);
-  to(...none); p.point(0, 0); assert.equal(p.glance, null); to(tank.x, tank.y); p.point(0, 0); await rest(); p.click(0, 0); assert.equal(p.glance, null); assert.equal(p.sel, tank);
-  p.leave(); p.point(0, 0); await rest(); assert.equal(p.glance, tank); p.moved(); assert.equal(p.glance, null); p.leave(); p.point(0, 0); p.leave(); await rest(); assert.equal(p.glance, null);
+test('the mouse over a unit opens nothing, a right click opens its details', async () => {
+  const { p, tank, to } = setUp(); to(tank.x, tank.y); p.point(0, 0); await rest(); assert.ok(!p.panel); assert.equal(p.info, null); assert.equal(p.sel, null);
+  p.inspect(0, 0); assert.ok(p.panel); assert.equal(p.info, tank); p.inspect(0, 0); assert.ok(!p.panel);
 });
-test('a target shows the forecast and not its details', async () => {
-  const { p, s, to } = setUp(), a = s.units.find((u) => u.side === 'A' && E.targets(s, u).some((d) => !E.isAir(d))); assert.ok(a); p.select(a); const d = p.tgts.find((q) => !E.isAir(q)); to(d.x, d.y); assert.equal(p.point(0, 0), 'crosshair'); assert.ok(p.aim); await rest(); assert.equal(p.glance, null);
+test('a target shows the forecast and not its details', () => {
+  const { p, s, to } = setUp(), a = s.units.find((u) => u.side === 'A' && E.targets(s, u).some((d) => !E.isAir(d))); assert.ok(a); p.select(a); const d = p.tgts.find((q) => !E.isAir(q)); to(d.x, d.y);
+  assert.equal(p.point(0, 0), 'crosshair'); assert.ok(p.aim); assert.ok(!p.panel); p.leave(); assert.equal(p.aim, null);
 });
