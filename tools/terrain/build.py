@@ -10,7 +10,7 @@ import base64, io, json, math, os, sys, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 from PIL import Image
-from scipy.ndimage import gaussian_filter
+from scipy.ndimage import binary_dilation, gaussian_filter, median_filter
 import rasterio
 from rasterio.transform import from_bounds
 from rasterio.vrt import WarpedVRT
@@ -41,6 +41,13 @@ def height(f, w, h, z=11):
     gy = (np.array([ly(f['north'] - (f['north'] - f['south']) * j / (h - 1)) for j in range(h)]) - y0) * 256 - 0.5
     X, Y = np.meshgrid(gx.clip(0, big.shape[1] - 1.01), gy.clip(0, big.shape[0] - 1.01)); i, j = X.astype(int), Y.astype(int); u, v = X - i, Y - j
     return (big[j, i] * (1 - u) + big[j, i + 1] * u) * (1 - v) + (big[j + 1, i] * (1 - u) + big[j + 1, i + 1] * u) * v
+
+def even(H):
+    """Takes out what is far off the flat land around it: holes and spikes the height data has at some northern shores, and modern pits."""
+    wide = lambda A, n: median_filter(A[::3, ::3], size=n, mode='nearest').repeat(3, 0).repeat(3, 1)[:A.shape[0], :A.shape[1]]
+    m = wide(H, 15); d = np.abs(H - m); bad = binary_dilation(d > np.maximum(25, 6 * wide(d, 21)), iterations=3)
+    w = gaussian_filter(1.0 * ~bad, 4); near = gaussian_filter(np.where(bad, 0, H), 4) / np.maximum(w, 1e-3)
+    return np.where(bad, np.where(w > 0.02, near, m), H)
 
 def warp(url, f, w, h, how):
     with rasterio.open('/vsicurl/' + url) as src, WarpedVRT(src, crs='EPSG:4326', transform=from_bounds(f['west'], f['south'], f['east'], f['north'], w, h), width=w, height=h, resampling=how) as v:
@@ -95,6 +102,7 @@ def build(name, a):
     for part, margin, tw, gw, lw in (('near', MARGIN, min(3200, round(2560 * wide)), min(520, round(400 * wide)), round(640 * wide)), ('far', FAR, 1024, 192, 256)):
         f = frame(a, margin); r = f['h'] / f['w']; th, gh, lh = round(tw * r), round(gw * r), round(lw * r)
         L = cover(f, tw, th); H = height(f, gw, gh, a['zoom'] - (0 if part == 'near' else 2)); C = colour(a, f, tw, th)
+        if a.get('clean'): H = even(H)
         if a.get('sea'): H = shore(H, L)
         lo, step = float(H.min()), max(0.01, float(np.ptp(H)) / 65000)
         grade(a['style'], C, L).save(os.path.join(OUT, f'{name}-{part}.jpg'), quality=80, optimize=True)

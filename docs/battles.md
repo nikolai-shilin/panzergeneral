@@ -507,10 +507,130 @@ These campaigns follow a single army through its own battles, in the order it fo
 | 1944 | The US First Army | US Army | Omaha Beach, Montebourg, Carentan, Cherbourg, Saint-Lô, Roncey, Mortain, Schmidt, Krinkelt, La Gleize |
 | 1944 | The airborne divisions | US Army | La Fière, Carentan, Best, Nijmegen, Bastogne, Manhay, Across the Rhine |
 | 1944 | The First Canadian Army | British forces | Chambois, Woensdrecht, The Breskens Pocket, Walcheren, Reichswald, Hochwald, Groningen |
+| 1939 | The Winter War |  | Taipale, Tolvajärvi, Suomussalmi, Summa, Viipuri |
+| 1941 | Rokossovsky’s 16th Army | Red Army | Yartsevo, Volokolamsk, Istra, Kryukovo, Sukhinichi |
+| 1941 | The fight for Leningrad | Red Army | Soltsy, Tikhvin, Sinyavino, Operation Spark, Ropsha, The Blue Hills |
+| 1942 | The 62nd Army | Red Army | Kalach, From the Don to the Volga, Stalingrad, The Tractor Factory, Lyudnikov’s Island, The ring |
+| 1942 | The battles of Rzhev | Red Army | Klin, Rzhev, Pogoreloye Gorodishche, Bely, Velikiye Luki |
+| 1943 | The 5th Guards Tank Army | Red Army | Prokhorovka, Belgorod, Kharkov, Pyatykhatky, Kirovohrad, Korsun, Borisov, Vilnius |
+| 1943 | The 3rd Guards Tank Army | Red Army | Third Battle of Kharkiv, Oryol, Bukryn, Kyiv, Zhytomyr, Brusyliv, Brody, Staszów, Halbe, Berlin |
+| 1943 | The 1st Guards Tank Army | Red Army | Cherkasskoye, Okhtyrka, Kamianets-Podilskyi, Staszów, Poznań, Kolberg, Seelow Heights, Berlin |
+| 1944 | The 3rd Belorussian Front | Red Army | Vitebsk, Borisov, Vilnius, Gumbinnen, Königsberg |
+| 1943 | The 8th Guards Army | Red Army | Zaporizhzhia, Studzianki, Out of the Magnuszew bridgehead, Poznań, Küstrin, Seelow Heights, Berlin |
+| 1944 | The 6th Guards Tank Army | Red Army | Iași, Debrecen, Budapest, The Hron, Vienna, Ořechov |
+| 1943 | The Polish Army in the east | Red Army | Lenino, Studzianki, Kolberg, Berlin |
+
+### Battles of these campaigns alone
+
+| Battle | Date | A turn | A hex | Attacker |
+| --- | --- | --- | --- | --- |
+| Taipale | 6 to 27 December 1939 | half a day | 750 m | Red Army |
+| Suomussalmi | 11 to 30 December 1939 | half a day | 800 m | Finnish Army |
+| Tolvajärvi | 12 December 1939 | half an hour | 600 m | Finnish Army |
+| Summa | 11 to 15 February 1940 | part of a day | 900 m | Red Army |
+| Viipuri | 2 to 13 March 1940 | half a day | 1100 m | Red Army |
+| Soltsy | 14 to 18 July 1941 | part of a day | 1400 m | Red Army |
+| Yartsevo | 24 July to 5 August 1941 | half a day | 1000 m | Red Army |
+| Volokolamsk | 16 to 27 October 1941 | half a day | 1200 m | German forces |
+| Kryukovo | 3 to 8 December 1941 | part of a day | 800 m | Red Army |
+| Sukhinichi | 20 to 29 January 1942 | half a day | 1100 m | Red Army |
+| Rzhev | 30 July to 23 August 1942 | half a day | 900 m | Red Army |
+| Pogoreloye Gorodishche | 4 to 23 August 1942 | half a day | 1600 m | Red Army |
+| Sinyavino | 27 August to 1 October 1942 | half a day | 800 m | Red Army |
+| The Tractor Factory | 14 to 18 October 1942 | part of a day | 450 m | German forces |
+| Lyudnikov’s Island | 11 to 17 November 1942 | half a day | 250 m | German forces |
+| Bely | 25 November to 16 December 1942 | half a day | 1500 m | Red Army |
+| Velikiye Luki | 25 November 1942 to 17 January 1943 | half a day | 1200 m | Red Army |
+| Operation Spark | 12 to 18 January 1943 | part of a day | 700 m | Red Army |
+| Zaporizhzhia | 10 to 14 October 1943 | part of a day | 1000 m | Red Army |
+| Lenino | 12 to 13 October 1943 | part of a day | 500 m | Red Army |
+| Pyatykhatky | 15 to 29 October 1943 | half a day | 2000 m | Red Army |
+| Kirovohrad | 5 to 16 January 1944 | half a day | 1400 m | Red Army |
+| Ropsha | 14 to 20 January 1944 | part of a day | 1700 m | Red Army |
+| Kamianets-Podilskyi | 28 March to 6 April 1944 | half a day | 2000 m | German forces |
+| Vitebsk | 23 to 28 June 1944 | part of a day | 1500 m | Red Army |
+| Borisov | 27 to 30 June 1944 | part of a day | 1800 m | Red Army |
+| Vilnius | 7 to 13 July 1944 | part of a day | 800 m | Red Army |
+| Brody | 13 to 22 July 1944 | half a day | 2000 m | Red Army |
+| The Blue Hills | 26 July to 1 August 1944 | part of a day | 650 m | Red Army |
+| Staszów | 10 to 18 August 1944 | half a day | 1300 m | German forces |
+| Iași | 20 to 24 August 1944 | part of a day | 1700 m | Red Army |
+| Gumbinnen | 16 to 27 October 1944 | half a day | 1400 m | Red Army |
+| Out of the Magnuszew bridgehead | 14 to 16 January 1945 | part of a day | 1500 m | Red Army |
+| Küstrin | 22 to 29 March 1945 | half a day | 900 m | Red Army |
+
+**Taipale.** The frozen river can be crossed anywhere. Kaarnajoki and the smaller places are approximate.
+
+**Suomussalmi.** The 163rd Division alone. The 44th Division on the Raate road stays off the map, as it never got through.
+
+**Tolvajärvi.** Only the fight for the hotel and the ridge on 12 December. The night before, when Soviet troops stopped at a Finnish field kitchen and were driven off, is left out.
+
+**Summa.** The bunkers are villages and heights with deep trenches. Bunker Ridge and the smaller points are approximate.
+
+**Viipuri.** The march over the ice of the bay and the attack on the city stand on one map. The flooded fields at Tali are not shown.
+
+**Soltsy.** The encirclement of the 8th Panzer Division. Units of the SS division Totenkopf came up only at the end.
+
+**Yartsevo.** Both sides were made up of what happened to be there, so the numbers are estimates.
+
+**Volokolamsk.** From the first attack on 16 October to the loss of the town. The fight at Dubosekovo came three weeks later and is not part of it.
+
+**Kryukovo.** The last days, when the attack on Moscow had stopped and the counter-attack began.
+
+**Sukhinichi.** Starts with the relief already on the way. The supply from the air is not shown.
+
+**Rzhev.** The attack of the 30th Army only. The rain that stopped it falls on many turns.
+
+**Pogoreloye Gorodishche.** The 31st and 20th Armies. Their tank corps come in later, as they did.
+
+**Sinyavino.** The first Tigers fought here and mostly broke down in the bog.
+
+**The Tractor Factory.** From the first attack to the arrival of the 138th Division.
+
+**Lyudnikov’s Island.** The scale is half a battalion to a unit, because the ground is only two kilometres wide.
+
+**Bely.** The southern half of Operation Mars.
+
+**Velikiye Luki.** Eight weeks in 24 turns, with the garrison and the relief on one map.
+
+**Operation Spark.** Two armies attack from two sides, and the game counts them as one. The Neva is frozen, as it was.
+
+**Zaporizhzhia.** The five days up to the night attack. The dam is a place to take, and it cannot be blown up.
+
+**Lenino.** Both days. The marsh of the Mereya is shown as it lies today.
+
+**Pyatykhatky.** The move out of the bridgehead at Myshuryn Rih, which lies north of the map.
+
+**Kirovohrad.** The ring round the town and the counter-attack from outside.
+
+**Ropsha.** Both attacks run at the same time here. The second really began a day later.
+
+**Kamianets-Podilskyi.** Only the eastern part of the pocket and the way west. The two crossing places of the Dniester are left out.
+
+**Vitebsk.** Both arms of the ring stand on one map.
+
+**Borisov.** The delaying fight of the 5th Panzer Division. The columns in retreat are not shown.
+
+**Vilnius.** The Polish Home Army attacks beside the Red Army, although neither was under the orders of the other.
+
+**Brody.** The pocket and the lane at Koltiv. Lviv lies west of the map.
+
+**The Blue Hills.** The first week. The attack of July and August failed, and it may fail in the game.
+
+**Staszów.** The counter-attack at Staszów and the first Tiger II on this front.
+
+**Iași.** The western arm of the attack. The Romanian divisions are drawn as German infantry.
+
+**Gumbinnen.** From the breakthrough to the counter-attack at Großwaltersdorf.
+
+**Out of the Magnuszew bridgehead.** The first three days.
+
+**Küstrin.** The closing of the gap between the two bridgeheads and the fall of the old town.
 
 ## Bent for play
 
 - Infantry of one side often shares one look, also where Norwegians, Greeks, Australians, Canadians or Poles fought. On the German side Romanian and most Hungarian infantry looks German, and on the Soviet side Poles and Romanians look Soviet.
+- The Finnish army has its own uniform and guns, but its field guns and trucks are drawn as those of other armies. In the Winter War battles lakes and rivers are frozen: `ice: true` turns water into ice, which can be crossed and gives no cover.
 - What a unit stands for differs from battle to battle: a company in the small ones, a battalion in most, a regiment in the greatest. The game says which on the briefing. [forces.md](forces.md) compares every battle with the battalions that were there, with sources and what is only estimated.
 - Some places moved by up to a hex so that roads and villages fall in hex centres.
 - One army fights all battles of a campaign. In truth different divisions fought them.
@@ -538,6 +658,7 @@ Battles are in `lib/game/battles/`. `compose()` in `lib/game/data.js` turns an e
 | `objectives`, `owned`, `rest` | The marked places, who holds what, and who holds everything else. |
 | `dug`, `supply`, `income`, `pool` | Extra digging in, supply points at the start and each turn, and which equipment can be bought. |
 | `units` | Groups: place, unit types, formation, experience. A group spreads over the free hexes round its place. |
+| `ice` | With `true`, every lake and river on the map is frozen and can be crossed. |
 | `waves` | Reinforcements by turn, with the message that announces them. |
 
 ## Read for this

@@ -4,7 +4,7 @@ Every battle of the game set beside the troops that fought there, inside the are
 `tools/forces/table.mjs`; the lists behind it are in `tools/forces/forces.txt`.
 
 - **Real battalions** are infantry, tank, cavalry, engineer and reconnaissance battalions, or units of that size. Guns and aircraft are left out: in the game they are batteries, companies and squadrons.
-- **Where the numbers come from.** 1522 formations are listed. 944 of them are named in the article given under the table. Their battalions are the usual number for such a formation, less those that we judged to be outside the map; only for 27 does the article itself give the battalions. The other 578 are marked with a star: they are our estimate, because the articles do not name them. A star on a total means that more than two fifths of it is estimated.
+- **Where the numbers come from.** 1929 formations are listed. 989 of them are named in the article given under the table. Their battalions are the usual number for such a formation, less those that we judged to be outside the map; only for 27 does the article itself give the battalions. The other 940 are marked with a star: they are our estimate, because the articles do not name them. A star on a total means that more than two fifths of it is estimated.
 - **Units in the game** counts the same kinds of troops: those there at the start, plus those that arrive later. The number is the real one: battalions divided by what one unit stands for, the same for both sides, and `npm test` checks it.
 - **One unit is** a company, half a battalion, a battalion, two battalions or a regiment of three, the same on both sides. Small actions are counted in companies and the greatest battles in regiments, so that a player can still command them. The maps grow with the number of units.
 - **How seasoned and how strong.** Behind every formation stands its experience and the share of its full strength it still had. *Raw* has no stars, *trained* and *blooded* up to one, *seasoned* two, *veteran* three and *picked* four. The strength is the unit's strength at the start, 10 being complete. We judged both from where the formation had fought and what it had just lost (`tools/forces/state.txt`). They are estimates, not counted returns.
@@ -350,8 +350,8 @@ Every battle of the game set beside the troops that fought there, inside the are
 
 | Battle | Side | Real battalions | Units in the game | One unit is | Guns, aircraft and others |
 |---|---|---|---|---|---|
-| **Best** | US Army | 9* | 12 + 6 | half a battalion | 9 |
-| 17 to 19 September 1944 | German forces | 8* | 13 + 3 | half a battalion | 10 |
+| **Best** | US Army | 9 | 12 + 6 | half a battalion | 9 |
+| 17 to 19 September 1944 | German forces | 8 | 13 + 3 | half a battalion | 10 |
 | **Nijmegen** | British forces | 28 | 24 + 4 | battalion | 8 |
 | 17 to 20 September 1944 | German forces | 24 | 17 + 7 | battalion | 13 |
 | **Arnhem** | British forces | 18 | 12 + 6 | battalion | 9 |
@@ -364,7 +364,7 @@ Every battle of the game set beside the troops that fought there, inside the are
 | 6 October to 3 November 1944 | German forces | 10* | 20 | half a battalion | 12 |
 | **’s-Hertogenbosch** | British forces | 20* | 40 | half a battalion | 22 |
 | 22 to 27 October 1944 | German forces | 12* | 24 | half a battalion | 14 |
-| **Walcheren** | British forces | 11* | 22 | half a battalion | 14 |
+| **Walcheren** | British forces | 11 | 22 | half a battalion | 14 |
 | 1 to 8 November 1944 | German forces | 11* | 22 | half a battalion | 13 |
 | **Reichswald** | British forces | 62* | 50 + 12 | battalion | 16 |
 | 8 to 21 February 1945 | German forces | 43 | 29 + 14 | battalion | 20 |
@@ -372,33 +372,33 @@ Every battle of the game set beside the troops that fought there, inside the are
 | 26 February to 4 March 1945 | German forces | 39* | 35 + 4 | battalion | 18 |
 | **Across the Rhine** | British forces | 55* | 36 + 19 | battalion | 13 |
 | 23 to 26 March 1945 | German forces | 34* | 23 + 11 | battalion | 22 |
-| **Groningen** | British forces | 11* | 22 | half a battalion | 12 |
+| **Groningen** | British forces | 11 | 22 | half a battalion | 12 |
 | 13 to 16 April 1945 | German forces | 10* | 20 | half a battalion | 12 |
 
-- **Best.** US Army: 502nd Parachute Infantry Regiment 3* (picked, 80%); 506th Parachute Infantry Regiment 3* (picked, 90%); 327th Glider Infantry Regiment, part 2* (veteran, 90%); 15th/19th Hussars 1* (veteran, 80%). German forces: 59th Infantry Division 5* (blooded, 50%); Parachute training battalions 2* (blooded, 60%); Police battalion 1* (trained, 70%). Source: none found, all estimated.
+- **Best.** US Army: 502nd Parachute Infantry Regiment 3 (picked, 80%); 506th Parachute Infantry Regiment 3 (picked, 90%); 327th Glider Infantry Regiment, part 2 (veteran, 90%); 15th/19th Hussars 1 (veteran, 80%). German forces: 59th Infantry Division 5 (blooded, 50%); Parachute training battalions 2 (blooded, 60%); Police battalion 1 (trained, 70%). Source: [Operation Market Garden](https://en.wikipedia.org/wiki/Operation_Market_Garden).
 - **Nijmegen.** British forces: 504th Parachute Infantry Regiment 3 (veteran, 90%); 505th Parachute Infantry Regiment 3 (veteran, 90%); 508th Parachute Infantry Regiment 3 (veteran, 90%); 325th Glider Infantry Regiment 3 (seasoned, 90%); Guards Armoured Division 9 (seasoned, 90%); 43rd Infantry Division, part 5* (seasoned, 80%); 8th Armoured Brigade, part 2 (seasoned, 90%). German forces: 10th SS Panzer Division 6 (veteran, 30%); 406th Division 8 (trained, 50%); 3rd Parachute Division, part 3 (blooded, 40%); 5th Parachute Division, part 3* (blooded, 30%); garrison and training battalions 4* (raw, 60%). Source: [Battle of Nijmegen](https://en.wikipedia.org/wiki/Battle_of_Nijmegen), [Operation Market Garden order of battle](https://en.wikipedia.org/wiki/Operation_Market_Garden_order_of_battle).
 - **Arnhem.** British forces: 1st Parachute Brigade 3 (veteran, 80%); 4th Parachute Brigade 3 (seasoned, 80%); 1st Airlanding Brigade 3 (seasoned, 80%); glider pilots 2 (seasoned, 90%); reconnaissance and engineers 2 (seasoned, 80%); 1st Polish Parachute Brigade 3 (blooded, 90%); 4th Dorsets 1 (seasoned, 70%); XXX Corps tanks 1* (seasoned, 80%). German forces: 9th SS Panzer Division 6 (veteran, 30%); Division von Tettau 7 (trained, 70%); 16th SS Training Battalion 1 (trained, 80%); Kampfgruppe Lippert 2* (trained, 70%); 10th SS Panzer Division, part 3 (veteran, 30%); Kampfgruppe Knaust 1* (trained, 80%); tanks and engineers sent in 3 (blooded, 80%); Luftwaffe and police battalions 5* (trained, 60%). Source: [Battle of Arnhem](https://en.wikipedia.org/wiki/Battle_of_Arnhem).
 - **Woensdrecht.** British forces: 2nd Canadian Infantry Division 11 (seasoned, 60%); Fort Garry Horse and South Alberta Regiment 2 (veteran, 90%); 4th Canadian Armoured Division, part 6 (veteran, 90%). German forces: 6th Parachute Regiment 4 (veteran, 80%); Battle Group Chill 6* (seasoned, 60%); 70th Infantry Division, part 4* (trained, 80%); 346th Infantry Division, part 3* (trained, 60%); 255th Assault Gun Brigade 1* (seasoned, 70%). Source: [Battle of the Scheldt](https://en.wikipedia.org/wiki/Battle_of_the_Scheldt).
 - **Overloon and Venray.** British forces: 3rd Infantry Division 11 (veteran, 80%); 11th Armoured Division 8 (veteran, 90%); 6th Guards Tank Brigade 3* (seasoned, 90%); 7th Armored Division 8 (seasoned, 60%). German forces: 107th Panzer Brigade 2 (blooded, 70%); 180th Infantry Division, part 5* (trained, 60%); Kampfgruppe Walther 5* (blooded, 60%); parachute regiments 4* (blooded, 60%). Source: [Battle of Overloon](https://en.wikipedia.org/wiki/Battle_of_Overloon).
 - **The Breskens Pocket.** British forces: 3rd Canadian Infantry Division 11 (seasoned, 80%); 4th Canadian Armoured Division, part 3 (seasoned, 80%); British Columbia Regiment and flail tanks 1* (seasoned, 80%). German forces: 64th Infantry Division 9* (veteran, 70%); Coast artillery and flak battalions 1 (trained, 70%). Source: [Battle of the Scheldt](https://en.wikipedia.org/wiki/Battle_of_the_Scheldt).
 - **’s-Hertogenbosch.** British forces: 53rd (Welsh) Infantry Division 10* (seasoned, 80%); 7th Armoured Division 8* (picked, 80%); 5th Royal Inniskilling Dragoon Guards 1* (veteran, 80%); Flame-throwers and Kangaroos 1* (seasoned, 90%). German forces: 712th Infantry Division 6* (trained, 60%); 59th Infantry Division 4* (blooded, 60%); 256th Volksgrenadier Division, part 2* (blooded, 60%). Source: none found, all estimated.
-- **Walcheren.** British forces: 4th Special Service Brigade 4* (picked, 80%); 155th Infantry Brigade 3* (seasoned, 90%); 157th Infantry Brigade 3* (seasoned, 90%); Flail and amphibious tanks 1* (seasoned, 70%). German forces: 70th Infantry Division 8* (trained, 70%); Naval artillery battalion 202 2* (blooded, 80%); Fortress battalion 1* (trained, 70%). Source: none found, all estimated.
+- **Walcheren.** British forces: 4th Special Service Brigade 4 (picked, 80%); 155th Infantry Brigade 3 (seasoned, 90%); 157th Infantry Brigade 3* (seasoned, 90%); Flail and amphibious tanks 1* (seasoned, 70%). German forces: 70th Infantry Division 8* (trained, 70%); Naval artillery battalion 202 2 (blooded, 80%); Fortress battalion 1 (trained, 70%). Source: [Operation Infatuate](https://en.wikipedia.org/wiki/Operation_Infatuate), [Battle of Walcheren Causeway](https://en.wikipedia.org/wiki/Battle_of_Walcheren_Causeway).
 - **Reichswald.** British forces: 15th Infantry Division 11* (veteran, 80%); 53rd Infantry Division 11* (veteran, 80%); 51st Infantry Division 12* (veteran, 80%); 43rd Infantry Division 11* (veteran, 80%); 2nd Canadian Infantry Division, part 7 (seasoned, 80%); 6th Guards Tank Brigade 3* (veteran, 90%); 34th Armoured Brigade 3 (veteran, 90%); 8th Armoured Brigade 4* (veteran, 90%). German forces: 84th Infantry Division 7 (trained, 60%); 7th Parachute Division 8 (blooded, 70%); 116th Panzer Division 7 (veteran, 60%); 15th Panzergrenadier Division 7 (seasoned, 60%); 6th Parachute Division, part 6 (blooded, 70%); 180th Infantry Division, part 5 (blooded, 50%); 2nd Parachute Regiment 3 (seasoned, 60%). Source: [Operation Veritable](https://en.wikipedia.org/wiki/Operation_Veritable).
 - **Hochwald.** British forces: 2nd Canadian Infantry Division 11* (seasoned, 80%); 3rd Canadian Infantry Division 10* (veteran, 80%); 4th Canadian Armoured Division 9 (veteran, 80%); 43rd Wessex Division, part 6* (veteran, 80%); 11th Armoured Division 9* (veteran, 90%); 3rd British Division, part 6* (veteran, 80%). German forces: 6th Parachute Division 8* (blooded, 60%); 7th Parachute Division 8* (blooded, 60%); 8th Parachute Division 6* (blooded, 50%); 2nd Parachute Division, part 4* (seasoned, 60%); 116th Panzer Division 6* (veteran, 50%); Panzer Lehr Division, part 4* (veteran, 40%); 180th Infantry Division, part 3* (blooded, 40%). Source: [Operation Blockbuster](https://en.wikipedia.org/wiki/Operation_Blockbuster).
 - **Across the Rhine.** British forces: 6th Airborne Division 11 (veteran, 90%); 17th Airborne Division 12 (trained, 100%); 15th Infantry Division 11* (veteran, 80%); 1st Commando Brigade 4 (veteran, 90%); 53rd Infantry Division, part 5* (veteran, 80%); 51st Infantry Division, part 5* (veteran, 80%); 6th Guards Armoured Brigade 3* (veteran, 90%); amphibious tanks and engineers 4* (seasoned, 90%). German forces: 84th Infantry Division 5 (blooded, 30%); 7th Parachute Division 6 (blooded, 40%); 8th Parachute Division, part 4 (blooded, 40%); 180th Infantry Division, part 5* (blooded, 40%); 47th Panzer Corps, part 6* (seasoned, 40%); anti-aircraft and Volkssturm battalions 8* (raw, 50%). Source: [Operation Varsity](https://en.wikipedia.org/wiki/Operation_Varsity), [Operation Plunder](https://en.wikipedia.org/wiki/Operation_Plunder).
-- **Groningen.** British forces: 2nd Canadian Infantry Division 9* (veteran, 80%); Fort Garry Horse 1* (veteran, 80%); Royal Hamilton Light Infantry’s flame-throwers 1* (veteran, 90%). German forces: Mixed battalions of the garrison 6* (trained, 60%); Naval and flak companies 2* (trained, 60%); Dutch and Belgian SS men 2* (blooded, 70%). Source: none found, all estimated.
+- **Groningen.** British forces: 2nd Canadian Infantry Division 9 (veteran, 80%); Fort Garry Horse 1 (veteran, 80%); Royal Hamilton Light Infantry’s flame-throwers 1* (veteran, 90%). German forces: Mixed battalions of the garrison 6* (trained, 60%); Naval and flak companies 2* (trained, 60%); Dutch and Belgian SS men 2 (blooded, 70%). Source: [Battle of Groningen](https://en.wikipedia.org/wiki/Battle_of_Groningen).
 
 ## The Ardennes, November 1944 to January 1945
 
 | Battle | Side | Real battalions | Units in the game | One unit is | Guns, aircraft and others |
 |---|---|---|---|---|---|
-| **Schmidt** | US Army | 16* | 23 + 9 | half a battalion | 17 |
-| 2 to 9 November 1944 | German forces | 19* | 26 + 12 | half a battalion | 21 |
+| **Schmidt** | US Army | 16 | 23 + 9 | half a battalion | 17 |
+| 2 to 9 November 1944 | German forces | 19 | 26 + 12 | half a battalion | 21 |
 | **Clervaux** | US Army | 10 | 14 + 6 | half a battalion | 8 |
 | 16 to 18 December 1944 | German forces | 32 | 42 + 22 | half a battalion | 16 |
 | **Echternach** | US Army | 11 | 8 + 14 | half a battalion | 6 |
 | 16 to 20 December 1944 | German forces | 9 | 15 + 3 | half a battalion | 12 |
-| **The Losheim Gap** | US Army | 6* | 11 + 1 | half a battalion | 6 |
+| **The Losheim Gap** | US Army | 6 | 11 + 1 | half a battalion | 6 |
 | 16 and 17 December 1944 | German forces | 12* | 18 + 6 | half a battalion | 13 |
 | **Krinkelt** | US Army | 28 | 21 + 7 | battalion | 18 |
 | 17 to 20 December 1944 | German forces | 40 | 35 + 5 | battalion | 13 |
@@ -417,10 +417,10 @@ Every battle of the game set beside the troops that fought there, inside the are
 | **Houffalize** | US Army | 55 | 42 + 13 | battalion | 13 |
 | 9 to 16 January 1945 | German forces | 35 | 32 + 3 | battalion | 13 |
 
-- **Schmidt.** US Army: 112th Infantry Regiment 3* (seasoned, 80%); 109th Infantry Regiment 3* (seasoned, 80%); 110th Infantry Regiment 3* (seasoned, 80%); 707th Tank Battalion 1* (blooded, 80%); 12th Infantry Regiment 3* (veteran, 60%); 1171st Engineer Combat Group 3* (blooded, 80%). German forces: 275th Infantry Division 7* (blooded, 40%); 89th Infantry Division 6* (seasoned, 50%); 116th Panzer Division 6* (picked, 50%). Source: none found, all estimated.
+- **Schmidt.** US Army: 112th Infantry Regiment 3 (seasoned, 80%); 109th Infantry Regiment 3 (seasoned, 80%); 110th Infantry Regiment 3 (seasoned, 80%); 707th Tank Battalion 1 (blooded, 80%); 12th Infantry Regiment 3 (veteran, 60%); 1171st Engineer Combat Group 3* (blooded, 80%). German forces: 275th Infantry Division 7 (blooded, 40%); 89th Infantry Division 6 (seasoned, 50%); 116th Panzer Division 6 (picked, 50%). Source: [Battle of Hürtgen Forest](https://en.wikipedia.org/wiki/Battle_of_H%C3%BCrtgen_Forest).
 - **Clervaux.** US Army: 110th Infantry Regiment 3 (seasoned, 80%); 109th Infantry Regiment, part 1* (seasoned, 70%); 112th Infantry Regiment, part 1* (seasoned, 70%); 707th Tank Battalion 1 (seasoned, 80%); 9th Armored Division, part 3 (trained, 90%); 103rd Engineer Battalion 1 (seasoned, 90%). German forces: 2nd Panzer Division 8 (veteran, 90%); 26th Volksgrenadier Division 8 (seasoned, 100%); Panzer Lehr 8 (veteran, 60%); 116th Panzer Division, part 3 (veteran, 70%); 560th Volksgrenadier Division, part 2 (trained, 80%); 5th Parachute Division, part 3 (trained, 80%). Source: [Battle of Clervaux](https://en.wikipedia.org/wiki/Battle_of_Clervaux), [Battle of the Bulge order of battle](https://en.wikipedia.org/wiki/Battle_of_the_Bulge_order_of_battle).
 - **Echternach.** US Army: 12th Infantry Regiment 3 (veteran, 50%); 22nd Infantry Regiment, part 2 (veteran, 50%); 10th Armored Division, part 4 (trained, 90%); 70th Tank Battalion 1* (seasoned, 80%); 60th Armored Infantry Battalion 1* (seasoned, 90%). German forces: 212th Volksgrenadier Division 7 (seasoned, 80%); 276th Volksgrenadier Division, part 2* (trained, 80%). Source: [Battle of the Bulge](https://en.wikipedia.org/wiki/Battle_of_the_Bulge).
-- **The Losheim Gap.** US Army: 14th Cavalry Group 2* (seasoned, 70%); 394th Infantry Regiment 3* (trained, 80%); 820th Tank Destroyer Battalion 0.5* (blooded, 70%); 254th Engineer Combat Battalion 0.5* (blooded, 80%). German forces: 3rd Parachute Division 5* (blooded, 70%); 12th Volksgrenadier Division 4* (blooded, 80%); Battle Group Peiper 3* (picked, 80%). Source: none found, all estimated.
+- **The Losheim Gap.** US Army: 14th Cavalry Group 2 (seasoned, 70%); 394th Infantry Regiment 3 (trained, 80%); 820th Tank Destroyer Battalion 0.5* (blooded, 70%); 254th Engineer Combat Battalion 0.5* (blooded, 80%). German forces: 3rd Parachute Division 5* (blooded, 70%); 12th Volksgrenadier Division 4 (blooded, 80%); Battle Group Peiper 3 (picked, 80%). Source: [Battle of Losheim Gap](https://en.wikipedia.org/wiki/Battle_of_Losheim_Gap).
 - **Krinkelt.** US Army: 99th Infantry Division 10 (trained, 90%); 2nd Infantry Division 10 (veteran, 90%); 1st Infantry Division, part 4 (veteran, 60%); 741st Tank Battalion 1 (seasoned, 90%); 9th Infantry Division, part 3 (veteran, 70%). German forces: 277th Volksgrenadier Division 8 (trained, 80%); 12th SS Panzer Division 9 (veteran, 90%); 12th Volksgrenadier Division 8 (seasoned, 90%); 3rd Panzergrenadier Division 7 (seasoned, 70%); 3rd Parachute Division, part 4 (blooded, 80%); 326th Volksgrenadier Division, part 4 (trained, 80%). Source: [Battle of Elsenborn Ridge](https://en.wikipedia.org/wiki/Battle_of_Elsenborn_Ridge), [Battle of the Bulge order of battle](https://en.wikipedia.org/wiki/Battle_of_the_Bulge_order_of_battle).
 - **Saint-Vith.** US Army: 7th Armored Division 10 (seasoned, 90%); 9th Armored Division, Combat Command B 4 (blooded, 80%); 424th Infantry Regiment 3 (trained, 80%); 112th Infantry Regiment 3 (seasoned, 50%); 106th Infantry Division, other 2 (raw, 40%); 14th Cavalry Group 2 (seasoned, 60%); engineer battalions 3 (blooded, 80%). German forces: 18th Volksgrenadier Division 8 (trained, 90%); 62nd Volksgrenadier Division 8 (trained, 90%); Führer Begleit Brigade 5 (veteran, 90%); 9th SS Panzer Division, part 5* (veteran, 80%); 1st SS Panzer Division, part 4 (veteran, 70%); 2nd SS Panzer Division, part 2* (veteran, 80%). Source: [Battle of St. Vith](https://en.wikipedia.org/wiki/Battle_of_St._Vith).
 - **La Gleize.** US Army: 119th Infantry Regiment 3* (veteran, 80%); 117th Infantry Regiment 3* (veteran, 80%); 504th Parachute Infantry Regiment 2* (veteran, 80%); 505th Parachute Infantry Regiment, part 1* (veteran, 80%); 3rd Armored Division, Combat Command B 4 (veteran, 80%); 740th Tank Battalion 1* (trained, 70%). German forces: Battle Group Peiper 4 (veteran, 60%); 501st Heavy Panzer Battalion 1 (veteran, 60%); Leibstandarte, battle groups trying to get through 4* (veteran, 70%). Source: [Kampfgruppe Peiper](https://en.wikipedia.org/wiki/Kampfgruppe_Peiper).
@@ -513,3 +513,177 @@ Every battle of the game set beside the troops that fought there, inside the are
 - **Bautzen.** Red Army: 5th Polish Infantry Division 9* (blooded, 60%); 7th Polish Infantry Division 9* (blooded, 60%); 8th Polish Infantry Division 9* (blooded, 70%); 9th Polish Infantry Division 9* (blooded, 70%); 10th Polish Infantry Division 9* (blooded, 70%); 1st Polish Tank Corps 8* (seasoned, 70%); 7th Guards Mechanised Corps, part 4* (veteran, 60%). German forces: 20th Panzer Division 6* (picked, 50%); Panzer Division Hermann Göring 7* (veteran, 50%); Panzergrenadier Division Brandenburg 6* (veteran, 50%); 17th Infantry Division 6* (blooded, 50%); 72nd Infantry Division 6* (blooded, 50%); Garrison of Bautzen 3* (trained, 60%); 2nd SS Panzer Division, a battle group 2* (veteran, 40%). Source: none found, all estimated.
 - **Halbe.** Red Army: 3rd Guards Army 50 (veteran, 60%); 28th Army, part 27 (veteran, 60%); 3rd Guards Tank Army, part 10 (veteran, 60%); 69th Army 50 (veteran, 50%); 33rd Army 40 (veteran, 50%); 3rd Army 45 (veteran, 50%); 4th Guards Tank Army, part 8 (veteran, 60%). German forces: 21st Panzer Division 5 (veteran, 30%); Kurmark 6 (seasoned, 30%); 32nd SS Volunteer Grenadier Division 5 (blooded, 30%); 35th SS Police Division 4 (trained, 40%); 10th SS Panzer Division, part 4 (veteran, 30%); 712th Infantry Division 5* (blooded, 30%); 342nd Infantry Division 5* (trained, 40%); 275th Infantry Division 4* (blooded, 30%); 214th Infantry Division 4* (blooded, 30%); other remnants 16 (trained, 30%). Source: [Battle of Halbe](https://en.wikipedia.org/wiki/Battle_of_Halbe).
 - **Berlin.** Red Army: 8th Guards Army 80 (veteran, 50%); 5th Shock Army 80 (veteran, 50%); 3rd Shock Army 80 (veteran, 50%); 1st Guards Tank Army 35 (veteran, 50%); 2nd Guards Tank Army 35 (veteran, 70%); 3rd Guards Tank Army 33 (veteran, 60%); 28th Army, part 27 (veteran, 60%); 1st Polish Infantry Division 10 (blooded, 80%). German forces: Müncheberg 4 (blooded, 40%); 11th SS Panzergrenadier Division Nordland 5 (veteran, 40%); 18th Panzergrenadier Division 6 (seasoned, 50%); 9th Parachute Division 4 (blooded, 30%); 20th Panzergrenadier Division 3* (seasoned, 30%); Charlemagne and other SS 5 (veteran, 50%); police, naval and youth battalions 12* (raw, 60%); Volkssturm 40 (raw, 60%). Source: [Battle of Berlin](https://en.wikipedia.org/wiki/Battle_of_Berlin), [Battle in Berlin](https://en.wikipedia.org/wiki/Battle_in_Berlin).
+
+## The Winter War, December 1939 to March 1940
+
+| Battle | Side | Real battalions | Units in the game | One unit is | Guns, aircraft and others |
+|---|---|---|---|---|---|
+| **Taipale** | Red Army | 27* | 14 + 13 | battalion | 15 |
+| 6 to 27 December 1939 | Finnish Army | 9* | 7 + 2 | battalion | 5 |
+| **Tolvajärvi** | Red Army | 8.5* | 17 | half a battalion | 8 |
+| 12 December 1939 | Finnish Army | 7.5* | 15 | half a battalion | 8 |
+| **Suomussalmi** | Red Army | 11* | 22 | half a battalion | 12 |
+| 11 to 30 December 1939 | Finnish Army | 11* | 6 + 16 | half a battalion | 12 |
+| **Summa** | Red Army | 57* | 40 + 17 | battalion | 31 |
+| 11 to 15 February 1940 | Finnish Army | 20* | 15 + 5 | battalion | 11 |
+| **Viipuri** | Red Army | 63* | 53 + 10 | battalion | 34 |
+| 2 to 13 March 1940 | Finnish Army | 27* | 23 + 4 | battalion | 14 |
+
+- **Taipale.** Red Army: 49th Rifle Division 9* (trained, 70%); 150th Rifle Division 9* (trained, 70%); 4th Rifle Division, part 6* (trained, 70%); 39th Light Tank Brigade 3* (trained, 70%). Finnish Army: 28th Infantry Regiment 3* (seasoned, 80%); 30th Infantry Regiment 3* (seasoned, 80%); 29th Infantry Regiment 2* (seasoned, 80%); Field Replacement Battalion 1* (trained, 80%). Source: none found, all estimated.
+- **Tolvajärvi.** Red Army: 364th Rifle Regiment 3* (trained, 70%); 609th Rifle Regiment 3* (trained, 70%); 718th Rifle Regiment 2* (trained, 80%); Tanks of the 139th Division 0.5* (trained, 70%). Finnish Army: 16th Infantry Regiment 3* (blooded, 80%); Detached battalions 9, 10 and 112 3* (blooded, 80%); Ski and bicycle companies 1.5* (seasoned, 80%). Source: none found, all estimated.
+- **Suomussalmi.** Red Army: 81st Rifle Regiment 3* (trained, 70%); 662nd Rifle Regiment 3* (raw, 60%); 759th Rifle Regiment 3* (trained, 70%); Reconnaissance and tanks of the 163rd Division 2* (trained, 70%). Finnish Army: 27th Infantry Regiment 3* (blooded, 80%); 65th Infantry Regiment 3* (blooded, 80%); 64th Infantry Regiment 3* (blooded, 80%); Ski battalions 2 (seasoned, 80%). Source: none found, all estimated.
+- **Summa.** Red Army: 100th Rifle Division 9* (blooded, 80%); 123rd Rifle Division 9* (blooded, 80%); 90th Rifle Division 9* (blooded, 80%); 138th Rifle Division 7* (trained, 70%); 7th Rifle Division 9* (trained, 80%); 84th Rifle Division 8* (trained, 80%); 20th Heavy Tank Brigade 3* (seasoned, 80%); 40th and 13th Light Tank Brigades 3* (blooded, 80%). Finnish Army: 3rd Infantry Division 8* (seasoned, 60%); 1st Infantry Division, part 3* (seasoned, 70%); 5th Infantry Division 5* (seasoned, 70%); 4th Infantry Division, part 4* (seasoned, 70%). Source: none found, all estimated.
+- **Viipuri.** Red Army: 7th Rifle Division 9* (blooded, 70%); 95th Rifle Division 9* (trained, 80%); 123rd Rifle Division 9* (seasoned, 70%); 84th Rifle Division 9* (blooded, 70%); 86th Motorised Division 9* (trained, 80%); 70th Rifle Division 9* (seasoned, 70%); 173rd Motorised Division 6* (trained, 80%); 28th and 29th Tank Brigades 3* (blooded, 70%). Finnish Army: 3rd Infantry Division 8* (seasoned, 50%); 5th Infantry Division 7* (seasoned, 50%); Coast Group 5* (trained, 60%); 4th Infantry Division 7* (seasoned, 50%). Source: none found, all estimated.
+
+## Rokossovsky’s 16th Army, July 1941 to January 1942
+
+| Battle | Side | Real battalions | Units in the game | One unit is | Guns, aircraft and others |
+|---|---|---|---|---|---|
+| **Yartsevo** | Red Army | 30* | 20 + 10 | battalion | 16 |
+| 24 July to 5 August 1941 | German forces | 17 | 14 + 3 | battalion | 9 |
+| **Volokolamsk** | Red Army | 18* | 13 + 5 | battalion | 11 |
+| 16 to 27 October 1941 | German forces | 28* | 15 + 13 | battalion | 14 |
+| **Kryukovo** | Red Army | 27* | 22 + 5 | battalion | 15 |
+| 3 to 8 December 1941 | German forces | 19* | 19 | battalion | 11 |
+| **Sukhinichi** | Red Army | 38* | 25 + 13 | battalion | 20 |
+| 20 to 29 January 1942 | German forces | 20* | 20 | battalion | 11 |
+
+- **Yartsevo.** Red Army: 38th Rifle Division 9* (blooded, 60%); 64th Rifle Division 7* (blooded, 70%); 108th Rifle Division 6* (trained, 70%); 101st Tank Division 7* (trained, 60%); Stragglers formed at the highway 1* (trained, 50%). German forces: 7th Panzer Division 9 (veteran, 60%); 20th Motorised Division 5* (seasoned, 70%); 20th Panzer Division, part 3 (seasoned, 60%). Source: [Battle of Smolensk (1941)](https://en.wikipedia.org/wiki/Battle_of_Smolensk_(1941)).
+- **Volokolamsk.** Red Army: 316th Rifle Division 10* (trained, 80%); Cadet Regiment 3* (seasoned, 80%); Cavalry Group Dovator 4* (blooded, 60%); 4th Tank Brigade, part 1* (seasoned, 70%). German forces: 2nd Panzer Division 8* (seasoned, 70%); 5th Infantry Division 7* (seasoned, 60%); 35th Infantry Division 7* (seasoned, 60%); 11th Panzer Division, part 6* (seasoned, 60%). Source: none found, all estimated.
+- **Kryukovo.** Red Army: 8th Guards Rifle Division 9 (veteran, 50%); 354th Rifle Division 6* (trained, 60%); 2nd Guards Cavalry Corps 5* (veteran, 40%); 17th Rifle Brigade 3* (blooded, 70%); 44th Cavalry Division 2* (blooded, 60%); 1st Guards Tank Brigade 2 (picked, 50%). German forces: 5th Panzer Division 8* (seasoned, 40%); 11th Panzer Division, part 5* (veteran, 30%); 35th Infantry Division 6* (seasoned, 40%). Source: [Battle of Moscow](https://en.wikipedia.org/wiki/Battle_of_Moscow).
+- **Sukhinichi.** Red Army: 324th Rifle Division 8* (trained, 60%); 323rd Rifle Division 7* (trained, 60%); 11th Guards Rifle Division 7* (veteran, 60%); 328th Rifle Division 8* (trained, 70%); 12th Guards Rifle Division 6* (veteran, 50%); 146th Tank Brigade 2* (blooded, 60%). German forces: Group von Gilsa in Sukhinichi 5* (seasoned, 50%); 18th Panzer Division 7* (seasoned, 50%); 208th Infantry Division 8* (seasoned, 60%). Source: none found, all estimated.
+
+## The fight for Leningrad, July 1941 to August 1944
+
+| Battle | Side | Real battalions | Units in the game | One unit is | Guns, aircraft and others |
+|---|---|---|---|---|---|
+| **Soltsy** | Red Army | 40* | 34 + 6 | battalion | 22 |
+| 14 to 18 July 1941 | German forces | 17* | 9 + 8 | battalion | 9 |
+| **Sinyavino** | Red Army | 60* | 43 + 17 | battalion | 33 |
+| 27 August to 1 October 1942 | German forces | 45* | 16 + 29 | battalion | 25 |
+| **Operation Spark** | Red Army | 90* | 72 + 18 | battalion | 49 |
+| 12 to 18 January 1943 | German forces | 22* | 14 + 8 | battalion | 12 |
+| **Ropsha** | Red Army | 137* | 54 + 15 | two battalions | 37 |
+| 14 to 20 January 1944 | German forces | 30* | 13 + 2 | two battalions | 8 |
+| **The Blue Hills** | Red Army | 72* | 43 + 29 | battalion | 39 |
+| 26 July to 1 August 1944 | German forces | 20* | 18 + 2 | battalion | 11 |
+
+- **Soltsy.** Red Army: 70th Rifle Division 9* (seasoned, 80%); 237th Rifle Division 9* (trained, 80%); 183rd Rifle Division 9* (trained, 80%); 202nd Motorised Division 6* (trained, 60%); 21st Tank Division 7* (blooded, 60%). German forces: 8th Panzer Division 9* (veteran, 70%); 3rd Motorised Division 6* (seasoned, 80%); SS Division Totenkopf, part 2* (blooded, 80%). Source: none found, all estimated.
+- **Sinyavino.** Red Army: 24th Guards Rifle Division 9* (seasoned, 80%); 265th Rifle Division 9* (blooded, 80%); 19th Guards Rifle Division 9* (seasoned, 70%); 128th Rifle Division 8* (trained, 80%); 3rd Guards Rifle Division 8* (veteran, 70%); 259th Rifle Division 9* (blooded, 70%); 286th Rifle Division 5* (trained, 60%); 16th and 122nd Tank Brigades 3* (blooded, 70%). German forces: 227th Infantry Division 9* (seasoned, 70%); 223rd Infantry Division 7* (trained, 80%); 5th Mountain Division 5* (veteran, 70%); 28th Light Division 6* (veteran, 70%); 170th Infantry Division 7* (veteran, 70%); 24th Infantry Division 7* (veteran, 70%); 12th Panzer Division, part 3* (seasoned, 60%); 502nd Heavy Tank Battalion 1* (seasoned, 60%). Source: none found, all estimated.
+- **Operation Spark.** Red Army: 136th Rifle Division 9* (veteran, 90%); 268th Rifle Division 9* (seasoned, 80%); 86th Rifle Division 9* (blooded, 80%); 45th Guards Rifle Division 9* (veteran, 80%); 123rd Rifle Division 9* (seasoned, 80%); 372nd Rifle Division 9* (blooded, 70%); 256th Rifle Division 9* (trained, 70%); 327th Rifle Division 9* (seasoned, 80%); 128th Rifle Division 7* (blooded, 70%); 18th Rifle Division 7* (blooded, 80%); 61st, 152nd and 220th Tank Brigades 2* (seasoned, 80%); 16th, 98th and 122nd Tank Brigades 2* (blooded, 70%). German forces: 170th Infantry Division 7* (seasoned, 70%); 227th Infantry Division 7* (seasoned, 70%); 96th Infantry Division 5* (seasoned, 60%); 61st Infantry Division, part 2* (seasoned, 70%); 502nd Heavy Tank Battalion 1* (veteran, 40%). Source: none found, all estimated.
+- **Ropsha.** Red Army: 48th Rifle Division 9* (blooded, 80%); 90th Rifle Division 9* (seasoned, 80%); 131st Rifle Division 9* (blooded, 80%); 11th Rifle Division 9* (blooded, 80%); 43rd Rifle Division 9* (seasoned, 80%); 152nd Tank Brigade 4* (seasoned, 80%); 45th Guards Rifle Division 9* (veteran, 90%); 63rd Guards Rifle Division 9* (veteran, 90%); 64th Guards Rifle Division 9* (veteran, 80%); 109th Rifle Corps 27* (blooded, 80%); 110th Rifle Corps 27* (blooded, 80%); 1st Leningrad and 220th Tank Brigades 7* (seasoned, 80%). German forces: 9th Luftwaffe Field Division 6* (trained, 60%); 10th Luftwaffe Field Division 6* (trained, 60%); 126th Infantry Division 7* (seasoned, 60%); 170th Infantry Division 7* (seasoned, 60%); 61st Infantry Division, part 4* (seasoned, 60%). Source: none found, all estimated.
+- **The Blue Hills.** Red Army: 131st Rifle Division 9* (seasoned, 70%); 191st Rifle Division 9* (blooded, 60%); 109th Rifle Division 9* (blooded, 70%); 120th Rifle Division 9* (seasoned, 60%); 117th Rifle Corps 18* (blooded, 70%); 112th Rifle Corps 11* (blooded, 70%); Tank regiments of the 8th Army 7* (seasoned, 70%). German forces: 11th SS Division Nordland 6* (veteran, 60%); 4th SS Brigade Nederland 4* (veteran, 40%); 20th Estonian SS Division 5* (blooded, 60%); 11th Infantry Division 4* (veteran, 60%); 11th SS Tank Battalion 1* (veteran, 60%). Source: none found, all estimated.
+
+## The 62nd Army, July 1942 to February 1943
+
+| Battle | Side | Real battalions | Units in the game | One unit is | Guns, aircraft and others |
+|---|---|---|---|---|---|
+| **The Tractor Factory** | Red Army | 34* | 27 + 7 | battalion | 19 |
+| 14 to 18 October 1942 | German forces | 32 | 32 | battalion | 19 |
+| **Lyudnikov’s Island** | Red Army | 8* | 16 | half a battalion | 8 |
+| 11 to 17 November 1942 | German forces | 12* | 24 | half a battalion | 14 |
+
+- **The Tractor Factory.** Red Army: 37th Guards Rifle Division 9 (picked, 60%); 112th Rifle Division 4* (seasoned, 30%); 95th Rifle Division 4* (seasoned, 40%); 308th Rifle Division 4* (seasoned, 30%); Group Gorokhov, 124th and 149th Brigades 4* (seasoned, 60%); 84th Tank Brigade 2* (seasoned, 60%); 138th Rifle Division 7 (seasoned, 80%). German forces: 14th Panzer Division 7 (veteran, 60%); 305th Infantry Division 9 (seasoned, 80%); 389th Infantry Division 7 (seasoned, 60%); 24th Panzer Division 5 (veteran, 50%); 16th Panzer Division, part 4 (veteran, 60%). Source: [Battle of Stalingrad](https://en.wikipedia.org/wiki/Battle_of_Stalingrad).
+- **Lyudnikov’s Island.** Red Army: 138th Rifle Division 4 (veteran, 50%); 118th Guards Rifle Regiment 1* (veteran, 40%); 95th Rifle Division 2.5* (seasoned, 50%); 193rd Rifle Division, part 0.5* (seasoned, 40%). German forces: 294th, 336th and 50th Pioneer Battalions 3* (veteran, 80%); 162nd and 389th Pioneer Battalions 2* (veteran, 80%); 305th Infantry Division 5 (veteran, 40%); Battle group of the 44th Division 2* (seasoned, 70%). Source: [Battle of Stalingrad](https://en.wikipedia.org/wiki/Battle_of_Stalingrad).
+
+## The battles of Rzhev, December 1941 to January 1943
+
+| Battle | Side | Real battalions | Units in the game | One unit is | Guns, aircraft and others |
+|---|---|---|---|---|---|
+| **Rzhev** | Red Army | 75* | 39 + 36 | battalion | 41 |
+| 30 July to 23 August 1942 | German forces | 30* | 30 | battalion | 17 |
+| **Pogoreloye Gorodishche** | Red Army | 60* | 36 + 24 | battalion | 33 |
+| 4 to 23 August 1942 | German forces | 30* | 12 + 18 | battalion | 17 |
+| **Bely** | Red Army | 50* | 31 + 19 | battalion | 27 |
+| 25 November to 16 December 1942 | German forces | 38* | 12 + 26 | battalion | 20 |
+| **Velikiye Luki** | Red Army | 60* | 35 + 25 | battalion | 32 |
+| 25 November 1942 to 17 January 1943 | German forces | 26* | 10 + 16 | battalion | 14 |
+
+- **Rzhev.** Red Army: 16th Guards Rifle Division 9* (veteran, 70%); 379th Rifle Division 9* (blooded, 70%); 111th Rifle Division 9* (blooded, 70%); 371st Rifle Division 9* (blooded, 70%); 243rd Rifle Division 9* (blooded, 70%); 375th Rifle Division 9* (blooded, 70%); 274th Rifle Division 9* (trained, 80%); 2nd Guards Rifle Division 7* (veteran, 70%); 28th, 35th and 238th Tank Brigades 5* (blooded, 70%). German forces: 256th Infantry Division 7* (seasoned, 60%); 87th Infantry Division 7* (seasoned, 60%); 6th Infantry Division 8* (veteran, 60%); 14th Motorised Division 5* (seasoned, 70%); 129th Infantry Division 3* (seasoned, 60%). Source: none found, all estimated.
+- **Pogoreloye Gorodishche.** Red Army: 251st Rifle Division 9* (blooded, 80%); 331st Rifle Division 9* (seasoned, 80%); 354th Rifle Division 9* (blooded, 80%); 82nd Rifle Division 9* (seasoned, 80%); 8th Guards Rifle Corps 12* (veteran, 80%); 8th Tank Corps 6* (blooded, 70%); 6th Tank Corps 6* (blooded, 70%). German forces: 161st Infantry Division 9* (blooded, 70%); 36th Motorised Division, part 3* (seasoned, 70%); 5th Panzer Division 7* (veteran, 70%); 2nd Panzer Division 6* (veteran, 70%); 1st Panzer Division 5* (veteran, 70%). Source: none found, all estimated.
+- **Bely.** Red Army: 150th Rifle Division 9* (blooded, 80%); 75th Rifle Brigade 4* (blooded, 80%); 78th Rifle Brigade 4* (blooded, 80%); 74th Rifle Brigade 4* (blooded, 80%); 91st Rifle Brigade 4* (blooded, 80%); 1st Mechanised Corps 15* (seasoned, 80%); 134th Rifle Division 6* (trained, 70%); 47th and 48th Mechanised Brigades 4* (blooded, 80%). German forces: 246th Infantry Division 7* (blooded, 70%); 2nd Luftwaffe Field Division 5* (raw, 70%); 1st Panzer Division 7* (veteran, 60%); Grossdeutschland, a battle group 2* (veteran, 70%); 12th Panzer Division 6* (veteran, 60%); 20th Panzer Division 5* (veteran, 60%); 19th Panzer Division 6* (veteran, 60%). Source: none found, all estimated.
+- **Velikiye Luki.** Red Army: 357th Rifle Division 9* (blooded, 70%); 257th Rifle Division 9* (blooded, 70%); 9th Guards Rifle Division 9* (veteran, 70%); 21st Guards Rifle Division 8* (seasoned, 70%); 46th Guards Rifle Division 9* (seasoned, 70%); 2nd Mechanised Corps 8* (blooded, 70%); 249th Estonian Rifle Division 8* (trained, 80%). German forces: 83rd Infantry Division in the town 6* (seasoned, 60%); Garrison of the fortress 1* (seasoned, 60%); 3rd Mountain Division, a regiment 3* (veteran, 60%); 20th Motorised Division, part 4* (seasoned, 70%); 291st Infantry Division, part 3* (veteran, 60%); 8th Panzer Division 5* (seasoned, 60%); 331st Infantry Division, part 4* (seasoned, 70%). Source: none found, all estimated.
+
+## The 5th Guards Tank Army, July 1943 to July 1944
+
+| Battle | Side | Real battalions | Units in the game | One unit is | Guns, aircraft and others |
+|---|---|---|---|---|---|
+| **Pyatykhatky** | Red Army | 84* | 68 + 16 | battalion | 46 |
+| 15 to 29 October 1943 | German forces | 36* | 23 + 13 | battalion | 20 |
+| **Kirovohrad** | Red Army | 80* | 50 + 30 | battalion | 42 |
+| 5 to 16 January 1944 | German forces | 40* | 29 + 11 | battalion | 22 |
+| **Borisov** | Red Army | 60* | 35 + 25 | battalion | 33 |
+| 27 to 30 June 1944 | German forces | 24* | 22 + 2 | battalion | 13 |
+| **Vilnius** | Red Army | 51* | 46 + 5 | battalion | 28 |
+| 7 to 13 July 1944 | German forces | 20* | 14 + 6 | battalion | 11 |
+
+- **Pyatykhatky.** Red Army: 18th Tank Corps 8* (seasoned, 60%); 29th Tank Corps 8* (seasoned, 60%); 7th Mechanised Corps 10* (blooded, 80%); 37th Army, 57th Rifle Corps 18* (seasoned, 70%); 37th Army, 82nd Rifle Corps 16* (seasoned, 70%); 5th Guards Army, 32nd Guards Rifle Corps 18 (veteran, 70%); 5th Guards Army, 7th Mechanised Corps 6 (blooded, 80%). German forces: 23rd Panzer Division 7* (veteran, 40%); 306th Infantry Division 6* (blooded, 50%); 62nd Infantry Division 6* (blooded, 50%); 9th Panzer Division, part 4* (veteran, 40%); 14th Panzer Division 7* (seasoned, 80%); 24th Panzer Division 6* (seasoned, 80%). Source: [Battle of the Dnieper](https://en.wikipedia.org/wiki/Battle_of_the_Dnieper).
+- **Kirovohrad.** Red Army: 5th Guards Army, 33rd Guards Rifle Corps 18* (veteran, 60%); 5th Guards Army, 32nd Guards Rifle Corps 12* (veteran, 60%); 7th Mechanised Corps 8* (seasoned, 70%); 8th Mechanised Corps 8* (seasoned, 80%); 7th Guards Army, 24th Guards Rifle Corps 12* (veteran, 70%); 7th Guards Army, 25th Guards Rifle Corps 8* (veteran, 60%); 18th Tank Corps 7* (veteran, 60%); 29th Tank Corps 7* (veteran, 60%). German forces: 3rd Panzer Division 7* (veteran, 50%); 14th Panzer Division 6* (veteran, 50%); 10th Panzergrenadier Division 6* (seasoned, 50%); 376th Infantry Division 5* (blooded, 60%); 2nd Parachute Division, part 5* (veteran, 70%); Grossdeutschland Division 6* (picked, 60%); 11th Panzer Division 5* (veteran, 50%). Source: none found, all estimated.
+- **Borisov.** Red Army: 3rd Guards Tank Corps 9* (veteran, 80%); 29th Tank Corps 9* (veteran, 80%); 2nd Guards Tank Corps 8* (veteran, 70%); 11th Guards Army, 8th Guards Rifle Corps 16* (veteran, 70%); 11th Guards Army, 16th Guards Rifle Corps 18* (veteran, 70%). German forces: 5th Panzer Division 11* (veteran, 80%); 505th Heavy Tank Battalion 1* (picked, 60%); Remains of the 78th Assault Division 3* (veteran, 30%); Remains of the 260th Infantry Division 3* (seasoned, 30%); Security and training units at the Berezina 4* (trained, 60%); Police Group von Gottberg 2* (trained, 60%). Source: none found, all estimated.
+- **Vilnius.** Red Army: 72nd Rifle Corps 18* (seasoned, 70%); 65th Rifle Corps 9* (seasoned, 70%); 3rd Guards Mechanised Corps 9* (veteran, 60%); 29th Tank Corps 5* (veteran, 50%); 153rd Tank Brigade 2* (seasoned, 70%); Polish Home Army 8* (blooded, 60%). German forces: Garrison under General Stahel 8* (blooded, 70%); 16th Parachute Regiment 2* (veteran, 70%); 1067th Grenadier Regiment 2* (blooded, 70%); Police regiment 2* (trained, 70%); Battle Group Tolsdorff 3* (veteran, 70%); 6th Panzer Division, part 3* (picked, 60%). Source: none found, all estimated.
+
+## The 3rd Guards Tank Army, February 1943 to May 1945
+
+| Battle | Side | Real battalions | Units in the game | One unit is | Guns, aircraft and others |
+|---|---|---|---|---|---|
+| **Brody** | Red Army | 150* | 51 + 24 | two battalions | 42 |
+| 13 to 22 July 1944 | German forces | 46* | 17 + 6 | two battalions | 13 |
+| **Staszów** | Red Army | 73* | 67 + 6 | battalion | 42 |
+| 10 to 18 August 1944 | German forces | 40* | 25 + 15 | battalion | 22 |
+
+- **Brody.** Red Army: 60th Army, 15th Rifle Corps 27* (seasoned, 70%); 60th Army, 28th Rifle Corps 24* (seasoned, 70%); 60th Army, 23rd Rifle Corps 18* (seasoned, 70%); 13th Army, 27th and 102nd Rifle Corps 33* (seasoned, 70%); 6th Guards Tank Corps 8* (picked, 70%); 7th Guards Tank Corps 8* (picked, 70%); 9th Mechanised Corps 8* (veteran, 70%); 25th Tank Corps and cavalry 8* (veteran, 70%); 10th Guards Tank Corps 8* (picked, 80%); 6th Guards Mechanised Corps 8* (veteran, 80%). German forces: 361st Infantry Division 7* (blooded, 60%); Corps Detachment C 7* (seasoned, 60%); 349th Infantry Division 7* (blooded, 60%); 454th Security Division 4* (trained, 60%); 14th SS Division Galicia 9* (trained, 80%); 8th Panzer Division 6* (veteran, 60%); 1st Panzer Division 6* (picked, 60%). Source: none found, all estimated.
+- **Staszów.** Red Army: 5th Guards Army, 32nd Guards Rifle Corps 27* (veteran, 70%); 5th Guards Army, 33rd Guards Rifle Corps 20* (veteran, 70%); 13th Army, part 12* (seasoned, 70%); 3rd Guards Tank Army, 6th Guards Tank Corps 8* (picked, 40%); 1st Tank Army, 11th Guards Tank Corps 6* (picked, 40%). German forces: 16th Panzer Division 7* (veteran, 60%); 17th Panzer Division 7* (veteran, 60%); 1st Panzer Division 7* (picked, 60%); 3rd Panzer Division 7* (veteran, 60%); 24th Panzer Division, part 4* (seasoned, 60%); 501st Heavy Tank Battalion 1* (seasoned, 60%); 20th Panzergrenadier Division 4* (seasoned, 60%); 371st Infantry Division 3* (blooded, 60%). Source: none found, all estimated.
+
+## The 1st Guards Tank Army, July 1943 to May 1945
+
+| Battle | Side | Real battalions | Units in the game | One unit is | Guns, aircraft and others |
+|---|---|---|---|---|---|
+| **Kamianets-Podilskyi** | Red Army | 60* | 52 + 8 | battalion | 32 |
+| 28 March to 6 April 1944 | German forces | 66* | 35 + 31 | battalion | 36 |
+
+- **Kamianets-Podilskyi.** Red Army: 4th Tank Army, 10th Guards Tank Corps 7* (picked, 40%); 4th Tank Army, 6th Guards Mechanised Corps 7* (veteran, 40%); 1st Tank Army, 11th Guards Tank Corps 6* (picked, 40%); 1st Tank Army, 8th Guards Mechanised Corps 6* (veteran, 40%); 30th Rifle Corps 16* (seasoned, 50%); 11th Rifle Corps 10* (seasoned, 50%); 8 divisions of the 1st Guards Army, vanguard 8 (seasoned, 60%). German forces: 1st Panzer Division 6* (picked, 50%); 6th Panzer Division 6* (picked, 50%); 7th Panzer Division 6* (picked, 40%); 16th Panzer Division 6* (picked, 50%); 1st SS Panzer Division 5* (picked, 30%); 19th Panzer Division 5* (veteran, 50%); 11th Panzer Division 5* (veteran, 50%); 291st Infantry Division 6* (seasoned, 50%); 168th and 208th Infantry Divisions 10* (seasoned, 50%); 371st Infantry Division 5* (blooded, 50%); 101st Light Division 6* (veteran, 50%). Source: none found, all estimated.
+
+## The 3rd Belorussian Front, June 1944 to April 1945
+
+| Battle | Side | Real battalions | Units in the game | One unit is | Guns, aircraft and others |
+|---|---|---|---|---|---|
+| **Vitebsk** | Red Army | 101* | 47 + 4 | two battalions | 29 |
+| 23 to 28 June 1944 | German forces | 26* | 13 | two battalions | 6 |
+| **Gumbinnen** | Red Army | 89* | 69 + 20 | battalion | 48 |
+| 16 to 27 October 1944 | German forces | 36* | 19 + 17 | battalion | 20 |
+
+- **Vitebsk.** Red Army: 43rd Army, 60th Rifle Corps 18* (seasoned, 80%); 43rd Army, 92nd Rifle Corps 12* (seasoned, 80%); 1st Rifle Corps, part 9* (seasoned, 80%); 39th Army, 5th Guards Rifle Corps 27* (veteran, 80%); 39th Army, 84th Rifle Corps 24* (seasoned, 80%); Tank brigades of both armies 11* (seasoned, 80%). German forces: 206th Infantry Division 7* (seasoned, 60%); 4th Luftwaffe Field Division 6* (trained, 60%); 6th Luftwaffe Field Division 6* (trained, 60%); 246th Infantry Division 7* (seasoned, 60%). Source: none found, all estimated.
+- **Gumbinnen.** Red Army: 11th Guards Army, 8th Guards Rifle Corps 18* (veteran, 70%); 11th Guards Army, 16th Guards Rifle Corps 18* (veteran, 70%); 11th Guards Army, 36th Guards Rifle Corps 15* (veteran, 70%); 5th Army, 45th Rifle Corps 18* (seasoned, 70%); 28th Army, part 12* (seasoned, 80%); 2nd Guards Tank Corps 8* (veteran, 70%). German forces: 549th People’s Grenadier Division 7* (trained, 70%); 561st People’s Grenadier Division 7* (trained, 70%); 61st Infantry Division 5* (seasoned, 60%); Paratroop Panzer Division 7* (veteran, 70%); 5th Panzer Division 5* (veteran, 70%); Führer Grenadier Brigade 5* (veteran, 80%). Source: none found, all estimated.
+
+## The 8th Guards Army, October 1943 to May 1945
+
+| Battle | Side | Real battalions | Units in the game | One unit is | Guns, aircraft and others |
+|---|---|---|---|---|---|
+| **Zaporizhzhia** | Red Army | 120* | 49 + 11 | two battalions | 33 |
+| 10 to 14 October 1943 | German forces | 24* | 12 | two battalions | 6 |
+| **Out of the Magnuszew bridgehead** | Red Army | 115* | 50 + 8 | two battalions | 31 |
+| 14 to 16 January 1945 | German forces | 27* | 9 + 5 | two battalions | 8 |
+| **Küstrin** | Red Army | 72* | 72 | battalion | 39 |
+| 22 to 29 March 1945 | German forces | 24* | 20 + 4 | battalion | 13 |
+
+- **Zaporizhzhia.** Red Army: 8th Guards Army, 28th Guards Rifle Corps 27* (veteran, 70%); 8th Guards Army, 29th Guards Rifle Corps 24* (veteran, 70%); 3rd Guards Army, 34th Guards Rifle Corps 24 (seasoned, 60%); 12th Army, 66th Rifle Corps 24* (blooded, 70%); 23rd Tank Corps 9* (seasoned, 60%); 1st Guards Mechanised Corps 12 (seasoned, 70%). German forces: 16th Panzergrenadier Division 7* (veteran, 50%); 9th Panzer Division, part 4* (veteran, 50%); 123rd Infantry Division 5* (seasoned, 60%); 333rd Infantry Division 4* (blooded, 50%); 304th and 335th Infantry Divisions, part 3* (blooded, 50%); 506th Heavy Tank Battalion 1* (seasoned, 80%). Source: [Battle of the Dnieper](https://en.wikipedia.org/wiki/Battle_of_the_Dnieper).
+- **Out of the Magnuszew bridgehead.** Red Army: 4th Guards Rifle Corps 24* (veteran, 80%); 28th Guards Rifle Corps 24* (veteran, 80%); 29th Guards Rifle Corps 24* (veteran, 80%); 61st Army, 89th Rifle Corps 18* (seasoned, 80%); 5th Shock Army, part 9* (seasoned, 80%); 11th Guards Tank Corps 8* (picked, 80%); 9th Guards Tank Corps 8* (picked, 80%). German forces: 6th People’s Grenadier Division 7* (blooded, 70%); 45th People’s Grenadier Division 3* (blooded, 70%); 251st Infantry Division 7* (seasoned, 60%); 25th Panzer Division 5* (seasoned, 60%); 19th Panzer Division, part 3* (veteran, 60%); Engineers and march battalions 2* (trained, 70%). Source: none found, all estimated.
+- **Küstrin.** Red Army: 4th Guards Rifle Corps 24* (picked, 50%); 29th Guards Rifle Corps, part 9* (picked, 50%); 32nd Rifle Corps 18* (veteran, 60%); 26th Guards Rifle Corps, part 9* (veteran, 60%); 295th Rifle Division 6* (seasoned, 60%); Tank regiments and assault guns 6* (picked, 70%). German forces: Garrison of Küstrin 4* (blooded, 60%); Volkssturm and police of Küstrin 2* (raw, 50%); 25th Panzergrenadier Division 5* (seasoned, 50%); 20th Panzergrenadier Division 5* (seasoned, 40%); Division Müncheberg 4* (seasoned, 70%); Führer Grenadier Division, part 2* (veteran, 70%); 303rd Infantry Division, part 2* (blooded, 60%). Source: none found, all estimated.
+
+## The 6th Guards Tank Army, August 1944 to April 1945
+
+| Battle | Side | Real battalions | Units in the game | One unit is | Guns, aircraft and others |
+|---|---|---|---|---|---|
+| **Iași** | Red Army | 144* | 54 + 18 | two battalions | 40 |
+| 20 to 24 August 1944 | German forces | 50* | 20 + 5 | two battalions | 13 |
+
+- **Iași.** Red Army: 27th Army, 35th Guards Rifle Corps 27* (seasoned, 70%); 27th Army, 33rd Rifle Corps 24* (seasoned, 70%); 52nd Army, 48th Rifle Corps 24* (seasoned, 70%); 52nd Army, 73rd Rifle Corps 24* (seasoned, 70%); 53rd Army, part 18* (seasoned, 70%); 5th Guards Tank Corps 9* (veteran, 80%); 5th Mechanised Corps 9* (veteran, 80%); 18th Tank Corps 9* (veteran, 80%). German forces: 5th Romanian Infantry Division 8* (trained, 70%); 7th Romanian Infantry Division 8* (trained, 70%); 3rd Romanian Infantry Division 8* (trained, 70%); 76th Infantry Division 7* (seasoned, 70%); 79th Infantry Division 7* (seasoned, 70%); 1st Romanian Armoured Division 6* (seasoned, 70%); 10th Panzergrenadier Division 4* (veteran, 60%); 18th Romanian Mountain Division 2* (blooded, 70%). Source: none found, all estimated.
+
+## The Polish Army in the east, October 1943 to May 1945
+
+| Battle | Side | Real battalions | Units in the game | One unit is | Guns, aircraft and others |
+|---|---|---|---|---|---|
+| **Lenino** | Red Army | 28* | 28 | battalion | 14 |
+| 12 to 13 October 1943 | German forces | 11* | 11 | battalion | 7 |
+
+- **Lenino.** Red Army: 1st Polish Division Tadeusz Kościuszko 10* (trained, 80%); 1st Polish Tank Regiment 1* (trained, 80%); 42nd Rifle Division 9* (blooded, 60%); 290th Rifle Division 8* (blooded, 60%). German forces: 337th Infantry Division 7* (seasoned, 60%); 113th Infantry Division 4* (seasoned, 60%). Source: none found, all estimated.

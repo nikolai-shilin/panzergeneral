@@ -678,6 +678,300 @@
    ]
   ]
  },
+ "winterwar": {
+  "towns": 2,
+  "names": [
+   [
+    "FINLAND",
+    26.6,
+    62.8,
+    "land"
+   ],
+   [
+    "SOVIET UNION",
+    33.5,
+    61.8,
+    "land"
+   ],
+   [
+    "Lake Ladoga",
+    31.4,
+    60.8,
+    "sea"
+   ],
+   [
+    "Gulf of Finland",
+    26.6,
+    59.9,
+    "sea"
+   ]
+  ]
+ },
+ "rokossovsky": {
+  "towns": 2,
+  "names": [
+   [
+    "RUSSIA",
+    35.5,
+    56.8,
+    "land"
+   ]
+  ]
+ },
+ "leningrad": {
+  "towns": 2,
+  "names": [
+   [
+    "ESTONIA",
+    26.0,
+    58.8,
+    "land"
+   ],
+   [
+    "RUSSIA",
+    32.5,
+    58.6,
+    "land"
+   ],
+   [
+    "Lake Ladoga",
+    31.4,
+    60.8,
+    "sea"
+   ],
+   [
+    "Gulf of Finland",
+    27.0,
+    59.9,
+    "sea"
+   ]
+  ]
+ },
+ "army62": {
+  "towns": 2,
+  "names": [
+   [
+    "DON STEPPE",
+    43.2,
+    49.3,
+    "land"
+   ]
+  ]
+ },
+ "rzhevfront": {
+  "towns": 2,
+  "names": [
+   [
+    "RUSSIA",
+    33.4,
+    55.3,
+    "land"
+   ]
+  ]
+ },
+ "fifthguards": {
+  "towns": 1,
+  "names": [
+   [
+    "RUSSIA",
+    35.5,
+    56.8,
+    "land"
+   ],
+   [
+    "UKRAINE",
+    31.0,
+    49.4,
+    "land"
+   ],
+   [
+    "BELARUS",
+    28.2,
+    53.6,
+    "land"
+   ],
+   [
+    "LITHUANIA",
+    24.0,
+    55.4,
+    "land"
+   ]
+  ]
+ },
+ "thirdguards": {
+  "towns": 1,
+  "names": [
+   [
+    "RUSSIA",
+    35.5,
+    56.8,
+    "land"
+   ],
+   [
+    "UKRAINE",
+    31.0,
+    49.4,
+    "land"
+   ],
+   [
+    "POLAND",
+    20.2,
+    52.0,
+    "land"
+   ],
+   [
+    "GERMANY",
+    13.0,
+    51.8,
+    "land"
+   ]
+  ]
+ },
+ "firsttank": {
+  "towns": 1,
+  "names": [
+   [
+    "RUSSIA",
+    35.5,
+    56.8,
+    "land"
+   ],
+   [
+    "UKRAINE",
+    31.0,
+    49.4,
+    "land"
+   ],
+   [
+    "POLAND",
+    20.2,
+    52.0,
+    "land"
+   ],
+   [
+    "GERMANY",
+    13.0,
+    51.8,
+    "land"
+   ],
+   [
+    "Baltic Sea",
+    19.3,
+    55.6,
+    "sea"
+   ]
+  ]
+ },
+ "belorussian3": {
+  "towns": 2,
+  "names": [
+   [
+    "BELARUS",
+    28.2,
+    53.6,
+    "land"
+   ],
+   [
+    "LITHUANIA",
+    23.9,
+    55.3,
+    "land"
+   ],
+   [
+    "EAST PRUSSIA",
+    21.2,
+    54.0,
+    "land"
+   ],
+   [
+    "Baltic Sea",
+    19.3,
+    55.6,
+    "sea"
+   ]
+  ]
+ },
+ "eighthguards": {
+  "towns": 1,
+  "names": [
+   [
+    "UKRAINE",
+    31.0,
+    49.4,
+    "land"
+   ],
+   [
+    "POLAND",
+    20.2,
+    52.0,
+    "land"
+   ],
+   [
+    "GERMANY",
+    13.0,
+    51.8,
+    "land"
+   ]
+  ]
+ },
+ "sixthtank": {
+  "towns": 1,
+  "names": [
+   [
+    "ROMANIA",
+    25.0,
+    46.0,
+    "land"
+   ],
+   [
+    "HUNGARY",
+    19.9,
+    46.6,
+    "land"
+   ],
+   [
+    "SLOVAKIA",
+    19.5,
+    48.7,
+    "land"
+   ],
+   [
+    "AUSTRIA",
+    15.0,
+    47.5,
+    "land"
+   ]
+  ]
+ },
+ "polish1": {
+  "towns": 1,
+  "names": [
+   [
+    "BELARUS",
+    28.2,
+    53.6,
+    "land"
+   ],
+   [
+    "POLAND",
+    20.2,
+    52.0,
+    "land"
+   ],
+   [
+    "GERMANY",
+    13.0,
+    51.8,
+    "land"
+   ],
+   [
+    "Baltic Sea",
+    19.3,
+    55.6,
+    "sea"
+   ]
+  ]
+ },
  "towns": {
   "Warsaw": [
    21.01,
@@ -1203,6 +1497,66 @@
    14.42,
    50.08,
    1
+  ],
+  "Helsinki": [
+   24.94,
+   60.17,
+   1
+  ],
+  "Tampere": [
+   23.76,
+   61.5,
+   2
+  ],
+  "Oulu": [
+   25.47,
+   65.01,
+   2
+  ],
+  "Petrozavodsk": [
+   34.35,
+   61.79,
+   2
+  ],
+  "Tallinn": [
+   24.75,
+   59.44,
+   1
+  ],
+  "Novgorod": [
+   31.27,
+   58.52,
+   2
+  ],
+  "Vyazma": [
+   34.3,
+   55.21,
+   2
+  ],
+  "Vitebsk": [
+   30.2,
+   55.19,
+   2
+  ],
+  "Kaunas": [
+   23.9,
+   54.9,
+   2
+  ],
+  "Lviv": [
+   24.03,
+   49.84,
+   2
+  ],
+  "Iași": [
+   27.59,
+   47.16,
+   2
+  ],
+  "Dnipro": [
+   35.05,
+   48.46,
+   2
   ]
  }
 }
