@@ -8,7 +8,7 @@ import { attach } from '../lib/play/input';
 import { Screws } from './Icon';
 import Title from './Title';
 import Hud, { Banner } from './Hud';
-import Card, { Glance } from './Card';
+import Card from './Card';
 import Odds from './Odds';
 import Dialogs from './Dialogs';
 
@@ -34,7 +34,7 @@ function Panels({ play }) {
   useSyncExternalStore(play.subscribe, play.version, () => 0);
   return (
     <>
-      {play.title ? <Title play={play} key={play.loads} /> : play.s && !play.loading && <><Hud play={play} /><Card play={play} /><Glance play={play} /><Odds play={play} /></>}
+      {play.title ? <Title play={play} key={play.loads} /> : play.s && !play.loading && <><Hud play={play} /><Card play={play} /><Odds play={play} /></>}
       {play.loading && !play.title && <div className="loading dark" role="status"><p className="steel plate"><Screws /><b>{SCENARIOS[play.stage.scn || play.pick].title}</b>Loading the map</p></div>}
       {play.banner && <Banner banner={play.banner} />}
       {play.failed && <div className="notice steel plate" role="alert"><p>{play.failed}</p><button className="go" onClick={() => play.showTitle()}>Try again</button></div>}

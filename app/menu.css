@@ -79,11 +79,11 @@
 .odds button { pointer-events: auto; width: 100%; font-size: 16px; min-height: 42px; background: var(--brush), #96382a; background-blend-mode: hard-light; border: 1px solid #08090a; border-image: var(--worn); box-shadow: 0 1px 2px #0009; }
 
 .card.centre { bottom: auto; top: 50%; translate: 0 -50%; width: 340px; grid-template-columns: 124px 1fr; gap: 9px 12px; padding: 13px; font-size: 14px; } .card.centre .who h2 { font-size: 24px; } .card.centre .who .size, .card.centre .nums dt { font-size: 12.5px; } .card.centre .nums dd { font-size: 18px; } .card.centre .life b { font-size: 25px; } .card.centre .pips { height: 10px; }
-.card.still { pointer-events: none; animation: fade .12s; } .card.still .who { padding-right: 0; } @keyframes fade { from { opacity: 0; } }
+
 .card .nums > div, .card .skills li { background: #121416b8; box-shadow: inset 0 1px 3px #000a, 0 1px 0 #ffffff12; } .card .who p, .card .nums dt, .card .growth small { color: #c3cace; } .card .portrait { border-color: #08090a; } div.led { display: flex; align-items: center; font-size: 13px; }
 .card button:not(.closer) { background: var(--brush), #4a4f52; background-blend-mode: hard-light; border-color: #08090a; }
 @media (max-width: 620px) { .banner > div { min-width: 0; padding: 16px 30px 16px 32px; gap: 14px; } .banner > div::before { left: 17px; top: 16px; bottom: 16px; } .banner b { font-size: 32px; } .banner img { height: 34px; } }
-@media (prefers-reduced-motion: reduce) { .banner > div, .card.still { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .banner > div { animation: none; } }
 
 /* every window: orders, reports, the army, the workshop, settings. The plate stays while what it holds scrolls */
 .window { position: relative; width: fit-content; padding: 6px; box-shadow: 0 10px 40px #000c, 0 1px 3px #000a; animation: rise .18s; } .window > .screw { scale: .8; z-index: 2; } .window .sheet { max-height: calc(100dvh - 40px); }
