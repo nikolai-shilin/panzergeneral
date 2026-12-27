@@ -66,7 +66,7 @@ Visits are counted with Vercel Web Analytics (`app/layout.jsx`), one page view f
 Blender runs without a window, as a Python module: Python 3.13 and `pip install bpy==5.3.1 pillow`.
 
 1. Vehicles, guns, aircraft and ships keep their shapes in `lib/three` (`tanks.js` and so on). `node tools/blender/export.mjs /tmp/js` hands them over and writes `lib/three/seats.js`. The Shermans and the P-47 are modelled in `sherman.py` and `planes_us.py` instead.
-2. Soldiers are in `soldiers.py`. They need the body and the cloth first: `python tools/blender/figure.py` says how.
+2. Soldiers are in `soldiers.py`. They need the body and the cloth first: `python tools/blender/figure.py` says how. The cavalry horse is in `horse.py`: joined volumes made one skin, then modelled.
 3. `python tools/blender/bake.py <id> --quick` rounds the edges, works out shade, wear and dirt, and writes `<id>.bin`, `<id>.webp` and a second picture to `public/models/`. A vehicle takes about four minutes on one core. Without `--quick` it is smoother and much slower.
 4. Add the id to `BAKED` in `lib/three/baked.js`. Until a file has loaded, or if it is missing, the game draws the older shape from `lib/three`.
 

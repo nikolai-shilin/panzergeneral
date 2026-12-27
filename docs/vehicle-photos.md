@@ -2,7 +2,7 @@
 
 All from [Wikimedia Commons](https://commons.wikimedia.org/), looked at on 24 to 27 December 2026 for shape, proportion, fittings, paint and wear. **No photograph is part of the game**: the paint is worked out by a shader. The first picture in each row is the one the finished model was compared with side by side; a few entries are drawings.
 
-Where a photo shows a different version from the one in the battle, the model follows the battle: for example, some of the T-34 photos show captured tanks and one an early type. Party emblems on original vehicles are left out. The last rows, the lorries, were looked at on 27 December 2026. The French lorry (a Citroën 45), the horse and the early Bf 109 E follow published dimensions, without a photograph of their own.
+Where a photo shows a different version from the one in the battle, the model follows the battle: for example, some of the T-34 photos show captured tanks and one an early type. Party emblems on original vehicles are left out. The last rows, the lorries, were looked at on 27 December 2026. The French lorry (a Citroën 45) and the early Bf 109 E follow published dimensions, without a photograph of their own.
 
 | Model | Photograph | Author | Licence |
 | --- | --- | --- | --- |
@@ -161,5 +161,8 @@ Where a photo shows a different version from the one in the battle, the model fo
 | M.S.406 | [Morane-Saulnier D-3801 HB-RCF OTT 2013 04](https://commons.wikimedia.org/wiki/File:Morane-Saulnier_D-3801_HB-RCF_OTT_2013_04.jpg) | Julian Herzog (Website) | CC BY 4.0 |
 |  | [Morane-Saulnier M.S.406 lähtemässä partiolennolle, Äänislinna, Viitana 17.3.1942](https://commons.wikimedia.org/wiki/File:Morane-Saulnier_M.S.406_l%C3%A4htem%C3%A4ss%C3%A4_partiolennolle%2C_%C3%84%C3%A4nislinna%2C_Viitana_17.3.1942.jpg) | Heikki Roivainen, | Public domain |
 |  | [Morane D-3801 J-143 flying](https://commons.wikimedia.org/wiki/File:Morane_D-3801_J-143_flying.jpg) | Kogo | GFDL |
+| Cavalry horse and its tack | [Polski ułan z karabinem przeciwpancernym UR](https://commons.wikimedia.org/wiki/File:Polski_u%C5%82an_z_karabinem_przeciwpancernym_UR.jpg), 1938 | Unknown | Public domain |
+|  | [BayMare](https://commons.wikimedia.org/wiki/File:BayMare.jpg) | Montanabw | CC BY-SA 3.0 |
+|  | [Ulani RB2](https://commons.wikimedia.org/wiki/File:Ulani_RB2.jpg) | Not named on its page | CC BY-SA 3.0 |
 | Explosions | [A detonation erupts as U.S. Marines with the 1st Explosive Ordnance Disposal Company, Combat Logistics Regiment 2 conduct a demolition operation in Helmand province, Afghanistan, March 17, 2013 130317-M-KS710-206](https://commons.wikimedia.org/wiki/File:A_detonation_erupts_as_U.S._Marines_with_the_1st_Explosive_Ordnance_Disposal_Company%2C_Combat_Logistics_Regiment_2_conduct_a_demolition_operation_in_Helmand_province%2C_Afghanistan%2C_March_17%2C_2013_130317-M-KS710-206.jpg) | Sgt Anthony Ortiz | Public domain |
 |  | [Defense.gov photo essay 090818-M-8752R-138](https://commons.wikimedia.org/wiki/File:Defense.gov_photo_essay_090818-M-8752R-138.jpg) | Cpl. Theodore W. Ritchie | Public domain |

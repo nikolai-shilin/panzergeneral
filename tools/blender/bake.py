@@ -39,10 +39,11 @@ for o in G.values(): # triangles, and none that is a line
 
 # ---- what nobody can see goes: faces shut in on all sides by other parts
 DIRS = [V((math.cos(i * 2.39996) * math.sqrt(1 - y * y), y, math.sin(i * 2.39996) * math.sqrt(1 - y * y))) for i in range(60) for y in [1 - (i + .5) / 30]]
-def scene(layer, only=None):
+LOAD = '"load"' # a pack that not every man carries: what lies under it is kept, and is not in its shade
+def scene(layer, only=None, bare=False):
     bm = bmesh.new()
     for key, o in G.items():
-        if key[3] or (only and key[1] != only) or (not only and (key[0] != layer or key[1] in {i['group'] for i in low.inst})): continue
+        if key[3] or (bare and key[2] == LOAD) or (only and key[1] != only) or (not only and (key[0] != layer or key[1] in {i['group'] for i in low.inst})): continue
         bm.from_mesh(o.data)
         if key[1] == 'half': t = o.data.copy(); t.transform(Matrix.Diagonal((1, 1, -1, 1))); bm.from_mesh(t); D.meshes.remove(t)
     t = BVHTree.FromBMesh(bm); bm.free(); return t
@@ -50,7 +51,7 @@ def cull():
     n = 0; made = {}
     for key, o in G.items():
         if key[3]: continue
-        only = key[1] if key[1] in {i['group'] for i in low.inst} else None; t = made.get((key[0], only)) or made.setdefault((key[0], only), scene(key[0], only)); bm = bmesh.new(); bm.from_mesh(o.data); dead = []
+        only = key[1] if key[1] in {i['group'] for i in low.inst} else None; bare = key[2] != LOAD; t = made.get((key[0], only, bare)) or made.setdefault((key[0], only, bare), scene(key[0], only, bare)); bm = bmesh.new(); bm.from_mesh(o.data); dead = []
         for f in bm.faces:
             A3 = [v.co for v in f.verts]; m = max(2, min(14, int((f.calc_area() / .004) ** .5))); P = [A3[0] * (1 - i / m - j / m) + A3[1] * i / m + A3[2] * j / m for i in range(m + 1) for j in range(m + 1 - i)]; q = f.calc_center_median(); P = [q] + [p.lerp(q, .04) for p in P]; seen = False
             for p in P:
@@ -125,7 +126,7 @@ everything = allo + list(twins.values()) + crowd + [floor]
 for key, l in G.items():
     if key[3]: continue
     layer, g, mv = key[:3]; h = H.get((layer, g, mv)) or (None if soft_edge else l); own = g in inst
-    show = {h, l} if own else {o for k2, o in list((H or {q: o for q, o in G.items() if not q[3]}).items()) + list(twins.items()) if k2[0] == layer and k2[1] not in inst} | {l} | {c for c in crowd if c['layer'] == layer} | ({floor} if layer == 'body' and not info.get('fly') else set())
+    show = {h, l} if own else {o for k2, o in list((H or {q: o for q, o in G.items() if not q[3]}).items()) + list(twins.items()) if k2[0] == layer and k2[1] not in inst and (mv == LOAD or k2[2] != LOAD)} | {l} | {c for c in crowd if c['layer'] == layer} | ({floor} if layer == 'body' and not info.get('fly') else set())
     for o in everything: o.hide_render = o not in show
     shader(False); bake('NORMAL', IN, l, h, 1 if h else 3 if A.quick else 16, normal_space='TANGENT'); W.light_settings.distance = .25 if own else 1.4; bake('AO', IA, l, h, 8 if A.quick else 48); shader(True); bake('EMIT', IW, l, h, 2 if A.quick else 12); shader(3); bake('EMIT', IC, l, h, 3 if A.quick else 16)
     if info.get('tint'): shader(2); bake('EMIT', IT, l, h, 4)
@@ -181,9 +182,13 @@ def pcode(p):
     return PAINTS.index(p)
 def take(o):
     me = o.data; me.calc_loop_triangles(); L = len(me.loops); co = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get('co', co); co = co.reshape(-1, 3); vi = np.empty(L, np.int32); me.loops.foreach_get('vertex_index', vi); nn = np.empty(L * 3, np.float32); me.corner_normals.foreach_get('vector', nn); uv = np.empty(L * 2, np.float32); me.uv_layers[0].data.foreach_get('uv', uv)
+    own = {}
     mi = np.empty(len(me.polygons), np.int32); me.polygons.foreach_get('material_index', mi); ls = np.empty(len(me.polygons), np.int32); me.polygons.foreach_get('loop_start', ls); lt = np.empty(len(me.polygons), np.int32); me.polygons.foreach_get('loop_total', lt); names = [m.name for m in me.materials]; fm = np.repeat(mi, lt)
     paint = np.array([pcode(STUFF[q][0]) for q in names])[fm]; col = np.array([[1, 1, 1] if STUFF[q][1] is None else srgb(STUFF[q][1]) for q in names])[fm]
-    row = np.concatenate([np.round(co[vi] * 4000), np.round(nn.reshape(-1, 3) * 63) * 2, np.round(uv.reshape(-1, 2) * 16384), np.round(np.sqrt(col) * 255), paint[:, None]] + ([bones(me)[vi], np.array([STUFF[q][2] if len(STUFF[q]) > 2 else 0 for q in names])[fm][:, None]] if info.get('weights') else []), 1).astype(np.int32); u, inv = np.unique(row, axis=0, return_inverse=True); tr = np.empty(len(me.loop_triangles) * 3, np.int32); me.loop_triangles.foreach_get('loops', tr); idx = inv.reshape(-1)[tr].reshape(-1, 3); idx = idx[(idx[:, 0] != idx[:, 1]) & (idx[:, 1] != idx[:, 2]) & (idx[:, 0] != idx[:, 2])]
+    for q in ('shade', 'step'): # a coat's own colours, and the stride of a leg (horse.py)
+        if q in me.attributes: b = np.empty(len(me.vertices) * 4, np.float32); me.attributes[q].data.foreach_get('color', b); own[q] = b.reshape(-1, 4)[vi, :3]
+    if 'shade' in own: col = np.clip(col * (1 + own['shade']), 0, 1)
+    row = np.concatenate([np.round(co[vi] * 4000), np.round(nn.reshape(-1, 3) * 63) * 2, np.round(uv.reshape(-1, 2) * 16384), np.round(np.sqrt(col) * 255), paint[:, None]] + ([bones(me)[vi], np.array([STUFF[q][2] if len(STUFF[q]) > 2 else 0 for q in names])[fm][:, None]] if info.get('weights') else []) + ([np.round(own['step'] * 4000)] if 'step' in own else []), 1).astype(np.int32); u, inv = np.unique(row, axis=0, return_inverse=True); tr = np.empty(len(me.loop_triangles) * 3, np.int32); me.loop_triangles.foreach_get('loops', tr); idx = inv.reshape(-1)[tr].reshape(-1, 3); idx = idx[(idx[:, 0] != idx[:, 1]) & (idx[:, 1] != idx[:, 2]) & (idx[:, 0] != idx[:, 2])]
     order = np.full(len(u), -1); seq = []; # corners in the order in which they are used: packs better
     for i in idx.reshape(-1):
         if order[i] < 0: order[i] = len(seq); seq.append(i)
@@ -208,6 +213,7 @@ for level in ('near', 'far'):
         u, idx = take(src); nm = f'{level}{n_}'
         put(nm + 'p', u[:, :3].astype(np.int16)); put(nm + 'n', u[:, 3:6].astype(np.int8)); put(nm + 'u', u[:, 6:8].astype(np.uint16)); put(nm + 'c', u[:, 8:12].astype(np.uint8)); put(nm + 'i', idx.astype(np.uint16 if len(u) < 65536 else np.uint32))
         if info.get('weights'): put(nm + 'b', u[:, 12:20].astype(np.uint8)); put(nm + 'k', u[:, 20].astype(np.uint8))
+        if 'step' in src.data.attributes: put(nm + 'm', u[:, 12:15].astype(np.int16))
         part = dict(name=nm, level=level, layer=layer, group=g, move=json.loads(mv), n=len(u), t=len(idx)); copies = 2 if g == 'half' else 1
         if g in inst:
             copies = len(inst[g]); part['at'] = [[round(x, 5) for r in i['m'][:3] for x in r] for i in inst[g]]; part['moves'] = [i.get('move') for i in inst[g]]; sh = []
