@@ -238,7 +238,7 @@ STUFF.update(plank=(0, '#8d8067'), manila=(8, '#8a7a58'))
 def ensign(k, at, w, h): # the 48-star flag, streaming aft: seven of its stripes show beside the blue field
     def cloth(u0, u1, v0, v1, stuff):
         P = lambda u, v, s: at + V((-u * w + v * h * .15, -v * h - u * u * h * .14, .073 * w * u * math.sin(u * 7 + v * 1.4) + s * .012 * w)); n = 9
-        for s in (1, -1): k.add(k.mesh([P(lerp(u0, u1, i / n), v, s) for i in range(n + 1) for v in (v0, v1)], [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2)[::s] for i in range(n)]), stuff, angle=80)
+        q = [[P(lerp(u0, u1, i / n), v, s) for v, s in ((v0, 1), (v1, 1), (v1, -1), (v0, -1))] for i in range(n + 1)]; k.loft(q, stuff, angle=80) # a thin slab, to be seen from both sides
     for i in range(13): cloth(.4 if i < 7 else 0, 1, i / 13, (i + 1) / 13, 'linen' if i % 2 else 'stripe')
     cloth(0, .4, 0, 7 / 13, 'field')
 
