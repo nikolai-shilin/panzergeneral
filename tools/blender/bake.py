@@ -6,16 +6,18 @@ import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import *
 import importlib, argparse, io
 
-ap = argparse.ArgumentParser(); ap.add_argument('id'); ap.add_argument('--size', type=int); ap.add_argument('--look'); ap.add_argument('--quick', action='store_true'); ap.add_argument('--out', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../public/models')); A = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument('id'); ap.add_argument('--size', type=int); ap.add_argument('--look'); ap.add_argument('--threads', type=int, default=0); ap.add_argument('--quick', action='store_true'); ap.add_argument('--out', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../public/models')); A = ap.parse_args()
 T0 = time.time(); log = lambda *a: print(f'{time.time() - T0:6.1f}', *a, flush=True)
 bpy.ops.wm.read_factory_settings(use_empty=True); S = bpy.context.scene
 from models import MODELS
-mod, fn = MODELS[A.id]; build = getattr(importlib.import_module(mod), fn)
+mod, fn = MODELS.get(A.id, ('imported', 'build')); build = getattr(importlib.import_module(mod), fn)
+if mod == 'imported': made = build; build = lambda k: made(k, A.id)
 
 def run(hi):
     k = Kit(hi); info = build(k); return k, info
 low, info = run(False); log('plain', len(low.objs), 'parts', sum(len(p.vertices) - 2 for o in low.objs for p in o.data.polygons), 'triangles')
-high, _ = run(True); log('fine', len(high.objs), 'parts', sum(len(p.vertices) - 2 for o in high.objs for p in o.data.polygons), 'triangles')
+raw = info.pop('raw', {}); soft_edge = info.pop('bevel', 0) # shapes from the game: one mesh, its edges rounded while baking
+high = Kit(True) if soft_edge else run(True)[0]; log('fine', len(high.objs), 'parts', sum(len(p.vertices) - 2 for o in high.objs for p in o.data.polygons), 'triangles')
 
 def select(l): bpy.ops.object.select_all(action='DESELECT'); [o.select_set(True) for o in l]; bpy.context.view_layer.objects.active = l[0]
 def join(l, name):
@@ -87,7 +89,7 @@ for key, o in G.items():
     bm.free()
 
 # ---- baking. Every group in its place, with whatever throws shade on it; groups that are placed many times by themselves
-S.render.engine = 'CYCLES'; S.cycles.device = 'CPU'; S.render.threads_mode = 'AUTO'; S.cycles.use_denoising = False
+S.render.engine = 'CYCLES'; S.cycles.device = 'CPU'; S.render.threads_mode = 'FIXED' if A.threads else 'AUTO'; S.render.threads = A.threads or 4; S.cycles.use_denoising = False
 W = S.world = D.worlds.new('w'); bk = S.render.bake; bk.margin = 4; bk.margin_type = 'EXTEND'; bk.use_clear = False
 def image(name, v): i = D.images.new(name, N, N, float_buffer=True, is_data=True); i.pixels.foreach_set(np.tile(np.array([*v, 1], np.float32), N * N)); return i
 cage, reach = info.get('cage', (.012, .03)); IN, IA, IW = image('n', (.5, .5, 1)), image('a', (1, 1, 1)), image('w', (0, 0, 0)); IT = image('t', (.42, .27, .19)) if info.get('tint') else None; IC = image('c', (1, 1, 1))
@@ -99,6 +101,7 @@ for m in D.materials:
         e2 = t.nodes.new('ShaderNodeEmission'); m['tint'] = e2.name; c = STUFF[m.name][1]; e2.inputs[0].default_value = (*(srgb(c) if c else (1, 1, 1)), 1)
         if m.name == 'm_skin': q = t.nodes.new('ShaderNodeTexImage'); q.image = D.images.load(info['skin']); u = t.nodes.new('ShaderNodeUVMap'); u.uv_map = 'skin'; t.links.new(u.outputs[0], q.inputs[0]); t.links.new(q.outputs[0], e2.inputs[0])
     t.nodes.active = n; ao.name = 'inside'; cr = t.nodes.new('ShaderNodeAmbientOcclusion'); cr.inputs['Distance'].default_value = info.get('grime', .07); cr.samples = 12; e3 = t.nodes.new('ShaderNodeEmission'); t.links.new(cr.outputs['AO'], e3.inputs[0]); m['cr'] = e3.name; m['out'] = out.name; m['bs'] = next(q.name for q in t.nodes if q.type == 'BSDF_PRINCIPLED')
+    if soft_edge: bv = t.nodes.new('ShaderNodeBevel'); bv.samples = 6; bv.inputs['Radius'].default_value = soft_edge; t.links.new(bv.outputs[0], t.nodes[m['bs']].inputs['Normal'])
 def shader(edge):
     for m in D.materials: t = m.node_tree; t.links.new(t.nodes[m['cr'] if edge == 3 else m['tint'] if edge == 2 else m['em'] if edge else m['bs']].outputs[0], t.nodes[m['out']].inputs[0])
 def bake(kind, img, l, h, samples, **k):
@@ -121,10 +124,10 @@ for g, l in inst.items():
 everything = allo + list(twins.values()) + crowd + [floor]
 for key, l in G.items():
     if key[3]: continue
-    layer, g, mv = key[:3]; h = H.get((layer, g, mv)); own = g in inst
-    show = {h, l} if own else {o for k2, o in list(H.items()) + list(twins.items()) if k2[0] == layer and k2[1] not in inst} | {l} | {c for c in crowd if c['layer'] == layer} | ({floor} if layer == 'body' and not info.get('fly') else set())
+    layer, g, mv = key[:3]; h = H.get((layer, g, mv)) or (None if soft_edge else l); own = g in inst
+    show = {h, l} if own else {o for k2, o in list((H or {q: o for q, o in G.items() if not q[3]}).items()) + list(twins.items()) if k2[0] == layer and k2[1] not in inst} | {l} | {c for c in crowd if c['layer'] == layer} | ({floor} if layer == 'body' and not info.get('fly') else set())
     for o in everything: o.hide_render = o not in show
-    shader(False); bake('NORMAL', IN, l, h, 1, normal_space='TANGENT'); W.light_settings.distance = .25 if own else 1.4; bake('AO', IA, l, h, 12 if A.quick else 48); shader(True); bake('EMIT', IW, l, h, 4 if A.quick else 12); shader(3); bake('EMIT', IC, l, h, 6 if A.quick else 16)
+    shader(False); bake('NORMAL', IN, l, h, 1 if h else 6 if A.quick else 16, normal_space='TANGENT'); W.light_settings.distance = .25 if own else 1.4; bake('AO', IA, l, h, 12 if A.quick else 48); shader(True); bake('EMIT', IW, l, h, 4 if A.quick else 12); shader(3); bake('EMIT', IC, l, h, 6 if A.quick else 16)
     if info.get('tint'): shader(2); bake('EMIT', IT, l, h, 4)
     log('baked', key[:2])
 IP, IG = image('p', (0, 0, 0)), image('g', (0, 0, 0)); shader(False) # where on the model a point of the sheet lies, and which way it faces
@@ -172,11 +175,15 @@ def openness(t, p, n, reach=1.4):
 # ---- packing
 arrays, blob = {}, bytearray()
 def put(name, a): a = np.ascontiguousarray(a); arrays[name] = [str(a.dtype), len(blob), a.size]; blob.extend(a.tobytes()); blob.extend(b'\0' * (-len(blob) % 4))
+PAINTS = []
+def pcode(p):
+    if p not in PAINTS: PAINTS.append(p)
+    return PAINTS.index(p)
 def take(o):
     me = o.data; me.calc_loop_triangles(); L = len(me.loops); co = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get('co', co); co = co.reshape(-1, 3); vi = np.empty(L, np.int32); me.loops.foreach_get('vertex_index', vi); nn = np.empty(L * 3, np.float32); me.corner_normals.foreach_get('vector', nn); uv = np.empty(L * 2, np.float32); me.uv_layers[0].data.foreach_get('uv', uv)
     mi = np.empty(len(me.polygons), np.int32); me.polygons.foreach_get('material_index', mi); ls = np.empty(len(me.polygons), np.int32); me.polygons.foreach_get('loop_start', ls); lt = np.empty(len(me.polygons), np.int32); me.polygons.foreach_get('loop_total', lt); names = [m.name for m in me.materials]; fm = np.repeat(mi, lt)
-    paint = np.array([STUFF[q][0] for q in names])[fm]; col = np.array([[1, 1, 1] if STUFF[q][1] is None else srgb(STUFF[q][1]) for q in names])[fm]
-    row = np.concatenate([np.round(co[vi] * 4000), np.round(nn.reshape(-1, 3) * 63) * 2, np.round(uv.reshape(-1, 2) * 16384), np.round(np.sqrt(col) * 255), (paint * 10)[:, None]] + ([bones(me)[vi], np.array([STUFF[q][2] if len(STUFF[q]) > 2 else 0 for q in names])[fm][:, None]] if info.get('weights') else []), 1).astype(np.int32); u, inv = np.unique(row, axis=0, return_inverse=True); tr = np.empty(len(me.loop_triangles) * 3, np.int32); me.loop_triangles.foreach_get('loops', tr); idx = inv.reshape(-1)[tr].reshape(-1, 3); idx = idx[(idx[:, 0] != idx[:, 1]) & (idx[:, 1] != idx[:, 2]) & (idx[:, 0] != idx[:, 2])]
+    paint = np.array([pcode(STUFF[q][0]) for q in names])[fm]; col = np.array([[1, 1, 1] if STUFF[q][1] is None else srgb(STUFF[q][1]) for q in names])[fm]
+    row = np.concatenate([np.round(co[vi] * 4000), np.round(nn.reshape(-1, 3) * 63) * 2, np.round(uv.reshape(-1, 2) * 16384), np.round(np.sqrt(col) * 255), paint[:, None]] + ([bones(me)[vi], np.array([STUFF[q][2] if len(STUFF[q]) > 2 else 0 for q in names])[fm][:, None]] if info.get('weights') else []), 1).astype(np.int32); u, inv = np.unique(row, axis=0, return_inverse=True); tr = np.empty(len(me.loop_triangles) * 3, np.int32); me.loop_triangles.foreach_get('loops', tr); idx = inv.reshape(-1)[tr].reshape(-1, 3); idx = idx[(idx[:, 0] != idx[:, 1]) & (idx[:, 1] != idx[:, 2]) & (idx[:, 0] != idx[:, 2])]
     order = np.full(len(u), -1); seq = []; # corners in the order in which they are used: packs better
     for i in idx.reshape(-1):
         if order[i] < 0: order[i] = len(seq); seq.append(i)
@@ -185,6 +192,12 @@ def bones(me): # the four strongest bones of each point: their numbers, then the
     w = np.zeros((len(me.vertices), 16), np.float32)
     for q in range(4): b = np.empty(len(w) * 4, np.float32); me.attributes[f'w{q}'].data.foreach_get('color', b); w[:, q * 4:q * 4 + 4] = b.reshape(-1, 4)
     n = np.argsort(-w, 1)[:, :4]; s = np.take_along_axis(w, n, 1); s = np.where(s < .02, 0, s); s = np.round(s / s.sum(1, keepdims=True) * 255); s[:, 0] += 255 - s.sum(1); return np.concatenate([np.where(s > 0, n, 0), s], 1)
+if soft_edge: # how much to keep of each, so that the whole stays within what the game can draw
+    size = {}
+    for key, o in G.items(): size[key[1]] = size.get(key[1], 0) + (0 if key[3] else sum(len(q.vertices) - 2 for q in o.data.polygons)) * max(1, len(inst.get(key[1], [])))
+    marks = sum(len(q.vertices) - 2 for key, o in G.items() if key[3] for q in o.data.polygons); more = sum(len(R) // 3 for R in raw.values()); links = sum(v for g, v in size.items() if g.startswith('link')); rest = sum(size.values()) - links
+    if links and links + rest + marks + more > 50000: info['near'] = {g: max(.2, (50000 - rest - marks - more) / links) for g in size if g.startswith('link')}
+    n = sum(len(inst[g]) for g in size if g.startswith('link')); want = 10500 - marks - more // 3 - (n * 12 if n else 0); info['far'] = {g: min(1, n * 12 / links) if g.startswith('link') else max(.05, min(1, want / rest)) for g in size}
 parts = []; total = {}
 for level in ('near', 'far'):
     for n_, (key, o) in enumerate(G.items()):
@@ -212,7 +225,15 @@ for level in ('near', 'far'):
             put(nm + 's', np.round(np.clip(.25 + .75 * np.array(sh), 0, 1) * 255).astype(np.uint8))
         total[level] = total.get(level, 0) + len(idx) * copies; parts.append(part)
     log(level, total[level], 'triangles', [(p['group'] + ('*' if p['layer'] == 'turret' else ''), p['t'], len(p.get('at', [0]))) for p in parts if p['level'] == level])
-head = dict(id=A.id, parts=parts, arrays=arrays, **{q: v for q, v in info.items() if q not in ('share', 'far', 'near', 'draw', 'views', 'size', 'cage', 'floor', 'wear', 'skin', 'tint', 'weights')}); hb = json.dumps(head, separators=(',', ':')).encode(); hb += b' ' * (-len(hb) % 4)
+for level in ('near', 'far'): # crews and horses go through as they are, with their own colours
+    for layer, R in raw.items():
+        if level == 'far': R = R.reshape(-1, 3, 16); R = R[R[:, 0, 13] < -2.5] if (R[:, 0, 13] < -2.5).any() else R[::3]; R = R.reshape(-1, 16)
+        c = np.array([pcode(round(float(q), 2)) for q in R[:, 9]]); row = np.concatenate([np.round(R[:, :3] * 4000), np.round(R[:, 3:6] * 126), np.full((len(R), 2), 40000), np.round(np.sqrt(np.clip(R[:, 6:9], 0, 1)) * 255), c[:, None], np.round(R[:, 10:13] * 4000)], 1).astype(np.int32); u, inv = np.unique(row, axis=0, return_inverse=True); nm = f'{level}r{layer}'
+        put(nm + 'p', u[:, :3].astype(np.int16)); put(nm + 'n', u[:, 3:6].astype(np.int8)); put(nm + 'u', u[:, 6:8].astype(np.uint16)); put(nm + 'c', u[:, 8:12].astype(np.uint8)); put(nm + 'i', inv.reshape(-1).astype(np.uint16 if len(u) < 65536 else np.uint32))
+        if R[:, 13].any(): put(nm + 'm', u[:, 12:15].astype(np.int16))
+        parts.append(dict(name=nm, level=level, layer=layer, group='main', move=None, n=len(u), t=len(R) // 3)); total[level] += len(R) // 3
+log('triangles', total)
+head = dict(id=A.id, paints=PAINTS, parts=parts, arrays=arrays, **{q: v for q, v in info.items() if q not in ('share', 'far', 'near', 'draw', 'views', 'size', 'cage', 'floor', 'wear', 'skin', 'tint', 'weights')}); hb = json.dumps(head, separators=(',', ':')).encode(); hb += b' ' * (-len(hb) % 4)
 raw = struct.pack('<I', len(hb)) + hb + bytes(blob); z = gzip.compress(raw, 9, mtime=0); open(os.path.join(A.out, A.id + '.bin'), 'wb').write(z); log('written', len(z) // 1024, 'KB +', os.path.getsize(os.path.join(A.out, A.id + '.webp')) // 1024, 'KB')
 
 if A.look: # a quick picture of the fine model, to judge shapes
