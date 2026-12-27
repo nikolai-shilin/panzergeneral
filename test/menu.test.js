@@ -5,7 +5,7 @@ import { existsSync } from 'node:fs';
 import { ATLAS } from '../lib/game/atlas.js';
 import { CAMPAIGNS, MENU, SCENARIOS } from '../lib/game/data.js';
 import { STRIPS } from '../lib/game/strips.js';
-import { layout, small } from '../lib/play/atlas.js';
+import { layout, sheetOf, small } from '../lib/play/atlas.js';
 import { overlay, sizeOf } from '../lib/play/preview.js';
 import { BOARD, GRID } from '../lib/three/land.js';
 
@@ -19,12 +19,12 @@ test('every battle is on the map of Europe and has its staff map, large and smal
 
 test('every campaign of the menu has its map, and battles lie on it', () => {
   assert.ok(file('atlas/all.webp'));
-  for (const id of MENU) { assert.ok(file(`atlas/${id}.webp`) && file(`atlas/${id}-s.webp`), id); for (const c of CAMPAIGNS[id].chapters) assert.ok(c.battles.some((b) => ATLAS[id].at[b]), `${id}: ${c.season}`); assert.ok(small(id, 104, 70).d, id); }
+  for (const id of MENU) { assert.ok(file(`atlas/${id}-s.webp`), id); CAMPAIGNS[id].chapters.forEach((c, n) => { const s = sheetOf(id, n); assert.ok(s && file(`theatre/${s}.webp`), `${id}: ${c.season}`); assert.equal(layout(s, 690, 764, { id, chapter: n }).nodes.length, c.battles.length, `${id}: ${c.season}`); }); assert.ok(small(id, 104, 70).d, id); }
 });
 
 test('the maps fit windows of all sizes: signs and the chosen battle stay inside', () => {
   for (const [W, H] of SIZES) {
-    for (const id of MENU) for (const r of [layout('all', W, H, { id, all: true }), ...CAMPAIGNS[id].chapters.map((_, chapter) => layout(id, W, H, { id, chapter }))]) {
+    for (const id of MENU) for (const r of [layout('all', W, H, { id, all: true }), ...CAMPAIGNS[id].chapters.map((_, chapter) => layout(sheetOf(id, chapter), W, H, { id, chapter }))]) {
       assert.ok(r.R.every(Number.isFinite) && Math.abs(r.R[2] / r.R[3] - W / H) < 0.02, `${id} ${W}x${H}`);
       for (const s of r.signs) assert.ok(within(s.x, s.y, r.R), `${id} ${W}x${H}: ${s.text}`);
     }

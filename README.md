@@ -29,7 +29,7 @@ Visits are counted with Vercel Web Analytics (`app/layout.jsx`), one page view f
 | `lib/game/battles/` | The battles, in one file for each theatre. `armies.js`, `routes.js`, `balkans.js`, `crete.js`, `crimea.js` and `fronts.js` hold those that were added for the campaigns of single armies. |
 | `lib/game/balance.js` | A small correction for each battle, so that both sides can win it, found by `tools/balance.mjs`. |
 | `lib/game/forces.js` | How many battalions were there and what one unit stands for, written by `tools/forces/table.mjs`. |
-| `lib/game/theatres.js` | The campaign maps, written by `tools/theatre/build.py`. |
+| `lib/game/theatres.js` | The campaign maps, a sheet for every few chapters, written by `tools/theatre/build.py`. The menu shows a chapter on them too. |
 | `lib/game/maps.js` | The hex maps and rivers, written by `tools/terrain/hexmap.py`. |
 | `lib/game/skills.js` | Experience, unit skills, leaders and their superior skills. |
 | `lib/game/campaign.js` | The army between battles: what a result earns, losses, recruits, leaders. |
@@ -51,7 +51,7 @@ Visits are counted with Vercel Web Analytics (`app/layout.jsx`), one page view f
 | `lib/three/effects.js`, `stage.js` | Smoke, fire and tracers; the camera, picking, labels and played moves. |
 | `lib/play/` | A battle being played: orders, saving and the save file, the report on the enemy's turn, input, sound. |
 | `components/`, `app/` | The panels and the page. |
-| `lib/game/atlas.js`, `public/atlas/` | The maps of the main menu: one of Europe and one for each campaign, large and small, written by `tools/theatre/atlas.py`. |
+| `lib/game/atlas.js`, `public/atlas/` | The maps of the main menu: one of Europe, and a small one of each campaign for the list, written by `tools/theatre/atlas.py`. |
 | `lib/game/strips.js`, `public/sheets/` | The staff map of each battle for the main menu, large and small, taken from the game by `tools/art/sheets.mjs`. |
 | `lib/play/atlas.js`, `components/Atlas.jsx` | What is drawn on the maps of the menu and where, for a window of any size. |
 | `app/menu.css` | The steel look: the main menu, every window, and the notices, the attack forecast and the unit panel in a battle. |

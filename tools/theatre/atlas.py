@@ -4,8 +4,8 @@
   python tools/theatre/atlas.py all south  only the map of Europe and one campaign
 
 Same sources as build.py: AWS Terrain Tiles for the relief, Natural Earth for coasts, rivers and lakes. Run it after adding a battle.
-Output: public/atlas/all.webp (Europe with every battle), public/atlas/<campaign>.webp with a small copy <campaign>-s.webp for the
-lists, and lib/game/atlas.js with the places on them.
+Output: public/atlas/all.webp (Europe with every battle), public/atlas/<campaign>-s.webp, a small one of each campaign for the
+lists, and lib/game/atlas.js with the places on them. The close maps of single chapters are those of build.py.
 """
 import json, math, os, subprocess, sys
 import numpy as np
@@ -45,8 +45,8 @@ def draw(name, x0, y0, w, W, H, small=0):
                 for p in parts: d.line([to(q) for q in p], fill=(74, 104, 122, 225), width=max(2, round((3.2 - r * 0.26) * SS * W / 1600)), joint='curve')
     for b, _, parts in B.LAND:
         if seen(b): [d.line([to(q) for q in p], fill=(38, 46, 50, 230), width=SS, joint='curve') for p in parts]
-    img.resize((W, H), Image.LANCZOS).save(os.path.join(OUT, name + '.webp'), quality=80, method=6)
     if small: img.resize((small, small * H // W), Image.LANCZOS).save(os.path.join(OUT, name + '-s.webp'), quality=78, method=6)
+    else: img.resize((W, H), Image.LANCZOS).save(os.path.join(OUT, name + '.webp'), quality=80, method=6)
 
 def places(box, H, battles, conf, names, large=False):
     """Where everything lies on a map that counts as 1600 wide, whatever the size of its picture."""
@@ -70,7 +70,7 @@ if __name__ == '__main__':
         near = {b: at(b) for b in battles if EUROPE[3] < at(b)[1] < EUROPE[2] or all(at(q)[1] > 60 for q in battles)}; xs, ys = [B.mx(p[0]) for p in near.values()], [B.my(p[1]) for p in near.values()]
         w = max((max(xs) - min(xs)) * 1.4, (max(ys) - min(ys)) * 2.25, 3 / 360); box = ((max(xs) + min(xs) - w) / 2, (max(ys) + min(ys) - w) / 2, w) # square, with room for a flat window and a tall one
         if c not in want and c in old: out[c] = old[c]; continue
-        draw(c, *box, 1600, 1600, 480); out[c] = places(box, 1600, near, conf, names)
+        draw(c, *box, 1600, 1600, 480); out[c] = {k: v for k, v in places(box, 1600, near, conf, names).items() if k in ('high', 'box', 'at')}
         for b in (b for l in chapters[c] if not any(q in near for q in l) for b in l): out[c]['at'][b] = [max(60, min(1540, round(v / box[2] * 1600, 1))) for v in (B.mx(at(b)[0]) - box[0], B.my(at(b)[1]) - box[1])]
         print(c, round(w * 360, 1), 'degrees wide', flush=True)
     open(JS, 'w').write('// Written by tools/theatre/atlas.py: where each battle, town and name lies on the maps of the menu, in parts of a map 1600 wide;\n// box: its left and upper edge and its width in Mercator, as parts of the world.\nexport const ATLAS = ' + json.dumps(out, ensure_ascii=False, separators=(',', ':')).replace('},"', '},\n"') + ';\n')
