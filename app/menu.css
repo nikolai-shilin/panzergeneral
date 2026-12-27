@@ -1,4 +1,4 @@
-/* Painted steel plates, matt and worn: the menu, round its maps, and in a battle the notices, the attack forecast and the unit panel (at the end). Everything else in a battle is flat (globals.css). See docs/style.md. */
+/* Painted steel plates, matt and worn: the menu, round its maps, every window that opens (at the end), and in a battle the notices, the attack forecast and the unit panel. Everything else in a battle is flat (globals.css). See docs/style.md. */
 :root { --brush: url(./plate.webp) 0 0 / 512px 512px; --worn: url(./edge.webp) 24 / 12px repeat; }
 .menu { --amber: #d2a145; --quiet: #a9b1b6; position: absolute; inset: 0; z-index: 2; display: grid; grid-template-rows: 64px minmax(0, 1fr); background: var(--brush), #1d2023; font-size: 15px; line-height: 1.35; }
 .menu, .steel, .dark, .menu button, .menu .foot2 { background-blend-mode: hard-light; }
@@ -84,3 +84,18 @@
 .card button:not(.closer) { background: var(--brush), #4a4f52; background-blend-mode: hard-light; border-color: #08090a; }
 @media (max-width: 620px) { .banner > div { min-width: 0; padding: 16px 30px 16px 32px; gap: 14px; } .banner > div::before { left: 17px; top: 16px; bottom: 16px; } .banner b { font-size: 32px; } .banner img { height: 34px; } }
 @media (prefers-reduced-motion: reduce) { .banner > div, .card.still { animation: none; } }
+
+/* every window: orders, reports, the army, the workshop, settings. The plate stays while what it holds scrolls */
+.window { position: relative; width: fit-content; padding: 6px; box-shadow: 0 10px 40px #000c, 0 1px 3px #000a; animation: rise .18s; } .window > .screw { scale: .8; z-index: 2; } .window .sheet { max-height: calc(100dvh - 40px); }
+.window button:not(.pin, .go), .notice button:not(.go) { background: var(--brush), var(--plate, #464b4e); background-blend-mode: hard-light; border: 1px solid #08090a; border-image: var(--worn); box-shadow: 0 1px 2px #0009; } .window button:not(.pin, .go):disabled { --plate: #303437; } .window button[aria-pressed=true], .window button[aria-checked=true] { --plate: #62696c; }
+.window .go, .notice .go { background: var(--brush), #c4963f; background-blend-mode: hard-light; border: 1px solid #000; border-image: var(--worn); box-shadow: 0 1px 3px #0009; color: #17120a; } .window .go:disabled { filter: saturate(.35) brightness(.8); }
+.window { --soft: #bac1c5; } .window h2 { color: #f1f3f3; text-shadow: 0 -1px 0 #000a; } .sheet > h2, .heading { padding-bottom: 13px; border-bottom: 1px solid #08090a; box-shadow: 0 1px 0 #ffffff1c; }
+.heading { display: flex; align-items: center; gap: 18px; } .heading > img { height: 46px; border: 1px solid #08090a; } .heading h2 { font-size: 42px; } .heading div > p { margin-top: 4px; color: var(--soft); font-size: 17px; line-height: 1.1; }
+.heading .verdict { margin-left: auto; padding-left: 16px; border-left: 5px solid currentColor; font: 800 34px/.95 var(--head), sans-serif; } .verdict b { display: block; margin-bottom: 4px; font-size: 18px; color: var(--soft); } .verdict.won { color: #c4d79a; } .verdict.lost { color: #ee9f89; }
+.window .facts li, .window .bank p, .window .orders, .window .detail, .window .skills li, .window .tip > .ico, .window .lessons .ico, .window kbd, .window .roll li:has(.detail) { background: #121416b8; border-color: #08090a; box-shadow: inset 0 1px 4px #000a, 0 1px 0 #ffffff12; } .window .orders { border-left-color: var(--brass); } .window .detail { box-shadow: none; background: none; }
+.window .foot { background: var(--brush), #34383a; background-blend-mode: hard-light; border-top-color: #08090a; box-shadow: inset 0 1px 0 #ffffff1c; }
+.window .ways img, .window .site img { aspect-ratio: 1.55; object-fit: cover; border-color: #08090a; }
+.notice { box-shadow: 0 10px 40px #000c; }
+.loading { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; } .loading p { position: relative; min-width: min(400px, 100%); padding: 24px 44px 26px; text-align: center; color: #c3cace; box-shadow: 0 6px 22px #0009; } .loading b { display: block; margin-bottom: 5px; font: 800 38px/1 var(--head), sans-serif; color: #f1f3f3; text-shadow: 0 -1px 0 #000a; } .loading .screw { scale: .8; }
+@media (max-width: 620px) { .window { padding: 3px; } .window .sheet { max-height: calc(100dvh - 24px); width: calc(100vw - 16px); } .heading { gap: 12px; flex-wrap: wrap; } .heading > img { height: 34px; } .heading h2 { font-size: 32px; } .heading div { flex: 1; } .heading .verdict { margin: 0; flex: 1 0 100%; font-size: 28px; } .verdict b { display: inline; margin-right: .3em; font-size: inherit; } }
+.sheet:focus-visible, .window:focus-visible { outline: 0; }
