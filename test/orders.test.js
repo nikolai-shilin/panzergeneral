@@ -75,6 +75,10 @@ test('a save file brings a campaign and a battle to another browser', () => {
     wipe(); assert.equal(S.anything(), false); const r = S.unpack(file.text); assert.ok(r.got, `${id} ${r.error}`); assert.ok(S.restore(r.got)); assert.deepEqual(Object.fromEntries(Object.entries(kept).map(([k, v]) => [k, JSON.parse(v)])), Object.fromEntries(Object.entries(JSON.parse(was)).map(([k, v]) => [k, JSON.parse(v)])));
   }
 });
+test('a battle saved while its weather was unknown gets it back', () => {
+  wipe(); const s = E.newGame({ scn: 'brest41' }); delete s.sky; S.store.set('save', s);
+  const r = S.unpack(S.pack().text); assert.ok(r.got, r.error); assert.equal(r.got.save.sky, 'cloud');
+});
 test('a file that is not right changes nothing', () => {
   wipe(); S.store.set('campaign', K.startCampaign('poland', 'A', 5)); const good = JSON.parse(S.pack().text), bad = (f) => { const q = structuredClone(good); f(q); return S.unpack(JSON.stringify(q)); };
   assert.ok(bad(() => {}).got); for (const raw of ['', 'hello', '[]', '{"game":"chess"}', 'null']) assert.ok(S.unpack(raw).error);
