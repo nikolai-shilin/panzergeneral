@@ -1,6 +1,6 @@
 # Photographs the models were shaped from
 
-All from [Wikimedia Commons](https://commons.wikimedia.org/), looked at on 24 December 2026 for shape, proportion, fittings, paint and wear. **No photograph is part of the game**: the paint is worked out by a shader. The first picture in each row is the one the finished model was compared with side by side; a few entries are drawings.
+All from [Wikimedia Commons](https://commons.wikimedia.org/), looked at on 24 to 27 December 2026 for shape, proportion, fittings, paint and wear. **No photograph is part of the game**: the paint is worked out by a shader. The first picture in each row is the one the finished model was compared with side by side; a few entries are drawings.
 
 Where a photo shows a different version from the one in the battle, the model follows the battle: for example, some of the T-34 photos show captured tanks and one an early type. Party emblems on original vehicles are left out. The last rows, the lorries, were looked at on 27 December 2026. The French lorry (a Citroën 45), the horse and the early Bf 109 E follow published dimensions, without a photograph of their own.
 
@@ -119,3 +119,47 @@ Where a photo shows a different version from the one in the battle, the model fo
 |  | [Bedford Q series truck 1944 2800cc](https://commons.wikimedia.org/wiki/File:Bedford_Q_series_truck_1944_2800cc.jpg) | Charles01 | CC BY-SA 3.0 |
 | Polski Fiat 621 | [Commercial vehicle, tank, bicycle, number plate, Polish soldier, Polish brand, motorcycle, convoy Fortepan 78266 crop](https://commons.wikimedia.org/wiki/File:Commercial_vehicle%2C_tank%2C_bicycle%2C_number_plate%2C_Polish_soldier%2C_Polish_brand%2C_motorcycle%2C_convoy_Fortepan_78266_crop.jpg) | Fortepan 78266, donated by Berkó Pál | CC BY-SA 3.0 |
 | Fiat 626 | [Fiat 626 NM, Pritsche und Plane](https://commons.wikimedia.org/wiki/File:Fiat_626_NM%2C_Pritsche_und_Plane.jpg) | Regio Esercito | Public domain |
+| Sherman | [A Sherman tank of 8th Armoured Brigade in Kevelaer, Germany, 4 March 1945. B15145](https://commons.wikimedia.org/wiki/File:A_Sherman_tank_of_8th_Armoured_Brigade_in_Kevelaer%2C_Germany%2C_4_March_1945._B15145.jpg) | Hutchinson (Sgt), No 5 Army Film &amp; Photographic Unit | Public domain |
+|  | [British Sherman Firefly Namur](https://commons.wikimedia.org/wiki/File:British_Sherman_Firefly_Namur.jpg) | U.S. ARMY CENTER OF MILITARY HISTORY | Public domain |
+|  | [Casemate museum Kornwerderzand, Afsluitdijk (9788379654)](https://commons.wikimedia.org/wiki/File:Casemate_museum_Kornwerderzand%2C_Afsluitdijk_%289788379654%29.jpg) | Archangel12 | CC BY 2.0 |
+|  | [Bayeux char USA](https://commons.wikimedia.org/wiki/File:Bayeux_char_USA.JPG) | Unknown | CC BY-SA 3.0 |
+|  | [M4A2 Sherman, Kyiv](https://commons.wikimedia.org/wiki/File:M4A2_Sherman%2C_Kyiv.JPG) | Pavlo1 | CC BY-SA 4.0 |
+|  | [M4A3E2 Sherman Jumbo 75mm gun](https://commons.wikimedia.org/wiki/File:M4A3E2_Sherman_Jumbo_75mm_gun.jpg) | http://en.wikipedia.org/wiki/User:Megapixie | Public domain |
+|  | [M4A3E8](https://commons.wikimedia.org/wiki/File:M4A3E8.JPG) | Yellowute at English Wikipedia | Public domain |
+|  | [M4A4 sherman Belle](https://commons.wikimedia.org/wiki/File:M4A4_sherman_Belle.JPG) | Geni | CC BY-SA 4.0 |
+|  | [Sherman M4 (105) at the Cavalerie museum](https://commons.wikimedia.org/wiki/File:Sherman_M4_%28105%29_at_the_Cavalerie_museum.JPG) | Alf van Beem | CC0 |
+| T-34 (second look) | [Pomorskie Muzeum Wojskowe - czołg](https://commons.wikimedia.org/wiki/File:Pomorskie_Muzeum_Wojskowe_-_czo%C5%82g.jpg) | Pit1233 | Public domain |
+|  | [T-34-76-1943 on Panzermuseum Munster](https://commons.wikimedia.org/wiki/File:T-34-76-1943_on_Panzermuseum_Munster.jpg) | baku13 | CC BY-SA 3.0 |
+| Panzer IV (second look) | [PZ IV D](https://commons.wikimedia.org/wiki/File:PZ_IV_D.jpg) | Caitlowd | CC BY-SA 4.0 |
+|  | [Pz-IVG-latrun-2](https://commons.wikimedia.org/wiki/File:Pz-IVG-latrun-2.jpg) | No machine-readable author provided. Bukvoed assumed (based on copyright claims). | CC BY 2.5 |
+| Panther (second look) | [PantheraScheme](https://commons.wikimedia.org/wiki/File:PantheraScheme.jpg) | BVV | CC BY-SA 3.0 |
+| Hurricane | [C 001234Hurricane1Sqn1940](https://commons.wikimedia.org/wiki/File:C_001234Hurricane1Sqn1940.jpg) | Royal Air Force official photographer | Public domain |
+|  | [Hawker Hurricane I 'R4118 UP-W' (G-HUPW) (41455530471)](https://commons.wikimedia.org/wiki/File:Hawker_Hurricane_I_%27R4118_UP-W%27_%28G-HUPW%29_%2841455530471%29.jpg) | Alan Wilson from Stilton, Peterborough, Cambs, UK | CC BY-SA 2.0 |
+|  | [Hawker Hurricane Mk.IIc PZ865 of the Battle of Britain Memorial Flight (BBMF) arp](https://commons.wikimedia.org/wiki/File:Hawker_Hurricane_Mk.IIc_PZ865_of_the_Battle_of_Britain_Memorial_Flight_%28BBMF%29_arp.jpg) | Arpingstone | Public domain |
+| Typhoon | [A Hawker Typhoon Mk IB of No. 486 Squadron RAF, 27 October 1943. CH11578](https://commons.wikimedia.org/wiki/File:A_Hawker_Typhoon_Mk_IB_of_No._486_Squadron_RAF%2C_27_October_1943._CH11578.jpg) | Stanley Arthur Devon | Public domain |
+|  | [Hawker Typhoon 3 ExCC](https://commons.wikimedia.org/wiki/File:Hawker_Typhoon_3_ExCC.jpg) | Unknown | Public domain |
+| Macchi C.202 | [Macchi C.202 (A19600332000)](https://commons.wikimedia.org/wiki/File:Macchi_C.202_%28A19600332000%29.jpg) | Smithsonian Institution | CC0 |
+|  | [Macchi M.C.202 Folgore Flight](https://commons.wikimedia.org/wiki/File:Macchi_M.C.202_Folgore_Flight.jpg) | Unknown authorUnknown author | Public domain |
+| Fw 190 | [Captured Focke-Wulf Fw 190 in flight near NAS Patuxent River in 1944](https://commons.wikimedia.org/wiki/File:Captured_Focke-Wulf_Fw_190_in_flight_near_NAS_Patuxent_River_in_1944.jpg) | Unknown | Public domain |
+|  | [FW190 A0 Seite](https://commons.wikimedia.org/wiki/File:FW190_A0_Seite.jpg) | B. Huber | CC BY-SA 3.0 |
+|  | [Focke-Wulf FW-190 F-8 U1 right](https://commons.wikimedia.org/wiki/File:Focke-Wulf_FW-190_F-8_U1_right.jpg) | Jamiecloon | CC BY 4.0 |
+|  | [Fw 190 A-8](https://commons.wikimedia.org/wiki/File:Fw_190_A-8.jpg) | US Army Air Forces | Public domain |
+| Kittyhawk | [Curtiss P-40M Warhawk '2104590 - 44' (G-KITT) (26830598751)](https://commons.wikimedia.org/wiki/File:Curtiss_P-40M_Warhawk_%272104590_-_44%27_%28G-KITT%29_%2826830598751%29.jpg) | Alan Wilson from Stilton, Peterborough, Cambs, UK | CC BY-SA 2.0 |
+|  | [Curtiss P-40N-5-CU Warhawk](https://commons.wikimedia.org/wiki/File:Curtiss_P-40N-5-CU_Warhawk.jpg) | Geographer | CC BY-SA 4.0 |
+|  | [Kittyhawk IA RAAF](https://commons.wikimedia.org/wiki/File:Kittyhawk_IA_RAAF.jpg) | Martin Čížek | CC BY-SA 4.0 |
+| P-47 (second look) | [P-47 Thunderbolt 42-25068 2012 (7977124689)](https://commons.wikimedia.org/wiki/File:P-47_Thunderbolt_42-25068_2012_%287977124689%29.jpg) | John5199 | CC BY 2.0 |
+|  | [P47 D normandie niemen](https://commons.wikimedia.org/wiki/File:P47_D_normandie_niemen.jpg) | Newresid | CC BY-SA 4.0 |
+| Ju 87 (second look) | [Bundesarchiv Bild 101I-646-5184-26, Russland, Flugzeug Junkers Ju 87 edit 1](https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-646-5184-26%2C_Russland%2C_Flugzeug_Junkers_Ju_87_edit_1.jpg) | Bundesarchiv_Bild_101I-646-5184-26,_Russland,_Flugzeug_Junkers_Ju_87.jpg: Niermann derivat | CC BY-SA 3.0 de |
+|  | [Ju 87 Berliner Technikmuseum](https://commons.wikimedia.org/wiki/File:Ju_87_Berliner_Technikmuseum.JPG) | MisterBee1966 (talk) | Public domain |
+| I-16 | [I-16 Moscow](https://commons.wikimedia.org/wiki/File:I-16_Moscow.jpg) | Mike1979 Russia | CC BY-SA 4.0 |
+|  | [Polikarpov I-16](https://commons.wikimedia.org/wiki/File:Polikarpov_I-16.jpg) | D. Miller | CC BY 2.0 |
+|  | [Polikarpov I-16 (China Aviation Museum)](https://commons.wikimedia.org/wiki/File:Polikarpov_I-16_%28China_Aviation_Museum%29.jpg) | Flavio Mucia (AMB Brescia) | CC BY 2.0 |
+| P.11 | [PZL P.11c '39 - 2' (14336386246)](https://commons.wikimedia.org/wiki/File:PZL_P.11c_%2739_-_2%27_%2814336386246%29.jpg) | Alan Wilson | CC BY-SA 2.0 |
+|  | [Samoloty PZL P.11a 1939](https://commons.wikimedia.org/wiki/File:Samoloty_PZL_P.11a_1939.jpg) | Unknown authorUnknown author | Public domain |
+| Karaś | [Pzl.23 2](https://commons.wikimedia.org/wiki/File:Pzl.23_2.jpg) | Unknown authorUnknown author | Public domain |
+|  | [Pzl23 karas](https://commons.wikimedia.org/wiki/File:Pzl23_karas.jpg) | Unknown | Public domain |
+| M.S.406 | [Morane-Saulnier D-3801 HB-RCF OTT 2013 04](https://commons.wikimedia.org/wiki/File:Morane-Saulnier_D-3801_HB-RCF_OTT_2013_04.jpg) | Julian Herzog (Website) | CC BY 4.0 |
+|  | [Morane-Saulnier M.S.406 lähtemässä partiolennolle, Äänislinna, Viitana 17.3.1942](https://commons.wikimedia.org/wiki/File:Morane-Saulnier_M.S.406_l%C3%A4htem%C3%A4ss%C3%A4_partiolennolle%2C_%C3%84%C3%A4nislinna%2C_Viitana_17.3.1942.jpg) | Heikki Roivainen, | Public domain |
+|  | [Morane D-3801 J-143 flying](https://commons.wikimedia.org/wiki/File:Morane_D-3801_J-143_flying.jpg) | Kogo | GFDL |
+| Explosions | [A detonation erupts as U.S. Marines with the 1st Explosive Ordnance Disposal Company, Combat Logistics Regiment 2 conduct a demolition operation in Helmand province, Afghanistan, March 17, 2013 130317-M-KS710-206](https://commons.wikimedia.org/wiki/File:A_detonation_erupts_as_U.S._Marines_with_the_1st_Explosive_Ordnance_Disposal_Company%2C_Combat_Logistics_Regiment_2_conduct_a_demolition_operation_in_Helmand_province%2C_Afghanistan%2C_March_17%2C_2013_130317-M-KS710-206.jpg) | Sgt Anthony Ortiz | Public domain |
+|  | [Defense.gov photo essay 090818-M-8752R-138](https://commons.wikimedia.org/wiki/File:Defense.gov_photo_essay_090818-M-8752R-138.jpg) | Cpl. Theodore W. Ritchie | Public domain |
