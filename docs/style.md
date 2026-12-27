@@ -42,6 +42,7 @@ Sober and close to life: true shapes and proportions, worn field paint, natural 
 ## Adding things
 
 - **The main menu** is a map room: painted steel plates round a printed map, matt and worn: chipped edges, a few pits and stains, screws, no shine and no gradients (`tools/art/steel.py` draws the metal). The windows and the plates in a battle share it, see Interface. No photographs or battle pictures behind it. Its styles are in `app/menu.css`. Below 960 px wide or 560 px high it is one column, and a campaign or battle opens on a page of its own.
+- **Campaign maps are direct.** The map of Europe shows one campaign as a few straight arrows from its first battle to its last; small turns are left out (`direct()` in `lib/play/atlas.js`), and no other campaign is drawn. A chapter has its own close map with only its battles, numbered in their order, and a thin line through them. In the campaign window one pale line joins the battles in their order; where else a victory (green) or a defeat (red) leads is drawn only for the battle that is chosen. Your own way is amber.
 - **A battle** needs `public/sheets/<battle id>.webp` and `-s.webp` for the menu: build, then run `node tools/art/sheets.mjs <battle id>`.
 - `public/art/` holds pictures of the battles that the game no longer shows (since 27 December 2026). `tools/art/paint.mjs` makes them, for use outside the game; a new battle does not need one.
 - **An army** needs a coat in `COATS`, a portrait background in `backdrop()` in `stage.js`, and a flag in `public/flags/`.

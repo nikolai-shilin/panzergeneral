@@ -3,13 +3,13 @@ import { CAMPAIGNS, MENU, SCENARIOS, SEASON_LIST, campaignOf, chapterOf, flagOf,
 import { sceneOf } from '../lib/game/campaign';
 import { LANDS } from '../lib/game/routes';
 import { ATLAS } from '../lib/game/atlas';
-import { nearest, shortSeason } from '../lib/play/atlas';
+import { nearest, sheetOf, shortSeason } from '../lib/play/atlas';
 import { Atlas, Mini } from './Atlas';
 import { Preview } from './Preview';
 import { Level } from './Level';
 import { Icon } from './Icon';
 
-const many = (n) => (n === 1 ? '1 battle' : `${n} battles`), low = (s) => s.replace(/^\w/, (l) => l.toLowerCase()), years = (c) => c.date.replace(' to ', '–');
+const many = (n) => (n === 1 ? '1 battle' : `${n} battles`), low = (s) => s.replace(/^(Spring|Summer|Autumn|Winter)/, (l) => l.toLowerCase()), years = (c) => c.date.replace(' to ', '–');
 // the campaigns under the countries whose armies they follow, with the flags of those armies
 const SHELVES = LANDS.map((land) => { const ids = MENU.filter((k) => CAMPAIGNS[k].land === land); return { land, ids, flags: [...new Set(ids.map((k) => flagOf(CAMPAIGNS[k].battles[0], CAMPAIGNS[k].only)))] }; });
 const MOST = Math.max(...SEASON_LIST.map((s) => s.battles.length)), YEARS = Object.entries(SEASON_LIST.reduce((o, { title }) => { const y = title.match(/\d{4}/)[0]; return { ...o, [y]: (o[y] || 0) + 1 }; }, {}));
@@ -26,7 +26,7 @@ export default function Title({ play }) {
   const campaign = (k) => { if (k !== id || play.road !== k) see(CAMPAIGNS[k].battles[0], k); open(); }, battle = (b) => { see(b); open(); }, chapter = (i) => see(c.chapters[i].battles[0], id);
   const start = () => { if (going) { play.want = [id, side, n]; play.show('replace'); } else play.enlist(id, side, n); };
   const tapFronts = ([x, y], u) => { const b = nearest('all', Object.keys(ATLAS.all.at), x, y, 26 * u), of = b && MENU.filter((k) => CAMPAIGNS[k].battles.includes(b)); if (of?.length) campaign(of[(of.indexOf(id) + 1) % of.length]); }; // again on the same place: the next army that fought there
-  const tapCampaign = ([x, y], u, hit) => { const b = hit == null && nearest(id, c.battles, x, y, 20 * u); if (hit != null) chapter(+hit); else if (b) chapter(chapterOf(id, b)); };
+  const tapChapter = ([x, y], u, hit) => { const b = hit || nearest(sheetOf(id, n), part.battles, x, y, 24 * u); if (b) { see(b, id); play.view = side; play.show('theatre'); } }; // where this battle leads
   const tapBattles = ([x, y], u) => { const b = nearest('all', season.battles, x, y, 24 * u) || nearest('all', Object.keys(ATLAS.all.at), x, y, 16 * u); if (b) battle(b); };
   const links = [['How to play', 'book', 'help'], ['Save file', 'crate', 'files'], ['Sources and credits', 'eye', 'credits']].map(([t, i, d]) => <button key={d} onClick={() => { setMore(false); play.show(d); }}><Icon n={i} />{t}</button>);
   const Go = ({ children, act }) => <div className="foot2"><Level now={play.level} pick={(k) => play.setLevel(k)} /><button className="go" disabled={play.loading} onClick={act}>{play.loading ? 'Loading the map' : children}</button></div>;
@@ -47,7 +47,7 @@ export default function Title({ play }) {
         <div className="mid">
           {single ? <><Atlas map="all" label={`Map of Europe with the battles of ${low(season.title)}`} show={{ all: true, pins: season.battles, pin: scn }} onTap={tapBattles} />
             <div className="time dark plate" role="radiogroup" aria-label="Season"><div>{SEASON_LIST.map((s, i) => <button key={s.title} role="radio" aria-checked={i === at} aria-label={`${s.title}, ${many(s.battles.length)}`} onClick={() => see(s.battles[0])}><i style={{ height: `${6 + s.battles.length / MOST * 38}px` }} /><span>{s.title.split(' ')[0]}</span></button>)}</div><p aria-hidden="true">{YEARS.map(([y, k]) => <b key={y} style={{ flexGrow: k }}>{y}</b>)}</p></div></>
-            : <Atlas map={close ? id : 'all'} label={close ? `Map of the campaign ${c.title}` : `Map of Europe with the way of ${c.title}`} show={close ? { id, chapter: n } : { id, all: true, corner: [245, 62] }} onTap={close ? tapCampaign : tapFronts}><div className="zoom dark plate" role="radiogroup" aria-label="Map">{['All fronts', 'This campaign'].map((t, i) => <button key={t} role="radio" aria-checked={close === !!i} onClick={() => setClose(!!i)}>{t}</button>)}</div></Atlas>}
+            : <Atlas map={close ? sheetOf(id, n) : 'all'} label={close ? `Map of ${c.title}, ${low(part.season)}` : `Map of Europe with the way of ${c.title}`} show={{ id, corner: [245, 62], ...(close ? { chapter: n } : { all: true }) }} onTap={close ? tapChapter : tapFronts}><div className="zoom dark plate" role="radiogroup" aria-label="Map">{['All fronts', 'This chapter'].map((t, i) => <button key={t} role="radio" aria-checked={close === !!i} onClick={() => setClose(!!i)}>{t}</button>)}</div></Atlas>}
         </div>
         {single ? <div className="brief2 dark plate"><div className="read">
           <button className="sheet2" aria-label="See the map larger" onClick={() => { play.view = side; play.show('preview'); }}><Preview scn={scn} side={side} /></button>
@@ -58,7 +58,7 @@ export default function Title({ play }) {
             <div><h3>{c.title}</h3><p className="meta"><img src={flagOf(c.battles[0], side)} alt="" />{nationOf(c.battles[0], side).name}, {c.date}, {many(c.battles.length)}</p></div><p>{c.lead}</p>
             <h4>Begin with</h4><div className="parts well" role="radiogroup" aria-label="Chapter">{c.chapters.map((p, i) => <button key={p.first} className="steel plate" role="radio" aria-checked={i === n} onClick={() => chapter(i)}><i>{i + 1}</i><b>{shortSeason(p.season)}</b><small>{many(p.battles.length)}</small>{i === n && <em>{p.goal}</em>}</button>)}</div>
             <p className="goal">{part.name}, {many(part.battles.length)}. {part.goal}</p>
-            <h4>Battles</h4><ul>{part.battles.map((b) => <li key={b}>{SCENARIOS[b].title}<small>{SCENARIOS[b].date.replace(/ \d{4}$/, '')}</small></li>)}</ul>
+            <h4>Battles</h4><ol>{part.battles.map((b, i) => <li key={b}><i>{i + 1}</i>{SCENARIOS[b].title}<small>{SCENARIOS[b].date.replace(/ \d{4}$/, '')}</small></li>)}</ol>
             <button className="steel plate where" onClick={() => { play.view = side; play.show('theatre'); }}><Icon n="map" />Where each battle leads</button>
           </div><Go act={start}>{n ? `Begin in ${low(shortSeason(part.season))}` : 'Begin the campaign'}</Go></div>}
       </div>
