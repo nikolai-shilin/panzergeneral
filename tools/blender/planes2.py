@@ -7,9 +7,9 @@ SHARE = dict(near=dict(cylinder=.5), far=dict(main=.2, half=.22, blade=.3, cylin
 
 def side(A, shapes, s, y): [A.on_side(sh, s, y, c, up) for c, sh, up in shapes]
 def wing(A, shapes, s, z, both=(1, -1), under=False, g=0): [A.on_wing(sh, s, z * q, c, under, up + g) for c, sh, up in shapes for q in both]
-def on_fin(A, shapes, s, y):
+def on_fin(A, shapes, s, y, fore=False): # fore: the first stripe is the foremost on both sides
     for q in (-1, 1):
-        for c, sh, up in shapes: A.k.decal(sh, A.X(s), y, q * .12, (0, 0, q), (0, 1, 0), c, lift=up, on=[A.o[A.nf]], reach=.5)
+        for c, sh, up in shapes: A.k.decal([([(-x, v) for x, v in o], h) for o, h in sh] if fore and q > 0 else sh, A.X(s), y, q * .12, (0, 0, q), (0, 1, 0), c, lift=up, on=[A.o[A.nf]], reach=.5)
 def soot(A, s0, y, z0, l=1.5, h=.07, k=.55): A.soot.append(lambda s, Y, z, N: k * np.exp(-((Y - y + (s - s0) * .03) / (h + .03 * np.maximum(0, s - s0))) ** 2) * (s > s0) * np.exp(-(s - s0) / l) * (np.abs(z) > z0))
 def ports(A, zs, s=.35): A.soot.append(lambda q, y, z, N: .35 * (N[:, 1] > .1) * sum(np.exp(-((np.abs(z) - a) / .045) ** 2) * np.exp(-np.abs(q - A.w['at'](a)[1] - .1) / s) for a in zs))
 def tailgear(A, s, y, r=.13): A.k.to(); A.fork(s, y, 0, r)
@@ -29,7 +29,7 @@ def spitfire(k):
     [A.stubs(6, 1.22, 2.38, .16, .038, side=q) for q in (-1, 1)]; A.tubes([(1.86, -.5, -.68, .15, .8), (2.2, -.5, -.72, .16, .8), (2.9, -.5, -.69, .13), (3.3, -.52, -.64, .05)], mouth=.12); k.to('half'); y = lambda z: A.w['at'](z)[3]
     A.tubes([(3.3, y(1.5) - .02, y(1.5) - .3, .36, .5), (3.7, y(1.5) - .02, y(1.5) - .33, .37, .5), (4.4, y(1.5) + .02, y(1.5) - .27, .36, .5)], 1.5, mouth=.16, caps=(True, True)); k.box(.02, .22, .66, X(4.41), y(1.5) - .13, 1.5, 'black', bevel=0)
     s = A.w['at'](2.12)[1]; k.lathe([(.062, -.05), (.058, .12), (.04, .42), (.036, .46)], 'x', X(s), y(2.12) + .01, 2.12, seg=14); A.gun(s - .92, s - .4, y(2.12) + .01, 2.12, .02); k.pod(.8, .09, .16, X(s + .72), y(2.12) + .15, 2.12, e=.8); k.cyl('x', .038, .05, X(s + .01), y(2.42) + .01, 2.42, 'red', seg=10); k.to(); k.rod([(X(A.w['at'](4.75)[1] + .2), y(4.75) - .05, -4.75), (X(A.w['at'](4.75)[1] + .1), y(4.75) - .2, -4.75), (X(A.w['at'](4.75)[1] - .5), y(4.75) - .2, -4.75)], .012, 'worn', curve=False)
-    A.band(A.o[:1], (-1, 0, 0), 7.05 - 3.35, 7.5 - 3.35, 'sky'); wing(A, raf_top(.66), 3.75, 3.85); wing(A, raf_side(.4), 3.75, 3.75, under=True); side(A, raf_side(.44), 6.05, -.04); on_fin(A, stripes(.48, .5, ['red', 'white', 'blue']), 8.72, .58); A.on_side(digits('6', .5), 6.78, -.04, 'sky'); A.on_side(digits('3', .5), 5.25, -.06, 'sky')
+    A.band(A.o[:1], (-1, 0, 0), 7.05 - 3.35, 7.5 - 3.35, 'sky'); wing(A, raf_top(.66), 3.75, 3.85); wing(A, raf_side(.4), 3.75, 3.75, under=True); side(A, raf_side(.44), 6.05, -.04); on_fin(A, stripes(.48, .5, ['red', 'white', 'blue']), 8.72, .58, True); A.on_side(digits('6', .5), 6.78, -.04, 'sky'); A.on_side(digits('3', .5), 5.25, -.06, 'sky')
     A.aerial(5.15, .55, .55, .1); A.wire((5.24, 1.08, 0), (8.95, 1.3, 0)); tailgear(A, 8.55, -.44); soot(A, 2.45, .13, .3)
     A.panels(body=[1.0, (1.9, .5, 2), 2.72, 3.6, 5.05, 5.75, 6.4, 7.0, 7.55, 8.1], long=[(.22, .75, 3.6), (.5, .75, 3.6), (.72, .75, 3.3), (.3, 5.0, 8.6), (.62, 4.6, 8.6)], wing=[1.1, 1.9, 2.36, 2.95, 3.6, 4.3, 5.0], span=[(.27, 1.0, 5.2), (.5, 1.9, 5.0)]); A.lines += [('w', *q, 1, 1) for q in (('z', 2.0, .3, .6), ('z', 2.3, .3, .6), ('u', .3, 2.0, 2.3), ('u', .6, 2.0, 2.3), ('u', .3, 3.0, 3.3), ('u', .5, 3.0, 3.3), ('z', 3.3, .3, .5))]; ports(A, (2.12, 2.42))
     return dict(muzzle=[.9, -.3, 0], prop=2.85, fly=1, size=1536, draw=A.draw, views=VIEW, **SHARE)
@@ -86,7 +86,7 @@ def d520(k):
     A.tubes([(3.0, -.56, -.82, .24, .65), (3.35, -.52, -.87, .27, .65), (4.0, -.5, -.86, .26, .7), (4.8, -.46, -.62, .14, .9)], mouth=.18); k.box(.02, .13, .2, X(4.72), -.57, 0, 'black', bevel=0); A.tubes([(1.02, -.36, -.52, .1, .85), (1.4, -.4, -.56, .12, .85), (2.1, -.46, -.55, .06)], mouth=.1)
     [A.stubs(6, 1.25, 2.25, .15, .04, side=q) for q in (-1, 1)]; k.cyl('x', .028, .12, X(-.03), 0, 0, 'black', seg=10); k.to('half')
     for z in (2.2, 2.42): _, s, _, y, _ = A.w['at'](z); A.gun(s - .3, s + .05, y, z, .015)
-    k.to(); wing(A, cocarde(.5), 3.35, 3.75); wing(A, cocarde(.62), 3.35, 3.7, under=True); side(A, cocarde(.34), 6.05, .05); on_fin(A, stripes(.42, .72, ['blue', 'white', 'red']), 8.22, 1.0)
+    k.to(); wing(A, cocarde(.5), 3.35, 3.75); wing(A, cocarde(.62), 3.35, 3.7, under=True); side(A, cocarde(.34), 6.05, .05); on_fin(A, stripes(.42, .72, ['blue', 'white', 'red']), 8.22, 1.0, True)
     A.on_side(digits('6', .5), 6.75, .06, 'white'); A.aerial(5.95, .52, .42, .12); A.wire((6.05, .92, 0), (8.0, 1.7, 0)); tailgear(A, 7.75, -.22, .12); soot(A, 2.35, .11, .28)
     A.panels(body=[1.05, (1.7, .4, 2), 2.6, 3.4, 4.05, 5.8, 6.4, 7.0], long=[(.27, .8, 4.0), (.55, .8, 4.0), (.78, .8, 3.0), (.42, 5.5, 7.8)], wing=[1.1, 1.8, 2.6, 3.4, 4.2], span=[(.3, .8, 4.7), (.55, .8, 4.7)])
     return dict(muzzle=[3.25, 0, 0], prop=2.75, fly=1, size=1536, draw=A.draw, views=VIEW, **SHARE)
@@ -128,7 +128,7 @@ def p24(k):
         k.rod([(X(1.75), -.45, q * .38), (X(1.72), -1.45, q * .92)], .055, seg=10, curve=False); k.rod([(X(2.5), -.5, q * .36), (X(1.75), -1.45, q * .92)], .03, seg=8, curve=False); k.rod([(X(1.8), -.5, -q * .12), (X(1.72), -1.42, q * .9)], .018, 'steel', seg=6, curve=False); k.lathe([(0, -.08), (.2, -.08), (.24, -.05), (.28, -.085), (.35, -.075), (.375, 0), (.35, .075), (.28, .085), (.24, .05), (.2, .08), (0, .08)], 'z', X(1.72), -1.48, q * 1.02, 'rubber', seg=28); k.lathe([(0, -.095), (.12, -.092), (.23, -.07), (.23, .07), (.12, .092), (0, .095)], 'z', X(1.72), -1.48, q * 1.02, 'case', seg=24)
         k.loft([[V((X(s) + math.cos(t) * .05, y + math.sin(t) * 0, z + math.sin(t) * .018)) for t in [2 * PI * j / 10 for j in range(10)]] for s, y, z in ((2.2, -.42, q * .42), (2.17, .9, q * 2.55))]); k.loft([[V((X(s) + math.cos(t) * .045, y, z + math.sin(t) * .016)) for t in [2 * PI * j / 10 for j in range(10)]] for s, y, z in ((3.1, -.42, q * .4), (3.15, .88, q * 2.55))]); k.rod([(X(6.4), .04, q * .08), (X(6.45), .29, q * 1.0)], .018, seg=6, curve=False); A.gun(1.3, 2.3, .12, q * .58, .02); A.stubs(1, 1.42, 1.42, -.36, .055, .25, side=q)
     k.to('half'); A.tubes([(1.6, .72, .7, .01), (1.8, .8, .62, .09), (2.6, .8, .6, .1), (3.2, .72, .69, .02)], 2.75); A.gun(1.05, 1.75, .71, 2.75, .025); k.to(); k.rod([(X(7.0), .05, 0), (X(7.22), -.28, 0)], .03, 'steel', seg=6, curve=False)
-    wing(A, rings((.55, 'blue'), (.36, 'white'), (.18, 'blue')), 2.85, 4.1, g=.009); wing(A, rings((.55, 'blue'), (.36, 'white'), (.18, 'blue')), 2.85, 4.1, under=True); on_fin(A, stripes(.42, .52, ['blue', 'white', 'blue']), 7.2, .74); A.on_side(digits('121', .4), 5.2, .06, 'white')
+    wing(A, rings((.55, 'blue'), (.36, 'white'), (.18, 'blue')), 2.85, 4.1, g=.009); wing(A, rings((.55, 'blue'), (.36, 'white'), (.18, 'blue')), 2.85, 4.1, under=True); on_fin(A, stripes(.42, .52, ['blue', 'white', 'blue']), 7.2, .74, True); A.on_side(digits('121', .4), 5.2, .06, 'white')
     A.panels(body=[1.9, 2.6, 4.4, 5.1, 5.8, 6.4], long=[(.32, 1.4, 6.9), (.6, 1.4, 6.9)], wing=[2.55], span=[]); soot(A, 1.6, -.4, .3, 1.5, .08)
     return dict(muzzle=[2.0, .12, 0], prop=2.6, fly=1, size=1536, draw=A.draw, views=VIEW, **SHARE)
 

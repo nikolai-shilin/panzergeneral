@@ -107,12 +107,12 @@ class Air:
             R = [[V((self.X(s), self.top(s, z) + .012, z)) for z in spread(7, -w, w)] for s in spread(9, a + (b - a) * .1, a + (b - a) * .86) for w in [f(s)[3] * .86]]; k.loft(R, 'dark', caps=(False, False), closed=False)
         for s, y in crew: self.pilot(s, y)
     def pilot(self, s, y, jacket='jacket', y0=None):
-        k = self.k; x = self.X(s)
+        k = self.k; x = self.X(s); m = getattr(self, 'slim', 1)
         k.pod(.235, .27, .2, x, y + .07, 0, 'leather', e=.95, n=14); k.pod(.1, .17, .13, x + .075, y + .035, 0, 'skin', e=.8, n=12); k.pod(.05, .07, .2, x + .115, y + .085, 0, 'lens', e=.6, n=12); k.pod(.1, .075, .1, x + .11, y - .01, 0, 'mask', e=.8, n=10)
-        for q in (-1, 1): k.pod(.08, .09, .035, x - .005, y + .05, q * .1, 'dark', n=8); k.pod(.2, .34, .15, x + .02, y - .27, q * .2, jacket, n=10, lump=.05); k.rod([(x + .12, y - .42, q * .09), (x + .115, y - .16, q * .1), (x - .02, y - .085, q * .11), (x - .13, y - .2, q * .1)], .016, 'strap', seg=4)
-        k.pod(.25, .46, .38, x, y - .3, 0, jacket, e=.75, n=16, lump=.04, seed=3); k.pod(.2, .1, .24, x - .01, y - .1, 0, 'wool', n=12, lump=.06)
-        k.box(.05, .72, .4, x - .19, y - .22, 0, 'steel', bevel=.02, rz=.1); k.pod(.07, .16, .22, x - .16, y + .1, 0, 'leather', e=.5)
-        k.prism([(x + .42, y - .3), (x + .42, y - .08), (x + .5, y - .04), (x + .72, y - .12), (x + .72, y - .3)], -.24, .24, 'black', bevel=.02); k.box(.12, .1, .07, x + .5, y + .01, 0, 'dark', bevel=.01); k.box(.004, .1, .09, x + .46, y + .09, 0, 'glass', bevel=0, rz=.5)
+        for q in (-1, 1): k.pod(.08, .09, .035, x - .005, y + .05, q * .1, 'dark', n=8); k.pod(.2, .34, .15, x + .02, y - .27, q * .2 * m, jacket, n=10, lump=.05); k.rod([(x + .12, y - .42, q * .09), (x + .115, y - .16, q * .1), (x - .02, y - .085, q * .11), (x - .13, y - .2, q * .1)], .016, 'strap', seg=4)
+        k.pod(.25, .46, .38 * m, x, y - .3, 0, jacket, e=.75, n=16, lump=.04, seed=3); k.pod(.2, .1, .24, x - .01, y - .1, 0, 'wool', n=12, lump=.06)
+        k.box(.05, .72, .4 * m, x - .19, y - .22, 0, 'steel', bevel=.02, rz=.1); k.pod(.07, .16, .22, x - .16, y + .1, 0, 'leather', e=.5)
+        k.prism([(x + .42, y - .3), (x + .42, y - .08), (x + .5, y - .04), (x + .72, y - .12), (x + .72, y - .3)], -.24 * m, .24 * m, 'black', bevel=.02); k.box(.12, .1, .07, x + .5, y + .01, 0, 'dark', bevel=.01); k.box(.004, .1, .09, x + .46, y + .09, 0, 'glass', bevel=0, rz=.5)
 
     # ---- engines
     def prop(self, s, y, R, n, r=.3, len=.6, stuff='paint', tip='yellow', wide=1, blade='black', a0=.3, hub=None, z=0):

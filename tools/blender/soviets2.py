@@ -28,7 +28,7 @@ def su85(k, big=False):
     for s in (-1, 1): rail(k, [(.75, 1.80, 1.06), (.75, 1.84, 1.13), (-.40, 1.84, 1.13), (-.40, 1.80, 1.06)]) if s < 0 or not big else None; k.lathe([(.05, 0), (.05, .02), (0, .025)], 'z', 1.02, 1.90, s * 1.02, flip=s, seg=12); k.box(.9, .16, .14, 1.35, 1.17, s * 1.42, bevel=.012)
     # spare links across the bow, the towing cable over them, a wooden beam along the side
     k.rod([(2.92, .86, .58), (2.62, 1.24, .84), (2.40, 1.35, .30), (2.42, 1.34, -.30), (2.62, 1.24, -.84), (2.92, .86, -.58)], .020, 'steel', seg=8); k.cyl('x', .06, 1.9, .1, 1.17, 1.42, 'wood', seg=12)
-    drum(k, -1.25, 1.42, 1.28, .80, .17); drum(k, -2.12, 1.42, 1.28, .72, .17); number(k, '321' if big else '601', .20 if not big else -.22, 1.60, 1.19, (0, .5, 1), .25); red_star(k, -.38 if not big else .5, 1.45, 1.20, .12, (0, .5, 1), stuff='white')
+    drum(k, -1.25, 1.42, 1.28, .80, .17); drum(k, -2.12, 1.42, 1.28, .72, .17); number(k, '321' if big else '617', .30 if not big else -.12, 1.43, 1.22, (0, .5, 1), .25); red_star(k, -.38 if not big else .5, 1.45, 1.20, .12, (0, .5, 1), stuff='white')
     k.roll(-.98, 1.76, 0, 1.4, .12, seed=9); return info(muzzle=[6.42 if big else 5.12, y, c], hatches=[[.36, 2.40, .74, .24]] if big else [[.22, 2.20, -.50, .24]], views=[(.72, .24, 13, 0, 1.2), (2.5, .4, 12, 0, 1.2), (0, .1, 11, 0, 1.2), (1.57, .05, 14, 0, 1.1)])
 
 
@@ -71,7 +71,7 @@ def su76(k):
     for s in (-1, 1): k.box(.72, .32, .24, -.72, 1.17, s * 1.00, bevel=.01)
     # beside: the exhaust along the right, a box, tools; the engine door
     k.rod([(.9, 1.10, 1.24), (.75, 1.16, 1.36), (-.3, 1.16, 1.36), (-.55, 1.12, 1.36)], .05, 'rust', seg=12); k.cyl('x', .09, .62, .20, 1.16, 1.36, 'rust', seg=16, bevel=.02); k.box(.80, .18, .18, 1.0, 1.08, -1.24, bevel=.012); k.tool('shovel', -1.3, 1.02, 1.36, .9); k.tool('axe', .1, 1.02, -1.36, .8); patch(k, g, .30, .86, .70, .94, .014, both=False)
-    k.roll(-1.75, 1.58, 0, 1.6, .12, seed=4); number(k, '207', -.95, 1.52, 1.175, (0, .24, 1), .24); red_star(k, -.12, 1.52, 1.175, .13, (0, .24, 1), stuff='white')
+    k.roll(-1.75, 1.58, 0, 1.6, .12, seed=4); number(k, '207', -1.0, 1.36, 1.215, (0, .24, 1), .24); red_star(k, -.12, 1.52, 1.175, .13, (0, .24, 1), stuff='white')
     return {**info(muzzle=[3.42, y + .02, c], stow=0, size=1280, views=V9), 'hatches': []}
 
 

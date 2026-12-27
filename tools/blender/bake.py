@@ -208,6 +208,7 @@ parts = []; total = {}
 for level in ('near', 'far'):
     for n_, (key, o) in enumerate(G.items()):
         layer, g, mv, decal = key; src = o; ratio = info.get(level, {})
+        if level == 'far' and ratio.get(g) == 0: continue # too fine to be seen from there
         if level == 'far' or g in ratio:
             if not decal:
                 r = ratio.get(g, .2); src = o.copy(); src.data = o.data.copy(); S.collection.objects.link(src); src.hide_render = True; m = src.modifiers.new('d', 'DECIMATE'); m.ratio = r; low.apply(src)
@@ -240,7 +241,11 @@ for level in ('near', 'far'): # crews and horses go through as they are, with th
         if R[:, 13].any(): put(nm + 'm', u[:, 12:15].astype(np.int16))
         parts.append(dict(name=nm, level=level, layer=layer, group='main', move=None, n=len(u), t=len(R) // 3)); total[level] += len(R) // 3
 log('triangles', total)
-head = dict(id=A.id, paints=PAINTS, parts=parts, arrays=arrays, **{q: v for q, v in info.items() if q not in ('share', 'far', 'near', 'draw', 'views', 'size', 'cage', 'floor', 'wear', 'skin', 'tint', 'weights')}); hb = json.dumps(head, separators=(',', ':')).encode(); hb += b' ' * (-len(hb) % 4)
+if info.get('tenth'): # modelled at a fraction of its size (ships.py): the points grow with the grain, the places here
+    up = info.pop('tenth'); info['grain'] = GRAIN / up
+    for p in parts:
+        for m in p.get('at', []): m[3::4] = [round(v * up, 4) for v in m[3::4]]
+head = dict(id=A.id, paints=PAINTS, parts=parts, arrays=arrays, **{q: v for q, v in info.items() if q not in ('share', 'far', 'near', 'draw', 'views', 'size', 'cage', 'floor', 'wear', 'skin', 'tint', 'weights', 'ship')}); hb = json.dumps(head, separators=(',', ':')).encode(); hb += b' ' * (-len(hb) % 4)
 raw = struct.pack('<I', len(hb)) + hb + bytes(blob); z = gzip.compress(raw, 9, mtime=0); open(os.path.join(A.out, A.id + '.bin'), 'wb').write(z); log('written', len(z) // 1024, 'KB +', os.path.getsize(os.path.join(A.out, A.id + '.webp')) // 1024, 'KB')
 
 if A.look: # a quick picture of the fine model, to judge shapes

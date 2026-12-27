@@ -16,6 +16,8 @@ MODELS = {
     **{i: ('soviets2', f) for i, f in dict(r_t60='t60', r_kv2='kv2', r_su76='su76', r_su85='su85', r_su100='su100', r_su152='su152').items()},
     **{i: ('german2', f) for i, f in dict(g_pz1='pz1', g_35t='pz35', g_mard='marder', g_wespe='wespe', g_jp4='jp4', g_jpth='jagdpanther').items()},
     **{i: ('west2', f) for i, f in dict(u_m10='m10', b_ach='achilles', u_m5='m5', b_stu='honey', u_m24='m24', b_sex='sexton', b_crom='cromwell', b_a13='a13', b_val='valentine').items()},
+    'u_dd': ('ships', 'destroyer'), 'lcvp': ('ships', 'lcvp'),
+    **{i: ('planes3', f) for i, f in dict(r_la5='la5', r_i16='i16', r_il2='il2', g_109e='bf109e', g_109='bf109', g_190='fw190', g_87b='ju87b', g_87='ju87', p_11='p11', p_23='karas', f_ms='ms406', b_hur='hurricane', b_kit='kittyhawk', b_typ='typhoon', i_mc='c202').items()},
     **{i: ('planes2', f) for i, f in dict(b_spit='spitfire', u_p51='p51', r_yak9='yak9', f_d520='d520', i_g50='g50', e_24='p24', r_pe2='pe2', g_110='bf110').items()},
     **{i: ('light2', f) for i, f in dict(f_r35='r35', i_l6='l6', i_l3='l3').items()},
     **{i: ('american', f) for i, f in dict(b_gra='grant', u_m18='m18', u_m7='m7').items()},
