@@ -51,7 +51,7 @@ Needs Node 20 or later. There is no server side: the whole game runs in the brow
 | `lib/game/atlas.js`, `public/atlas/` | The maps of the main menu: one of Europe and one for each campaign, large and small, written by `tools/theatre/atlas.py`. |
 | `lib/game/strips.js`, `public/sheets/` | The staff map of each battle for the main menu, large and small, taken from the game by `tools/art/sheets.mjs`. |
 | `lib/play/atlas.js`, `components/Atlas.jsx` | What is drawn on the maps of the menu and where, for a window of any size. |
-| `app/menu.css` | The steel look of the main menu. |
+| `app/menu.css` | The steel look of the main menu, and of the notices, the attack forecast and the unit panel in a battle. |
 | `public/art/` | A picture of each battle, taken from the game by `tools/art/paint.mjs`. |
 | `public/terrain/`, `public/models/` | Built by `tools/terrain/build.py` and `tools/figures/bake.mjs`. |
 | `docs/` | [Design](docs/design.md), [the look](docs/style.md), [the battles](docs/battles.md), [data sources and licences](docs/data-sources.md). |
