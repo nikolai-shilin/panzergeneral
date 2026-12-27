@@ -127,7 +127,7 @@ for key, l in G.items():
     layer, g, mv = key[:3]; h = H.get((layer, g, mv)) or (None if soft_edge else l); own = g in inst
     show = {h, l} if own else {o for k2, o in list((H or {q: o for q, o in G.items() if not q[3]}).items()) + list(twins.items()) if k2[0] == layer and k2[1] not in inst} | {l} | {c for c in crowd if c['layer'] == layer} | ({floor} if layer == 'body' and not info.get('fly') else set())
     for o in everything: o.hide_render = o not in show
-    shader(False); bake('NORMAL', IN, l, h, 1 if h else 6 if A.quick else 16, normal_space='TANGENT'); W.light_settings.distance = .25 if own else 1.4; bake('AO', IA, l, h, 12 if A.quick else 48); shader(True); bake('EMIT', IW, l, h, 4 if A.quick else 12); shader(3); bake('EMIT', IC, l, h, 6 if A.quick else 16)
+    shader(False); bake('NORMAL', IN, l, h, 1 if h else 3 if A.quick else 16, normal_space='TANGENT'); W.light_settings.distance = .25 if own else 1.4; bake('AO', IA, l, h, 8 if A.quick else 48); shader(True); bake('EMIT', IW, l, h, 2 if A.quick else 12); shader(3); bake('EMIT', IC, l, h, 3 if A.quick else 16)
     if info.get('tint'): shader(2); bake('EMIT', IT, l, h, 4)
     log('baked', key[:2])
 IP, IG = image('p', (0, 0, 0)), image('g', (0, 0, 0)); shader(False) # where on the model a point of the sheet lies, and which way it faces

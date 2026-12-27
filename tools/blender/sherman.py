@@ -129,7 +129,7 @@ def load(k):
     k.roll(-2.36, 1.8, .1, 1.7, .135, 'z', seed=2); k.roll(-2.13, 1.83, -.25, 1.05, .11, 'z', 'canvas', ties=2, seed=5); k.jerrycan(-1.5, 1.79, 1.17, yaw=PI / 2 + .05, stuff='paint'); k.jerrycan(-1.88, 1.735, 1.17, yaw=PI / 2 - .04, stuff='paint'); k.crate(-1.72, 1.76, -1.12, .52, .2, .28, yaw=.03); k.pack(-2.42, 1.69, -.98, yaw=.3, seed=4); k.pack(-2.38, 1.7, 1.06, yaw=-.2, seed=7)
 
 
-def turret(k, us=True):
+def turret(k, us=True, long=False):
     """the 75 mm turret, cast in one: its frame is the middle of the ring, on the hull's roof"""
     k.to('main', 'turret')
     top = [(.86, 0), (.86, .5), (.78, .7), (.5, .87), (.1, .945), (-.35, .93), (-.8, .82), (-1.2, .62), (-1.42, .36), (-1.47, 0)]; full = top + [(x, -z) for x, z in top[-2:0:-1]]; n = 72 if k.hi else 40; o = spline(full, n)
@@ -144,8 +144,12 @@ def turret(k, us=True):
     c = lambda a, r: V((.68 + r * math.cos(a), .36 + r * math.sin(a), 0)); k.loft([[c(lerp(-.95, .95, j / 8), r) + V((0, 0, z)) for j in range(9)] + [c(lerp(.95, -.95, j / 8), r - .055) + V((0, 0, z)) for j in range(9)] for z, r in ((-.6, .4), (-.57, .43), (-.3, .445), (.3, .445), (.57, .43), (.6, .4))], bevel=.008, angle=40)
     k.to('main', 'turret', move=[-1, 0, 0, -1])
     k.lathe([(.21, 0), (.21, .1), (.2, .16), (.17, .2), (.135, .225), (.122, .26), (.12, .4), (.105, .415)], 'x', 1.08, .36, 0, seg=24)
-    k.lathe([(.09, 0), (.088, .1), (.079, .11), (.064, 1.66), (.064, 1.83), (.06, 1.838), (.04, 1.838), (.038, 1.7), (0, 1.7)], 'x', 1.42, .36, 0, seg=20); k.cyl('x', .037, .005, 3.13, .36, 0, 'black', seg=14, bevel=0)
+    if long: # the 17-pounder with its brake; behind the turret a box for the wireless
+        k.lathe([(.1, 0), (.098, .5), (.088, .52), (.062, 2.84), (.062, 2.88), (.092, 2.9), (.094, 2.98), (.072, 3.0), (.07, 3.03), (.092, 3.05), (.094, 3.16), (.085, 3.2), (.045, 3.2), (.043, 3.1), (0, 3.1)], 'x', 1.42, .36, 0, seg=20); k.cyl('x', .042, .005, 4.6, .36, 0, 'black', seg=14, bevel=0)
+    else:
+        k.lathe([(.09, 0), (.088, .1), (.079, .11), (.064, 1.66), (.064, 1.83), (.06, 1.838), (.04, 1.838), (.038, 1.7), (0, 1.7)], 'x', 1.42, .36, 0, seg=20); k.cyl('x', .037, .005, 3.13, .36, 0, 'black', seg=14, bevel=0)
     k.to('main', 'turret')
+    if long: k.box(.42, .42, .98, -1.62, .36, 0, bevel=.02); k.box(.02, .3, .8, -1.835, .36, 0, bevel=.008)
     k.eye((.98, .74, -.24), (1.06, .68, -.24), .018, (.04, .07, 0)); k.eye((.98, .74, .24), (1.06, .68, .24), .018, (.04, .07, 0)); k.lathe([(.05, 0), (.05, .07), (.03, .075), (.028, .02), (0, .02)], 'x', 1.09, .42, .4, seg=14); k.mg(1.1, .37, -.36, .16)
     # roof: the commander's split hatch in its ring, the loader's, ventilator, sights
     k.lathe([(.405, -.05), (.405, .02), (.39, .05), (.36, .06), (.345, .05), (.345, .03)], 'y', -.28, .74, .36, seg=30); k.lathe([(.35, .02), (.35, .06), (.33, .075), (.31, .06)], 'y', -.28, .74, .36, 'steel', seg=30)
@@ -157,11 +161,15 @@ def turret(k, us=True):
     for s in (-1, 1): k.eye((.55, .56, s * .81), (.42, .62, s * .8), .018, (0, .05, s * .06)); k.eye((-1.05, .56, s * .62), (-.9, .6, s * .7), .018, (-.03, .06, s * .05))
     k.lathe([(.06, -.04), (.06, .06), (.04, .09), (.018, .1), (.018, .15), (0, .15)], 'y', -1.12, .67, .42, seg=12); k.rod([(-1.12, .8, .42), (-1.15, 1.6, .43), (-1.22, 2.25, .45)], .006, 'dark', seg=4)
     # bags and bedding hung round the back
-    k.pack(-1.53, .16, .26, yaw=PI - .1, seed=2); k.pack(-1.52, .18, -.12, yaw=PI + .08, w=.36, seed=5); k.pack(-1.42, .14, -.5, yaw=PI + .5, seed=8); k.roll(-1.5, .6, .05, 1.0, .1, 'z', seed=9)
+    if not long: k.pack(-1.53, .16, .26, yaw=PI - .1, seed=2); k.pack(-1.52, .18, -.12, yaw=PI + .08, w=.36, seed=5); k.pack(-1.42, .14, -.5, yaw=PI + .5, seed=8); k.roll(-1.5, .6, .05, 1.0, .1, 'z', seed=9)
     if us:
         for s in (-1, 1): k.decal([(star(.2), [])], -.25, .42, s * .93, (0, .05, s), (0, 1, 0), reach=.6)
 
 
-def m4(k, us=True):
-    gear(k); lower(k); upper(k, us); turret(k, us)
-    return dict(pivot=[.28, 1.9, 0], muzzle=[3.12, .36, 0], hatches=[[1.46, 1.96, .58, .19], [-.28, .82, .36, .29]], share=dict(link=1.5, road=1.3), near=dict(sprocket=.5, road=.62, bogie=.7, idler=.7), far=dict(link=.12, road=.3, bogie=.3))
+def m4(k, us=True, long=False):
+    gear(k); lower(k); upper(k, us); turret(k, us, long)
+    return dict(pivot=[.28, 1.9, 0], muzzle=[4.64 if long else 3.12, .36, 0], hatches=[[1.46, 1.96, .58, .19], [-.28, .82, .36, .29]], share=dict(link=1.5, road=1.3), near=dict(sprocket=.5, road=.62, bogie=.7, idler=.7, link=.8, half=.85, main=.85), far=dict(link=.12, road=.15, bogie=.15, half=.16))
+
+
+def british(k): return m4(k, us=False)
+def firefly(k): return m4(k, us=False, long=True)

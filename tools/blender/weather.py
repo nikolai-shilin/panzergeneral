@@ -37,5 +37,9 @@ def sheet(P, N, on, light, edge, crevice, size, info):
     tone = .5 + .10 * (big - .5) + .10 * (mid - .5) + .07 * (fine - .5) + .03 * (grain - .5) + .05 * top - .17 * run * (.5 + fine * .6) - .16 * deep
     stain = step(layers(q, .3, 4, 51), .6, .68) * step(up, .3, .8) * (0 if fly else 1); tone -= .06 * stain # spilt fuel and oil on the decks: darker and glossier
     dull = .62 + .22 * (mid - .5) + .2 * (fine - .5) + .25 * dust - .25 * stain - .1 * run
+    if info.get('metal'): # bare aluminium: every sheet of it a little different, brushed along the aircraft, stained at the joints
+        x, y, z = p.T; out = np.abs(z) > .95; u = np.where(out, np.abs(z) / .62, np.arctan2(z, y + .1) / .52) + 40; v = np.where(out, x / .55, x / .78) + 60; k = np.floor(u).astype(np.int64) * 7919 + np.floor(v + .5 * (np.floor(u) % 2)).astype(np.int64) * 104729 + out * 31
+        k = (k ^ k >> 7) * 1274126177 & 0x7fffffff; r1, r2 = ((k ^ k >> 16) & 0xff) / 255, ((k ^ k >> 11) & 0xff) / 255; brush = noise(np.stack([q[:, 0] * 3, q[:, 1] * 130, q[:, 2] * 130], 1), 61)
+        tone = .5 + .10 * (r1 - .5) + .05 * (mid - .5) + .04 * (brush - .5) - .12 * run - .13 * deep; dull = .40 + .20 * (r2 - .5) + .22 * (mid - .5) + .10 * (brush - .5) + .3 * dust; wear = wear * .3
     def back(v, rest): o = np.full(size * size, rest, np.float32); o[on] = v; return o.reshape(size, size)
     return back(wear, 0), np.stack([back(dust, 0), back(tone, .5), back(dull, .62)], -1)

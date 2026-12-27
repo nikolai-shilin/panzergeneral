@@ -17,8 +17,8 @@ def p47(k):  # P-47 D of the summer of 1944: bare metal, the clear hood, stripes
     k.pod(.5, .16, .8, X(.62), -.76, 0, 'black', e=.6)  # the three ducts under the engine
     for q in (-.27, 0, .27): k.lathe([(.125, -.1), (.13, 0), (.118, .01), (.11, -.1)], 'x', X(.45), -.68 + abs(q) * .28, q, seg=14)
     def hub(x, y):
-        k.lathe([(0, .27), (.05, .265), (.085, .23), (.1, .16), (.1, .1), (.13, .08), (.135, -.1), (0, -.1)], 'x', x, y, 0, 'worn', seg=16)
-        for i in range(4): a = .3 + i * PI / 2; k.cyl('y', .078, .16, 0, .15, 0, 'worn', seg=12, at=place(x, y, 0) @ Matrix.Rotation(a, 4, 'X'))
+        k.lathe([(0, .27), (.05, .265), (.085, .23), (.1, .16), (.1, .1), (.13, .08), (.135, -.1), (0, -.1)], 'x', x, y, 0, 'case', seg=16)
+        for i in range(4): a = .3 + i * PI / 2; k.cyl('y', .078, .16, 0, .15, 0, 'case', seg=12, at=place(x, y, 0) @ Matrix.Rotation(a, 4, 'X'))
     A.prop(.12, -.04, 1.97, 4, wide=1.45, hub=hub)
     w = A.wing([(0, 2.6, 3.2, -.42, .42), (.65, 2.6, 3.2, -.42, .42), (2, 2.68, 3.0, -.28, .37), (3.5, 2.86, 2.55, -.12, .29), (4.6, 3.1, 2.05, 0, .21), (5.5, 3.4, 1.5, .1, .14), (6.21, 3.68, 1.1, .17, .09)], round=.95, cuts=[(3.4, 5.6, .77), (.95, 3.35, .78)], flare=.42)
     t = A.tail([(0, 8.7, 1.5, .38, .13), (1.5, 8.98, 1.1, .38, .1), (2.44, 9.25, .75, .38, .06)], round=.6)
@@ -45,4 +45,4 @@ def p47(k):  # P-47 D of the summer of 1944: bare metal, the clear hood, stripes
     g = lambda s, y, z, N: .4 * (N[:, 1] > .1) * sum(np.exp(-((np.abs(z) - 1.95 - i * .2) / .045) ** 2) for i in range(4)) * np.exp(-np.abs(s - 2.66) / .5)
     h = lambda s, y, z, N: .6 * (s > 8.1) * (y < .1) * np.exp(-(s - 8.1) / 1.2) * (np.abs(z) < .3)
     A.soot += [f, g, h]
-    return dict(muzzle=[1.2, -.25, 0], prop=3.1, fly=1, size=1536, draw=A.draw, far=dict(main=.2, half=.22, blade=.3, cylinder=.08), near=dict(cylinder=.5), views=[(.75, .28, 15, -1.4, 0), (2.5, .5, 16, -1.5, 0)])
+    return dict(muzzle=[1.2, -.25, 0], prop=3.1, fly=1, metal=1, size=1536, draw=A.draw, far=dict(main=.2, half=.22, blade=.3, cylinder=.08), near=dict(cylinder=.5), views=[(.75, .28, 15, -1.4, 0), (2.5, .5, 16, -1.5, 0)])

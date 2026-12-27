@@ -217,7 +217,7 @@ def us(k):  # rifleman of 1944: field jacket, canvas leggings, cartridge belt, h
         m = M.frame(2.35, .045, .002); k.pod(.075, .19, .125, .038, -.03, 0, 'm_pack', e=.75, up=.6, n=12, lump=.03, at=m); k.cyl('y', .016, .035, .036, .078, 0, 'dark', seg=10, at=m)
         if k.hi: k.pod(.082, .09, .13, .038, .03, 0, 'm_pack', e=.7, up=.5, n=14, at=m); [k.cyl('x', .006, .004, .08, -.005, z, 'tin', seg=8, at=m) for z in (-.03, .03)]
     M.group(canteen); M.pouch(-2.3, .075, .1, .085, .04, 'm_pack')
-    def shovel(): m = M.frame(-2.75, -.02, .03); k.box(.012, .2, .15, .01, -.05, 0, 'm_pack', bevel=.005, at=m); k.cyl('y', .015, .3, .012, -.27, 0, 'wood', seg=8, at=m); k.cyl('z', .013, .1, .012, -.42, 0, 'wood', seg=8, at=m)
+    def shovel(): m = M.frame(-2.55, .05, .03, tilt=.16); k.box(.012, .2, .15, .01, -.05, 0, 'm_pack', bevel=.005, at=m); k.cyl('y', .015, .2, .012, -.22, 0, 'wood', seg=8, at=m); k.cyl('z', .013, .1, .012, -.32, 0, 'wood', seg=8, at=m)
     M.group(shovel); k.to('main', move='load')
     def pack():
         m = M.frame(PI, .30, .0); k.pod(.13, .36, .27, .058, .0, 0, 'm_pack', e=.42, up=.4, n=16, lump=.05, seed=4, at=m); k.pod(.06, .13, .17, .135, .07, 0, 'm_pack', e=.4, n=12, lump=.03, at=m)
@@ -234,7 +234,8 @@ def pockets(M, *l, bulge=.004):
     """patch pockets with their flaps: (a, y of the top, half width, height)"""
     if not M.k.hi: return
     for a, y, w, h in l:
-        for s in (-1, 1): M.ring(s * (a - w), s * (a + w), y - h, y, .004, 'm_jacket', n=8, lift=.001, bulge=bulge); M.ring(s * (a - w * 1.06), s * (a + w * 1.06), lambda q, s=s: y - h * .30 - h * .08 * (1 - abs(abs(q) - a) / w), y + .004, .004, 'm_jacket', n=8, lift=.005); M.k.cyl('x', .007, .005, .004, 0, 0, 'button', seg=10, at=M.frame(s * a, y - h * .27, .009))
+        t, b, u = (.002, .0008, .0025) if y < .1 else (.004, bulge, .005)  # on the skirt they lie flat: the plain skirt is close under them and the rays of the baking start there
+        for s in (-1, 1): M.ring(s * (a - w), s * (a + w), y - h, y, t, 'm_jacket', n=8, lift=.001, bulge=b); M.ring(s * (a - w * 1.06), s * (a + w * 1.06), lambda q, s=s: y - h * .30 - h * .08 * (1 - abs(abs(q) - a) / w), y + .004, t, 'm_jacket', n=8, lift=u); M.k.cyl('x', .007, .005, .004, 0, 0, 'button', seg=10, at=M.frame(s * a, y - h * .27, u + .004))
 def placket(M, lo, hi, n, a=.06): 
     if M.k.hi: M.ring(-.05, .17, lo, hi, .004, 'm_jacket', n=4, lift=.001)
     M.buttons(spread(n, lo + .03, hi - .03), a=a)
@@ -254,7 +255,7 @@ def bottle(M, a, y, r=.06, h=.17, stuff='m_pack', cup=True):
         if M.k.hi: M.k.box(.004, h, .016, .076, -.01, 0, 'm_strap', bevel=.001, at=m)
     M.group(f)
 def spade(M, a, y, stuff='m_belt'):
-    def f(): m = M.frame(a, y, .02); M.k.box(.012, .19, .15, .01, -.05, 0, stuff, bevel=.005, at=m); M.k.cyl('y', .016, .32, .014, -.28, 0, 'wood', seg=8, at=m); M.k.pod(.034, .03, .034, .014, -.44, 0, 'wood', n=8, at=m)
+    def f(): m = M.frame(a, y, .02); M.k.box(.012, .19, .15, .01, -.05, 0, stuff, bevel=.005, at=m); M.k.cyl('y', .016, .24, .014, -.24, 0, 'wood', seg=8, at=m); M.k.pod(.034, .03, .034, .014, -.36, 0, 'wood', n=8, at=m)
     M.group(f)
 def mask(M, a, y, r=.058, l=.25, tilt=1.1): # the fluted gas mask tin
     def f():
@@ -406,4 +407,4 @@ def t_fr(k):
 def t_pl(k):
     M = crew(k, 'jacket-tunic', 'trousers-breeches', None, (-.80, -.42, .015)); padded(M); goggles(M, .795); M.collar(.034, .055, .35, .05); M.cuffs(.05); M.buttons(spread(5, .0, .46), a=.2); M.buttons(spread(5, .0, .46), a=-.2); belt(M, w=.042); M.pouch(-1.3, .08, .09, .13, .035); return done(M, 'PL', sub='')
 def t_it(k):
-    M = crew(k, 'jacket-us', 'trousers-us', -.70); padded(M); M.collar(.032, .045, .35, .04); M.cuffs(.05); placket(M, .02, .53, 5); pockets(M, (.60, .42, .24, .12)); belt(M, w=.042); M.pouch(-1.3, .08, .09, .13, .035); return done(M, 'IT')
+    M = crew(k, 'jacket-us', 'trousers-us', -.575); padded(M); M.collar(.032, .045, .35, .04); M.cuffs(.05); placket(M, .02, .53, 5); pockets(M, (.60, .42, .24, .12)); belt(M, w=.042); M.pouch(-1.3, .08, .09, .13, .035); return done(M, 'IT')
