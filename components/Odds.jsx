@@ -10,7 +10,9 @@ const Bar = ({ u, own, lost, pin = 0 }) => { const of = Math.max(10, u.str), w =
 // What an attack is likely to cost both sides, beside the target: two numbers, two bars, and a word for each thing that matters.
 export default function Odds({ play }) {
   const a = play.aim, me = play.sel; if (!a || !me || !a.at) return null; const { d, f, confirm } = a, { s } = play, st = play.stage, sign = (u) => <Sign type={u.type} scale={scaleOf(s.scn, u.type)} />;
-  const room = st.beside(d.x, d.y), x = a.at[0] + room + 56 + W < st.w ? a.at[0] + room : a.at[0] - room - W, style = { width: W, left: Math.max(8, Math.min(st.w - W - 56, x)), top: Math.max(56, Math.min(st.h - 220, a.at[1] - 90)) };
+  // beside the target, or on a narrow screen, where that would cover it, below or above it
+  const [ax, ay] = a.at, room = st.beside(d.x, d.y), right = ax + room + W + 56 < st.w, left = ax - room - W > 8, low = ay + room + 190 < st.h;
+  const style = { width: W, left: right ? ax + room : left ? ax - room - W : Math.max(8, Math.min(st.w - W - 56, ax - W / 2)), ...(right || left ? { top: Math.max(56, Math.min(st.h - 220, ay - 90)) } : low ? { top: ay + room } : { bottom: st.h - ay + room }) };
   const pin = Math.min(f.pin, d.str - f.dmg), many = !!play.group, over = !many && f.overrun && !f.support.length, none = many && !f.n;
   const notes = none ? [['shield', 'Too strong', 'bad']] : over ? [['next', 'Can attack again', 'good']] : [ // [icon, word, whom it helps]
     f.pin >= 0.5 && ['burst', `${Math.round(f.pin)} pinned`, 'warm'], f.flank && ['swap', 'Two sides', 'good'], f.support?.length > 0 && ['shield', f.support.length > 1 ? `Covered ×${f.support.length}` : 'Covered', 'bad'], f.alone && ['men', 'No infantry', 'bad'], f.rugged >= 0.05 && ['spade', `Rugged ${Math.round(f.rugged * 100)}%`, 'bad']].filter(Boolean);
