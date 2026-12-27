@@ -56,8 +56,19 @@ Visits are counted with Vercel Web Analytics (`app/layout.jsx`), one page view f
 | `lib/play/atlas.js`, `components/Atlas.jsx` | What is drawn on the maps of the menu and where, for a window of any size. |
 | `app/menu.css` | The steel look: the main menu, every window, and the notices, the attack forecast and the unit panel in a battle. |
 | `public/art/` | A picture of each battle, taken from the game by `tools/art/paint.mjs`. The game itself no longer shows them. |
-| `public/terrain/`, `public/models/` | Built by `tools/terrain/build.py` and `tools/figures/bake.mjs`. |
+| `lib/three/baked.js`, `seats.js` | Loads the models made in Blender, and where the men in open vehicles sit. |
+| `tools/blender/` | The Blender workshop, see [Models from Blender](#models-from-blender). |
+| `public/terrain/`, `public/models/` | Built by `tools/terrain/build.py`, `tools/blender/bake.py` and, for the stand-in figures, `tools/figures/bake.mjs`. |
 | `docs/` | [Design](docs/design.md), [the look](docs/style.md), [the battles](docs/battles.md), [data sources and licences](docs/data-sources.md). |
+
+## Models from Blender
+
+Blender runs without a window, as a Python module: Python 3.13 and `pip install bpy==5.3.1 pillow`.
+
+1. Every vehicle, gun, aircraft and ship is a function in one of the files in `tools/blender` (`panzers.py`, `soviets2.py`, `guns.py`, `planes3.py`, `ships.py` and so on). `models.py` says which id is made by which function. They share the tools in `kit.py`, `tracks.py`, `air.py` and `guns.py`. The frame is metres: x forward, y up, z to the right. The older shapes in `lib/three` stay for the short time before a file has loaded, and say where turrets turn and crews stand (`more.js` for the newest types); `node tools/blender/export.mjs /tmp/js` writes `lib/three/seats.js` from them.
+2. Soldiers are in `soldiers.py`. They need the body and the cloth first: `python tools/blender/figure.py` says how. The cavalry horse is in `horse.py`: joined volumes made one skin, then modelled.
+3. `python tools/blender/bake.py <id> --quick` rounds the edges, works out shade, wear and dirt, and writes `<id>.bin`, `<id>.webp` and a second picture to `public/models/`. A vehicle takes about four minutes on one core. Without `--quick` it is smoother and much slower. The files hold points in steps of 1/4000 m, which reaches 8 m each way. A larger aircraft says `grain=3600`; the destroyer is handed over at a tenth of its size (`tenth`).
+4. Add the id to `BAKED` in `lib/three/baked.js`. Until a file has loaded, or if it is missing, the game draws the older shape from `lib/three`.
 
 ## Adding a battle
 
