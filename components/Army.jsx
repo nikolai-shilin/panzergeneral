@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CAMPAIGNS, CLASSES, SCENARIOS, TYPES, chapterOf, nationOf } from '../lib/game/data';
+import { CAMPAIGNS, CLASSES, SCENARIOS, TYPES, chapterOf, flagOf, nationOf } from '../lib/game/data';
 import { ARMS, STARS, TRAITS, armOf, starsAt } from '../lib/game/skills';
 import * as K from '../lib/game/campaign';
 import { strengthOf } from '../lib/play/mapsigns';
@@ -29,7 +29,7 @@ export function Army({ play }) {
   return <>
     <h2>{CAMPAIGNS[C.id].title}</h2><Chapter C={C} scn={scn} /><Theatre C={C} busy={play.loading} onChoose={(b) => play.choose(b)} />
     {ways.length > 1 ? <><h3>Where next?</h3><p>{C.log.at(-1).won ? 'The victory' : 'The defeat'} at {SCENARIOS[C.log.at(-1).scn].title} leaves you a choice. Pick a place on the map or here.</p>
-      <div className="ways" role="radiogroup" aria-label="Where next?">{ways.map((b) => { const q = SCENARIOS[b]; return <button key={b} role="radio" aria-checked={b === scn} disabled={play.loading} onClick={() => b !== scn && play.choose(b)}><img src={`./art/${b}.jpg`} alt="" width="640" height="360" /><b>{q.title}</b><span>{q.date}</span><span><Icon n={q.attacker === C.side ? 'target' : 'shield'} />{q.attacker === C.side ? 'You attack' : 'You defend'}, {q.turns} turns</span><em>{q.lead}</em>{chapterOf(C.id, b) !== chapterOf(C.id, C.log.at(-1).scn) && <span>Opens {CAMPAIGNS[C.id].chapters[chapterOf(C.id, b)].season}</span>}<small>{rest(C.id, b)}</small></button>; })}</div></>
+      <div className="ways" role="radiogroup" aria-label="Where next?">{ways.map((b) => { const q = SCENARIOS[b]; return <button key={b} role="radio" aria-checked={b === scn} disabled={play.loading} onClick={() => b !== scn && play.choose(b)}><img src={`./sheets/${b}-s.webp`} alt="" /><b>{q.title}</b><span>{q.date}</span><span><Icon n={q.attacker === C.side ? 'target' : 'shield'} />{q.attacker === C.side ? 'You attack' : 'You defend'}, {q.turns} turns</span><em>{q.lead}</em>{chapterOf(C.id, b) !== chapterOf(C.id, C.log.at(-1).scn) && <span>Opens {CAMPAIGNS[C.id].chapters[chapterOf(C.id, b)].season}</span>}<small>{rest(C.id, b)}</small></button>; })}</div></>
       : <p>Next: <b>{sc.title}</b>, {sc.date}. {sc.lead} The {nationOf(scn, C.side).name} {sc.attacker === C.side ? 'attack' : 'defend'}.</p>}
     <div className="bank"><p><Icon n="crate" /><b>{C.bank}</b> supply</p><p><Icon n="armour" /><b>{C.core.length}</b>{C.core.length > K.CORE_LIMIT ? " units" : ` of ${K.CORE_LIMIT} units`}</p>
       {short.length > 0 && <button disabled={C.bank < 5} onClick={() => order((k, c) => { for (const q of [...short].sort((a, b) => b.exp - a.exp)) k.fill(c, q); })}>Fill every unit with recruits, {Math.min(need, C.bank)}</button>}
@@ -59,14 +59,14 @@ export function Army({ play }) {
     <div className="row foot"><button className="go" disabled={play.loading} onClick={() => play.march()}>{play.loading ? 'Loading the map' : `Begin ${sc.title}`}</button><button onClick={() => play.showTitle(scn)}>Leave to the title</button></div></>;
 }
 
-// the picture of the battle with the result stamped across it
-export const Verdict = ({ won, grade, scn, title }) => <header className={`verdict ${won ? 'won' : 'lost'}`} style={{ backgroundImage: `url(./art/${scn}.jpg)` }}><h2>{title}</h2><p><b>{grade}</b>{won ? 'Victory' : 'Defeat'}</p></header>;
+// the head of the orders and of a result: whose they are, which battle, and how it ended
+export const Heading = ({ flag, title, date, grade, won }) => <header className="heading"><img src={flag} alt="" /><div><h2>{title}</h2><p>{date}</p></div>{grade && <p className={`verdict ${won ? 'won' : 'lost'}`}><b>{grade}</b>{won ? 'Victory' : 'Defeat'}</p>}</header>;
 
 // After a battle: what it did to each unit
 export function Debrief({ play }) {
   const C = play.camp, r = C.report, sc = SCENARIOS[r.scn], nat = sc.nation[C.side], find = (cid) => C.core.find((u) => u.cid === cid), over = C.phase === 'over', next = K.options(C), list = r.units.filter((q) => find(q.cid)).sort((a, b) => b.gain - a.gain), led = r.leaders.map(find).filter((u) => u?.leader);
   const line = (q) => `${TYPES[q.type].name}${q.name ? `, ${q.name}` : ''}${q.leader ? `. ${q.leader} ${q.alive ? 'got out' : 'was killed'}` : ''}`;
-  return <><Verdict won={r.won} grade={r.grade} scn={r.scn} title={sc.title} /><p>{sc.after}</p>
+  return <><Heading flag={flagOf(r.scn, C.side)} title={sc.title} date={sc.date} won={r.won} grade={r.grade} /><p>{sc.after}</p>
     {r.goal !== undefined && <div className="orders"><p><b>Objective reached</b><span>{CAMPAIGNS[C.id].chapters[r.goal].season}</span></p><p>{CAMPAIGNS[C.id].chapters[r.goal].goal}</p><p className="when">{K.GOAL_SUPPLY} more supply for the army.</p></div>}
     {led.length > 0 && <><h3>{led.length > 1 ? 'New leaders' : 'A new leader'}</h3>{led.map((u) => <div key={u.cid}><Leader leader={u.leader} nat={nat} /><p className="when">Commands the {T(u).name}{u.name ? `, ${u.name}` : ''}.</p></div>)}</>}
     {r.units.some((q) => q.joined) && <><h3>New in your army</h3><p>These units fought beside you and stay for the campaign.</p><ul className="plain">{r.units.filter((q) => q.joined && find(q.cid)).map((q) => { const u = find(q.cid); return <li key={q.cid}>{T(u).name}{u.name ? `, ${u.name}` : ''}</li>; })}</ul></>}

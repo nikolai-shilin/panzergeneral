@@ -17,6 +17,8 @@ On Vercel, `vercel.json` runs plain `next build`: Vercel serves the scripts itse
 
 Needs Node 20 or later. There is no server side: the whole game runs in the browser and saves there.
 
+Visits are counted with Vercel Web Analytics (`app/layout.jsx`), one page view for each time the page is opened and no cookies. Only builds made on Vercel include it, so a local build or a copy on another host counts nothing.
+
 ## Where things are
 
 | Path | What it holds |
@@ -39,6 +41,7 @@ Needs Node 20 or later. There is no server side: the whole game runs in the brow
 | `lib/three/details.js`, `ways.js`, `airfields.js` | Fences, yards, field works and harbours; roads and railways; airfields and their signs. |
 | `lib/three/bridges.js` | Where roads and railways cross rivers, and the bridge that stands there. |
 | `lib/three/trees.js`, `water.js` | Trees, bushes and reeds by country and season; the water of rivers, lakes, floods and the sea. |
+| `lib/three/edge.js` | Where the map ends: the cut along the outermost hexes. |
 | `lib/three/sky.js`, `sea.js` | Sun, clouds, rain, snow and the sea. `atmosphere.js` is ryc-regatta's file, unchanged. |
 | `lib/three/tanks.js`, `cars.js`, `lorries.js`, `guns.js`, `planes.js`, `ships.js` | The vehicles, guns, aircraft and ships, shaped from dimensions and photographs (`docs/vehicle-photos.md`). |
 | `lib/three/build.js`, `parts.js`, `finish.js`, `models.js` | Modelling helpers, shared fittings, edges and baked shading, and the paint: wear, welds, panel joints, reflections, mud and snow. |
@@ -51,8 +54,8 @@ Needs Node 20 or later. There is no server side: the whole game runs in the brow
 | `lib/game/atlas.js`, `public/atlas/` | The maps of the main menu: one of Europe and one for each campaign, large and small, written by `tools/theatre/atlas.py`. |
 | `lib/game/strips.js`, `public/sheets/` | The staff map of each battle for the main menu, large and small, taken from the game by `tools/art/sheets.mjs`. |
 | `lib/play/atlas.js`, `components/Atlas.jsx` | What is drawn on the maps of the menu and where, for a window of any size. |
-| `app/menu.css` | The steel look of the main menu. |
-| `public/art/` | A picture of each battle, taken from the game by `tools/art/paint.mjs`. |
+| `app/menu.css` | The steel look: the main menu, every window, and the notices, the attack forecast and the unit panel in a battle. |
+| `public/art/` | A picture of each battle, taken from the game by `tools/art/paint.mjs`. The game itself no longer shows them. |
 | `public/terrain/`, `public/models/` | Built by `tools/terrain/build.py` and `tools/figures/bake.mjs`. |
 | `docs/` | [Design](docs/design.md), [the look](docs/style.md), [the battles](docs/battles.md), [data sources and licences](docs/data-sources.md). |
 
@@ -60,6 +63,6 @@ Needs Node 20 or later. There is no server side: the whole game runs in the brow
 
 1. Add an area to `tools/terrain/areas.json` and run `hexmap.py`, then `build.py`, in `tools/terrain`. The first draws the hex map from land cover, heights and rivers; the second makes the 3D ground. Corrections by hand go in `handmade.json`.
 2. Write the battle in one of the files in `lib/game/battles/`. [The battles](docs/battles.md) explains the format. The order in the file is the order in time; add the battle to a chapter in `routes.js` to put it in a campaign.
-3. Give its real forces in `tools/forces/forces.txt` and run `node tools/forces/table.mjs`. Run `tools/theatre/build.py` to put it on the campaign map, then `tools/theatre/atlas.py` for the maps of the menu. Build, then run `node tools/art/paint.mjs <battle id>` for its picture and `node tools/art/sheets.mjs <battle id>` for its staff map in the menu.
+3. Give its real forces in `tools/forces/forces.txt` and run `node tools/forces/table.mjs`. Run `tools/theatre/build.py` to put it on the campaign map, then `tools/theatre/atlas.py` for the maps of the menu. Build, then run `node tools/art/sheets.mjs <battle id>` for its staff map in the menu.
 4. Run `node tools/balance.mjs <battle>`. It lets the computer play the battle against itself and writes the correction to `balance.js`.
 5. Run `npm test`. It checks that places exist, nothing overlaps or starts in the water, and that the computer can play the battle from both sides.

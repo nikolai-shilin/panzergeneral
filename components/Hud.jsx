@@ -1,6 +1,6 @@
 import { SCENARIOS, clock, nationOf, flagOf } from '../lib/game/data';
 import * as E from '../lib/game/engine';
-import { Icon } from './Icon';
+import { Icon, Screws } from './Icon';
 
 const COUNT = ['none', 'one', 'two', 'three', 'four', 'five', 'six'];
 export const skyName = (s) => (SCENARIOS[s.scn].snow ? { clear: 'Clear, frost', cloud: 'Low cloud', rain: 'Snowing' } : { clear: 'Clear', cloud: 'Overcast', rain: 'Rain' })[s.sky] + (s.mud ? (SCENARIOS[s.scn].snow ? ', deep snow' : ', mud') : '');
@@ -31,7 +31,7 @@ export const buttons = (play) => {
 
 // one line on the map: time, weather and supply, then what is under the pointer or selected
 function Strip({ play }) {
-  const { s } = play, sc = SCENARIOS[s.scn], h = play.hover ? E.unkey(play.hover) : play.info ? [play.info.x, play.info.y] : null, u = h && !play.busy && (play.hover ? play.at(...h) : play.info);
+  const { s } = play, sc = SCENARIOS[s.scn], h = play.hover ? E.unkey(play.hover) : play.info ? [play.info.x, play.info.y] : null, u = h && !play.busy && (play.over || (play.hover ? play.at(...h) : play.info));
   return (
     <header className="strip">
       <p><b>{clock(s.scn, s.turn)}</b><span>{s.deploy ? 'Before the battle' : play.mine || s.result || s.side === s.human ? `Turn ${s.turn} of ${sc.turns}` : 'Enemy turn'}</span><span title={FLYING[s.sky]}><Icon n={skyIcon(s)} />{skyName(s)}</span><span title="Supply"><Icon n="crate" />{s.supply[s.human]}<i className="hush">supply</i></span></p>
@@ -68,4 +68,4 @@ export default function Hud({ play }) {
 }
 
 // whose turn it is, across the screen for a moment
-export const Banner = ({ banner }) => <div className={`banner ${banner.nat}`} key={banner.id} aria-hidden="true"><div><img src={`./flags/${banner.nat.toLowerCase()}.png`} alt="" /><p><b>{banner.title}</b><span>{banner.text}</span></p></div></div>;
+export const Banner = ({ banner }) => <div className={`banner ${banner.own ? 'own' : 'foe'}`} key={banner.id} aria-hidden="true"><div className="steel plate"><Screws /><img src={`./flags/${banner.nat.toLowerCase()}.png`} alt="" /><p><b>{banner.title}</b><span>{banner.text}</span></p></div></div>;

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { Screws } from './Icon';
 import { layout, small } from '../lib/play/atlas';
 
-const Screws = () => [35, -20, 80, 10].map((r, i) => <i key={r} className={`screw s${i}`} style={{ '--turn': `${r}deg` }} />);
 const Sign = ({ x, y, w, h, text, year, on, u }) => <g className={`sign2${on ? ' on' : ''}`}><rect x={x - w / 2} y={y - h / 2} width={w} height={h} rx={2 * u} strokeWidth={u} /><text x={x} y={y + 4.8 * u} fontSize={14 * u} textAnchor="middle">{text}{year && <tspan> {year}</tspan>}</text></g>;
 const degrees = (v, [plus, minus]) => `${Math.abs(v)}°${v > 0 ? plus : v < 0 ? minus : ''}`;
 
