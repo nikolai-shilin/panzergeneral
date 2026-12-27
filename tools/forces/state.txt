@@ -181,3 +181,51 @@ iasi pair A 3/7 3/7 3/7 3/7 3/7 4/8 4/8 4/8 G 1/7 1/7 1/7 3/7 3/7 3/7 4/6 2/7
 gumbinnen battalion A 4/7 4/7 4/7 3/7 3/8 4/7 G 1/7 1/7 3/6 4/7 4/7 4/8
 magnuszew pair A 4/8 4/8 4/8 3/8 3/8 5/8 5/8 G 2/7 2/7 3/6 3/6 4/6 1/7
 kustrin battalion A 5/5 5/5 4/6 4/6 3/6 5/7 G 2/6 0/5 3/5 3/4 3/7 4/7 2/6
+tuchola battalion A 1/9 1/9 2/9 2/9 G 2/10 2/10 2/10 2/10 2/10
+wizna company A 2/9 G 1/9 2/10
+kollaa half A 1/9 1/8 1/10 G 2/9 1/8 1/9 2/9
+raate half A 1/6 1/6 2/8 G 4/8 3/8 3/8 3/8 4/8
+kuhmo half A 2/8 2/9 1/9 G 3/8 4/7 3/8 2/8 3/9
+dinant battalion A 2/9 1/8 1/8 2/9 G 2/10 2/10 2/9
+montherme half A 2/10 2/10 1/9 1/8 G 2/10 2/10 2/10
+gembloux battalion A 2/10 2/10 2/10 2/5 G 2/8 2/8 1/10 2/9
+lille battalion A 2/6 2/6 2/5 3/6 2/5 3/6 G 3/6 1/9 1/9 1/9 2/9
+amiens battalion A 1/9 1/9 2/8 2/8 G 3/8 3/8 2/9 3/8 2/9
+rethel battalion A 3/9 1/8 1/9 3/7 2/9 G 2/9 2/9 1/9 4/8 3/8
+tobruk41 battalion A 2/8 1/8 1/8 2/8 2/6 2/8 G 3/6 3/8 3/8 1/6 1/7 1/7
+brest41 half A 2/7 2/7 2/7 3/7 1/6 G 3/9 3/9
+uman battalion A 2/4 2/4 2/4 2/4 2/3 G 3/6 3/7 3/6 4/8 3/8 3/8 3/7 3/7
+luga battalion A 0/7 1/6 2/8 2/7 2/6 1/7 2/6 2/8 G 4/7 4/7 4/7 3/7 3/8 1/8 4/7
+porlampi battalion A 2/5 2/5 2/5 2/5 G 2/8 2/8 2/8 2/8
+lokhvytsia battalion A 1/6 1/6 2/5 3/6 2/4 2/4 2/6 G 4/5 4/5 3/6 3/6 3/6 3/7 3/7
+nevsky battalion A 2/7 1/9 0/8 0/8 1/8 G 3/6 5/8 3/7 3/6
+perekop battalion A 1/8 1/7 1/8 1/8 1/7 3/6 G 3/7 3/7 3/7 2/8
+vyazma battalion A 2/6 2/6 2/6 1/6 2/5 1/6 G 4/7 4/7 3/8 4/7 3/9 4/7 3/8
+kholm battalion A 2/5 1/7 3/6 2/6 2/7 G 3/6 3/6 1/6 4/7 1/7 3/7
+demyansk battalion A 3/6 3/6 1/7 2/6 2/7 G 4/7 4/7 3/6 1/7 3/5 4/4 4/4
+barvinkove battalion A 2/6 2/6 2/7 2/7 2/7 2/8 G 4/8 4/8 4/8 4/8 4/8 3/8 4/8
+sevastopol battalion A 3/6 3/6 3/6 4/7 2/7 2/6 2/7 4/6 G 3/7 4/7 3/7 3/7 3/7 4/7 3/7 3/7
+ostrogozhsk battalion A 3/8 4/7 3/7 3/8 3/8 3/8 3/8 G 1/6 1/6 2/6 3/7 2/5
+krasnybor battalion A 4/7 2/8 2/8 4/7 2/9 3/8 G 3/8 3/8 3/6 3/6 3/6
+loyev battalion A 3/6 3/7 3/6 3/7 3/8 G 3/5 3/5 3/5 4/5 2/5
+orsha battalion A 4/5 3/5 3/5 3/5 4/6 G 5/6 4/6 2/6 3/6 3/6
+nikopol battalion A 3/6 4/6 3/7 3/6 3/6 3/6 G 3/5 4/4 3/5 4/5 3/5 4/5 4/5
+narva battalion A 3/5 3/6 3/5 4/6 3/6 G 3/7 2/7 3/5 3/5 3/6 3/6 1/8
+rogachev battalion A 4/6 4/6 3/6 3/6 4/8 3/7 G 3/6 3/6 3/6 4/6 4/6
+odesa battalion A 4/6 4/6 3/6 4/6 3/6 3/6 G 3/4 3/4 2/4 4/5 4/4 1/6
+caen battalion A 1/8 1/9 1/9 2/8 2/6 3/8 1/9 1/8 G 1/5 3/8 3/8 2/9 2/8
+villersbocage battalion A 4/8 4/7 4/8 4/7 4/7 4/7 4/7 G 3/6 5/5 4/8 3/3
+taliihantala battalion A 4/7 3/6 3/6 3/7 3/7 4/7 G 3/6 3/6 3/6 4/7 3/7 3/7 3/8 3/8
+epsom battalion A 1/9 1/9 1/9 1/9 2/8 4/8 G 3/5 3/5 3/6 4/7 4/7 2/9 2/9
+vuosalmi battalion A 3/6 3/6 3/7 3/8 3/8 3/7 G 3/7 3/6 3/6 3/8 4/7
+goodwood battalion A 2/8 1/9 4/6 3/7 0/9 3/7 3/7 G 1/4 4/5 5/6 4/7 1/8 2/6 4/5
+bluecoat battalion A 3/7 1/9 3/7 2/8 3/6 4/6 4/6 G 1/8 2/6 4/5 4/5 4/5 4/5
+ilomantsi battalion A 2/5 2/5 3/7 3/7 2/6 G 3/8 4/8 4/8 4/8 3/8 3/7
+totalize battalion A 4/7 3/8 3/6 3/7 0/10 2/10 G 1/9 2/5 4/5 5/5 1/9
+siauliai battalion A 4/6 4/6 4/6 4/4 4/5 4/8 G 4/6 5/7 4/7 3/6 4/7 4/7 4/6
+memel battalion A 3/7 3/7 3/7 4/7 4/7 4/6 G 1/5 5/6 4/5 3/7 1/6 0/6
+tehumardi half A 1/8 2/8 3/7 3/7 G 3/6 3/6 3/6 3/5 1/7
+aachen battalion A 4/7 4/7 4/7 2/8 4/7 4/7 4/7 4/7 G 0/7 2/4 1/7 2/6 0/6 4/6 4/6 3/6
+belgrade battalion A 4/7 4/6 4/6 3/6 3/6 4/6 4/6 G 1/6 3/6 4/6 3/6 1/6 4/5
+priekule battalion A 4/5 4/5 4/5 3/5 4/7 G 3/6 3/6 3/6 4/5 3/5 3/6 3/6
+remagen battalion A 3/8 3/8 3/7 5/6 3/7 3/8 G 0/5 1/5 4/5 4/3 4/3 1/4 3/4 1/5

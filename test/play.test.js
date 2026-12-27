@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Session } from '../lib/play/session.js';
+import { swipe, touchpad } from '../lib/play/input.js';
 import * as E from '../lib/game/engine.js';
 
 function setUp() {
@@ -42,4 +43,10 @@ test('a click adds a unit to the group or leaves it out, and selecting ends the 
 test('the turn begins where the player last looked, or at the nearest own unit', () => {
   const { p, s } = setUp(), seen = []; p.stage.look = (...a) => seen.push(a); const u = s.units.find((q) => q.side === 'A' && !E.isAir(q)), x = u.x * 10, z = u.y * 8.66;
   p.spot = { x, z, d: 90 }; p.home(); assert.deepEqual(p.stage.to, { x, z, d: 90 }); assert.equal(seen.length, 0); p.spot = { x: -900, z: -900, d: 90 }; p.home(); assert.equal(seen.length, 1); assert.ok(s.units.some((q) => q.side === 'A' && q.x === seen[0][0] && q.y === seen[0][1]));
+});
+test('a touchpad is told apart from a mouse wheel', () => {
+  const w = (deltaX, deltaY, wheelDeltaX, wheelDeltaY, deltaMode = 0) => ({ deltaX, deltaY, wheelDeltaX, wheelDeltaY, deltaMode });
+  assert.ok(!touchpad(w(0, 100, 0, -120)), 'a notch on Windows'); assert.ok(!touchpad(w(0, 3, 0, -120, 1)), 'lines in Firefox'); assert.ok(!touchpad(w(0, 4.000244140625, 0, -12)), 'a slow wheel on a Mac');
+  assert.ok(touchpad(w(0, 4, 0, -12))); assert.ok(touchpad(w(-7, 1, 21, -3)));
+  assert.deepEqual(swipe(-10, 3).map((n) => n + 0), [10, 0]); assert.deepEqual(swipe(2, 9).map((n) => n + 0), [0, -9]); assert.deepEqual(swipe(6, 6), [-6, -6]);
 });

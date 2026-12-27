@@ -31,7 +31,7 @@ test('reinforcements come in greater number on an easier level too, for the play
   const hard = come('hard'), easy = come('easy'); assert.ok(easy.A > hard.A); assert.equal(easy.G, hard.G);
 });
 test('a campaign carries its level into each battle, and one without a level goes on with the real count', () => {
-  const n = (level) => { const C = K.startCampaign('poland', 'A', 3, level); if (!level) delete C.level; const s = K.prepare(C); assert.ok(s.deploy.length); assert.equal(s.units.filter((u) => u.cid).length, C.core.length); return s.units.filter((u) => u.side === 'A').length; };
+  const n = (level) => { const C = K.startCampaign('poland', 'A', 3, 0, level); if (!level) delete C.level; const s = K.prepare(C); assert.ok(s.deploy.length); assert.equal(s.units.filter((u) => u.cid).length, C.core.length); return s.units.filter((u) => u.side === 'A').length; };
   assert.ok(n('easy') > n('normal') && n('normal') > n('hard')); assert.equal(n(undefined), n('hard'));
 });
 
@@ -70,7 +70,7 @@ test('the report on the enemy turn counts what was lost', () => {
 const wipe = () => { for (const k of Object.keys(kept)) delete kept[k]; };
 test('a save file brings a campaign and a battle to another browser', () => {
   for (const id of Object.keys(CAMPAIGNS)) for (const side of CAMPAIGNS[id].only ? [CAMPAIGNS[id].only] : ['A', 'G']) {
-    wipe(); const C = K.startCampaign(id, side, 5, 'normal'); let s = K.prepare(C); s.result = { winner: side, grade: 'Clear' }; K.conclude(C, s); if (C.phase !== 'over') { s = K.prepare(C); s.marks = [{ k: 'wreck', type: 'g_pz4', of: 'g_pz4', x: 1, z: 1, a: 0, r: 0.1, turn: 1 }, { k: 'crater', x: 2, z: 2, r: 1 }]; S.store.set('campsave', s); }
+    wipe(); const C = K.startCampaign(id, side, 5, 0, 'normal'); let s = K.prepare(C); s.result = { winner: side, grade: 'Clear' }; K.conclude(C, s); if (C.phase !== 'over') { s = K.prepare(C); s.marks = [{ k: 'wreck', type: 'g_pz4', of: 'g_pz4', x: 1, z: 1, a: 0, r: 0.1, turn: 1 }, { k: 'crater', x: 2, z: 2, r: 1 }]; S.store.set('campsave', s); }
     S.store.set('campaign', C); S.store.set('save', E.newGame({ scn: 'kvam', level: 'easy', deploy: true })); const was = JSON.stringify(kept), file = S.pack(new Date('2026-12-27T05:00:00Z')); assert.equal(file.name, 'hard-ground-2026-12-27.json');
     wipe(); assert.equal(S.anything(), false); const r = S.unpack(file.text); assert.ok(r.got, `${id} ${r.error}`); assert.ok(S.restore(r.got)); assert.deepEqual(Object.fromEntries(Object.entries(kept).map(([k, v]) => [k, JSON.parse(v)])), Object.fromEntries(Object.entries(JSON.parse(was)).map(([k, v]) => [k, JSON.parse(v)])));
   }

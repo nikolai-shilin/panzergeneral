@@ -24,14 +24,13 @@ Panzer General II (SSI, 1997) and the open community documentation around it, to
 | Supply points | Earned each turn, for captures and for destroyed units. Spent on units, replacements and new equipment. |
 | Experience | Five stars. Each star brings one skill to choose from eleven, with up to three grades each. |
 | Leaders | A new star may bring an officer with three superior skills, out of fourteen. The first always suits the officer's own arm. |
-| Campaigns | Twelve campaigns of twelve battles each, tied into a tree. One army of up to 36 units goes through it. See below. |
-| Army campaigns | 21 shorter campaigns, listed under the year they begin in. Each follows one army through its own battles in the order it fought them, and shares many of them with the big campaigns. 34 battles belong to these alone. |
+| Campaigns | 19 campaigns of 12 to 66 battles. Each follows one real army or army group, in chapters by year and season. One army of up to 36 units goes through it. See below. |
 | Rivers | Slow to cross. A road crosses on a bridge. |
 | Reinforcements | Fresh units arrive on the turns that history sent them. |
 
 ## What is our own
 
-- The setting: 178 real battles on real terrain, each with its own light, season and weather, turn by turn. See `battles.md`.
+- The setting: 226 real battles on real terrain, each with its own light, season and weather, turn by turn. See `battles.md`.
 - The look: true to life in shape and paint, with a plain gray interface, described in [the look](style.md). A 3D landscape you can turn and zoom, with formations that thin out as a unit loses strength. All models were made for this game or come from the owner's sailing game.
 - The interface, unit values, combat formula, skills, leaders, hex maps and writing.
 
@@ -42,9 +41,13 @@ Panzer General II (SSI, 1997) and the open community documentation around it, to
 - A victory brings more supply and a better chance of a new leader. The first battle always finds one.
 - Between battles supply buys new units, better equipment and replacements. Recruits are cheap and thin out experience. Trained men cost double and do not.
 - A destroyed unit may come back as a cadre at strength 3. Its leader may survive and take over another unit of the same arm.
-- A defeat can be fought again, or accepted. Two accepted defeats end the campaign.
+- A defeat can be fought again, or accepted.
 - The enemy does not grow with the stages. It meets the player as experienced and as strong as the real formations were.
-- After each battle the player picks from one to three next battles on the campaign map. A win and an accepted defeat open different ones (`tree` in `CAMPAIGNS`, `A` when the Allied side won and `G` when the German side did). Paths only lead forward in time, so no battle can come twice. Each campaign has 16 to 20 points where the player chooses, and from 144 to 446 different routes through it.
+- A campaign is the way of one real army, and it never leaves it for another. `lib/game/routes.js` has the chapters, each with a season, the name the army bore then, its objective and its battles in the order of time. The campaign can begin at any chapter, with the units that stood in that chapter's first battle.
+- The next battle always follows. After a victory the player can also pass over it. After an accepted defeat the player can also give up the chapter and go on with the next one, where the army stood after falling back. Paths only lead forward in time.
+- Win half of a chapter's battles, rounded up, and its objective is reached. That brings 250 supply, once. How the campaign closes goes by how many of the chapters it entered reached theirs.
+- The names of the army groups changed. North became Centre after Poland and France, and A became South. The campaign keeps to the headquarters and gives the name of the time in the chapter.
+- The twelve campaigns by theatre that were on the menu until December 2026 mixed different armies. They are gone from the menu, but who has one under way can finish it (`lib/game/before.js`).
 - Between battles a unit can also be upgraded: new equipment of its own arm, or a skill for the stars it earned.
 - Campaigns saved when battles came in a row still load: `mend()` in `campaign.js` leaves the player in the battle they are in, and from there they follow the paths.
 

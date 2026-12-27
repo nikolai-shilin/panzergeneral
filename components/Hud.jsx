@@ -12,7 +12,7 @@ export const buttons = (play) => {
   const { s, sel, mine } = play, p = mine && sel && !play.group && E.reinforcePlan(s, sel), air = play.layer === 'air';
   return [
     { id: 'next', i: 'next', name: 'Next unit', key: 'N', tip: 'goes to the next unit without orders', off: !mine, go: () => play.next() },
-    { id: 'group', i: 'group', name: play.group ? 'Leave the group' : 'Group', label: 'Group', key: 'F', tip: 'the formation of the selected unit takes orders together', on: !!play.group, off: !mine || (!sel && !play.group), go: () => play.toggleGroup() },
+    { id: 'group', i: 'group', name: play.group ? 'Leave the group' : 'Group', label: 'Group', key: 'C', tip: 'the formation of the selected unit takes orders together', on: !!play.group, off: !mine || (!sel && !play.group), go: () => play.toggleGroup() },
     { id: 'supply', i: 'crate', name: 'Resupply', key: 'S', tip: 'ammunition and fuel for the selected unit', off: !play.canSupply, go: () => play.resupply() },
     { id: 'plus', i: 'plus', name: p ? `${p.elite ? 'Overstrength' : 'Replacements'} +${p.n} for ${p.cost}` : 'Replacements', label: 'Replacements', key: 'R', tip: 'brings the selected unit back up to strength, for supply', off: !p, go: () => play.reinforce() },
     { id: 'upgrade', i: 'wrench', name: 'Upgrade', key: 'P', tip: 'better equipment or a fitting for the selected unit, for supply', off: !mine || !sel || !!play.group || !!E.upgradeBar(s, sel), go: () => play.show('upgrade') },
@@ -20,6 +20,7 @@ export const buttons = (play) => {
     { id: 'undo', i: 'undo', name: 'Undo move', key: 'U', tip: 'takes the last move back, if it revealed nothing', off: !mine || !play.undo, go: () => play.takeBack() },
     { id: 'layer', i: air ? 'plane' : 'armour', name: air ? 'Clicks take aircraft' : 'Clicks take ground units', label: 'Air or ground', key: 'A', tip: 'which one a click takes when an aircraft is over a ground unit', on: air, go: () => play.swapLayer() },
     { id: 'goals', i: 'flag', name: play.goals ? 'Hide objectives' : 'Show objectives', label: 'Objectives', key: 'O', tip: 'shows or hides the objectives', on: play.goals, go: () => play.showGoals() },
+    { id: 'north', i: 'compass', name: 'North up', key: 'H', tip: 'turns the view back to north and the usual angle; on the map it shows only while the view is turned', hide: !play.turned, go: () => play.north() },
     { id: 'map', i: 'map', name: 'Map', key: 'V', tip: 'the staff map of the whole battlefield', go: () => play.show('map') },
     { id: 'reserves', i: 'men', name: 'Reserves', key: 'B', tip: 'buy new units', off: !mine, go: () => play.show('reserves') },
     { id: 'keys', i: 'keys', name: 'Controls', key: 'K', tip: 'this screen', go: () => play.show('keys') },
@@ -60,7 +61,7 @@ export default function Hud({ play }) {
       </aside>}
       <nav className="tools" aria-label="Orders">
         {play.canLearn && <button className="on" data-tip="Choose a skill  L" aria-label="Choose a skill" onClick={() => play.show('skill')}><Icon n="star" /></button>}
-        {buttons(play).map((b) => <button key={b.id} className={b.id === 'end' ? 'end' : b.on ? 'on' : ''} disabled={b.off} data-tip={`${b.name}  ${b.key}`} aria-label={b.name} aria-pressed={b.id === 'goals' ? !!b.on : undefined} onClick={(e) => { if (e.detail) e.currentTarget.blur(); b.go(); }}><Icon n={b.i} /></button>)}
+        {buttons(play).filter((b) => !b.hide).map((b) => <button key={b.id} className={b.id === 'end' ? 'end' : b.on ? 'on' : ''} disabled={b.off} data-tip={`${b.name}  ${b.key}`} aria-label={b.name} aria-pressed={b.id === 'goals' ? !!b.on : undefined} onClick={(e) => { if (e.detail) e.currentTarget.blur(); b.go(); }}><Icon n={b.i} /></button>)}
       </nav>
     </>
   );
