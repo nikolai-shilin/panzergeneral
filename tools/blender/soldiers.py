@@ -161,10 +161,10 @@ class Man:
             for e in (-.5, .5): o = V((x + e * w + .012 * abs(math.sin(a)) ** 3, up, 0)); h = t.ray_cast(o + d * .3, -d, .3); q.append(o + d * (((h[0] - o).dot(d) if h[0] else .08)))
             R.append([q[0] - d * .002, q[0] + d * th, q[1] + d * th, q[1] - d * .002])
         self.rigid(k.loft(R, stuff, angle=40), 3)
-    def helmet(self, top, rx, rz, rim, flare, brow=.0, turn=.8, full=1.0, at=(.004, .706, 0), tilt=0, stuff='m_helmet', bead=.0028, n=30):
+    def helmet(self, top, rx, rz, rim, flare, brow=.0, turn=.8, full=1.0, at=(.004, .706, 0), tilt=0, stuff='m_helmet', bead=.0028, n=34):
         """a pressed shell over an oval rim whose height and flare change on the way round; a is 0 in front and pi behind"""
         k = self.k; n = n * 3 if k.hi else n; up = 20 if k.hi else 7; m = place(*at, rz=tilt); R = []; off = lambda a: abs(a - 2 * PI if a > PI else a)
-        for j in ([i / up for i in range(up + 1)] if k.hi else [0, .2, .4, .6, turn, .5 + turn / 2, 1]):
+        for j in ([i / up for i in range(up + 1)] if k.hi else [0, .1, .22, .36, .5, .64, turn, .5 + turn / 2, 1]):
             t = max(.02, j) * PI / 2; r = []
             for i in range(n):
                 a = 2 * PI * i / n; f, low, c, s = flare(off(a)), rim(off(a)), math.cos(a), math.sin(a); q = math.sin(t) ** full; y = brow + (top - brow) * math.cos(t); g = ss(j, turn, 1); r.append(V((c * (rx * q + f * g * g), lerp(y, low, ss(j, .66, 1)), s * (rz * q + f * g * g))))
@@ -205,7 +205,7 @@ def us(k):  # rifleman of 1944: field jacket, canvas leggings, cartridge belt, h
     M = Man(k, 'jacket-us', 'trousers-us'); M.flesh(); M.cloth(); M.boots(-.72, n=400); M.leggings()
     M.helmet(.135, .131, .114, lambda a: -.016 - .016 * ss(a, .9, 1.45), lambda a: .016 - .012 * ss(a, .45, 1.1) + .004 * ss(a, 2.2, 2.75), full=.94); M.chinstrap()
     M.collar(); M.cuffs(); M.shoulder()
-    M.ring(-.05, .17, .02, .53, .004, 'm_jacket', n=4, lift=.001) if k.hi else None; M.buttons([.05, .20, .28, .36, .44, .51], a=.06)
+    placket(M, .02, .53, 0); M.buttons([.05, .20, .28, .36, .44, .51], a=.06)
     if k.hi:
         for s in (-1, 1): M.ring(s * .62, s * .86, lambda a: .20 + (abs(a) - .62) * .10, lambda a: .225 + (abs(a) - .62) * .10, .004, 'm_jacket', n=8, lift=.001)  # the slanted pockets
     M.ring(0, 2 * PI, .092, .134, .004, 'm_belt', n=34, closed=True, lift=.002)
@@ -237,7 +237,7 @@ def pockets(M, *l, bulge=.004):
         t, b, u = (.002, .0008, .0025) if y < .1 else (.004, bulge, .005)  # on the skirt they lie flat: the plain skirt is close under them and the rays of the baking start there
         for s in (-1, 1): M.ring(s * (a - w), s * (a + w), y - h, y, t, 'm_jacket', n=8, lift=.001, bulge=b); M.ring(s * (a - w * 1.06), s * (a + w * 1.06), lambda q, s=s: y - h * .30 - h * .08 * (1 - abs(abs(q) - a) / w), y + .004, t, 'm_jacket', n=8, lift=u); M.k.cyl('x', .007, .005, .004, 0, 0, 'button', seg=10, at=M.frame(s * a, y - h * .27, u + .004))
 def placket(M, lo, hi, n, a=.06): 
-    if M.k.hi: M.ring(-.05, .17, lo, hi, .004, 'm_jacket', n=4, lift=.001)
+    if M.k.hi: y = spread(12, lo, hi); [M.ring(-.05, .17, p, q, .002 if q < .1 else .004, 'm_jacket', n=4, lift=.001) for p, q in zip(y, y[1:])]  # in short pieces, or it would span the waist like a board
     M.buttons(spread(n, lo + .03, hi - .03), a=a)
 def belt(M, y=.113, w=.045, buckle='tin'):
     M.ring(0, 2 * PI, y - w / 2, y + w / 2, .004, 'm_belt', n=34, closed=True, lift=.002); M.group(lambda: M.k.box(.006, w * 1.06, w * 1.3, .009, 0, 0, buckle, bevel=.004, at=M.frame(0, y)))
