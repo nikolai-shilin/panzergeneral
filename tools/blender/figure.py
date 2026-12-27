@@ -87,7 +87,7 @@ def mod(o, t, **k):
 # how a garment is cut: how far it goes down (z), how wide it is let out over the body, how much longer its cloth is than the body
 CUTS = {
     'jacket-us': dict(low=-.035, ease=.016, more=.16, sleeve=.475), 'jacket-tunic': dict(low=-.17, ease=.016, more=.15, sleeve=.475), 'jacket-coat': dict(low=-.40, ease=.024, more=.11, sleeve=.48),
-    'trousers-us': dict(low=-.62, ease=.019, more=.18), 'trousers-boots': dict(low=-.50, ease=.019, more=.18), 'trousers-breeches': dict(low=-.47, ease=.017, more=.18, wide=.035),
+    'trousers-us': dict(low=-.62, ease=.026, more=.18), 'trousers-boots': dict(low=-.50, ease=.019, more=.18), 'trousers-breeches': dict(low=-.47, ease=.017, more=.18, wide=.035),
 }
 def garment(name):
     C = CUTS[name]; top = name.startswith('jacket'); sc = bpy.context.scene; b = load('body'); g = b.copy(); g.data = b.data.copy(); g.name = name; sc.collection.objects.link(g); g.vertex_groups.clear()
@@ -97,9 +97,10 @@ def garment(name):
         if (arm and (not top or a > C['sleeve'] + .01)) or (top and not arm and v.co.z < min(low, -.05) - .03) or (top and v.co.z > .585 and abs(v.co.y) < .15) or n == 3 and v.co.z > .56 or (not top and (v.co.z > .19 or v.co.z < low - .03)): dead.append(v)
     bm.normal_update()
     for v in bm.verts:
-        z = v.co.z; o = C['ease'] + (.012 * (1 - ss(z, .02, .3)) if top and part[v.index] < 10 else 0) + ((.006 * (1 - ss(z, -.6, -.3)) - .011 * ss(z, -.09, .0)) if not top else 0)
+        z = v.co.z; o = C['ease'] + (.012 * (1 - ss(z, .02, .3)) if top and part[v.index] < 10 else 0) + ((.012 * (1 - ss(z, -.45, -.1)) - .011 * ss(z, -.09, .0)) if not top else 0)
         if not top and C.get('wide'): o += C['wide'] * math.sin(PI_ * max(0, min(1, (.02 - z) / .38))) * max(0, v.normal.y * (1 if v.co.y > 0 else -1))
-        v.co += v.normal * o
+        side = 1 if v.co.y > 0 else -1; v.co += v.normal * o
+        if not top and z < -.08: v.co.y = side * max(v.co.y * side, .017 * ss(-z, .08, .12))  # the legs stay two
     bmesh.ops.delete(bm, geom=dead, context='VERTS'); bmesh.ops.holes_fill(bm, edges=[e for e in bm.edges if e.is_boundary], sides=0); bm.to_mesh(g.data); bm.free()
     if top and low < -.06: # the skirt of a coat hangs free of the legs: a tube of its own below the hip
         bm = bmesh.new(); bm.from_mesh(g.data); bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, -.02), plane_no=(0, 0, -1), clear_outer=True); bmesh.ops.holes_fill(bm, edges=[e for e in bm.edges if e.is_boundary], sides=0); n = 40; R = []
@@ -107,10 +108,8 @@ def garment(name):
         for p, q in zip(R, R[1:]):
             for i in range(n): bm.faces.new((p[i], p[(i + 1) % n], q[(i + 1) % n], q[i]))
         bm.faces.new(R[0]); bm.faces.new(R[-1]); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(g.data); bm.free()
-    if not top: # the legs stay two
-        for v in g.data.vertices:
-            if v.co.z < -.03: v.co.y = math.copysign(max(abs(v.co.y), .017 * ss(-v.co.z, .03, .055)), v.co.y)
     mod(g, 'REMESH', mode='VOXEL', voxel_size=.0118); mod(g, 'SMOOTH', factor=.5, iterations=6)
+    if not top: w = g.vertex_groups.new(name='flat'); [w.add([v.index], ss(v.co.x, .0, .05) * (1 - ss(abs(v.co.y), .05, .1)) * ss(v.co.z, -.17, -.12) * (1 - ss(v.co.z, .0, .06)), 'REPLACE') for v in g.data.vertices]; mod(g, 'SMOOTH', factor=.5, iterations=80, vertex_group='flat'); g.vertex_groups.clear()
     if top: # cloth bridges the hollows of a chest and a back
         w = g.vertex_groups.new(name='flat'); [w.add([v.index], ss(v.co.z, .12, .22) * (1 - ss(v.co.z, .42, .5)) * (1 if armd(v.co)[1] > .09 else 0), 'REPLACE') for v in g.data.vertices]; mod(g, 'SMOOTH', factor=.5, iterations=60, vertex_group='flat'); g.vertex_groups.clear()
     bm = bmesh.new(); bm.from_mesh(g.data)
@@ -120,7 +119,9 @@ def garment(name):
         cut((0, 0, low), (0, 0, -1), lambda v: armd(v.co)[1] > .1 or armd(v.co)[0] < .3); cut((.0, 0, .565), (.35, 0, 1), lambda v: abs(v.co.y) < .13 and v.co.z > .5)
         for s in (1, -1): cut(SH(s, l=C['sleeve']), Vector(SH(s, l=1) - SH(s)), lambda v, s=s: v.co.y * s > .3)
     else: cut((0, 0, .15), (0, 0, 1)); cut((0, 0, low), (0, 0, -1))
-    bm.to_mesh(g.data); bm.free(); pin = g.vertex_groups.new(name='pin'); gr = g.vertex_groups.new(name='grow'); G = lambda x, m, w: math.exp(-((x - m) / w) ** 2)
+    bm.to_mesh(g.data); bm.free(); legs = [g.vertex_groups.new(name=n) for n in ('left', 'right')] # which leg each bit of cloth belongs to
+    for v in g.data.vertices: legs[v.co.y > 0].add([v.index], 1, 'REPLACE')
+    pin = g.vertex_groups.new(name='pin'); gr = g.vertex_groups.new(name='grow'); G = lambda x, m, w: math.exp(-((x - m) / w) ** 2)
     for v in g.data.vertices:
         a, r = armd(v.co); x, y, z = v.co; arm = r < .1 and a > .07
         if top: p = max(ss(z, .535, .56) if abs(y) < .12 else 0, ss(a, C['sleeve'] - .02, C['sleeve'] - .006) if arm else 0, G(z, .108, .012) if not arm else 0); w = .25 + .75 * max(G(a, .27, .07), G(a, .43, .05)) if arm else .25 + .6 * G(z, .19, .06)
@@ -138,8 +139,9 @@ def garment(name):
         if time.time() - t > 70: print('stopped at', f); break
     bpy.context.view_layer.objects.active = g; bpy.ops.object.select_all(action='DESELECT'); g.select_set(True); bpy.ops.object.modifier_apply(modifier='cloth'); mod(g, 'SUBSURF', levels=1)
     if not top:
-        for v in g.data.vertices:
-            if v.co.z < -.07: v.co.y = math.copysign(max(abs(v.co.y), .002), v.co.y)
+        for v in g.data.vertices: # the cloth of one leg never passes into the other
+            w = {q.group: q.weight for q in v.groups}; r = w.get(1, 0) - w.get(0, 0)
+            if v.co.z < -.15: s = math.copysign(1, r); v.co.y = s * max(v.co.y * s, .007 * min(1, abs(r)) * ss(-v.co.z, .15, .19))
     g.data.shade_smooth(); g.vertex_groups.clear(); print(name, len(g.data.polygons), [round(x, 3) for x in g.dimensions], round(time.time() - t, 1), 's'); save(g)
 PI_ = math.pi
 

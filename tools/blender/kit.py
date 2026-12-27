@@ -277,7 +277,9 @@ class Kit:
     def tree(self, on=None):
         bm = bmesh.new()
         for o in (on or [q for q in self.objs if q['layer'] == self.layer and q['group'] in ('main', 'half') and 'decal' not in q]):
-            t = o.data.copy(); bm.from_mesh(t); D.meshes.remove(t)
+            t = o.data.copy(); bm.from_mesh(t)
+            if o['group'] == 'half': t.transform(Matrix.Diagonal((1, 1, -1, 1))); bm.from_mesh(t)
+            D.meshes.remove(t)
         t = BVHTree.FromBMesh(bm); bm.free(); return t
 
 

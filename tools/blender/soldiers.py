@@ -8,8 +8,8 @@ C = Matrix(((1, 0, 0, 0), (0, 0, 1, 0), (0, -1, 0, 0), (0, 0, 0, 1)))  # figure.
 SLOTS = ['', 'jacket', 'trousers', 'boot', 'helmet', 'pack', 'belt', 'strap', 'leg', 'shirt', 'flap']
 for i, s in enumerate(SLOTS):
     if s: STUFF['m_' + s] = (0 if s == 'helmet' else 8, None, i)
-STUFF.update({'m_skin': (12, None, 0), 'eye': (12, '#b5aca0'), 'iris': (12, '#4a3a2c'), 'button': (0, '#77705a'), 'sole': (8, '#1d1a17'), 'lace': (8, '#3b3427'), 'tin': (0, '#7e7a6c'), 'inner': (8, '#2a241d')})
-KEEP = {}
+STUFF.update({'m_skin': (12, '#d9c2b2', 0), 'eye': (12, '#b5aca0'), 'iris': (12, '#4a3a2c'), 'button': (0, '#77705a'), 'sole': (8, '#1d1a17'), 'lace': (8, '#3b3427'), 'tin': (0, '#7e7a6c'), 'inner': (8, '#2a241d')})
+KEEP = {}; LEG = .3
 
 
 class Man:
@@ -50,7 +50,7 @@ class Man:
             k.add(me, 'm_skin', angle=180)
         x, y, z = self.b['eye'][0], self.b['eye'][2], self.b['eye'][1]
         for s in (-1, 1): self.rigid([k.lathe([(0, -.012), (.007, -.0095), (.0112, -.003), (.0112, .003), (.0085, .0085), (.0048, .0110)], 'x', x - .0022, y, s * z, 'eye', seg=10), k.lathe([(.0048, .0110), (.0025, .0118), (0, .0121)], 'x', x - .0022, y, s * z, 'iris', seg=10)], 3)
-    def cloth(self, jacket=1500, trousers=1000):
+    def cloth(self, jacket=1500, trousers=1250):
         k = self.k
         for o, stuff, n in ((self.j, 'm_jacket', jacket), (self.t, 'm_trousers', trousers)):
             me = self.copy(o); me = self.mods(me, ('SUBSURF', dict(levels=0))) if k.hi else self.less(me, n); me.materials.clear(); me = self.mods(me, ('SOLIDIFY', dict(thickness=.004, offset=-1))) if k.hi else me; k.add(me, stuff, angle=75)
@@ -146,7 +146,7 @@ class Man:
             R = []
             for z in spread(12, .085, .19): q = [self.tree('j').ray_cast(V((x, .7, s * z)), V((0, -1, 0)), .4)[0] or V((x, .5, s * z)) for x in (-.03, .012)]; R.append([p + V((0, h, 0)) for p, h in ((q[0], -.002), (q[0], .005), (q[1], .005), (q[1], -.002))])
             self.k.loft(R, stuff, angle=40)
-    def chinstrap(self, x=.028, w=.011, stuff='leather', a0=-160, a1=-20, th=.0025, up=.66):
+    def chinstrap(self, x=.028, w=.011, stuff='leather', a0=-196, a1=16, th=.0025, up=.665):
         k = self.k; n = 40 if k.hi else 14; t = self.tree('h'); R = []
         for i in range(n + 1):
             a = math.radians(lerp(a0, a1, i / n)); d = V((0, math.sin(a), math.cos(a))); q = []
@@ -159,7 +159,7 @@ class Man:
         for j in range(up + 1):
             t = max(.02, j / up) * PI / 2; r = []
             for i in range(n):
-                a = 2 * PI * i / n; f, low, c, s = flare(off(a)), rim(off(a)), math.cos(a), math.sin(a); q = math.sin(t); y = brow + (top - brow) * math.cos(t); g = ss(j / up, .62, 1); r.append(V((c * (rx * q + f * g * g), lerp(y, low, ss(j / up, .66, 1) if j < up else 1), s * (rz * q + f * g * g))))
+                a = 2 * PI * i / n; f, low, c, s = flare(off(a)), rim(off(a)), math.cos(a), math.sin(a); q = math.sin(t) ** .88; y = brow + (top - brow) * math.cos(t); g = ss(j / up, .74, 1); r.append(V((c * (rx * q + f * g * g), lerp(y, low, ss(j / up, .66, 1) if j < up else 1), s * (rz * q + f * g * g))))
             R.append(r)
         end = R[-1]; IN = [[V((p.x * .985, p.y - .001, p.z * .985)) for p in end]] + [[V((math.cos(2 * PI * i / n) * rx * q, p.y + h, math.sin(2 * PI * i / n) * rz * q)) for i, p in enumerate(end)] for q, h in ((.955, .008), (.9, .03), (.62, .06))]
         self.rigid([k.loft(R, stuff, caps=(True, False), angle=60, at=m), k.loft(IN, 'inner', caps=(False, True), angle=80, at=m)], 3)
@@ -178,6 +178,10 @@ class Man:
                 a[side == 1, 4:7] = 0; a[side == 2, 7:10] = 0; a /= np.maximum(1e-6, a.sum(1))[:, None]
             elif b >= 0: a[:, b] = 1
             elif True: a[:] = of(V(o['mid']) if 'mid' in o else sum((v.co for v in me.vertices), V()) / len(me.vertices), 10)
+            co = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get('co', co); co = co.reshape(-1, 3); out = co.copy()
+            if o.get('bone') != 0 or 'mid' in o: # his legs are put apart, so that neither shades the other; the game turns them back
+                for s, q in ((-1, 4), (1, 7)): c, n = math.cos(LEG), math.sin(LEG); w = a[:, q:q + 3].sum(1); y, z = co[:, 1] - .07, co[:, 2] - s * .095; out[:, 1] += w * (y * c + s * z * n - y); out[:, 2] += w * (z * c - s * y * n - z)
+                me.vertices.foreach_set('co', out.reshape(-1)); me.update()
             for q in range(4): l = me.attributes.new(f'w{q}', 'FLOAT_COLOR', 'POINT'); l.data.foreach_set('color', a[:, q * 4:q * 4 + 4].reshape(-1))
 
 
@@ -207,5 +211,6 @@ def us(k):  # rifleman of 1944: field jacket, canvas leggings, cartridge belt, h
         if k.hi:
             k.pod(.14, .2, .285, .062, .095, 0, 'm_pack', e=.4, up=.5, n=16, lump=.03, seed=6, at=m)
             for z in (-.085, .085): k.rod([m @ V(p) for p in ((.0, .19, z), (.08, .2, z), (.135, .1, z), (.137, -.06, z), (.1, -.17, z), (.02, -.185, z))], .0075, 'm_strap', seg=6)
-        k.cyl('y', .011, .3, .10, -.02, .148, 'dark', seg=8, at=m); k.cyl('y', .014, .1, .10, .17, .148, 'wood', seg=8, at=m)  # the bayonet
+        k.pod(.09, .085, .33, .06, .205, 0, 'm_pack', e=.8, n=12, lump=.05, seed=8, at=m); [k.pod(.085, .34, .085, .06, .03, s * .165, 'm_pack', e=.8, n=12, lump=.05, seed=9 + s, at=m) for s in (-1, 1)]
+        k.cyl('y', .011, .3, .10, -.05, .212, 'dark', seg=8, at=m); k.cyl('y', .014, .1, .10, .14, .212, 'wood', seg=8, at=m)  # the bayonet
     M.group(pack); k.to(); arms.carry(k, 'US'); M.weigh(); return dict(INFO)
