@@ -41,6 +41,7 @@ Visits are counted with Vercel Web Analytics (`app/layout.jsx`), one page view f
 | `lib/three/details.js`, `ways.js`, `airfields.js` | Fences, yards, field works and harbours; roads and railways; airfields and their signs. |
 | `lib/three/bridges.js` | Where roads and railways cross rivers, and the bridge that stands there. |
 | `lib/three/trees.js`, `water.js` | Trees, bushes and reeds by country and season; the water of rivers, lakes, floods and the sea. |
+| `lib/three/edge.js` | Where the map ends: the cut along the outermost hexes. |
 | `lib/three/sky.js`, `sea.js` | Sun, clouds, rain, snow and the sea. `atmosphere.js` is ryc-regatta's file, unchanged. |
 | `lib/three/tanks.js`, `cars.js`, `lorries.js`, `guns.js`, `planes.js`, `ships.js` | The vehicles, guns, aircraft and ships, shaped from dimensions and photographs (`docs/vehicle-photos.md`). |
 | `lib/three/build.js`, `parts.js`, `finish.js`, `models.js` | Modelling helpers, shared fittings, edges and baked shading, and the paint: wear, welds, panel joints, reflections, mud and snow. |
