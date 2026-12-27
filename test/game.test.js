@@ -1,11 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { BATTLES, CAMPAIGNS, MENU, SEASON_LIST, SCENARIOS, TYPES, TERRAIN, clock } from '../lib/game/data.js';
+import { BATTLES, CAMPAIGNS, MENU, SEASON_LIST, SCENARIOS, TYPES, TERRAIN, SKY, clock, skyAt } from '../lib/game/data.js';
 import { SKILLS, TRAITS, fits, newLeader } from '../lib/game/skills.js';
 import * as K from '../lib/game/campaign.js';
 import * as E from '../lib/game/engine.js';
 import { aiTurn } from '../lib/game/ai.js';
 import { carry } from '../lib/game/moved.js';
+import { ALIKE, REAL } from '../lib/game/real.js';
+import { BAKED } from '../lib/three/baked.js';
 import { FORCES } from '../lib/game/forces.js';
 import { THEATRES } from '../lib/game/theatres.js';
 
@@ -75,6 +77,12 @@ test('history sends its reinforcements and its weather', () => {
   const s = E.newGame({ scn: 'bastogne' }), n = s.units.length; assert.equal(s.sky, 'cloud'); let came = 0;
   while (s.turn < 14 || s.side !== 'A') for (const e of E.endTurn(s)) if (e.t === 'arrive') came += e.ids.length;
   assert.equal(came, SCENARIOS.bastogne.waves.reduce((a, w) => a + w.units.length, 0)); assert.ok(came > 9); assert.equal(s.units.length, n + came); assert.equal(s.sky, 'clear');
+});
+
+test('every battle has weather the rules know on every turn', () => {
+  for (const [id, sc] of Object.entries(SCENARIOS)) for (let t = 1; t <= sc.turns; t++) assert.ok(SKY[sc.sky[t - 1]], `${id}, turn ${t}: ${sc.sky[t - 1]}`);
+  for (const id of Object.keys(SCENARIOS)) assert.ok(['clear', 'cloud', 'rain'].includes(E.newGame({ scn: id }).sky), id);
+  assert.deepEqual([skyAt('brest41', 1), skyAt('borodino', 5), skyAt('borodino', 1), skyAt('borodino', 2)], [{ sky: 'cloud', fog: true, snow: false }, { sky: 'rain', snow: true }, { sky: 'cloud', snow: false }, { sky: 'rain', snow: false }]);
 });
 
 test('entrenchment protects, and engineers get around it', () => {
@@ -277,4 +285,12 @@ test('the front line keeps our side on its left and stays between the two', asyn
 test('where the attacker may leave some marked places, both orders give the right number', () => {
   const W = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
   for (const [id, sc] of Object.entries(SCENARIOS)) { const all = sc.objectives.length, need = E.goal(sc); if (need === all) continue; assert.ok(sc.brief.includes(`Hold ${W[need]} of the ${W[all]} marked places at once.`), id); assert.ok(sc.briefDef.includes(`at least ${W[all - need + 1]} marked places`), id); }
+});
+
+test('a vehicle that takes the place of another has its numbers, its own shape, and stands in the battles named for it', () => {
+  for (const [id, [as, name]] of Object.entries(ALIKE)) { assert.deepEqual(TYPES[id], { ...TYPES[as], name }, id); assert.notEqual(name, TYPES[as].name); assert.ok(BAKED.has(id), `${id} has a model`); }
+  for (const [b, swaps] of Object.entries(REAL)) {
+    const sc = SCENARIOS[b]; assert.ok(sc, b); const all = [...sc.units.A, ...sc.units.G, ...(sc.waves || []).flatMap((w) => w.units)], count = (t) => all.filter((u) => u[0] === t).length;
+    for (const [from, to] of Object.entries(swaps)) for (const [type, n] of to) { assert.equal(ALIKE[type][0], from, `${b}: ${type}`); assert.ok(n ? count(type) >= n : count(type) > 0 && !count(from), `${b}: ${type}`); }
+  }
 });

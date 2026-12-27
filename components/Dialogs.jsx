@@ -35,7 +35,7 @@ const HELP = [
   ['How big is a unit?', 'It depends on the battle. In a small action a unit of men or tanks is a company or half a battalion, in most battles a battalion, and in the greatest two battalions or a regiment, always the same on both sides. Guns, tank destroyers and Tiger tanks come as a battery or company, aircraft as a squadron. The briefing and the unit panel say which.', 'men'],
   ['Rivers', 'Trucks and wheels need a bridge. Everyone else can ford a river, but it takes a whole turn, and troops in the water are exposed.', 'truck'],
   ['Supply', 'Units that have not moved or attacked can resupply or take replacements. Enemies next door cut the amount. Aircraft refit at the airfields behind your own map edge, within two hexes of it: look for the blue plate with an aircraft. Select an aircraft and those hexes turn blue.', 'crate'],
-  ['Weather', 'Low cloud halves air attacks. Rain and snow ground aircraft and slow everything on wheels and tracks. The weather follows what happened on the day, turn by turn.', 'cloud'],
+  ['Weather', 'Low cloud and fog halve air attacks. Rain and snow ground aircraft and slow everything on wheels and tracks. The weather follows what happened on the day, turn by turn.', 'cloud'],
   ['The beach', 'Coming ashore takes a whole turn, and troops in the surf are very exposed. Destroyers stay in the water and reach five hexes.', 'boot'],
   ['Controls', 'Right click a unit, or keep a finger on it, for its details. Aircraft can be picked by the aircraft itself, not only by the hex below. The buttons at the right edge give the orders. The Controls screen lists every key, mouse and touch action.', 'keys']];
 
@@ -62,7 +62,7 @@ function Shop({ play, items, pick }) {
 // one vehicle on its own, to turn with a finger, the mouse or the arrow keys
 function Closer({ play, type }) {
   const cv = useRef(null), [ready, setReady] = useState(false), snow = !!SCENARIOS[play.s.scn].snow;
-  useEffect(() => { let v, gone = false; import('../lib/three/viewer').then(({ Viewer }) => { if (gone) return; v = new Viewer(cv.current, type, snow); setReady(true); }); return () => { gone = true; v?.dispose(); }; }, [type, snow]);
+  useEffect(() => { let v, gone = false; import('../lib/three/viewer').then(async ({ Viewer, prepare }) => { await prepare(type); if (gone) return; v = new Viewer(cv.current, type, snow); setReady(true); }); return () => { gone = true; v?.dispose(); }; }, [type, snow]);
   return <div className="stand"><canvas ref={cv} tabIndex={0} role="img" aria-label={`${TYPES[type].name}. Drag or use the arrow keys to turn it.`} />{!ready && <p role="status">Bringing it up</p>}</div>;
 }
 const STAY = ['finale', 'briefing', 'army', 'debrief', 'epilogue'];
@@ -96,7 +96,7 @@ function Body({ play }) {
     <h3>Ground</h3><p>Contains modified Copernicus Sentinel data 2018 to 2020. Land cover © ESA WorldCover project, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, CC BY 4.0.</p>
     <h3>Campaign maps</h3><p>Relief from the same height data. Coasts, rivers and lakes from Natural Earth, in the public domain.</p>
     <h3>Places</h3><p>Village positions and rivers © OpenStreetMap contributors, Overture Maps Foundation, under the ODbL.</p>
-    <h3>Models and weather</h3><p>Vehicles, guns, aircraft and ships were modelled for this game from published dimensions and by comparison with photographs on Wikimedia Commons. No photograph is used in the game itself. The flags are public domain drawings from Wikimedia Commons: the Soviet flag of 1936, and the American flag with 48 stars. The others were drawn for this game. Each army flies the flag of its time, Germany that of 1935 to 1945; it is shown for the historical record only. The sky, clouds, sea, rain, trees, building method and the human figure come from the owner’s sailing game Up and down. The figure’s body is from MakeHuman, CC0.</p>
+    <h3>Models and weather</h3><p>Vehicles, guns, aircraft and ships were modelled for this game from published dimensions and by comparison with photographs on Wikimedia Commons. No photograph is used in the game itself. They were finished in Blender. The soldiers' bodies come from MakeHuman (CC0). Their run follows a recording: the data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. The flags are public domain drawings from Wikimedia Commons: the Soviet flag of 1936, and the American flag with 48 stars. The others were drawn for this game. Each army flies the flag of its time, Germany that of 1935 to 1945; it is shown for the historical record only. The sky, clouds, sea, rain, trees, building method and the human figure come from the owner’s sailing game Up and down. The figure’s body is from MakeHuman, CC0.</p>
     <h3>Map symbols</h3><p>Redrawn from the US War Department’s manual FM 21-30, Conventional Signs, Military Symbols, and Abbreviations, October 1943, in the public domain. Each army of the time had its own signs; the game uses this one set for all. The warship, the attack arrows and the objective rings are our own.</p>
     <h3>History</h3><p>Start lines, dates, weather and reinforcements follow the record, simplified to fit the map. Officers’ names are invented. Rivers follow their course today.</p><Close /></>;
   return null;
