@@ -771,6 +771,25 @@ Four battles belong to no campaign and are single battles only: Kvam, Vevi, Ther
 
 **Remagen.** The bridge is there from the first turn to the last. In truth it fell down on the day the battle ends.
 
+## Which types were there
+
+The units of a battle are written with a small set of types. `lib/game/real.js` then says where some or all of them were another vehicle or aircraft in truth. The other type has the numbers of the one it replaces, so it changes what you see and not how the battle goes. How many of a battle's units change is our judgement from the usual mix of that army and year, not a count from its records.
+
+| Seen | Instead of | Why |
+| --- | --- | --- |
+| Panzer I | Panzer II | About half of the light tanks in Poland, and still many in France in 1940. |
+| Panzer 35(t) | Panzer 38(t) | The 6th Panzer Division had it: at Monthermé, Raseiniai and on the Luga. |
+| Bf 110 | Ju 87 B | The heavy fighter flew ground attacks beside the dive bombers from Poland to France. |
+| Jagdpanzer IV, Jagdpanther | StuG, Panther | The tank destroyer battalions of 1944 and 1945. |
+| Renault R35, Dewoitine D.520 | Hotchkiss H39, Morane 406 | The most numerous French tank of 1940; the best French fighter, over Sedan from May 1940. |
+| Cruiser Mk IV, Stuart, Valentine | Crusader, Matilda | The 1st Armoured Division in France; the 4th Armoured Brigade and the army tank brigades in the desert. |
+| Cromwell, Achilles | Sherman, Firefly | The 7th Armoured Division and the reconnaissance regiments; the anti-tank regiments. |
+| Spitfire | Hurricane | Took over in the desert and Italy from the summer of 1942. |
+| T-60, KV-2 | T-70, KV-1 | The T-60 was still a large share of the light tanks into 1943; the few KV-2 were lost in 1941. |
+| SU-76, SU-85, SU-100 | SU-122, T-34-85 | From 1944 the SU-76 went with the infantry, and the SU-85 and from January 1945 the SU-100 with the tanks. |
+| Yak-9, Pe-2 | La-5, Il-2 | The most numerous late Soviet fighter and the standard dive bomber. |
+| M10 | M18 | Most American tank destroyer battalions had the M10 in 1944. |
+
 ## Bent for play
 
 - Infantry of one side often shares one look, also where Norwegians, Greeks, Australians, Canadians or Poles fought. On the German side Romanian and most Hungarian infantry looks German, and on the Soviet side Poles and Romanians look Soviet.
