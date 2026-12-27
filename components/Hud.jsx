@@ -14,6 +14,7 @@ export const buttons = (play) => {
     { id: 'next', i: 'next', name: 'Next unit', key: 'N', tip: 'goes to the next unit without orders', off: !mine, go: () => play.next() },
     { id: 'supply', i: 'crate', name: 'Resupply', key: 'S', tip: 'ammunition and fuel for the selected unit', off: !mine || !sel || !E.canSupply(s, sel), go: () => play.resupply() },
     { id: 'plus', i: 'plus', name: p ? `${p.elite ? 'Overstrength' : 'Replacements'} +${p.n} for ${p.cost}` : 'Replacements', label: 'Replacements', key: 'R', tip: 'brings the selected unit back up to strength, for supply', off: !p, go: () => play.reinforce() },
+    { id: 'upgrade', i: 'wrench', name: 'Upgrade', key: 'P', tip: 'better equipment or a fitting for the selected unit, for supply', off: !mine || !sel || !!E.upgradeBar(s, sel), go: () => play.show('upgrade') },
     { id: 'truck', i: 'truck', name: sel?.mounted ? 'Dismount' : 'Load on trucks', label: 'Trucks', key: 'M', tip: 'loads the selected unit on trucks, or unloads it', off: !mine || !sel || !E.T(sel).truck || !E.canMount(sel), go: () => play.mount() },
     { id: 'undo', i: 'undo', name: 'Undo move', key: 'U', tip: 'takes the last move back, if it revealed nothing', off: !mine || !play.undo, go: () => play.takeBack() },
     { id: 'layer', i: air ? 'plane' : 'armour', name: air ? 'Clicks take aircraft' : 'Clicks take ground units', label: 'Air or ground', key: 'A', tip: 'which one a click takes when an aircraft is over a ground unit', on: air, go: () => play.swapLayer() },

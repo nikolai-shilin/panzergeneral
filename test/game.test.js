@@ -5,6 +5,8 @@ import { SKILLS, TRAITS, fits, newLeader } from '../lib/game/skills.js';
 import * as K from '../lib/game/campaign.js';
 import * as E from '../lib/game/engine.js';
 import { aiTurn } from '../lib/game/ai.js';
+import { FORCES } from '../lib/game/forces.js';
+import { THEATRES } from '../lib/game/theatres.js';
 
 const field = (seed = 1) => { const s = E.newGame({ scn: 'prokhorovka', seed }); s.units = []; return s; };
 
@@ -28,6 +30,10 @@ test('battle data is consistent', () => {
   }
 });
 
+test('every battle has its real forces and its place on the campaign map', () => {
+  for (const id of BATTLES) for (const k of ['A', 'G']) { const [n, scale] = FORCES[id][k]; assert.ok(n > 0 && ['company', 'battalion', 'regiment'].includes(scale), id); }
+  for (const [id, { battles }] of Object.entries(CAMPAIGNS)) for (const b of battles) assert.ok(JSON.stringify(THEATRES[id]).includes(`"${b}"`), `${id} ${b}`);
+});
 test('hex distance and neighbours agree', () => {
   const m = E.getMap('omaha');
   for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) for (const [a, b] of m.nb(x, y)) assert.equal(E.dist(x, y, a, b), 1);
@@ -53,7 +59,7 @@ test('troops wade one hex of surf a turn, and destroyers stay at sea', () => {
 test('history sends its reinforcements and its weather', () => {
   const s = E.newGame({ scn: 'bastogne' }), n = s.units.length; assert.equal(s.sky, 'cloud'); let came = 0;
   while (s.turn < 14 || s.side !== 'A') for (const e of E.endTurn(s)) if (e.t === 'arrive') came += e.ids.length;
-  assert.equal(came, 4 + 2 + 3 + 3); assert.equal(s.units.length, n + came); assert.equal(s.sky, 'clear');
+  assert.equal(came, SCENARIOS.bastogne.waves.reduce((a, w) => a + w.units.length, 0)); assert.ok(came > 9); assert.equal(s.units.length, n + came); assert.equal(s.sky, 'clear');
 });
 
 test('entrenchment protects, and engineers get around it', () => {
@@ -160,25 +166,32 @@ test('a campaign army keeps its units, experience, skills and leaders from battl
   for (const id in CAMPAIGNS) for (const side of CAMPAIGNS[id].only ? [CAMPAIGNS[id].only] : ['A', 'G']) {
     let C = K.startCampaign(id, side, 3); assert.ok(C.core.length >= 9, id + side); const hero = C.core[0].cid;
     for (let n = 0; C.phase !== 'over'; n++) {
-      assert.ok(n < 8); C = JSON.parse(JSON.stringify(C)); K.teachAll(C); assert.ok(C.core.every((u) => E.points(u) === 0)); const before = C.core.length, s = K.prepare(C), own = s.units.filter((u) => u.side === side);
+      assert.ok(n < 14); C = JSON.parse(JSON.stringify(C)); K.teachAll(C); assert.ok(C.core.every((u) => E.points(u) === 0)); const before = C.core.length, s = K.prepare(C), own = s.units.filter((u) => u.side === side);
       assert.equal(own.filter((u) => u.cid).length, before); assert.ok(own.length <= E.UNIT_LIMIT); assert.equal(new Set(s.units.map((u) => E.key(u.x, u.y) + E.isAir(u))).size, s.units.length);
       for (const u of own) { const t = E.getMap(s.scn).t(u.x, u.y); assert.ok(E.isAir(u) || (E.T(u).mc === 'sea') === (t === 'w'), `${s.scn} ${u.type} in ${t}`); const c = C.core.find((q) => q.cid === u.cid); if (c) assert.deepEqual([u.type, u.exp, u.skills, u.leader], [c.type, c.exp, c.skills, c.leader]); }
       const star = own.find((u) => u.cid === hero) || own.find((u) => u.cid); star.kills += 2; star.dealt = 12; const exp = star.exp; s.result = { winner: side, grade: 'Clear' }; const r = K.conclude(C, s), now = C.core.find((u) => u.cid === star.cid);
       assert.ok(r.won && now.exp >= Math.min(899, exp + 45 + 24 + 24)); if (!n) assert.ok(C.core.some((u) => u.leader), 'the first battle finds a leader'); assert.ok(!C.core.some((u) => u.lent)); assert.equal(C.stage, n + 1);
     }
-    assert.equal(C.log.length, CAMPAIGNS[id].battles.length); assert.equal(K.ending(C), 0);
+    assert.ok(C.log.length >= 3, id); assert.equal(K.ending(C), 0);
   }
 });
 
-test('a campaign begun before battles were added goes on where it was', () => {
-  const old = { poland: ['mokra', 'piotrkow', 'bzura', 'warsaw'], ardennes: ['saintvith', 'bastogne', 'celles', 'houffalize'], russia: ['dubno', 'smolensk', 'mtsensk', 'istra'] };
-  for (const [id, list] of Object.entries(old)) for (let stage = 0; stage < 4; stage++) {
-    let C = K.startCampaign(id, 'G', 4); assert.deepEqual(C.battles, CAMPAIGNS[id].battles); C.battles = [...list];
-    for (let i = 0; i < stage; i++) { const s = K.prepare(C); s.result = { winner: 'G', grade: 'Clear' }; K.conclude(C, s); }
-    delete C.battles; C = K.mend(JSON.parse(JSON.stringify(C))); assert.equal(K.sceneOf(C), list[stage]); assert.deepEqual(C.battles.slice(0, stage), C.log.map((q) => q.scn)); assert.equal(new Set(C.battles).size, C.battles.length);
-    assert.ok(C.battles.length >= 4 && C.battles.at(-1) === CAMPAIGNS[id].battles.at(-1)); while (C.phase !== 'over') { const s = K.prepare(C); s.result = { winner: 'G', grade: 'Clear' }; K.conclude(C, s); } assert.equal(C.log.length, C.battles.length);
+const play = (C, winner) => { const s = K.prepare(C); s.result = { winner, grade: 'Clear' }; K.conclude(C, s); };
+test('a win and a loss lead to different battles, and every battle of a campaign can be reached', () => {
+  for (const [id, { battles, tree }] of Object.entries(CAMPAIGNS)) {
+    const seen = new Set(), walk = (b, way) => { assert.ok(SCENARIOS[b] && battles.includes(b), `${id} ${b}`); assert.ok(!way.includes(b), `${id} goes round in a circle at ${b}`); seen.add(b); for (const w of ['A', 'G']) for (const q of K.leads(id, b, w)) walk(q, [...way, b]); };
+    walk(battles[0], []); assert.equal(seen.size, battles.length, id); assert.ok(battles.some((b) => tree[b] && tree[b].A.join() !== tree[b].G.join()), id); assert.equal(K.ahead(id, battles.at(-1)), 0, id);
   }
-  const done = K.startCampaign('poland', 'G', 4); delete done.battles; Object.assign(done, { phase: 'over', stage: 4 }); assert.equal(K.mend(done).battles.length, 4);
+  const C = K.startCampaign('stalingrad', 'A', 9), first = K.sceneOf(C); play(C, 'A'); const won = K.options(C); assert.deepEqual(won, CAMPAIGNS.stalingrad.tree[first].A); assert.equal(K.choose(C, first), false);
+  for (const b of won) { assert.ok(K.choose(C, b)); assert.equal(K.sceneOf(C), b); } K.retry(C);
+});
+test('a campaign begun as a row of battles goes on where it was, and then follows the paths', () => {
+  const old = { poland: ['mokra', 'piotrkow', 'bzura', 'warsaw'], ardennes: ['saintvith', 'bastogne', 'celles', 'houffalize'], russia: ['dubno', 'smolensk', 'mtsensk', 'istra'] };
+  for (const [id, list] of Object.entries(old)) for (const named of [true, false]) for (let stage = 0; stage < 4; stage++) {
+    let C = K.startCampaign(id, 'G', 4); for (let i = 0; i < stage; i++) { C.battles = [...list]; play(C, 'G'); } C.battles = [...list]; C.stage = stage; C.phase = 'refit';
+    if (!named) delete C.battles; C = K.mend(JSON.parse(JSON.stringify(C))); assert.equal(K.sceneOf(C), list[stage]); assert.deepEqual(C.log.map((q) => q.scn), list.slice(0, stage));
+    let n = 0; while (C.phase !== 'over') { play(C, 'G'); assert.ok(n++ < 14); } assert.equal(new Set(C.log.map((q) => q.scn)).size, C.log.length);
+  }
   assert.equal(K.mend(null), null); assert.equal(K.mend({ v: 1, id: 'nowhere' }), null);
 });
 
@@ -187,8 +200,9 @@ test('between battles: replacements, new units, officers, defeat and another try
   assert.ok(K.fill(C, u, true)); assert.deepEqual([u.str, u.exp], [10, 200]); u.str = 5; assert.ok(K.fill(C, u)); assert.equal(u.exp, 100);
   const n = K.recruit(C, 'u_m4'); assert.ok(C.core.includes(n)); assert.equal(K.recruit(C, 'r_t34'), null);
   const o = { name: 'Tully', rank: 'Major', arm: 'foot', skills: ['ghost', 'march', 'eyes'] }; C.officers.push(o); assert.equal(K.assign(C, n, o), false); assert.ok(K.assign(C, u, o)); assert.equal(C.officers.length, 0); assert.ok(K.relieve(C, u)); assert.equal(C.officers.length, 1);
-  const army = JSON.stringify(C.core), lose = () => { const s = K.prepare(C); s.result = { winner: 'G', grade: 'Clear' }; K.conclude(C, s); };
-  lose(); assert.equal(C.phase, 'refit'); assert.ok(K.retry(C)); assert.equal(C.stage, 0); assert.equal(JSON.stringify(C.core), army); lose(); lose(); assert.equal(C.phase, 'over'); assert.equal(K.ending(C), 2);
+  const army = JSON.stringify(C.core), lose = () => play(C, 'G');
+  const first = K.sceneOf(C); lose(); assert.equal(C.phase, 'refit'); assert.deepEqual(K.leads('normandy', first, 'G'), K.options(C)); assert.ok(K.retry(C)); assert.equal(C.stage, 0); assert.equal(K.sceneOf(C), first); assert.equal(JSON.stringify(C.core), army);
+  for (let n = 0; C.phase !== 'over'; n++) { assert.ok(n < 14); lose(); } assert.equal(K.ending(C), 2);
   for (const k in SKILLS) assert.ok(SKILLS[k].for.length && SKILLS[k].max > 0);
 });
 

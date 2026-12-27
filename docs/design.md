@@ -24,13 +24,13 @@ Panzer General II (SSI, 1997) and the open community documentation around it, to
 | Supply points | Earned each turn, for captures and for destroyed units. Spent on units, replacements and new equipment. |
 | Experience | Five stars. Each star brings one skill to choose from eleven, with up to three grades each. |
 | Leaders | A new star may bring an officer with three superior skills, out of fourteen. The first always suits the officer's own arm. |
-| Campaigns | Four to six battles in a row with one army of up to 24 units. See below. |
+| Campaigns | Twelve campaigns of seven to ten battles, tied into a tree. One army of up to 36 units goes through it. See below. |
 | Rivers | Slow to cross. A road crosses on a bridge. |
 | Reinforcements | Fresh units arrive on the turns that history sent them. |
 
 ## What is our own
 
-- The setting: 47 real battles on real terrain, each with its own light, season and weather, turn by turn. See `battles.md`.
+- The setting: 101 real battles on real terrain, each with its own light, season and weather, turn by turn. See `battles.md`.
 - The look: true to life in shape and paint, with a plain gray interface, described in [the look](style.md). A 3D landscape you can turn and zoom, with formations that thin out as a unit loses strength. All models were made for this game or come from the owner's sailing game.
 - The interface, unit values, combat formula, skills, leaders, hex maps and writing.
 
@@ -43,11 +43,12 @@ Panzer General II (SSI, 1997) and the open community documentation around it, to
 - A destroyed unit may come back as a cadre at strength 3. Its leader may survive and take over another unit of the same arm.
 - A defeat can be fought again, or accepted. Two accepted defeats end the campaign.
 - The enemy gains experience with every stage too.
-- A campaign keeps the list of its battles from the day it begins (`battles` in its saved state). `mend()` in `campaign.js` gives a list to campaigns saved before there was one. Battles added to the game later never move the battle a player is in.
+- After each battle the player picks from one to three next battles on the campaign map. A win and an accepted defeat open different ones (`tree` in `CAMPAIGNS`, `A` when the Allied side won and `G` when the German side did). Paths only lead forward in time, so no battle can come twice.
+- Between battles a unit can also be upgraded: new equipment of its own arm, or a skill for the stars it earned.
+- Campaigns saved when battles came in a row still load: `mend()` in `campaign.js` leaves the player in the battle they are in, and from there they follow the paths.
 
 ## Known limits
 
 - No paratroop drops, bridge building or deployment phase.
-- The campaigns run in a straight line. A result changes the army and the ending, not which battle comes next.
-- Balance has only been measured with the computer on both sides, ten games for each battle. The attacker won 1 of 10 at Cherkasskoye, 3 at Prokhorovka, 2 at Belgorod, 2 at Kharkov, 8 at Omaha, 2 at Carentan, 6 at Saint-Lô, 5 at Mortain, 3 at Saint-Vith, 2 at Bastogne, 8 at Celles and 9 at Houffalize. Of the battles added on 26 December 2026: 6 at Kock, 7 at Maleme, 3 at Yelnya, 5 at Sidi Rezegh, 3 at Knightsbridge, 2 at El Alamein, 6 at Tebaga Gap, 2 at Kalach, 4 at Stalingrad, 5 at Verkhne-Kumsky, 5 at Tatsinskaya, 3 at Kyiv, 8 at Primosole Bridge, 3 at Salerno, 6 at Ortona, 6 at Monte Cassino, 6 at Chambois, 5 at Krinkelt, 7 at Bobruisk, 3 at Studzianki, 8 at the Seelow Heights and 5 in Berlin. The computer defends better than it attacks. It needs human play to tune.
+- Balance has only been measured with the computer on both sides, about ten games for each battle. `lib/game/balance.js` corrects each one so that the attacker wins between a third and two thirds of them. Ten games are a small sample. It needs human play to tune.
 - The frame rate has not been measured on a real phone or graphics card.
