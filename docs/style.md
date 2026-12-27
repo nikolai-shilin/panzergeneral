@@ -31,7 +31,9 @@ Sober and close to life: true shapes and proportions, worn field paint, natural 
 
 ## Adding things
 
-- **A battle** needs `public/art/<battle id>.jpg`. Build, then run `node tools/art/paint.mjs <battle id>` and look at the picture. `<battle id>:3.6:1` tries another angle and another group of armour.
+- **The main menu** is a map room: brushed steel plates with bevels and screws round a printed map. This is the only place for that; panels in battle stay flat. No photographs or battle pictures behind it. Its styles are in `app/menu.css`. Below 960 px wide or 560 px high it is one column, and a campaign or battle opens on a page of its own.
+- **A battle** needs `public/sheets/<battle id>.webp` and `-s.webp` for the menu: build, then run `node tools/art/sheets.mjs <battle id>`.
+- **A battle** also needs `public/art/<battle id>.jpg`. Build, then run `node tools/art/paint.mjs <battle id>` and look at the picture. `<battle id>:3.6:1` tries another angle and another group of armour.
 - **An army** needs a coat in `COATS`, a portrait background in `backdrop()` in `stage.js`, and a flag in `public/flags/`.
 - **A unit type** gets its map symbol from its class; an exception goes in `ONE` in `lib/play/mapsigns.js`.
 - **A skill** needs an entry in `SKILL_ICON`.

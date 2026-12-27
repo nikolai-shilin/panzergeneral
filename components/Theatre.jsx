@@ -26,7 +26,7 @@ const sheetsOf = (id) => (THEATRES[id] ? [id] : Object.keys(THEATRES).filter((k)
 
 // The map of a campaign: the real country, a pin on every battlefield, and the ways between them. A victory leads along the green
 // lines, a defeat along the broken red ones, and a white line follows either. C is the campaign under way, if there is one.
-export function Theatre({ C, id = C?.id, side = C?.side || CAMPAIGNS[id].side || 'A', onChoose, busy, mini, first }) {
+export function Theatre({ C, id = C?.id, side = C?.side || CAMPAIGNS[id].side || 'A', onChoose, busy, first }) {
   const c = CAMPAIGNS[id], foe = side === 'A' ? 'G' : 'A', box = useRef(null), going = C && C.phase !== 'over', now = going ? sceneOf(C) : null, ways = going ? options(C) : [], way = C ? C.battles : [], log = Object.fromEntries((C?.log || []).map((q) => [q.scn, q]));
   const [see, setSee] = useState(now || first || C?.log.at(-1)?.scn || c.battles[0]), sheets = useMemo(() => sheetsOf(id), [id]), sheet = Math.max(0, sheets.findIndex((k) => THEATRES[k].at[see])), t = THEATRES[sheets[sheet]], pins = useMemo(() => pinsOf(t), [t]), here = c.battles.filter((b) => t.at[b]), at = Object.fromEntries(pins.map((p) => [p.b, p])), last = C?.log.at(-1)?.scn, from = c.battles.indexOf(last);
   useEffect(() => { if (now) setSee(now); }, [now]);
@@ -42,17 +42,15 @@ export function Theatre({ C, id = C?.id, side = C?.side || CAMPAIGNS[id].side ||
   const map = <div className="land" style={{ aspectRatio: `${W} / ${t.high}`, backgroundImage: `url(./theatre/${sheets[sheet]}.jpg)`, '--wide': W / t.high }}>
     <svg viewBox={`0 0 ${W} ${t.high}`} aria-hidden="true">
       <defs>{['win', 'loss', 'both', 'went'].map((k) => <marker key={k} id={`tip-${k}`} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path className={k} d="M0 0L10 5L0 10z" /></marker>)}</defs>
-      {!mini && <>{t.names.filter(([n, x, y]) => free(x, y + 8, n.length * 12)).map(([n, x, y, k]) => <text key={n} x={x} y={y} className={k}>{n}</text>)}
-        {t.towns.filter(([n, x, y]) => free(x + 10 + n.length * 8, y, n.length * 8)).map(([n, x, y, k]) => <g key={n} className={`town t${k}`}><circle cx={x} cy={y} r={k === 1 ? 6 : 4.5} /><text x={x + 11} y={y + 7}>{n}</text></g>)}</>}
+      {t.names.filter(([n, x, y]) => free(x, y + 8, n.length * 12)).map(([n, x, y, k]) => <text key={n} x={x} y={y} className={k}>{n}</text>)}
+        {t.towns.filter(([n, x, y]) => free(x + 10 + n.length * 8, y, n.length * 8)).map(([n, x, y, k]) => <g key={n} className={`town t${k}`}><circle cx={x} cy={y} r={k === 1 ? 6 : 4.5} /><text x={x + 11} y={y + 7}>{n}</text></g>)}
       {pins.map((p) => Math.hypot(p.x - p.ox, p.y - p.oy) > 12 && <g key={p.b} className="lead"><path d={`M${p.x} ${p.y}L${p.ox} ${p.oy}`} /><circle cx={p.ox} cy={p.oy} r="6" /></g>)}
-      {lines.map((l) => <path key={l.key} d={l.d} className={`way ${l.kind}${l.went ? ' went' : ''}${l.lit && !mini ? ' lit' : ''}${l.old ? ' old' : ''}`} markerEnd={mini ? undefined : `url(#tip-${l.went ? 'went' : l.kind})`} />)}
-      {mini && pins.map((p) => <circle key={p.b} className={`dot ${state(p.b)}`} cx={p.x} cy={p.y} r="24" />)}
+      {lines.map((l) => <path key={l.key} d={l.d} className={`way ${l.kind}${l.went ? ' went' : ''}${l.lit ? ' lit' : ''}${l.old ? ' old' : ''}`} markerEnd={`url(#tip-${l.went ? 'went' : l.kind})`} />)}
     </svg>
-    {!mini && pins.map((p) => { const k = state(p.b), pick = ways.length > 1 && ways.includes(p.b); return <button key={p.b} className={`pin ${k}${p.b === see ? ' on' : ''}`} style={{ left: `${p.x / W * 100}%`, top: `${p.y / t.high * 100}%` }} aria-pressed={p.b === see} disabled={busy} onClick={() => { setSee(p.b); if (pick && p.b !== now) onChoose?.(p.b); }}>
+    {pins.map((p) => { const k = state(p.b), pick = ways.length > 1 && ways.includes(p.b); return <button key={p.b} className={`pin ${k}${p.b === see ? ' on' : ''}`} style={{ left: `${p.x / W * 100}%`, top: `${p.y / t.high * 100}%` }} aria-pressed={p.b === see} disabled={busy} onClick={() => { setSee(p.b); if (pick && p.b !== now) onChoose?.(p.b); }}>
       <i>{k === 'won' ? <Icon n="medal" /> : k === 'lost' ? <Icon n="close" /> : c.battles.indexOf(p.b) + 1}</i><b>{SCENARIOS[p.b].title}</b></button>; })}
-    {!mini && <span className="scale" style={{ width: `${bar(t.km)[1]}%` }}>{bar(t.km)[0]} km</span>}
+    <span className="scale" style={{ width: `${bar(t.km)[1]}%` }}>{bar(t.km)[0]} km</span>
   </div>;
-  if (mini) return map;
   const span = (k) => { const l = c.chapters.filter((q) => THEATRES[k].at[q.battles[0]]).map((q) => q.season); return l.length > 1 ? `${l[0]} to ${l.at(-1).replace(/^\w/, (q) => q.toLowerCase())}` : l[0]; }, turn = (n) => setSee(Object.keys(THEATRES[sheets[n]].at)[0]), part = c.chapters?.find((q) => q.battles.includes(see));
   return <div className="theatre">{sheets.length > 1 && <div className="leaf"><button aria-label="Earlier" disabled={!sheet} onClick={() => turn(sheet - 1)}><Icon n="next" /></button><p><b>{span(sheets[sheet])}</b> <small>Map {sheet + 1} of {sheets.length}</small></p><button aria-label="Later" disabled={sheet === sheets.length - 1} onClick={() => turn(sheet + 1)}><Icon n="next" /></button></div>}<div className="lie" ref={box}>{map}</div>
     <p className="roadkey"><i className="win" />after a victory<i className="loss" />after a defeat<i className="both" />after either{C?.log.length > 0 && <><i className="went" />your way</>}</p>

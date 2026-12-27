@@ -11,6 +11,7 @@ import { Leader, Lessons } from './Skills';
 import { Workshop } from './Workshop';
 import { Theatre } from './Theatre';
 import Minimap from './Minimap';
+import { Preview } from './Preview';
 import News from './News';
 import Saves from './Saves';
 import { LEVELS, levelOf } from '../lib/game/levels';
@@ -68,7 +69,8 @@ const STAY = ['finale', 'briefing', 'army', 'debrief', 'epilogue'];
 function Body({ play }) {
   const { s, dialog } = play, sc = s && SCENARIOS[s.scn], shut = () => play.show(null), Close = ({ children = 'Close' }) => <div className="row"><button className="go" onClick={shut}>{children}</button></div>;
   if (dialog === 'army') return <Army play={play} />;
-  if (dialog === 'theatre') { const id = CAMPAIGNS[play.road]?.battles.includes(play.pick) ? play.road : campaignOf(play.pick) || MENU[0], c = CAMPAIGNS[id]; return <><h2>{c.title}</h2><p className="when">{c.date}, {c.battles.length} battles. Tap a battle to see where it leads.</p><Theatre key={id} id={id} side={play.look} first={play.pick} /><Close /></>; }
+  if (dialog === 'theatre') { const id = CAMPAIGNS[play.road]?.battles.includes(play.pick) ? play.road : campaignOf(play.pick) || MENU[0], c = CAMPAIGNS[id]; return <><h2>{c.title}</h2><p className="when">{c.date}, {c.battles.length} battles. Tap a battle to see where it leads.</p><Theatre key={id} id={id} side={play.view} first={play.pick} /><Close /></>; }
+  if (dialog === 'preview') return <><h2>{SCENARIOS[play.pick].title}</h2><div className="mapscroll large"><Preview scn={play.pick} side={play.view} /></div><p className="when">The first morning. Your side is blue, and you see only the enemies that your units can see.</p><Close /></>;
   if (dialog === 'news') return <News play={play} />;
   if (dialog === 'files') return <Saves play={play} />;
   if (dialog === 'debrief') return <Debrief play={play} />;
