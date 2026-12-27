@@ -18,7 +18,7 @@ Panzer General II (SSI, 1997) and the open community documentation around it, to
 | Rugged defence | A chance shown before the attack, rising with entrenchment and the defender's experience. |
 | Support fire | Artillery, anti-tank, anti-air and fighters cover units next to them. |
 | Overrun | Tanks destroy broken units in open ground and keep their attack. |
-| Zones of control, hidden units | Ground moves stop beside an enemy. Moving into an unseen unit is an ambush. |
+| Zones of control, hidden units | Ground moves stop beside an enemy. Moving into an unseen enemy, or into a hex beside one, is an ambush: the enemy fires first, by surprise, and the unit's move and attack are over for the turn. It is the same for both sides, for recon and for ships. Aircraft are only ambushed in passing by fighters and anti-air guns. Unseen means not seen when the order was given. A leader who "slips through" is not caught in passing. |
 | Recon | Moves in several bounds and is slowed, not stopped, by enemies. |
 | Supply | Ammunition and fuel, reduced for each enemy next door. |
 | Supply points | Earned each turn, for captures and for destroyed units. Spent on units, replacements and new equipment. |
