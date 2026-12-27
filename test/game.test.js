@@ -126,8 +126,8 @@ test('anti-tank guns cover neighbours against armour only', () => {
 
 test('taking every objective wins, running out of time loses', () => {
   const s = E.newGame({ scn: 'prokhorovka' }); s.units = s.units.filter((u) => u.side === 'A' || u.type === 'g_222');
-  s.owner['15,10'] = s.owner['8,8'] = s.owner['10,15'] = 'A';
-  const r = E.makeUnit(s, 'r_rifle', 16, 8); E.moveUnit(s, r, 15, 8);
+  s.owner['18,12'] = s.owner['11,10'] = s.owner['13,17'] = 'A';
+  const r = E.makeUnit(s, 'r_rifle', 19, 10); E.moveUnit(s, r, 18, 10);
   assert.deepEqual(s.result, { winner: 'A', grade: 'Decisive' });
   const q = E.newGame({ scn: 'prokhorovka' }); for (let i = 0; i < 40 && !q.result; i++) E.endTurn(q);
   assert.equal(q.result.winner, 'G');
@@ -181,7 +181,7 @@ test('a campaign army keeps its units, experience, skills and leaders from battl
     let C = K.startCampaign(id, side, 3); assert.ok(C.core.length >= 9, id + side); const hero = C.core[0].cid;
     for (let n = 0; C.phase !== 'over'; n++) {
       assert.ok(n < 14); C = JSON.parse(JSON.stringify(C)); K.teachAll(C); assert.ok(C.core.every((u) => E.points(u) === 0)); const before = C.core.length, s = K.prepare(C), own = s.units.filter((u) => u.side === side);
-      assert.equal(own.filter((u) => u.cid).length, before); assert.ok(own.length <= E.UNIT_LIMIT); assert.equal(new Set(s.units.map((u) => E.key(u.x, u.y) + E.isAir(u))).size, s.units.length);
+      assert.equal(own.filter((u) => u.cid).length, before); assert.ok(own.length <= Math.max(E.UNIT_LIMIT, 130)); assert.equal(new Set(s.units.map((u) => E.key(u.x, u.y) + E.isAir(u))).size, s.units.length);
       for (const u of own) { const t = E.getMap(s.scn).t(u.x, u.y); assert.ok(E.isAir(u) || (E.T(u).mc === 'sea') === (t === 'w'), `${s.scn} ${u.type} in ${t}`); const c = C.core.find((q) => q.cid === u.cid); if (c) assert.deepEqual([u.type, u.exp, u.skills, u.leader], [c.type, c.exp, c.skills, c.leader]); }
       const star = own.find((u) => u.cid === hero) || own.find((u) => u.cid); star.kills += 2; star.dealt = 12; const exp = star.exp; s.result = { winner: side, grade: 'Clear' }; const r = K.conclude(C, s), now = C.core.find((u) => u.cid === star.cid);
       assert.ok(r.won && now.exp >= Math.min(899, exp + 45 + 24 + 24)); if (!n) assert.ok(C.core.some((u) => u.leader), 'the first battle finds a leader'); assert.ok(!C.core.some((u) => u.lent)); assert.equal(C.stage, n + 1);

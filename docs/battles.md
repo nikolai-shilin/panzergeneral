@@ -158,7 +158,7 @@ What follows the record, and what was bent to make a game of it.
 | Königsberg | 6 to 9 April 1945 | part of a day | 650 m | Red Army |
 | Seelow Heights | 16 to 19 April 1945 | part of a day | 900 m | Red Army |
 | Bautzen | 21 to 26 April 1945 | half a day | 1400 m | German forces |
-| Halbe | 25 April to 1 May 1945 | part of a day | 1200 m | German forces |
+| Halbe | 25 April to 1 May 1945 | part of a day | 1200 m | Red Army |
 | Berlin | 26 April to 2 May 1945 | half a day | 750 m | Red Army |
 
 What happened on the day is told in the game after each battle, in the `after` line of its entry.
@@ -488,9 +488,25 @@ The other side changes from battle to battle, so the campaign is played from the
 
 **Bautzen.** The Polish 2nd Army is drawn as Soviet infantry. The murder of wounded men and of prisoners, by both sides, is told in the text.
 
-**Halbe.** The break-out through the forest. The refugees among the troops are told in the text and are not on the map.
+**Halbe.** Told from the side of the ring: the Red Army has to clear the forest before the columns get away. The refugees among the troops are told in the text and are not on the map.
 
 **Berlin.** The last week. The game treats it as what it was, a fight that could change nothing. The text names the dead and the violence against civilians.
+
+## One army at a time
+
+These campaigns follow a single army through its own battles, in the order it fought them. `lib/game/armies.js` lists them. The next battle in time is always on offer, and a victory also lets the player pass over one.
+
+| Begins | Campaign | You lead | Battles |
+| --- | --- | --- | --- |
+| 1939 | Guderian’s Panzers | German forces | Brześć, Sedan, Stonne, Calais, Smolensk, Yelnya, Mtsensk, Tula |
+| 1940 | The French Army | French Army | Hannut, Sedan, Stonne, Abbeville, The cadets of Saumur |
+| 1941 | The Africa Corps | German forces | Halfaya Pass, Sidi Rezegh, Bir Hakeim, The fall of Tobruk, Ruweisat Ridge, Alam el Halfa, El Alamein, Kasserine and Thala, Medenine |
+| 1941 | The Eighth Army | British forces | Sidi Rezegh, Bir Hakeim, Knightsbridge, The fall of Tobruk, Ruweisat Ridge, Alam el Halfa, El Alamein, Medenine, Tebaga Gap |
+| 1942 | The 4th Panzer Army | German forces | Voronezh, Abganerovo, Verkhne-Kumsky, Third Battle of Kharkiv, Cherkasskoye, Prokhorovka, Belgorod, Zhytomyr, Brusyliv |
+| 1943 | The Eighth Army in Italy | British forces | Primosole Bridge, Termoli, The Sangro, Ortona, Monte Cassino, Rimini, The Argenta Gap |
+| 1944 | The US First Army | US Army | Omaha Beach, Montebourg, Carentan, Cherbourg, Saint-Lô, Roncey, Mortain, Schmidt, Krinkelt, La Gleize |
+| 1944 | The airborne divisions | US Army | La Fière, Carentan, Best, Nijmegen, Bastogne, Manhay, Across the Rhine |
+| 1944 | The First Canadian Army | British forces | Chambois, Woensdrecht, The Breskens Pocket, Walcheren, Reichswald, Hochwald, Groningen |
 
 ## Bent for play
 

@@ -22,6 +22,7 @@ Needs Node 20 or later. There is no server side: the whole game runs in the brow
 | Path | What it holds |
 | --- | --- |
 | `lib/game/data.js` | Terrain, unit types and the twelve campaigns with their paths. Start here to change balance. |
+| `lib/game/armies.js` | The shorter campaigns that follow one army, battle by battle. |
 | `lib/game/battles/` | The battles, one file for each campaign. |
 | `lib/game/balance.js` | A small correction for each battle, so that both sides can win it. |
 | `lib/game/forces.js` | How many battalions were there and what one unit stands for, written by `tools/forces/table.mjs`. |

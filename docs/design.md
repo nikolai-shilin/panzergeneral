@@ -25,6 +25,7 @@ Panzer General II (SSI, 1997) and the open community documentation around it, to
 | Experience | Five stars. Each star brings one skill to choose from eleven, with up to three grades each. |
 | Leaders | A new star may bring an officer with three superior skills, out of fourteen. The first always suits the officer's own arm. |
 | Campaigns | Twelve campaigns of twelve battles each, tied into a tree. One army of up to 36 units goes through it. See below. |
+| Army campaigns | Nine shorter campaigns, listed under the year they begin in. Each follows one army through its own battles in the order it fought them, and shares these battles with the big campaigns. |
 | Rivers | Slow to cross. A road crosses on a bridge. |
 | Reinforcements | Fresh units arrive on the turns that history sent them. |
 
