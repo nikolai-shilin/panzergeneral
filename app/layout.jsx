@@ -1,5 +1,6 @@
 import { Sofia_Sans, Sofia_Sans_Extra_Condensed } from 'next/font/google';
 import './globals.css';
+import './menu.css';
 
 const body = Sofia_Sans({ subsets: ['latin', 'latin-ext'], variable: '--body', display: 'swap' });
 const head = Sofia_Sans_Extra_Condensed({ subsets: ['latin', 'latin-ext'], weight: ['600', '800'], variable: '--head', display: 'swap' });
