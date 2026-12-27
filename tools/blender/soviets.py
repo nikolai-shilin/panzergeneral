@@ -163,13 +163,18 @@ def t3485(k):
     return info(muzzle=[4.44, .40, 0], pivot=[.58, 1.62, 0], hatches=[[-.18, 1.02, -.34, .27], [-.10, .87, .36, .24]])
 
 
-def su122(k):
-    """the howitzer in a closed room on the T-34's hull"""
+def su_room(k):
+    """the closed room that the SU-122, 85 and 100 have in place of a turret"""
     t34_low(k); f, sd, bk, rf = block(k, (2.86, -2.90, 1.45, 1.04), (2.02, -2.42, 1.06, 1.54), bevel=.012); k.lamp(2.44, 1.52, -1.02, .085)
     z = lambda y: 1.45 - (y - 1.04) * .52; F = [V((2.86, 1.045, 1.445)), V((1.12, 2.12, .90)), V((-.62, 2.12, .90)), V((-.70, 1.045, 1.445))]; rg = lambda P: P + [M(p) for p in P[::-1]]
     lowr = [V((2.855, 1.042, 1.445)), V((-.70, 1.042, 1.445))]; top = [V((1.14, 2.12, .90)), V((-.62, 2.12, .90))]; k.loft([rg(lowr), rg(top)], bevel=.012, angle=7, limit=8); s_ = (lowr[1], lowr[0], top[0], top[1]); seams(k, [lowr[1], top[1]], [lowr[0], top[0]]); k.weld([(1.14, 2.125, -.88), (1.14, 2.125, .88)], .008)
     t34_deck(k, -.86); n = V((.53, .85, 0)); at = lambda u, z: V((lerp(2.86, 1.13, u), lerp(1.04, 2.12, u), z))
     slab(k, [at(u, zz) for u, zz in ((.40, -.86), (.74, -.80), (.74, -.36), (.40, -.40))], .055, both=False, n=n, bevel=.014); slab(k, [at(u, zz) for u, zz in ((.56, -.70), (.67, -.70), (.67, -.48), (.56, -.48))], .10, both=False, n=n, bevel=.012); slab(k, [at(u, zz) for u, zz in ((.60, -.66), (.62, -.66), (.62, -.52), (.60, -.52))], .104, 'black', both=False, n=n, bevel=0)
+
+
+def su122(k):
+    """the howitzer in a closed room on the T-34's hull"""
+    su_room(k)
     # the bulging cast shield and the armoured case over the recoil gear, tipped up a little
     c = .14; k.loft([[V((x, 1.70 + b * q * .46, c + a * q * .44)) for a, b in [(math.copysign(abs(a) ** .8, a), math.copysign(abs(b) ** .8, b)) for a, b in circle(1, 28)]] for x, q in ((1.10, 1), (1.62, 1), (1.86, .90), (2.02, .70), (2.10, .5))], angle=60); m = Matrix.Translation((1.80, 1.66, c)) @ Matrix.Rotation(.10, 4, 'Z')
     k.prism(rounded([(0, -.22), (.92, -.24), (1.06, -.14), (1.10, .24), (1.02, .32), (0, .32)], .05), -.26, .26, bevel=.02, at=m)

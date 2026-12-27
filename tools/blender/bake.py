@@ -174,6 +174,7 @@ def openness(t, p, n, reach=1.4):
     return g / (s or 1)
 
 # ---- packing
+GRAIN = info.get('grain', 4000) # steps to the metre: 16 bits hold 8 m to each side at 4000
 arrays, blob = {}, bytearray()
 def put(name, a): a = np.ascontiguousarray(a); arrays[name] = [str(a.dtype), len(blob), a.size]; blob.extend(a.tobytes()); blob.extend(b'\0' * (-len(blob) % 4))
 PAINTS = []
@@ -188,7 +189,7 @@ def take(o):
     for q in ('shade', 'step'): # a coat's own colours, and the stride of a leg (horse.py)
         if q in me.attributes: b = np.empty(len(me.vertices) * 4, np.float32); me.attributes[q].data.foreach_get('color', b); own[q] = b.reshape(-1, 4)[vi, :3]
     if 'shade' in own: col = np.clip(col * (1 + own['shade']), 0, 1)
-    row = np.concatenate([np.round(co[vi] * 4000), np.round(nn.reshape(-1, 3) * 63) * 2, np.round(uv.reshape(-1, 2) * 16384), np.round(np.sqrt(col) * 255), paint[:, None]] + ([bones(me)[vi], np.array([STUFF[q][2] if len(STUFF[q]) > 2 else 0 for q in names])[fm][:, None]] if info.get('weights') else []) + ([np.round(own['step'] * 4000)] if 'step' in own else []), 1).astype(np.int32); u, inv = np.unique(row, axis=0, return_inverse=True); tr = np.empty(len(me.loop_triangles) * 3, np.int32); me.loop_triangles.foreach_get('loops', tr); idx = inv.reshape(-1)[tr].reshape(-1, 3); idx = idx[(idx[:, 0] != idx[:, 1]) & (idx[:, 1] != idx[:, 2]) & (idx[:, 0] != idx[:, 2])]
+    row = np.concatenate([np.round(co[vi] * GRAIN), np.round(nn.reshape(-1, 3) * 63) * 2, np.round(uv.reshape(-1, 2) * 16384), np.round(np.sqrt(col) * 255), paint[:, None]] + ([bones(me)[vi], np.array([STUFF[q][2] if len(STUFF[q]) > 2 else 0 for q in names])[fm][:, None]] if info.get('weights') else []) + ([np.round(own['step'] * GRAIN)] if 'step' in own else []), 1).astype(np.int32); u, inv = np.unique(row, axis=0, return_inverse=True); tr = np.empty(len(me.loop_triangles) * 3, np.int32); me.loop_triangles.foreach_get('loops', tr); idx = inv.reshape(-1)[tr].reshape(-1, 3); idx = idx[(idx[:, 0] != idx[:, 1]) & (idx[:, 1] != idx[:, 2]) & (idx[:, 0] != idx[:, 2])]
     order = np.full(len(u), -1); seq = []; # corners in the order in which they are used: packs better
     for i in idx.reshape(-1):
         if order[i] < 0: order[i] = len(seq); seq.append(i)
@@ -218,7 +219,7 @@ for level in ('near', 'far'):
         if g in inst:
             copies = len(inst[g]); part['at'] = [[round(x, 5) for r in i['m'][:3] for x in r] for i in inst[g]]; part['moves'] = [i.get('move') for i in inst[g]]; sh = []
             for i in inst[g]:
-                t = trees.get(i['layer']) or trees.setdefault(i['layer'], shades(i['layer'])); R = i['m'].to_3x3(); P = [i['m'] @ V(q / 4000) for q in u[:, :3].astype(float)]; Q = [(R @ V(q)).normalized() for q in u[:, 3:6].astype(float)]; seen = {}; one = []
+                t = trees.get(i['layer']) or trees.setdefault(i['layer'], shades(i['layer'])); R = i['m'].to_3x3(); P = [i['m'] @ V(q / GRAIN) for q in u[:, :3].astype(float)]; Q = [(R @ V(q)).normalized() for q in u[:, 3:6].astype(float)]; seen = {}; one = []
                 for p, q in zip(P, Q):
                     key2 = (round(p.x * 12), round(p.y * 12), round(p.z * 20), round(q.x), round(q.y), round(q.z))
                     if key2 not in seen: seen[key2] = openness(t, p, q)
@@ -234,7 +235,7 @@ for level in ('near', 'far'):
 for level in ('near', 'far'): # crews and horses go through as they are, with their own colours
     for layer, R in raw.items():
         if level == 'far': R = R.reshape(-1, 3, 16); R = R[R[:, 0, 13] < -2.5] if (R[:, 0, 13] < -2.5).any() else R[::3]; R = R.reshape(-1, 16)
-        c = np.array([pcode(round(float(q), 2)) for q in R[:, 9]]); row = np.concatenate([np.round(R[:, :3] * 4000), np.round(R[:, 3:6] * 126), np.full((len(R), 2), 40000), np.round(np.sqrt(np.clip(R[:, 6:9], 0, 1)) * 255), c[:, None], np.round(R[:, 10:13] * 4000)], 1).astype(np.int32); u, inv = np.unique(row, axis=0, return_inverse=True); nm = f'{level}r{layer}'
+        c = np.array([pcode(round(float(q), 2)) for q in R[:, 9]]); row = np.concatenate([np.round(R[:, :3] * GRAIN), np.round(R[:, 3:6] * 126), np.full((len(R), 2), 40000), np.round(np.sqrt(np.clip(R[:, 6:9], 0, 1)) * 255), c[:, None], np.round(R[:, 10:13] * GRAIN)], 1).astype(np.int32); u, inv = np.unique(row, axis=0, return_inverse=True); nm = f'{level}r{layer}'
         put(nm + 'p', u[:, :3].astype(np.int16)); put(nm + 'n', u[:, 3:6].astype(np.int8)); put(nm + 'u', u[:, 6:8].astype(np.uint16)); put(nm + 'c', u[:, 8:12].astype(np.uint8)); put(nm + 'i', inv.reshape(-1).astype(np.uint16 if len(u) < 65536 else np.uint32))
         if R[:, 13].any(): put(nm + 'm', u[:, 12:15].astype(np.int16))
         parts.append(dict(name=nm, level=level, layer=layer, group='main', move=None, n=len(u), t=len(R) // 3)); total[level] += len(R) // 3

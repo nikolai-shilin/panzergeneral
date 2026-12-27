@@ -8,10 +8,10 @@ import sherman as S, tracks as T
 ON_M4 = dict(near=dict(sprocket=.5, road=.62, bogie=.7, idler=.7, link=.8, half=.85, main=.85), far=dict(link=.12, road=.15, bogie=.15, half=.16, main=.22), share=dict(link=1.5, road=1.3))
 
 
-def tail(k, y):
+def tail(k, y, x=-2.8):
     """what all three-inch and howitzer carriages of the family have behind: lamps, a pintle and the exhaust's hood"""
     k.prism([(-2.6, .82), (-2.72, .84), (-2.76, .9), (-2.72, .96), (-2.6, .98)], -.1, .1, 'steel', bevel=.012)
-    for s in (-1, 1): k.cyl('x', .034, .06, -2.8, y, s * 1.1, seg=12); k.cyl('x', .026, .004, -2.832, y, s * 1.1, 'red', seg=10); exhaust(k, -2.55, -2.86, 1.12, s * .55, .07)
+    for s in (-1, 1): k.cyl('x', .034, .06, x, y, s * 1.1, seg=12); k.cyl('x', .026, .004, x - .032, y, s * 1.1, 'red', seg=10); exhaust(k, -2.55, -2.86, 1.12, s * .55, .07)
 
 
 def guards(k):

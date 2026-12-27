@@ -17,7 +17,7 @@ D, O = bpy.data, bpy.context
 STUFF = {
     'paint': (1, None), 'steel': (0, '#4a4844'), 'worn': (0, '#77706a'), 'rubber': (0, '#2b2a28'), 'wood': (0, '#6a5239'), 'dark': (0, '#1f1e1c'), 'black': (0, '#0f0e0d'),
     'link': (0, '#443e36'), 'pad': (0, '#2a2724'), 'rust': (0, '#54423a'), 'glass': (4, '#1b2529'), 'lens': (4, '#5f6766'), 'canvas': (8, '#6f694e'), 'strap': (8, '#54503a'), 'leather': (8, '#4a3524'),
-    'white': (0.5, '#dfddd0'), 'red': (0.5, '#a5382c'), 'mark': (0.5, '#1b1b1a'), 'brass': (0, '#8f7a42'), 'yellow': (0.5, '#c79b2c'), 'navy': (0.5, '#26304a'), 'olive': (0.5, '#454a34'), 'skin': (12, '#b58a6c'), 'jacket': (8, '#5d442e'), 'wool': (8, '#8a8068'), 'mask': (0, '#3a3a34'),
+    'white': (0.5, '#dfddd0'), 'red': (0.5, '#a5382c'), 'mark': (0.5, '#1b1b1a'), 'brass': (0, '#8f7a42'), 'yellow': (0.5, '#c79b2c'), 'navy': (0.5, '#26304a'), 'blue': (0.5, '#2f4a80'), 'sky': (0.5, '#a9b5a4'), 'olive': (0.5, '#454a34'), 'skin': (12, '#b58a6c'), 'jacket': (8, '#5d442e'), 'wool': (8, '#8a8068'), 'mask': (0, '#3a3a34'),
     'fins': (0, '#5a5650'), 'case': (0, '#6b6d6c'), 'bomb': (0, '#4d5238'),
 }
 
