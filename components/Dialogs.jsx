@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { CAMPAIGNS, CLASSES, SCENARIOS, TYPES, campaignOf, flagOf, nationOf, other } from '../lib/game/data';
+import { CAMPAIGNS, CLASSES, MENU, SCENARIOS, TYPES, campaignOf, flagOf, nationOf, other } from '../lib/game/data';
 import * as E from '../lib/game/engine';
 import { learnable } from '../lib/game/skills';
 import { Portrait } from './Card';
@@ -20,7 +20,7 @@ const HELP = [
   ['Zones of control', 'Moving next to an enemy ends a ground move. Unseen enemies can ambush you, so scout first.', 'flag'],
   ['Experience and skills', 'Units gain experience by fighting, up to five stars. Each star makes a unit a little better at everything and lets it learn one skill, which you choose. Recruits thin out experience.', 'star'],
   ['Leaders', 'Now and then an officer makes a name in a unit that did well. A leader brings three superior skills that no unit can learn, and they work from that moment on.', 'medal'],
-  ['Campaigns', 'One army goes through a whole campaign. Units keep their strength, experience, skills, leaders and upgrades, and the best units that fight beside your army join it while there is room. Who wins a battle decides where the war goes next, and often you can choose between two places. A defeat leads down another road, it does not end the campaign. Between battles you spend supply on replacements, new units and upgrades.', 'map'],
+  ['Campaigns', 'A campaign follows one real army on the way it went, in chapters by season. You can begin with any chapter. Each has the objective that the army was given: win half of its battles to reach it, and more supply comes. Units keep their strength, experience, skills, leaders and upgrades, and the best units that fight beside your army join it while there is room. A victory lets you pass over a battle. After a defeat you can fight on where you are or fall back to the next chapter, and it does not end the campaign. Between battles you spend supply on replacements, new units and upgrades.', 'map'],
   ['Upgrades', 'The workshop gives a unit better equipment of the same kind, or adds a fitting: extra armour, better sights, tank-hunting weapons and more. A unit has one place for a fitting, a second with its first star and a third with three stars. An upgrade costs supply and the unit’s turn, and no enemy may be next door.', 'wrench'],
   ['Fighting together', 'An enemy caught between two of your units on opposite sides is easier to hit. Tanks fight badly in towns and woods unless infantry or engineers are right beside them. When a unit is destroyed or falls apart, its neighbours are shaken for a while.', 'burst'],
   ['How big is a unit?', 'An infantry or tank unit stands for a battalion: 500 to 800 men, or 30 to 50 tanks. Guns, tank destroyers and Tiger tanks come as a battery or company, aircraft as a squadron. The unit panel says which.', 'men'],
@@ -60,7 +60,7 @@ const STAY = ['finale', 'briefing', 'army', 'debrief', 'epilogue'];
 function Body({ play }) {
   const { s, dialog } = play, sc = s && SCENARIOS[s.scn], shut = () => play.show(null), Close = ({ children = 'Close' }) => <div className="row"><button className="go" onClick={shut}>{children}</button></div>;
   if (dialog === 'army') return <Army play={play} />;
-  if (dialog === 'theatre') { const id = CAMPAIGNS[play.road]?.battles.includes(play.pick) ? play.road : campaignOf(play.pick), c = CAMPAIGNS[id]; return <><h2>{c.title}</h2><p className="when">{c.date}, {c.battles.length} battles. Tap a battle to see where it leads.</p><Theatre key={id} id={id} side={play.look} /><Close /></>; }
+  if (dialog === 'theatre') { const id = CAMPAIGNS[play.road]?.battles.includes(play.pick) ? play.road : campaignOf(play.pick) || MENU[0], c = CAMPAIGNS[id]; return <><h2>{c.title}</h2><p className="when">{c.date}, {c.battles.length} battles. Tap a battle to see where it leads.</p><Theatre key={id} id={id} side={play.look} first={play.pick} /><Close /></>; }
   if (dialog === 'debrief') return <Debrief play={play} />;
   if (dialog === 'epilogue') return <Epilogue play={play} />;
   if (dialog === 'replace') return <><h2>Start again?</h2><p>You have a campaign under way: {CAMPAIGNS[play.camp.id].title}, battle {play.camp.stage + 1}. A new one takes its place, and that army is gone.</p><div className="row"><button className="go" onClick={shut}>Keep my campaign</button><button onClick={() => { shut(); play.enlist(...play.want); }}>Start the new one</button></div></>;
