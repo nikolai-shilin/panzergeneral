@@ -34,6 +34,7 @@ Needs Node 20 or later. There is no server side: the whole game runs in the brow
 | `lib/game/engine.js`, `ai.js` | Every rule, and the computer opponent. Plain JSON state, no browser code. |
 | `lib/three/ground.js` | Repaints the satellite picture as calm, bright fields when a battle loads. |
 | `lib/three/land.js`, `scenery.js` | The ground, woods, hedges, villages, roads and field works; the houses and churches themselves. |
+| `lib/three/bridges.js` | Where roads and railways cross rivers, and the bridge that stands there. |
 | `lib/three/trees.js`, `water.js` | Trees, bushes and reeds by country and season; the water of rivers, lakes, floods and the sea. |
 | `lib/three/sky.js`, `sea.js` | Sun, clouds, rain, snow and the sea. `atmosphere.js` is ryc-regatta's file, unchanged. |
 | `lib/three/tanks.js`, `cars.js`, `lorries.js`, `guns.js`, `planes.js`, `ships.js` | The vehicles, guns, aircraft and ships, shaped from dimensions and photographs (`docs/vehicle-photos.md`). |
