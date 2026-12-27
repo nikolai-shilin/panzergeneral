@@ -679,3 +679,99 @@ G: 126th Infantry Division=7; 121st Infantry Division=7; 290th Infantry Division
 remagen | Battle of Remagen
 A: 27th Armored Infantry Battalion and 14th Tank Battalion=2; 52nd Armored Infantry Battalion=1; 78th Infantry Division=9; 9th Infantry Division=9; 99th Infantry Division=9; Engineers=3
 G: Guard and engineer companies at the bridge=1; Anti-aircraft troops and stragglers=2; 11th Panzer Division=6; 9th Panzer Division, remains=3; Panzer Lehr Division, remains=2; 340th People’s Grenadier Division=4; 3rd Panzergrenadier Division=4; 62nd People’s Grenadier Division=5
+pindus | Battle of Pindus; Greco-Italian War
+A: Davakis’s detachment=2; 1st Division=4.5; Cavalry Division=3; Cavalry Brigade=2; Evzones=1
+G: Julia Division, 8th Alpini=3; Julia Division, 9th Alpini=2; Blackshirts and Albanians=1.5; Bari Division=3
+elaia | Battle of Elaia–Kalamas; Greco-Italian War
+A: 8th Division=11; Evzones of the 3/40 Regiment=2; Reserve of Ioannina=2
+G: Ferrara Division=9; Siena Division=7; Centauro Division=6; Frontier guards and Albanians=2
+korce | Battle of Morava–Ivan; Greco-Italian War
+A: 9th Division=9; 10th Division=6; 15th Division=9; 11th Division=5; 13th Division=4
+G: Parma Division=7; Piemonte Division=6; Venezia Division=4; Arezzo Division=4; Centauro Division, part=1; Tridentina Division, Alpini=4; Blackshirts=2
+himara | Battle of Himara; Greco-Italian War
+A: 3/40 Evzone Regiment=3; 6th Regiment=3; 12th Regiment=3; 40th Evzone Regiment=2
+G: Siena Division=4; Blackshirts=3; Bersaglieri=1.5; Modena Division, part=2
+klisura | Capture of Klisura Pass; Greco-Italian War; 131st Armoured Division Centauro
+A: 1st Division=7; 11th Division=7; 5th Cretan Division=9; Evzones=1
+G: Julia Division=3; Bari Division=4; Pinerolo Division=4; Centauro Division=4; Wolves of Tuscany=6; Blackshirts=2
+hill731 | Italian spring offensive; Battle of Hill 731; Greco-Italian War
+A: 1st Division, 5th Regiment=3; 1st Division=6; 17th Division=4; 11th Division=4; 4th Division, 19th Regiment=3; 15th Division=3
+G: Cagliari Division=6; Puglie Division=6; Pinerolo Division=6; Bari Division=6; Blackshirts, 26th Legion=2; Siena Division, part=3; Centauro Division=2
+skopje | Invasion of Yugoslavia; 3rd Army (Kingdom of Yugoslavia)
+A: Moravska Division=5; Bregalnička Division=6; Skopje garrison=2; Vardarska Division=3; Cavalry=1
+G: 9th Panzer Division=8; 73rd Infantry Division=6; Leibstandarte=3.5
+rupel | Battle of the Metaxas Line; Fort Roupel; Battle of Greece
+A: 18th Division, fort garrisons=3; 18th Division=4; 14th Division, part=2.5
+G: 5th Mountain Division=6; 125th Infantry Regiment=3.5; 6th Mountain Division=6; Assault engineers=1
+shkoder | Invasion of Yugoslavia; 3rd Army (Kingdom of Yugoslavia); 131st Armoured Division Centauro
+A: Zetska Division=9; Kosovska Division, part=3; Komski Detachment=4
+G: Centauro Division=6; Messina Division=5; Frontier guards=2; Marche Division, part=2
+nis | Invasion of Yugoslavia; 5th Army (Kingdom of Yugoslavia)
+A: Toplička Division=7; Šumadijska Division=4; Timočka Division=3; Tanks=0.5
+G: 11th Panzer Division=8; 5th Panzer Division=8; 60th Motorised Division=3
+heraklion | Battle of Heraklion; Battle of Crete; Battle of Crete order of battle
+A: 2nd Black Watch=1; 2nd York and Lancaster=1; 2nd Leicestershire=1; 2/4th Australian Battalion=1; 7th Medium Regiment, on foot=0.5; 3rd and 7th Greek Regiments=1.5; Heraklion garrison=0.5; 1st Argylls=1
+G: 1st Parachute Regiment=3; 2nd Parachute Regiment, 2nd Battalion=1; 1st Parachute Regiment, 3rd Battalion=1; Second lift=1; 5th Mountain Division, part=1
+agia | Battle of Crete; The Battle for Crete, nzhistory.govt.nz; Battle of Crete order of battle; 10th Infantry Brigade (New Zealand)
+A: New Zealand Composite Battalion=2; 6th Greek Regiment=1.5; 8th Greek Regiment=1.5; Divisional Cavalry=0.5; 19th Battalion=1; 4th New Zealand Brigade=1.5; Light tanks=0.25
+G: 3rd Parachute Regiment=3; Parachute engineers=1; Parachute machine gunners=1
+rethymno | Battle of Rethymno; Battle of Crete; Battle of Crete order of battle
+A: 2/1st Australian Battalion=1; 2/11th Australian Battalion=1; 4th Greek Regiment=1; 5th Greek Regiment=1; Cretan gendarmes=1
+G: 2nd Parachute Regiment, 1st Battalion=1; 2nd Parachute Regiment, 3rd Battalion=1; Parachute machine gunners=0.75
+pirgos | Battle of Maleme; Battle of Crete; Battle of Crete order of battle
+A: 20th Battalion=1; 28th Maori Battalion=1; 21st Battalion=1; 23rd Battalion=1; 22nd Battalion=0.5; New Zealand engineers=1; 3rd Hussars=0.5
+G: Assault Regiment=2; Parachute reserve=1; 100th Mountain Regiment=2; 85th Mountain Regiment=1.5
+kastelli | Battle of Crete; The Battle for Crete, nzhistory.govt.nz; Battle of Crete order of battle
+A: 1st Greek Regiment=2; Armed townspeople=1; Gendarmes=0.25
+G: 95th Engineer Battalion=1; 141st Mountain Regiment, part=1; Motorcycle company=0.25
+galatas | Battle of Crete; The Battle for Crete, nzhistory.govt.nz; 10th Infantry Brigade (New Zealand); Battle of Crete order of battle
+A: 18th Battalion=1; Composite Battalion=1; Russell Force=0.75; 19th Battalion=1; 20th Battalion=0.75; Band, pioneers and concert party=0.5; 23rd Battalion=0.5; 3rd Hussars=0.25
+G: 100th Mountain Regiment=2; Ramcke’s group=2; 3rd Parachute Regiment=1.5
+suda | Battle of 42nd Street; Battle of Crete; Battle of Crete order of battle
+A: 1st Welch and Rangers=2; 2/7th Australian Battalion=1; 2/8th Australian Battalion=0.75; 21st Battalion=0.75; 28th Maori Battalion=1; 19th and 22nd Battalions=1.5; 23rd Battalion=0.75; 2nd Greek Regiment=1; Royal Marines=1
+G: 100th Mountain Regiment=2; 141st Mountain Regiment=2; 85th Mountain Regiment=2; 3rd Parachute Regiment=1
+stylos | Battle of Crete; The Battle for Crete, nzhistory.govt.nz; Battle of Crete order of battle
+A: 23rd Battalion=0.75; 21st and 22nd Battalions=1; 28th Maori Battalion=1; 2/7th Australian Battalion=1; Layforce, two Commandos=1.5; 2/8th Australian Battalion=0.75; Rangers and gunners=0.5
+G: 85th Mountain Regiment=3; 95th Reconnaissance Battalion=0.75; 55th Motorcycle Battalion=1; 100th Mountain Regiment=1
+sfakia | Battle of Crete; The Battle for Crete, nzhistory.govt.nz; Battle of Crete order of battle
+A: 23rd Battalion=0.75; 18th Battalion=0.75; 20th Battalion=0.75; 2/7th Australian Battalion=1; 2/8th Australian Battalion=0.75; Royal Marines=1; 3rd Hussars=0.25; Layforce=0.75
+G: 100th Mountain Regiment=3; Mountain engineers=0.5; 85th Mountain Regiment, part=0.5
+uzice | Operation Uzice; Republic of Užice; 342nd Infantry Division (Wehrmacht)
+A: Workers’ Battalion of Užice=1; Užice Detachment=2; Posavina and Kosmaj Detachments=2.5; Čačak and Kraljevo Detachments=2; Escort of the staff=0.5
+G: 342nd Infantry Division=7; 113th Infantry Division, part=3; Tanks and police=1
+kozara | Battle of Kozara; Kozara Offensive
+A: 2nd Krajina Detachment, Shock Battalion=1; 2nd Krajina Detachment=3; 1st Krajina Detachment=1
+G: 714th Infantry Division=2; 704th Infantry Division=1.5; 1st Mountain Division of the Home Guard=2; Ustaše battalions=0.5
+bihac | Bihać Operation; Republic of Bihać
+A: 1st Krajina Brigade=1.75; 2nd Krajina Brigade=1.75; 5th Krajina Brigade=1.5; 3rd Krajina Brigade=1.5; 8th Banija Brigade=1.5; 4th Kordun Brigade=1.5; 2nd Lika Brigade=1.5
+G: 4th Ustaše Active Brigade=1.5; 2nd Home Guard Regiment=1.5; 12th Home Guard Regiment=1.5; Gendarmes and militia=1; Ustaše relief column=1
+neretva | Battle of the Neretva; Case White; 369th (Croatian) Infantry Division
+A: 2nd Proletarian Division=3; 1st Proletarian Division=2.5; 3rd Shock Division=2; 7th Banija Division=2; 9th Dalmatian Division=1.5
+G: Chetniks of Herzegovina=3; Chetniks of Montenegro and Sandžak=3; 717th Infantry Division=2; 369th Division=1.5; 718th Infantry Division=1.5; Italian garrison of Konjic=1
+sutjeska | Battle of the Sutjeska; Case Black; 369th (Croatian) Infantry Division; Raid on Drvar
+A: 1st Proletarian Division=3; 2nd Proletarian Division=2.5; 3rd Shock Division=2.5; 7th Banija Division=2
+G: 118th Jäger Division=3; 7th SS Division=3; 369th Division=2; 1st Mountain Division=1.5; Italian troops=1
+leros | Battle of Leros
+A: 4th Buffs=1; 2nd Royal Irish Fusiliers=1; 1st King’s Own=1; 2nd Royal West Kent=1; Long Range Desert Group=0.25; Italian garrison=1.5
+G: 22nd Division, 65th Regiment=1; 22nd Division, 16th Regiment=1; 440th Grenadier Regiment=1; 2nd Parachute Regiment=1; Brandenburg coastal raiders=0.75; 16th Regiment, second wave=1
+drvar | Raid on Drvar
+A: Escort Battalion=1; Officers’ school=0.5; Engineer brigade and town=0.5; 3rd Lika Proletarian Brigade=1.5; 1st Proletarian Corps, staff=0.5; 6th Lika Division=1
+G: 500th SS Parachute Battalion=1; 500th SS Parachute Battalion, second wave=0.25; Battle Group of the 373rd Division=1; 92nd Motorised Regiment=1.25; 7th SS Division, part=1
+batina | Battle of Batina; Vienna offensive
+A: 233rd Rifle Division=6; 51st Vojvodina Division=7; 73rd Guards Rifle Division=7; 236th Rifle Division=6; Guards mechanised brigade=3; 16th and 36th Vojvodina Divisions=6
+G: 31st SS Division=7; Brandenburg Division=4; 44th Division=3; Hungarian battalions=3; Alarm units=3; Panzer battle group=1; 71st Division, part=3
+knin | Battle of Knin; Knin operation; 264th Infantry Division (Wehrmacht); 373rd (Croatian) Infantry Division; 8th Corps (Yugoslav Partisans)
+A: 26th Dalmatian Division=10; 20th Dalmatian Division=8; 19th Dalmatian Division=8; 1st Tank Brigade=2
+G: 264th Infantry Division=8; 373rd Division, part=3; 392nd Division, part=1; Fortress and naval infantry=3; Chetniks of the Dinara Division=6
+mostar | Mostar operation; 369th (Croatian) Infantry Division; 8th Corps (Yugoslav Partisans)
+A: 26th Dalmatian Division=11; 9th Dalmatian Division=8; 19th Dalmatian Division=8; 29th Herzegovina Division=6; 1st Tank Brigade=2
+G: 370th Grenadier Regiment=3; 369th Division=4; 9th Mountain Division, Croatian=6; Ustaše=2; Chetniks=1.5; Relief from Sarajevo=2
+lika | Lika-Primorje operation; 373rd (Croatian) Infantry Division; 8th Corps (Yugoslav Partisans)
+A: 26th Dalmatian Division=9; 20th Dalmatian Division=9; 19th Dalmatian Division=9; 9th Dalmatian Division=8; 8th Kordun Division=6; 1st Tank Brigade=3
+G: 373rd Division=6; 392nd Division, part=4; 10th Croatian Division=4; 11th Croatian Division=4; 104th Jäger Division, part=3; Chetniks=2
+srem | Syrmian Front; 1st Proletarian Division; 1st Proletarian Brigade (Yugoslav Partisans)
+A: 1st Proletarian Division=9; 21st Serbian Division=9; 6th Proletarian Division=9; 48th Macedonian Division=6; 22nd Serbian Division=6; 5th Krajina Division=8; 2nd Tank Brigade=3
+G: 41st Fortress Division=6; 22nd Volksgrenadier Division=6; 11th Luftwaffe Field Division=5; 963rd Fortress Brigade=4; 117th Jäger Division=4; Croatian brigades=3
+rijeka | Trieste operation; Lika-Primorje operation; 373rd (Croatian) Infantry Division; 8th Corps (Yugoslav Partisans)
+A: 13th Littoral Division=8; 19th Dalmatian Division=8; 43rd Istrian Division=6; 26th Dalmatian Division=9; 20th Dalmatian Division=8; 2nd Tank Brigade, part=2
+G: 237th Infantry Division=7; 188th Mountain Division=7; Fortress battalions=4; 392nd Division, remains=3; Police and coastal artillery=2

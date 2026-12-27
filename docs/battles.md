@@ -517,8 +517,13 @@ Each campaign follows one real army or army group through the battles it fought,
 | The Polish Army | Polish Army | 14 | 1 to 7 September 1939: Mokra, The Tuchola Forest, Jordanów, Mława, Piotrków<br>7 to 20 September 1939: Wizna, Warsaw, The Bzura, Lwów, Kępa Oksywska<br>13 September to 5 October 1939: Modlin, Brześć, Tomaszów Lubelski, Kock |
 | The French Army | French Army | 12 | Spring 1940: Norway and Belgium: Hannut, Narvik, The Gembloux Gap<br>Spring 1940: the Meuse: Dinant, Monthermé, Sedan, Stonne<br>May to June 1940: the pocket: Abbeville, Lille<br>June 1940: Amiens, Rethel, The cadets of Saumur |
 | The Finnish Army | Finnish Army | 12 | December 1939: Taipale, Kollaa, Suomussalmi, Tolvajärvi<br>January to March 1940: The Raate Road, Kuhmo, Summa, Viipuri<br>Summer 1941: Porlampi<br>Summer 1944: Tali and Ihantala, Vuosalmi, Ilomantsi |
+| The Yugoslav Army and the Partisans | Yugoslav Army and Partisans | 16 | Spring 1941: Skopje, The road to Shkodër, Niš<br>Autumn 1941: Užice and Kadinjača<br>Summer 1942: The way out of Kozara<br>Autumn 1942: Bihać<br>Spring 1943: The Neretva, The Sutjeska<br>Spring 1944: Drvar<br>Autumn 1944: Belgrade, Batina, Knin<br>Winter and spring 1945: Široki Brijeg and Mostar, Bihać and the Lika, The Syrmian Front, Rijeka |
+| The Greek Army | Greek Army | 15 | Autumn 1940: Kalpaki, The Pindus, Morava and Ivan, Himarë<br>Winter 1941: The Klisura Pass, Hill 731<br>April 1941: The Metaxas Line, Vevi, Thermopylae<br>May 1941: Maleme, Rethymno, Heraklion, Kastelli<br>1942 to 1944, abroad: El Alamein, Rimini |
+| Creforce: Greece and Crete | British forces | 12 | April 1941: Vevi, Thermopylae<br>20 May 1941: Maleme, Prison Valley, Rethymno, Heraklion<br>22 to 25 May 1941: Counter-attack at Pirgos, Kastelli, Galatas<br>End of May 1941: Forty-Second Street, Stylos and Babali Hani, The road to Sfakia |
+| The 12th Army and Army Group F | German forces | 24 | Spring 1941: Skopje, The Metaxas Line, Niš, Vevi, Thermopylae<br>May 1941: Maleme, Prison Valley, Rethymno, Heraklion, Counter-attack at Pirgos, Galatas, Forty-Second Street, Stylos and Babali Hani<br>1943: The Neretva, The Sutjeska, Leros<br>Spring 1944: Drvar<br>Autumn 1944: Belgrade, Batina, Knin<br>Winter and spring 1945: Široki Brijeg and Mostar, Bihać and the Lika, The Syrmian Front, Rijeka |
+| The Royal Italian Army | Italian Army | 12 | Autumn 1940: Kalpaki, The Pindus, Morava and Ivan, Himarë<br>Winter and spring 1941: The Klisura Pass, Hill 731, The road to Shkodër<br>1941: Libya: The Siege of Tobruk, Sidi Rezegh<br>1942: Libya and Egypt: Bir Hakeim, Ruweisat Ridge, El Alamein |
 
-Four battles belong to no campaign and are single battles only: Kvam, Vevi, Thermopylae and Maleme.
+One battle belongs to no campaign and is a single battle only: Kvam.
 
 ## More battles of these armies
 
@@ -765,15 +770,120 @@ Four battles belong to no campaign and are single battles only: Kvam, Vevi, Ther
 
 **Aachen.** The ring and the fight in the city are one battle.
 
-**Belgrade.** The partisans are drawn as Soviet infantry of 1941.
+**Belgrade.** The Soviet corps and the Partisans fight side by side, each with its own soldiers.
 
 **Priekule.** The last week of February 1945. The Latvian soldiers on both sides are part of the divisions named.
 
 **Remagen.** The bridge is there from the first turn to the last. In truth it fell down on the day the battle ends.
 
+## Yugoslavia, Greece and Crete
+
+Battles of the five campaigns that begin in the Balkans. They are in `battles/balkans.js` and `battles/crete.js`.
+
+| Battle | Date | A turn | A hex | Attacker |
+| --- | --- | --- | --- | --- |
+| The Pindus | 28 October to 13 November 1940 | half a day | 1500 m | Italian Army |
+| Kalpaki | 2 to 8 November 1940 | half a day | 1100 m | Italian Army |
+| Morava and Ivan | 14 to 22 November 1940 | half a day | 1200 m | Greek Army |
+| Himarë | 13 to 24 December 1940 | half a day | 900 m | Greek Army |
+| The Klisura Pass | 6 to 11 January 1941 | half a day | 1100 m | Greek Army |
+| Hill 731 | 9 to 24 March 1941 | half a day | 800 m | Italian Army |
+| Skopje | 6 to 9 April 1941 | part of a day | 2800 m | German forces |
+| The Metaxas Line | 6 to 9 April 1941 | part of a day | 1100 m | German forces |
+| The road to Shkodër | 7 to 13 April 1941 | half a day | 1400 m | Yugoslav Army |
+| Niš | 8 to 9 April 1941 | part of a day | 2400 m | German forces |
+| Heraklion | 20 to 29 May 1941 | half a day | 600 m | German forces |
+| Prison Valley | 20 to 22 May 1941 | part of a day | 500 m | German forces |
+| Rethymno | 21 to 26 May 1941 | part of a day | 800 m | British forces |
+| Counter-attack at Pirgos | 22 to 23 May 1941 | part of a day | 420 m | British forces |
+| Kastelli | 24 to 27 May 1941 | part of a day | 400 m | German forces |
+| Galatas | 25 May 1941 | three quarters of an hour | 280 m | German forces |
+| Forty-Second Street | 26 to 27 May 1941 | part of a day | 500 m | German forces |
+| Stylos and Babali Hani | 28 May 1941 | an hour | 500 m | German forces |
+| The road to Sfakia | 29 to 31 May 1941 | part of a day | 700 m | German forces |
+| Užice and Kadinjača | 25 to 30 November 1941 | part of a day | 1200 m | German forces |
+| The way out of Kozara | 3 to 5 July 1942 | part of a day | 1800 m | Yugoslav Partisans |
+| Bihać | 2 to 4 November 1942 | part of a day | 1200 m | Yugoslav Partisans |
+| The Neretva | 6 to 15 March 1943 | part of a day | 1600 m | Yugoslav Partisans |
+| The Sutjeska | 5 to 13 June 1943 | part of a day | 1400 m | Yugoslav Partisans |
+| Leros | 12 to 16 November 1943 | part of a day | 550 m | German forces |
+| Drvar | 25 to 26 May 1944 | 90 minutes | 900 m | German forces |
+| Batina | 11 to 29 November 1944 | half a day | 1000 m | Red Army |
+| Knin | 25 November to 4 December 1944 | half a day | 1400 m | Yugoslav Partisans |
+| Široki Brijeg and Mostar | 6 to 15 February 1945 | half a day | 1300 m | Yugoslav Partisans |
+| Bihać and the Lika | 20 March to 7 April 1945 | half a day | 1900 m | Yugoslav Partisans |
+| The Syrmian Front | 12 to 13 April 1945 | part of a day | 1500 m | Yugoslav Partisans |
+| Rijeka | 17 April to 3 May 1945 | half a day | 1100 m | Yugoslav Partisans |
+
+**The Pindus.** The Julia Division’s march and its retreat are one battle.
+
+**Kalpaki.** Only the middle of the front, where the Centauro’s tanks attacked. The river stands for the marshes they stuck in.
+
+**Morava and Ivan.** The Morava heights and the town. The Italian garrison of the plateau is an estimate.
+
+**Himarë.** The road along the coast in December, with snow above it.
+
+**The Klisura Pass.** The pass and the heights on both sides of it.
+
+**Hill 731.** The Italian spring offensive, shortened to the days when most divisions attacked.
+
+**Skopje.** The road from the border and the pass at Stracin. The Yugoslav units were still being called up, so they are weak.
+
+**The Metaxas Line.** The forts are drawn as dug-in troops in villages and on heights, not as concrete.
+
+**The road to Shkodër.** The Yugoslav attack, which got to the edge of the town.
+
+**Niš.** The advance guard of Panzer Group 1 against the Yugoslav 5th Army.
+
+**Heraklion.** From the landing to the night the ships came. The evacuation itself is not played.
+
+**Prison Valley.** The battles round the prison, up to the moment when the reservoir is lost.
+
+**Rethymno.** Both groups of paratroopers, east and west of the airstrip.
+
+**Counter-attack at Pirgos.** The counter-attack of 22 May towards the airfield, which began hours too late.
+
+**Kastelli.** The first landing and the attack that took the town are one battle. The New Zealand advisers are not separate units.
+
+**Galatas.** One day, 25 May, with the counter-attack in the evening.
+
+**Forty-Second Street.** The bayonet charge at 42nd Street and the loss of Canea are one battle.
+
+**Stylos and Babali Hani.** The rearguards of one day. The Italian landing in the east is left out.
+
+**The road to Sfakia.** The rearguard on the plateau and the road down to the sea.
+
+**Užice and Kadinjača.** The Workers’ Battalion is one group. Chetniks, who were fighting the Partisans at the same time, are left out.
+
+**The way out of Kozara.** Only the night when part of the encircled people got out. It is played from the Partisan side in its campaign. The German campaign leaves it out, as it does Užice.
+
+**Bihać.** The brigades from three sides are all there on the first evening.
+
+**The Neretva.** The crossing and the way to the Drina. The defence at Gornji Vakuf is played by the group that holds the road from Prozor.
+
+**The Sutjeska.** The breakout of the main group. The 3rd Division, which was destroyed, begins far back.
+
+**Leros.** The Italian garrison of the island fights on the British side and is drawn as British infantry with its own name.
+
+**Drvar.** The Partisans of the town are few, and the brigades arrive hour by hour. Tito himself is not a unit.
+
+**Batina.** The Soviet 57th Army and the Partisans of Vojvodina fight side by side.
+
+**Knin.** The tanks are the M3A3 Stuarts of the 1st Tank Brigade.
+
+**Široki Brijeg and Mostar.** Široki Brijeg and Mostar are one battle.
+
+**Bihać and the Lika.** The first part of the last offensive. Gospić lies off the map.
+
+**The Syrmian Front.** Two days of April 1945. The winter in the trenches is told in the text.
+
+**Rijeka.** The line on the Rječina and the way round it. The race to Trieste is told in the text.
+
+The French R35 tanks of the Yugoslav army are drawn with the shape of the Hotchkiss, and the Fiat G.50 with that of another radial-engined fighter. Chetniks and Croatian troops are drawn as German infantry.
+
 ## Bent for play
 
-- Infantry of one side often shares one look, also where Norwegians, Greeks, Australians, Canadians or Poles fought. On the German side Romanian and most Hungarian infantry looks German, and on the Soviet side Poles and Romanians look Soviet.
+- Infantry of one side often shares one look, also where Norwegians, Australians, Canadians or Poles fought. On the German side Romanian and most Hungarian infantry looks German, and on the Soviet side Poles and Romanians look Soviet.
 - The Finnish army has its own uniform and guns, but its field guns and trucks are drawn as those of other armies. In the Winter War battles lakes and rivers are frozen: `ice: true` turns water into ice, which can be crossed and gives no cover.
 - What a unit stands for differs from battle to battle: a company in the small ones, a battalion in most, a regiment in the greatest. The game says which on the briefing. [forces.md](forces.md) compares every battle with the battalions that were there, with sources and what is only estimated.
 - Some places moved by up to a hex so that roads and villages fall in hex centres.

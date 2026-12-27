@@ -25321,7 +25321,7 @@
   "cols": 34,
   "rows": 24,
   "zoom": 13,
-  "style": "prokhorovka",
+  "style": "omaha",
   "places": {
    "Skopje": [
     41.9962,
@@ -25464,7 +25464,7 @@
   "cols": 34,
   "rows": 20,
   "zoom": 13,
-  "style": "prokhorovka",
+  "style": "omaha",
   "places": {
    "Niš": [
     43.3211,
@@ -25740,7 +25740,7 @@
   "cols": 32,
   "rows": 22,
   "zoom": 13,
-  "style": "bastogne",
+  "style": "omaha",
   "places": {
    "Užice": [
     43.8565,
@@ -25886,7 +25886,7 @@
   "cols": 32,
   "rows": 20,
   "zoom": 13,
-  "style": "bastogne",
+  "style": "omaha",
   "places": {
    "Prijedor": [
     44.9801,
@@ -26035,7 +26035,7 @@
   "cols": 30,
   "rows": 20,
   "zoom": 13,
-  "style": "bastogne",
+  "style": "omaha",
   "places": {
    "Bihać": [
     44.8147,
@@ -26314,7 +26314,7 @@
   "cols": 30,
   "rows": 24,
   "zoom": 13,
-  "style": "bastogne",
+  "style": "omaha",
   "places": {
    "Tjentište": [
     43.347,
@@ -26387,10 +26387,6 @@
    "Grdijevići": [
     43.3832,
     18.9048
-   ],
-   "Vučevo": [
-    43.3324,
-    18.8201
    ],
    "Gornja Bodežišta": [
     43.2568,
@@ -26488,7 +26484,7 @@
   "cols": 30,
   "rows": 20,
   "zoom": 13,
-  "style": "bastogne",
+  "style": "omaha",
   "places": {
    "Drvar": [
     44.3741,
@@ -26558,10 +26554,6 @@
     44.314,
     16.4575
    ],
-   "Zaglavica": [
-    44.432,
-    16.3337
-   ],
    "Vaganj": [
     44.3379,
     16.2699
@@ -26576,8 +26568,8 @@
   ],
   "heights": {
    "Šobića Glavica": [
-    44.373,
-    16.385
+    44.367,
+    16.374
    ],
    "Cave": [
     44.387,
@@ -27177,7 +27169,7 @@
   "cols": 30,
   "rows": 22,
   "zoom": 13,
-  "style": "bastogne",
+  "style": "italy",
   "places": {
    "Bihać": [
     44.8147,
@@ -28827,7 +28819,7 @@
   "cols": 28,
   "rows": 20,
   "zoom": 13,
-  "style": "prokhorovka",
+  "style": "italy",
   "places": {
    "Kastelli": [
     35.4933,
@@ -28930,7 +28922,7 @@
   "cols": 28,
   "rows": 22,
   "zoom": 13,
-  "style": "prokhorovka",
+  "style": "italy",
   "places": {
    "Galatas": [
     35.4983,
@@ -29016,7 +29008,7 @@
     35.4796,
     23.9624
    ],
-   "Káto Stalós": [
+   "Kato Stalos": [
     35.5146,
     23.9426
    ],
@@ -29063,7 +29055,7 @@
   "cols": 30,
   "rows": 18,
   "zoom": 13,
-  "style": "prokhorovka",
+  "style": "italy",
   "places": {
    "Maleme": [
     35.5222,
@@ -29175,7 +29167,7 @@
   "cols": 30,
   "rows": 20,
   "zoom": 13,
-  "style": "prokhorovka",
+  "style": "italy",
   "places": {
    "Galatas": [
     35.4983,
@@ -29272,7 +29264,7 @@
   "cols": 28,
   "rows": 22,
   "zoom": 13,
-  "style": "prokhorovka",
+  "style": "italy",
   "places": {
    "Suda": [
     35.4871,
@@ -29377,7 +29369,7 @@
   "cols": 24,
   "rows": 26,
   "zoom": 13,
-  "style": "prokhorovka",
+  "style": "italy",
   "places": {
    "Stylos": [
     35.4324,
@@ -29501,7 +29493,7 @@
   "cols": 24,
   "rows": 28,
   "zoom": 13,
-  "style": "prokhorovka",
+  "style": "italy",
   "places": {
    "Sfakia": [
     35.2013,
