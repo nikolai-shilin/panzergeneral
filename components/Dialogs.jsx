@@ -62,7 +62,7 @@ function Shop({ play, items, pick }) {
 // one vehicle on its own, to turn with a finger, the mouse or the arrow keys
 function Closer({ play, type }) {
   const cv = useRef(null), [ready, setReady] = useState(false), snow = !!SCENARIOS[play.s.scn].snow;
-  useEffect(() => { let v, gone = false; import('../lib/three/viewer').then(({ Viewer }) => { if (gone) return; v = new Viewer(cv.current, type, snow); setReady(true); }); return () => { gone = true; v?.dispose(); }; }, [type, snow]);
+  useEffect(() => { let v, gone = false; import('../lib/three/viewer').then(async ({ Viewer, prepare }) => { await prepare(type); if (gone) return; v = new Viewer(cv.current, type, snow); setReady(true); }); return () => { gone = true; v?.dispose(); }; }, [type, snow]);
   return <div className="stand"><canvas ref={cv} tabIndex={0} role="img" aria-label={`${TYPES[type].name}. Drag or use the arrow keys to turn it.`} />{!ready && <p role="status">Bringing it up</p>}</div>;
 }
 const STAY = ['finale', 'briefing', 'army', 'debrief', 'epilogue'];
