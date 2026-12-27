@@ -28,7 +28,7 @@ for (const arg of process.argv.slice(2)) {
     const s = hardground.stage, units = [...s.pieces.views.values()].map((v) => v.u), armour = (u) => ['tank', 'at', 'recon'].includes(u.cls) || /_(t34|t26|bt|kv|su|is|tiger|pz|panther|stug|m4|m5|m10|m18|m36|hetzer|char|s35|h39|b1|mat|mk6|38t|7tp|cav)/.test(u.type);
     const near = (u) => units.reduce((a, v) => a + (v !== u && Math.hypot(u.x - v.x, u.y - v.y) < 3.2 ? (armour(v) ? 2 : 0.7) * (v.side !== u.side ? 1.5 : 1) : 0), 0);
     const ranked = (units.some((v) => v.type === n) ? units.filter((v) => v.type === n) : units.some(armour) ? units.filter(armour) : units).sort((a, b) => near(b) - near(a)), u = ranked[Math.min(+n || 0, ranked.length - 1)];
-    s.spin = false; s.land.uGrid.value = 0; s.land.show(() => [0, 0, 0]);
+    s.spin = false; s.flags.group.visible = false; s.land.uGrid.value = 0; s.land.show(() => [0, 0, 0]);
     Object.assign(s.view, { x: (u.x + (u.y & 1) / 2 + 0.5) * 10, z: (u.y * Math.sqrt(3) / 2 + 0.577) * 10, d: 19, yaw, tilt: 0.34 });
     for (let i = 0; i < 10; i++) { s.step(0.08); await new Promise((r) => setTimeout(r, 120)); } return u.type;
   }, [+yaw, n]);
