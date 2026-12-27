@@ -63,13 +63,18 @@ class Kit:
         if smooth:
             me.shade_smooth(); me.set_sharp_from_angle(angle=math.radians(angle))
             if bevel: m = o.modifiers.new('w', 'WEIGHTED_NORMAL'); m.keep_sharp = True; m.weight = 90; self.apply(o)
-        o['group'], o['layer'], o['move'] = self.group, self.layer, json.dumps(self.move); self.objs.append(o); return o
+        o['group'], o['layer'], o['move'] = self.group, self.layer, json.dumps(self.move); self.objs.append(o); O.scene.collection.objects.unlink(o); return o
 
-    def apply(self, o):
+    def apply(self, o): # finished parts wait outside the scene (see back), or each step would work through all of them again
+        if o.name not in O.scene.collection.objects: O.scene.collection.objects.link(o)
         me = D.meshes.new_from_object(o.evaluated_get(O.evaluated_depsgraph_get()), preserve_all_data_layers=True, depsgraph=O.evaluated_depsgraph_get()); o.modifiers.clear(); o.data = me; return o
 
+    def back(self): [O.scene.collection.objects.link(o) for o in self.objs if o.name not in O.scene.collection.objects]; return self
+
     def mesh(self, verts, faces):
-        me = D.meshes.new('m'); me.from_pydata([tuple(v) for v in verts], [], faces); bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free(); return me
+        me = D.meshes.new('m'); me.from_pydata([tuple(v) for v in verts], [], faces); bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5); bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        if all(e.is_manifold for e in bm.edges) and bm.calc_volume(signed=True) < 0: bmesh.ops.reverse_faces(bm, faces=bm.faces)  # inside out: thin bent sheets
+        bm.to_mesh(me); bm.free(); return me
 
     # ---- parts made once at the origin (group) and placed many times
     def put(self, group, m, layer='body', move=None, spin=False): self.inst.append(dict(group=group, m=m, layer=layer, move=move, spin=spin))
@@ -160,7 +165,7 @@ class Kit:
     def cut(self, o, *tools):
         """take other parts out of a part"""
         for t in tools:
-            m = o.modifiers.new('x', 'BOOLEAN'); m.object = t; m.operation = 'DIFFERENCE'; m.solver = 'EXACT'; self.apply(o); self.objs.remove(t); D.objects.remove(t)
+            m = o.modifiers.new('x', 'BOOLEAN'); m.object = t; m.operation = 'DIFFERENCE'; m.solver = 'EXACT'; self.apply(o); self.objs.remove(t); D.objects.remove(t); O.scene.collection.objects.unlink(o)
         o.data.shade_smooth(); o.data.set_sharp_from_angle(angle=math.radians(35)); return o
 
     # ---- small things, seen only in the fine pass unless they are big
@@ -259,14 +264,16 @@ class Kit:
         for i in range(n): self.add(self.boxmesh(l / n * .55, .012, w, 0, 0, 0), 'paint', 0, at=m @ place(-l / 2 + (i + .5) * l / n, .022, 0, 0, 0, .5))
 
     # ---- markings: flat shapes laid on whatever lies under them
-    def decal(self, shapes, x, y, z, normal, up, stuff='white', lift=.003, on=None, reach=.4):
+    def decal(self, shapes, x, y, z, normal, up, stuff='white', lift=.003, on=None, reach=.4, size=.3):
         n, u = V(normal).normalized(), V(up); u = (u - n * u.dot(n)).normalized(); r = u.cross(n); tree = self.tree(on)
-        for pts, holes in shapes:
-            c = D.curves.new('c', 'CURVE'); c.dimensions = '2D'; c.fill_mode = 'BOTH'
-            for l in [pts] + holes:
-                s = c.splines.new('POLY'); s.points.add(len(l) - 1); s.use_cyclic_u = True
-                for q, p in zip(s.points, l): q.co = (*p, 0, 1)
-            me = self.curve(c); bm = bmesh.new(); bm.from_mesh(me)
+        for shape in shapes if not isinstance(shapes, str) else [shapes]: # words and numbers are set in Blender's own plain letters, one metre high
+            if isinstance(shape, str): c = D.curves.new('c', 'FONT'); c.body = shape; c.align_x = 'CENTER'; c.size = size * 1.4; c.space_character = 1.06; c.offset = size * .018
+            else:
+                c = D.curves.new('c', 'CURVE'); c.dimensions = '2D'; c.fill_mode = 'BOTH'
+                for l in [shape[0]] + shape[1]:
+                    s = c.splines.new('POLY'); s.points.add(len(l) - 1); s.use_cyclic_u = True
+                    for q, p in zip(s.points, l): q.co = (*p, 0, 1)
+            me = self.curve(c); bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=.0004)
             for _ in range(2): bmesh.ops.subdivide_edges(bm, edges=[e for e in bm.edges if e.calc_length() > .09], cuts=1); bmesh.ops.triangulate(bm, faces=bm.faces)
             for v in bm.verts:
                 p = V((x, y, z)) + r * v.co.x + u * v.co.y; h = tree.ray_cast(p + n * reach / 2, -n, reach); v.co = (h[0] if h[0] else p) + n * lift
