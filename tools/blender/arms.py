@@ -2,7 +2,7 @@
 # a little above it (lib/three/arms.js has the same frame). Each is made once in the file of the soldiers who carry it.
 from kit import *
 
-STUFF.update({'blue': (0, '#26272a'), 'grey': (0, '#45464a'), 'm_stock': (0, None, 11), 'shell': (0, '#a5823f'), 'slot': (0, '#0c0c0d')})
+STUFF.update({'blue': (0, '#33353a'), 'grey': (0, '#45464a'), 'm_stock': (0, None, 11), 'shell': (0, '#a5823f'), 'slot': (0, '#0c0c0d')})
 AWAY = {'rifle': 3, 'smg': 4, 'mg': 5}  # they lie beside the man while the light is worked out
 
 
