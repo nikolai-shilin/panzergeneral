@@ -91,7 +91,8 @@ def shore(H, L):
 b64 = lambda a: base64.b64encode(a.tobytes()).decode()
 def build(name, a):
     os.makedirs(OUT, exist_ok=True); meta = dict(hexKm=a['hexKm'])
-    for part, margin, tw, gw, lw in (('near', MARGIN, 2560, 400, 640), ('far', FAR, 1024, 192, 256)):
+    wide = (a['cols'] + 2 * MARGIN) / 38  # maps differ in size: a hex gets the same detail on all of them, up to what a phone can hold
+    for part, margin, tw, gw, lw in (('near', MARGIN, min(3200, round(2560 * wide)), min(520, round(400 * wide)), round(640 * wide)), ('far', FAR, 1024, 192, 256)):
         f = frame(a, margin); r = f['h'] / f['w']; th, gh, lh = round(tw * r), round(gw * r), round(lw * r)
         L = cover(f, tw, th); H = height(f, gw, gh, a['zoom'] - (0 if part == 'near' else 2)); C = colour(a, f, tw, th)
         if a.get('sea'): H = shore(H, L)

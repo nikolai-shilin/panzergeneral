@@ -60,7 +60,7 @@ const STAY = ['finale', 'briefing', 'army', 'debrief', 'epilogue'];
 function Body({ play }) {
   const { s, dialog } = play, sc = s && SCENARIOS[s.scn], shut = () => play.show(null), Close = ({ children = 'Close' }) => <div className="row"><button className="go" onClick={shut}>{children}</button></div>;
   if (dialog === 'army') return <Army play={play} />;
-  if (dialog === 'theatre') { const id = campaignOf(play.pick), c = CAMPAIGNS[id]; return <><h2>{c.title}</h2><p className="when">{c.date}, {c.battles.length} battles. Tap a battle to see where it leads.</p><Theatre key={id} id={id} side={play.look} /><Close /></>; }
+  if (dialog === 'theatre') { const id = CAMPAIGNS[play.road]?.battles.includes(play.pick) ? play.road : campaignOf(play.pick), c = CAMPAIGNS[id]; return <><h2>{c.title}</h2><p className="when">{c.date}, {c.battles.length} battles. Tap a battle to see where it leads.</p><Theatre key={id} id={id} side={play.look} /><Close /></>; }
   if (dialog === 'debrief') return <Debrief play={play} />;
   if (dialog === 'epilogue') return <Epilogue play={play} />;
   if (dialog === 'replace') return <><h2>Start again?</h2><p>You have a campaign under way: {CAMPAIGNS[play.camp.id].title}, battle {play.camp.stage + 1}. A new one takes its place, and that army is gone.</p><div className="row"><button className="go" onClick={shut}>Keep my campaign</button><button onClick={() => { shut(); play.enlist(...play.want); }}>Start the new one</button></div></>;

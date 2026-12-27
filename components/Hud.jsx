@@ -39,12 +39,12 @@ function Strip({ play }) {
 }
 
 export default function Hud({ play }) {
-  const { s } = play, sc = SCENARIOS[s.scn];
+  const { s } = play, sc = SCENARIOS[s.scn], need = E.goal(sc), all = sc.objectives.length;
   return (
     <>
       <Strip play={play} />
       {play.goals && <aside className="goals">
-        <p>{s.human === sc.attacker ? `Take all ${COUNT[sc.objectives.length]}` : 'Hold at least one'}</p>
+        <p>{s.human === sc.attacker ? need < all ? `Take any ${COUNT[need]} of the ${COUNT[all]}` : `Take all ${COUNT[all]}` : need < all ? `Do not lose ${COUNT[need]} at once` : 'Hold at least one'}</p>
         {sc.objectives.map((k) => <button key={k} aria-label={`${sc.names[k]}, held by ${nationOf(s.scn, s.owner[k]).name}. Show it`} onClick={() => play.stage.look(...E.unkey(k), { force: true, clear: play.clear })}><img src={flagOf(s.scn, s.owner[k])} alt="" />{sc.names[k]}</button>)}
       </aside>}
       <nav className="tools" aria-label="Orders">

@@ -54,11 +54,11 @@ for line in open(os.path.join(HERE, 'forces.txt')):
     for item in side[2].split('; '):
         name, n = item.rsplit('=', 1)
         flag, n = (n[-1], n[:-1]) if n[-1] in 'se' else ('d', n)
-        if int(n) == 0:
+        if float(n) == 0:
             continue
         if flag != 'e' and not named(name, text):
             flag = 'e'
             bad.append(f'{battle}: {name}')
-        out[battle][side[1]].append([name, int(n), flag])
+        out[battle][side[1]].append([name, float(n) if '.' in n else int(n), flag])
 print('not named in the articles:', '; '.join(bad))
 open(os.path.join(HERE, 'forces.json'), 'w').write('{\n' + ',\n'.join(json.dumps(k) + ': ' + json.dumps(v, ensure_ascii=False) for k, v in out.items()) + '\n}\n')

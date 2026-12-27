@@ -1,0 +1,149 @@
+# How seasoned and how strong every formation of forces.txt was when the battle began, in the same order as there.
+# id, what one unit of men or tanks stands for on both sides (company, half a battalion, battalion, pair of battalions, regiment of three),
+# then level/strength of each formation. Level: 0 raw, 1 trained but never in battle, 2 has fought, 3 seasoned, 4 veteran, 5 picked and veteran.
+# Strength: the share of its full strength in tenths, 10 being complete. Read from the course of the war up to that day:
+# where a formation had fought, how long, and what it had just lost. They are judgements, not counted returns.
+mokra half A 2/10 1/9 G 1/10 1/10 1/10
+mlawa battalion A 1/9 1/9 1/10 G 1/9 1/10 1/10 1/10 1/10
+piotrkow battalion A 1/9 1/8 1/9 1/10 1/9 G 2/9 2/8 1/10
+bzura battalion A 1/9 1/9 1/9 1/9 2/9 1/8 G 1/9 1/9 2/9 2/7 2/9
+tomaszow battalion A 2/7 2/6 2/6 1/7 2/5 2/5 G 2/8 2/8 1/9 1/9
+warsaw battalion A 2/6 2/6 2/5 1/5 2/6 2/6 0/7 G 2/6 2/9 2/9 2/9 2/9 1/10
+kock battalion A 1/7 1/7 2/7 2/7 G 2/9 2/9
+kvam company A 1/9 1/4 1/7 G 1/9 1/10 1/9
+hannut battalion A 1/10 1/8 G 2/10 2/10 1/10 1/10
+sedan battalion A 0/9 0/8 0/10 1/9 1/10 1/10 G 3/10 3/10 2/10 2/10 2/10
+stonne battalion A 2/10 1/7 1/9 G 2/8 3/8 1/10 1/10
+arras half A 1/7 1/7 2/6 2/7 2/5 1/7 G 3/7 1/10 2/8
+vevi half A 2/9 2/10 2/8 2/6 G 4/9 3/9 2/9
+thermopylae half A 2/9 2/9 2/9 2/4 2/8 G 2/9 3/9 3/7
+maleme half A 2/8 2/8 2/8 1/6 2/6 G 4/9 3/10 3/10 3/9
+raseiniai battalion A 1/8 1/9 1/8 0/8 1/8 G 3/10 3/10 2/10 2/10 3/10
+dubno battalion A 1/6 1/8 1/6 1/8 1/6 G 3/8 3/9 3/10 3/9 3/9 3/9 2/9
+smolensk battalion A 1/7 0/6 1/7 2/5 1/4 G 3/8 3/6 3/6 3/8 3/9
+yelnya battalion A 3/8 2/8 2/7 1/6 1/7 1/8 1/7 1/8 1/8 G 3/7 3/8 3/7 3/7 3/7
+mtsensk battalion A 1/9 1/9 2/8 2/8 1/8 G 4/6 4/6 3/7
+tula battalion A 2/4 1/8 2/6 1/7 1/8 3/7 G 4/4 4/4 4/4 4/4 3/6 3/5
+istra battalion A 4/6 1/6 2/6 1/8 1/8 2/5 G 4/4 4/4 4/4 3/5 3/5
+sidirezegh battalion A 2/10 1/10 3/10 3/10 1/10 3/10 2/10 2/10 2/10 G 3/9 3/9 3/9 2/9 2/8 2/8 2/9
+knightsbridge battalion A 2/9 3/9 3/9 3/9 3/9 2/9 3/9 2/9 G 4/9 4/9 4/9 3/8 3/8 4/9
+alamhalfa battalion A 1/10 3/8 1/10 3/8 4/7 4/8 G 4/8 4/8 4/8 3/7 2/8 3/7 3/10
+alamein battalion A 4/9 2/10 4/9 2/9 3/10 2/10 3/10 3/9 G 2/9 2/8 2/8 4/8 4/8 2/8 4/7 3/8 3/9
+thala battalion A 2/7 1/7 3/9 2/8 0/6 1/9 0/7 3/9 2/6 G 4/7 4/7 4/6 2/7
+tebaga battalion A 4/9 3/9 3/9 3/8 G 4/5 3/7 4/5 2/6
+voronezh battalion A 1/8 1/9 1/9 1/9 1/8 2/8 G 3/10 4/10 3/9 3/9 3/9 2/9
+kalach battalion A 2/7 1/7 2/7 G 4/8 3/8 3/8 3/8 3/8 3/8 3/8 3/8
+stalingrad battalion A 3/3 3/10 2/8 2/9 2/6 3/8 3/7 2/9 2/8 2/5 G 3/6 3/6 3/6 3/6 3/7 4/5 4/5 4/6 3/6 3/6 4/9
+verkhnekumsky battalion A 3/8 2/5 3/6 3/9 2/8 G 4/10 4/4 4/5 1/3
+tatsinskaya battalion A 2/9 2/7 3/8 G 0/6 4/7 4/6 1/8 2/7
+kharkov43 battalion A 3/4 2/5 3/7 2/6 3/6 2/5 1/9 G 5/8 5/7 5/9 4/6 4/5 3/6
+cherkasskoye battalion A 4/9 4/9 3/9 3/9 3/9 4/9 G 5/10 4/9 4/9 3/9 1/10 3/9
+ponyri battalion A 3/8 3/7 3/9 3/9 3/10 3/10 3/9 G 3/7 3/7 4/8 4/7 3/9 3/9 4/9 2/8
+prokhorovka battalion A 3/9 3/9 4/7 3/9 4/6 3/6 4/6 G 5/7 5/7 5/8 3/6
+belgorod pair A 3/8 4/6 3/6 3/8 2/9 2/6 G 3/5 4/5 4/4 3/4 3/6 3/5
+kharkov pair A 3/6 3/5 3/4 3/6 2/6 G 4/4 3/4 3/4 3/5 3/4 2/7 5/5 4/4
+kyiv pair A 3/6 4/6 3/6 4/7 2/10 G 3/4 3/4 3/4 4/4 3/4 3/4 4/5 1/9
+brusilov battalion A 3/5 4/7 4/6 4/7 G 5/9 4/10 4/4 4/4 1/6 5/4 3/3
+primosole half A 3/8 3/7 3/7 3/8 3/7 4/9 G 4/9 4/9 3/9 1/6 2/6
+salerno battalion A 3/9 3/9 1/10 3/9 4/9 4/9 4/9 2/9 G 3/8 3/7 3/8 3/5 3/6 2/8
+ortona half A 3/8 3/8 3/8 G 4/7 2/8
+aprilia battalion A 3/8 3/8 3/8 3/8 4/8 4/8 G 2/8 3/7 1/8 2/8 1/10 3/7 4/7 3/7 3/6
+cassino battalion A 2/9 2/9 2/10 4/8 4/8 4/8 3/9 3/9 3/7 G 5/6 3/7 3/7 3/8 3/7 3/7
+coriano battalion A 3/9 3/9 4/8 4/8 4/8 4/9 1/10 3/9 4/9 G 4/7 5/6 4/7 3/6 3/5 1/8 2/7 2/7
+omaha half A 1/10 4/10 1/10 4/10 4/10 2/10 1/10 1/10 1/10 G 2/9 1/7 1/6
+lafiere half A 4/7 2/5 2/6 1/9 1/10 0/9 1/9 G 1/8 1/8 1/8 1/9 2/9
+carentan half A 2/7 1/10 1/10 1/8 G 4/7 1/6 1/9 1/9 1/6
+cherbourg battalion A 2/7 4/9 1/9 2/9 2/9 G 1/5 1/4 1/4 1/3 0/6
+saintlo battalion A 3/7 2/8 3/8 2/8 2/8 G 3/4 4/5 4/6 2/5
+mortain battalion A 3/8 4/7 3/7 3/8 3/8 3/7 3/8 G 4/6 3/5 4/5 4/4 2/3
+chambois battalion A 2/9 2/8 3/7 3/8 3/7 G 4/3 4/4 4/3 4/2 3/3 4/3 4/2 4/3 2/3 2/2
+nijmegen battalion A 4/9 4/9 4/9 3/9 3/9 3/8 3/9 G 4/3 1/5 2/4 2/3 0/6
+oosterbeek battalion A 4/8 3/8 3/8 3/9 3/8 2/9 3/7 3/8 G 4/3 1/7 1/8 1/7 4/3 1/8 2/8 1/6
+overloon battalion A 4/8 4/9 3/9 3/6 G 2/7 1/6 2/6 2/6
+goch battalion A 4/8 4/8 4/8 4/8 3/8 4/9 4/9 4/9 G 1/6 2/7 4/6 3/6 2/7 2/5 3/6
+hamminkeln battalion A 4/9 1/10 4/8 4/9 4/8 4/8 4/9 3/9 G 2/3 2/4 2/4 2/4 3/4 0/5
+clervaux half A 3/8 3/7 3/7 3/8 1/9 3/9 G 4/9 3/10 4/6 4/7 1/8 1/8
+krinkelt battalion A 1/9 4/9 4/6 3/9 4/7 G 1/8 4/9 3/9 3/7 2/8 1/8
+saintvith battalion A 3/9 2/8 1/8 3/5 0/4 3/6 2/8 G 1/9 1/9 4/9 4/8 4/7 4/8
+bastogne battalion A 4/9 3/8 1/5 3/7 4/8 G 3/8 4/7 4/8 3/7 1/8 4/5
+manhay battalion A 4/8 3/6 4/8 0/10 4/8 4/8 G 4/8 1/6 4/7 4/6 4/7
+celles battalion A 4/9 4/9 3/9 3/9 G 4/6 4/6 4/8 4/5
+houffalize battalion A 4/8 3/8 1/8 4/7 3/8 4/7 1/6 G 4/4 1/3 4/4 4/4 3/5 4/4 3/4
+debrecen battalion A 4/7 4/8 3/6 3/6 G 4/6 4/5 4/4 3/5 3/5 1/5
+szekesfehervar pair A 4/6 4/6 4/7 4/6 3/5 4/7 G 4/6 4/6 5/7 5/7 4/5 3/7 2/5
+budapest pair A 4/5 1/5 4/5 4/6 4/8 G 3/7 2/6 4/4 3/5 2/5 2/4 2/5 0/5
+balaton regiment A 4/5 4/5 4/5 4/6 4/5 4/6 4/6 G 5/7 4/7 5/7 4/6 4/6 4/6 4/5 3/6 3/8 1/6
+vienna pair A 4/6 4/6 4/9 4/6 G 4/3 4/3 4/4 3/5 4/2 0/5
+bobruisk regiment A 4/8 4/9 4/7 4/9 3/7 4/9 G 3/7 3/7 3/7 3/7 3/7 3/7 2/7 4/7 1/7
+studzianki battalion A 2/8 2/7 4/6 4/6 4/6 4/6 3/6 G 4/7 4/6 2/6 2/6
+poznan battalion A 4/5 4/5 4/5 4/5 4/5 4/5 4/7 4/8 0/8 G 2/9 0/6 1/7
+seelow regiment A 4/6 4/6 4/7 4/6 4/7 4/8 G 3/6 2/9 1/8 1/8 2/7 4/6 3/5 3/6 2/5
+halbe regiment A 4/6 4/6 4/6 4/5 4/5 4/5 4/6 G 4/3 3/3 2/3 1/4 4/3 2/3 1/4 2/3 2/3 1/3
+berlin regiment A 4/5 4/5 4/5 4/5 4/7 4/6 4/6 2/8 G 2/4 4/4 3/5 2/3 3/3 4/5 0/6 0/6
+jordanow half A 1/10 1/10 0/9 1/9 G 1/10 1/10 1/10
+lwow battalion A 1/7 0/7 2/5 2/4 G 2/8 2/7
+narvik half A 2/8 2/8 1/9 2/7 G 2/7 0/8 2/9
+abbeville battalion A 2/7 1/7 1/7 1/9 1/9 2/5 G 2/9 1/9 1/10
+rostov battalion A 1/8 2/7 1/7 1/8 G 4/6 4/5 4/5 4/5
+borodino half A 2/10 1/9 2/8 G 4/7 4/7 3/6
+birhakeim half A 3/10 3/9 G 3/8 2/8 4/6 4/7
+longstop half A 3/6 3/6 3/6 3/6 2/8 2/8 G 2/5 2/6 2/5
+abganerovo battalion A 2/7 3/8 3/7 G 4/7 4/7 4/7 3/7 1/9
+kotluban pair A 2/7 1/8 1/8 2/7 G 4/7 4/7 4/6 3/6 3/7
+bukrin pair A 3/5 3/5 4/6 2/6 G 4/4 3/4 3/4 3/4 4/5 5/5
+korsun battalion A 3/5 4/5 1/9 4/5 4/7 G 4/5 4/6 4/4 5/7 5/4 4/5 3/4 3/4 3/4
+termoli half A 4/8 4/8 4/8 4/8 4/8 4/8 3/9 3/9 G 3/7 4/7
+argenta battalion A 4/9 4/9 4/9 4/9 4/9 G 3/7 3/6 1/7 4/6
+roncey battalion A 3/9 3/9 4/8 4/8 1/10 4/8 G 4/5 2/4 2/4 1/3 4/4
+brest battalion A 4/8 3/8 3/8 3/9 3/9 3/9 G 4/7 1/6 1/6 0/7
+woensdrecht half A 3/6 4/9 4/9 G 4/8 3/6 1/8 1/6 3/7
+hochwald battalion A 3/8 4/8 4/8 4/8 4/9 4/8 G 2/6 2/6 2/5 3/6 4/5 4/4 2/4
+lagleize half A 4/8 4/8 4/8 4/8 4/8 1/7 G 4/6 4/6 4/7
+echternach half A 4/5 4/5 1/9 3/8 3/9 G 3/8 1/8
+bicske battalion A 4/6 4/6 4/6 3/6 4/7 4/7 G 5/8 5/9 4/6 3/7 1/8 3/7
+hron battalion A 3/6 4/5 4/5 4/5 3/5 3/5 3/5 4/6 4/6 G 5/8 4/8 4/7 3/7 3/7 4/6 3/7 4/9
+radzymin battalion A 4/6 4/7 4/8 4/6 G 4/8 4/8 5/7 4/9 2/6
+konigsberg pair A 4/5 4/5 4/5 4/5 4/6 G 2/5 2/5 3/5 3/5 3/5 4/4 0/5
+oksywie half A 2/8 2/8 1/7 G 2/9 1/8
+brzesc half A 1/8 2/8 1/4 G 2/8 2/9 3/8
+modlin battalion A 2/6 2/6 2/6 3/6 2/7 G 2/9 2/9 3/8 1/9
+calais half A 3/9 3/8 1/7 2/6 1/7 G 3/9
+saumur company A 2/9 1/7 3/8 2/7 G 3/9
+mogilev battalion A 2/7 2/6 1/4 G 3/9 3/9 3/9
+tikhvin battalion A 3/9 2/6 2/6 2/7 2/7 G 4/6 4/5 3/6 4/6
+klin battalion A 1/9 1/9 1/9 3/7 3/6 2/8 2/8 2/8 2/8 2/8 3/7 2/6 G 5/5 4/5 4/4 5/4 4/5 4/5 4/5
+halfaya half A 3/9 4/9 3/8 3/8 3/8 4/8 3/9 G 3/8 4/8 4/9 2/7 4/8
+tobruk battalion A 2/8 2/8 3/8 4/7 4/6 1/7 G 5/7 5/7 4/6 3/7 3/7 2/8 2/7
+ruweisat battalion A 4/8 3/7 4/9 4/7 1/9 G 5/4 5/4 4/4 3/6 2/6 3/7 1/5 3/6 3/4
+medenine battalion A 4/9 5/8 4/9 4/9 5/8 G 4/7 5/6 5/6 4/6 2/7
+vertyachy battalion A 2/6 1/5 1/7 4/8 2/9 2/6 G 5/8 4/8 4/8 4/8
+kletskaya battalion A 3/9 3/9 4/9 3/9 2/9 2/8 3/8 4/8 G 1/6 1/6 2/6 1/6 4/4 2/7
+ring battalion A 4/7 4/7 3/6 3/6 3/7 3/7 3/7 3/7 3/6 3/6 4/6 G 4/3 3/3 4/4 4/4 3/3 3/3 3/4 4/2 4/3
+pavlograd battalion A 3/3 3/6 3/6 2/6 3/6 3/5 G 5/7 5/8 3/8 5/6 5/5
+orel battalion A 3/7 3/7 3/7 4/7 3/7 3/7 4/7 3/7 G 5/6 3/5 3/5 3/5
+akhtyrka battalion A 3/7 3/6 2/6 4/6 4/5 G 5/7 4/7 5/5 3/5
+zhitomir battalion A 4/6 2/6 2/6 3/5 G 5/9 5/8 5/5 3/5 4/5
+troina half A 4/7 3/8 4/9 3/9 3/9 G 4/7 2/6
+volturno battalion A 4/7 4/7 5/8 4/8 3/8 G 4/6 4/7 3/7
+sangro battalion A 4/7 4/8 4/9 5/8 2/9 G 2/8 4/6 3/7 5/7
+garigliano battalion A 3/8 4/7 4/7 5/8 4/7 G 2/7 4/7 4/6 4/7
+montebourg half A 4/8 3/8 3/7 4/7 4/8 G 1/6 2/7 2/7 4/7 1/7
+lahaye battalion A 5/5 3/8 2/7 1/9 3/8 G 2/4 2/6 2/4 2/4 2/7 3/6
+saintmalo half A 2/8 3/8 2/9 3/9 G 1/7 2/5 0/6 2/6
+best half A 5/8 5/9 4/9 4/8 G 2/5 2/6 1/7
+breskens half A 3/8 3/8 3/8 G 4/7 1/7
+denbosch half A 3/8 5/8 4/8 3/9 G 1/6 2/6 2/6
+walcheren half A 5/8 3/9 3/9 3/7 G 1/7 2/8 1/7
+groningen half A 4/8 4/8 4/9 G 1/6 1/6 2/7
+schmidt half A 3/8 3/8 3/8 2/8 4/6 2/8 G 2/4 3/5 5/5
+losheim half A 3/7 1/8 2/7 2/8 G 2/7 2/8 5/8
+hotton half A 4/7 3/9 3/9 4/9 G 5/6 2/6
+torda battalion A 4/6 4/6 4/6 2/7 2/7 G 2/7 2/5 1/6 4/6
+nyiregyhaza battalion A 4/6 4/6 4/5 3/6 G 4/6 5/5 4/6 3/4 1/5
+kecskemet battalion A 3/7 3/7 4/7 3/6 G 5/6 1/6 2/6 4/5 5/5
+bratislava battalion A 4/7 3/7 4/7 4/7 G 1/5 3/4 2/4 0/6
+orechov battalion A 4/6 4/6 4/6 3/6 G 5/4 4/4 4/4 1/6
+breslau battalion A 3/6 3/6 3/6 3/6 3/6 3/6 3/6 4/7 G 1/6 2/6 0/6 1/6
+arnswalde battalion A 3/6 3/6 3/6 4/5 G 5/6 3/6 3/5 3/5 3/6 5/6 1/6
+kolberg battalion A 2/7 3/7 3/7 3/8 3/6 G 1/7 0/6 2/6
+bautzen battalion A 2/6 2/6 2/7 2/7 2/7 3/7 4/6 G 5/5 4/5 4/5 2/5 2/5 1/6 4/4

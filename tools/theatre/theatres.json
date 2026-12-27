@@ -1,22 +1,1208 @@
 {
-"poland":{"least":9,"towns":2,"names":[["GERMANY",15.6,51.6,"land"],["EAST PRUSSIA",21.2,54.1,"land"],["POLAND",20.6,51.95,"land"],["SLOVAKIA",19.6,48.95,"land"],["Baltic Sea",18.4,54.95,"sea"]]},
-"europe":{"towns":1,"high":2400,"names":[["NORWAY",8.6,60.6,"land"],["SWEDEN",15,60,"land"],["BRITAIN",-1.6,52.8,"land"],["FRANCE",1.9,47.2,"land"],["GERMANY",10.2,51.4,"land"],["ITALY",12.6,43.1,"land"],["GREECE",21.6,39.5,"land"],["YUGOSLAVIA",19.2,44,"land"],["North Sea",3.5,56,"sea"],["Mediterranean Sea",16.5,36,"sea"]]},
-"russia":{"towns":1,"names":[["LITHUANIA",24.1,55.7,"land"],["BELARUS",28.2,53.6,"land"],["UKRAINE",30.2,49.4,"land"],["RUSSIA",35.4,56.5,"land"],["POLAND",22.2,51.6,"land"]]},
-"africa":{"towns":2,"desert":true,"names":[["TUNISIA",9.4,34.5,"land"],["LIBYA",17,30,"land"],["EGYPT",28.2,29.4,"land"],["SICILY",14.2,37.6,"land"],["Mediterranean Sea",19.5,34.2,"sea"]]},
-"stalingrad":{"towns":2,"names":[["Don Steppe",43.2,49.4,"land"],["UKRAINE",37.6,49.4,"land"]]},
-"kursk":{"towns":2,"least":7,"names":[["UKRAINE",32.4,49.9,"land"],["RUSSIA",36.1,51.6,"land"]]},
-"italy":{"towns":2,"names":[["ITALY",12.6,42.9,"land"],["SICILY",14.1,37.55,"land"],["Tyrrhenian Sea",12.2,39.6,"sea"],["Adriatic Sea",15.4,43.1,"sea"],["Ionian Sea",17.6,38.6,"sea"]]},
-"normandy":{"towns":3,"least":2.6,"names":[["COTENTIN",-1.55,49.42,"land"],["Bay of the Seine",-0.5,49.62,"sea"],["English Channel",-1,49.85,"sea"]]},
-"holland":{"towns":3,"least":2.6,"names":[["HOLLAND",5.35,52.12,"land"],["GERMANY",7.05,51.95,"land"],["BELGIUM",5.1,51.2,"land"]]},
-"ardennes":{"towns":3,"least":2.2,"names":[["BELGIUM",5.25,50.42,"land"],["LUXEMBOURG",6.1,49.83,"land"],["GERMANY",6.75,50.25,"land"]]},
-"hungary":{"towns":2,"least":7,"names":[["HUNGARY",19.6,46.8,"land"],["AUSTRIA",15.6,47.6,"land"],["SLOVAKIA",19.3,48.6,"land"],["ROMANIA",22.6,46.7,"land"]]},
-"berlin":{"towns":2,"names":[["GERMANY",13.2,51.7,"land"],["POLAND",19.4,52.2,"land"],["BELARUS",27,53.2,"land"],["EAST PRUSSIA",21.3,54.1,"land"],["Baltic Sea",17,54.9,"sea"]]},
-"towns":{"Warsaw":[21.01,52.23,1],"Łódź":[19.46,51.77,2],"Kraków":[19.94,50.06,2],"Danzig":[18.65,54.35,1],"Lublin":[22.57,51.25,2],"Lwów":[24.03,49.84,2],"Breslau":[17.03,51.11,2],"Königsberg":[20.51,54.71,2],"Poznań":[16.93,52.41,2],"Brest":[23.7,52.1,2],
-"Berlin":[13.4,52.52,1],"Hamburg":[10,53.55,1],"Paris":[2.35,48.86,1],"London":[-0.13,51.51,1],"Oslo":[10.75,59.91,1],"Copenhagen":[12.57,55.68,1],"Stockholm":[18.07,59.33,1],"Brussels":[4.35,50.85,1],"Rome":[12.5,41.9,1],"Belgrade":[20.46,44.81,1],"Athens":[23.73,37.98,1],"Vienna":[16.37,48.21,1],"Salonika":[22.94,40.64,2],"Dunkirk":[2.38,51.03,2],
-"Leningrad":[30.32,59.94,1],"Moscow":[37.62,55.75,1],"Minsk":[27.57,53.9,1],"Smolensk":[32.05,54.78,2],"Kyiv":[30.52,50.45,1],"Riga":[24.11,56.95,1],"Vilnius":[25.28,54.69,2],"Odesa":[30.72,46.48,1],"Kharkiv":[36.23,49.99,1],"Rostov":[39.71,47.23,1],"Kursk":[36.19,51.73,2],"Orel":[36.08,52.97,2],"Voronezh":[39.2,51.67,2],"Poltava":[34.55,49.59,2],"Zhytomyr":[28.66,50.25,2],"Cherkasy":[32.06,49.44,2],"Donetsk":[37.8,48,2],"Astrakhan":[48.03,46.35,2],"Stalingrad":[44.5,48.7,1],"Belgorod":[36.59,50.6,2],"Bryansk":[34.36,53.24,2],"Tula":[37.62,54.19,2],
-"Tunis":[10.18,36.8,1],"Tripoli":[13.19,32.89,1],"Benghazi":[20.07,32.12,1],"Tobruk":[23.98,32.08,2],"Alexandria":[29.92,31.2,1],"Cairo":[31.24,30.04,1],"Mareth":[10.3,33.62,2],"El Agheila":[19.2,30.25,2],"Malta":[14.45,35.9,2],
-"Naples":[14.27,40.85,1],"Palermo":[13.36,38.12,2],"Messina":[15.55,38.19,2],"Florence":[11.26,43.77,1],"Bologna":[11.34,44.49,2],"Bari":[16.87,41.12,2],"Taranto":[17.24,40.47,2],"Pescara":[14.21,42.46,2],"Venice":[12.33,45.44,2],
-"Caen":[-0.37,49.18,3],"Bayeux":[-0.7,49.28,3],"Le Havre":[0.11,49.49,3],"Rouen":[1.1,49.44,2],"Avranches":[-1.36,48.69,3],"Falaise":[-0.2,48.89,3],"Vire":[-0.89,48.84,3],"Argentan":[-0.02,48.74,3],"Coutances":[-1.44,49.05,3],
-"Amsterdam":[4.9,52.37,2],"Rotterdam":[4.48,51.92,2],"Eindhoven":[5.48,51.44,3],"Antwerp":[4.4,51.22,2],"Arnhem":[5.91,51.99,3],"Venlo":[6.17,51.37,3],"Wesel":[6.62,51.66,3],"Düsseldorf":[6.78,51.23,2],"Utrecht":[5.12,52.09,3],"Essen":[7.01,51.46,3],"Cologne":[6.96,50.94,2],
-"Liège":[5.57,50.63,3],"Namur":[4.87,50.47,3],"Dinant":[4.91,50.26,3],"Luxembourg":[6.13,49.61,3],"Aachen":[6.08,50.78,3],"Trier":[6.64,49.75,3],"Prüm":[6.42,50.21,3],"Malmedy":[6.03,50.43,3],"Marche":[5.34,50.23,3],
-"Budapest":[19.04,47.5,1],"Bratislava":[17.11,48.15,2],"Szeged":[20.15,46.25,2],"Győr":[17.63,47.69,2],"Pécs":[18.23,46.07,2],"Miskolc":[20.78,48.1,2],"Oradea":[21.92,47.05,2],"Cluj":[23.59,46.77,2],"Graz":[15.44,47.07,2],"Dresden":[13.74,51.05,2],"Stettin":[14.55,53.43,2],"Prague":[14.42,50.08,1]}}
+ "poland": {
+  "least": 9,
+  "towns": 2,
+  "names": [
+   [
+    "GERMANY",
+    15.6,
+    51.6,
+    "land"
+   ],
+   [
+    "EAST PRUSSIA",
+    21.2,
+    54.1,
+    "land"
+   ],
+   [
+    "POLAND",
+    20.6,
+    51.95,
+    "land"
+   ],
+   [
+    "SLOVAKIA",
+    19.6,
+    48.95,
+    "land"
+   ],
+   [
+    "Baltic Sea",
+    18.4,
+    54.95,
+    "sea"
+   ]
+  ]
+ },
+ "europe": {
+  "towns": 1,
+  "high": 2400,
+  "names": [
+   [
+    "NORWAY",
+    8.6,
+    60.6,
+    "land"
+   ],
+   [
+    "SWEDEN",
+    15,
+    60,
+    "land"
+   ],
+   [
+    "BRITAIN",
+    -1.6,
+    52.8,
+    "land"
+   ],
+   [
+    "FRANCE",
+    1.9,
+    47.2,
+    "land"
+   ],
+   [
+    "GERMANY",
+    10.2,
+    51.4,
+    "land"
+   ],
+   [
+    "ITALY",
+    12.6,
+    43.1,
+    "land"
+   ],
+   [
+    "GREECE",
+    21.6,
+    39.5,
+    "land"
+   ],
+   [
+    "YUGOSLAVIA",
+    19.2,
+    44,
+    "land"
+   ],
+   [
+    "North Sea",
+    3.5,
+    56,
+    "sea"
+   ],
+   [
+    "Mediterranean Sea",
+    16.5,
+    36,
+    "sea"
+   ]
+  ]
+ },
+ "russia": {
+  "towns": 1,
+  "names": [
+   [
+    "LITHUANIA",
+    24.1,
+    55.7,
+    "land"
+   ],
+   [
+    "BELARUS",
+    28.2,
+    53.6,
+    "land"
+   ],
+   [
+    "UKRAINE",
+    30.2,
+    49.4,
+    "land"
+   ],
+   [
+    "RUSSIA",
+    35.4,
+    56.5,
+    "land"
+   ],
+   [
+    "POLAND",
+    22.2,
+    51.6,
+    "land"
+   ]
+  ]
+ },
+ "africa": {
+  "towns": 2,
+  "desert": true,
+  "names": [
+   [
+    "TUNISIA",
+    9.4,
+    34.5,
+    "land"
+   ],
+   [
+    "LIBYA",
+    17,
+    30,
+    "land"
+   ],
+   [
+    "EGYPT",
+    28.2,
+    29.4,
+    "land"
+   ],
+   [
+    "SICILY",
+    14.2,
+    37.6,
+    "land"
+   ],
+   [
+    "Mediterranean Sea",
+    19.5,
+    34.2,
+    "sea"
+   ]
+  ]
+ },
+ "stalingrad": {
+  "towns": 2,
+  "names": [
+   [
+    "Don Steppe",
+    43.2,
+    49.4,
+    "land"
+   ],
+   [
+    "UKRAINE",
+    37.6,
+    49.4,
+    "land"
+   ]
+  ]
+ },
+ "kursk": {
+  "towns": 2,
+  "least": 7,
+  "names": [
+   [
+    "UKRAINE",
+    32.4,
+    49.9,
+    "land"
+   ],
+   [
+    "RUSSIA",
+    36.1,
+    51.6,
+    "land"
+   ]
+  ]
+ },
+ "italy": {
+  "towns": 2,
+  "names": [
+   [
+    "ITALY",
+    12.6,
+    42.9,
+    "land"
+   ],
+   [
+    "SICILY",
+    14.1,
+    37.55,
+    "land"
+   ],
+   [
+    "Tyrrhenian Sea",
+    12.2,
+    39.6,
+    "sea"
+   ],
+   [
+    "Adriatic Sea",
+    15.4,
+    43.1,
+    "sea"
+   ],
+   [
+    "Ionian Sea",
+    17.6,
+    38.6,
+    "sea"
+   ]
+  ]
+ },
+ "normandy": {
+  "towns": 3,
+  "least": 2.6,
+  "names": [
+   [
+    "COTENTIN",
+    -1.55,
+    49.42,
+    "land"
+   ],
+   [
+    "Bay of the Seine",
+    -0.5,
+    49.62,
+    "sea"
+   ],
+   [
+    "English Channel",
+    -1,
+    49.85,
+    "sea"
+   ]
+  ]
+ },
+ "holland": {
+  "towns": 3,
+  "least": 2.6,
+  "names": [
+   [
+    "HOLLAND",
+    5.35,
+    52.12,
+    "land"
+   ],
+   [
+    "GERMANY",
+    7.05,
+    51.95,
+    "land"
+   ],
+   [
+    "BELGIUM",
+    5.1,
+    51.2,
+    "land"
+   ]
+  ]
+ },
+ "ardennes": {
+  "towns": 3,
+  "least": 2.2,
+  "names": [
+   [
+    "BELGIUM",
+    5.25,
+    50.42,
+    "land"
+   ],
+   [
+    "LUXEMBOURG",
+    6.1,
+    49.83,
+    "land"
+   ],
+   [
+    "GERMANY",
+    6.75,
+    50.25,
+    "land"
+   ]
+  ]
+ },
+ "hungary": {
+  "towns": 2,
+  "least": 7,
+  "names": [
+   [
+    "HUNGARY",
+    19.6,
+    46.8,
+    "land"
+   ],
+   [
+    "AUSTRIA",
+    15.6,
+    47.6,
+    "land"
+   ],
+   [
+    "SLOVAKIA",
+    19.3,
+    48.6,
+    "land"
+   ],
+   [
+    "ROMANIA",
+    22.6,
+    46.7,
+    "land"
+   ]
+  ]
+ },
+ "berlin": {
+  "towns": 2,
+  "names": [
+   [
+    "GERMANY",
+    13.2,
+    51.7,
+    "land"
+   ],
+   [
+    "POLAND",
+    19.4,
+    52.2,
+    "land"
+   ],
+   [
+    "BELARUS",
+    27,
+    53.2,
+    "land"
+   ],
+   [
+    "EAST PRUSSIA",
+    21.3,
+    54.1,
+    "land"
+   ],
+   [
+    "Baltic Sea",
+    17,
+    54.9,
+    "sea"
+   ]
+  ]
+ },
+ "guderian": {
+  "towns": 1,
+  "names": [
+   [
+    "FRANCE",
+    2.6,
+    47.6,
+    "land"
+   ],
+   [
+    "GERMANY",
+    10.6,
+    51.2,
+    "land"
+   ],
+   [
+    "POLAND",
+    19.4,
+    52,
+    "land"
+   ],
+   [
+    "RUSSIA",
+    37.0,
+    55.6,
+    "land"
+   ],
+   [
+    "UKRAINE",
+    30.5,
+    49.6,
+    "land"
+   ]
+  ]
+ },
+ "france40": {
+  "towns": 2,
+  "names": [
+   [
+    "FRANCE",
+    2.4,
+    47.9,
+    "land"
+   ],
+   [
+    "BELGIUM",
+    4.6,
+    50.75,
+    "land"
+   ],
+   [
+    "GERMANY",
+    7.4,
+    50.4,
+    "land"
+   ],
+   [
+    "English Channel",
+    -0.8,
+    50.2,
+    "sea"
+   ]
+  ]
+ },
+ "afrikakorps": {
+  "towns": 2,
+  "desert": true,
+  "names": [
+   [
+    "TUNISIA",
+    9.4,
+    34.5,
+    "land"
+   ],
+   [
+    "LIBYA",
+    17,
+    30,
+    "land"
+   ],
+   [
+    "EGYPT",
+    28.2,
+    29.4,
+    "land"
+   ],
+   [
+    "SICILY",
+    14.2,
+    37.6,
+    "land"
+   ],
+   [
+    "Mediterranean Sea",
+    19.5,
+    34.2,
+    "sea"
+   ]
+  ]
+ },
+ "eighth": {
+  "towns": 2,
+  "desert": true,
+  "names": [
+   [
+    "TUNISIA",
+    9.4,
+    34.5,
+    "land"
+   ],
+   [
+    "LIBYA",
+    17,
+    30,
+    "land"
+   ],
+   [
+    "EGYPT",
+    28.2,
+    29.4,
+    "land"
+   ],
+   [
+    "SICILY",
+    14.2,
+    37.6,
+    "land"
+   ],
+   [
+    "Mediterranean Sea",
+    19.5,
+    34.2,
+    "sea"
+   ]
+  ]
+ },
+ "fourthpanzer": {
+  "towns": 2,
+  "names": [
+   [
+    "UKRAINE",
+    32.4,
+    49.4,
+    "land"
+   ],
+   [
+    "RUSSIA",
+    38.5,
+    52.2,
+    "land"
+   ],
+   [
+    "Don Steppe",
+    42.6,
+    49.6,
+    "land"
+   ]
+  ]
+ },
+ "italy8": {
+  "towns": 2,
+  "names": [
+   [
+    "ITALY",
+    12.6,
+    42.9,
+    "land"
+   ],
+   [
+    "SICILY",
+    14.1,
+    37.55,
+    "land"
+   ],
+   [
+    "Tyrrhenian Sea",
+    12.2,
+    39.6,
+    "sea"
+   ],
+   [
+    "Adriatic Sea",
+    15.4,
+    43.1,
+    "sea"
+   ],
+   [
+    "Ionian Sea",
+    17.6,
+    38.6,
+    "sea"
+   ]
+  ]
+ },
+ "firstarmy": {
+  "towns": 2,
+  "names": [
+   [
+    "NORMANDY",
+    0.2,
+    48.7,
+    "land"
+   ],
+   [
+    "FRANCE",
+    3.2,
+    48.6,
+    "land"
+   ],
+   [
+    "BELGIUM",
+    4.7,
+    50.7,
+    "land"
+   ],
+   [
+    "GERMANY",
+    7.4,
+    50.9,
+    "land"
+   ],
+   [
+    "English Channel",
+    -0.8,
+    50.2,
+    "sea"
+   ]
+  ]
+ },
+ "airborne": {
+  "towns": 2,
+  "names": [
+   [
+    "NORMANDY",
+    0.2,
+    48.7,
+    "land"
+   ],
+   [
+    "FRANCE",
+    3.2,
+    48.6,
+    "land"
+   ],
+   [
+    "BELGIUM",
+    4.4,
+    50.9,
+    "land"
+   ],
+   [
+    "HOLLAND",
+    5.6,
+    52.3,
+    "land"
+   ],
+   [
+    "English Channel",
+    -0.8,
+    50.2,
+    "sea"
+   ]
+  ]
+ },
+ "canada": {
+  "towns": 2,
+  "names": [
+   [
+    "NORMANDY",
+    0.4,
+    48.6,
+    "land"
+   ],
+   [
+    "FRANCE",
+    2.8,
+    48.9,
+    "land"
+   ],
+   [
+    "HOLLAND",
+    5.5,
+    52.3,
+    "land"
+   ],
+   [
+    "GERMANY",
+    8.2,
+    51.9,
+    "land"
+   ],
+   [
+    "North Sea",
+    3.2,
+    52.4,
+    "sea"
+   ]
+  ]
+ },
+ "towns": {
+  "Warsaw": [
+   21.01,
+   52.23,
+   1
+  ],
+  "Łódź": [
+   19.46,
+   51.77,
+   2
+  ],
+  "Kraków": [
+   19.94,
+   50.06,
+   2
+  ],
+  "Danzig": [
+   18.65,
+   54.35,
+   1
+  ],
+  "Lublin": [
+   22.57,
+   51.25,
+   2
+  ],
+  "Lwów": [
+   24.03,
+   49.84,
+   2
+  ],
+  "Breslau": [
+   17.03,
+   51.11,
+   2
+  ],
+  "Königsberg": [
+   20.51,
+   54.71,
+   2
+  ],
+  "Poznań": [
+   16.93,
+   52.41,
+   2
+  ],
+  "Brest": [
+   23.7,
+   52.1,
+   2
+  ],
+  "Berlin": [
+   13.4,
+   52.52,
+   1
+  ],
+  "Hamburg": [
+   10,
+   53.55,
+   1
+  ],
+  "Paris": [
+   2.35,
+   48.86,
+   1
+  ],
+  "London": [
+   -0.13,
+   51.51,
+   1
+  ],
+  "Oslo": [
+   10.75,
+   59.91,
+   1
+  ],
+  "Copenhagen": [
+   12.57,
+   55.68,
+   1
+  ],
+  "Stockholm": [
+   18.07,
+   59.33,
+   1
+  ],
+  "Brussels": [
+   4.35,
+   50.85,
+   1
+  ],
+  "Rome": [
+   12.5,
+   41.9,
+   1
+  ],
+  "Belgrade": [
+   20.46,
+   44.81,
+   1
+  ],
+  "Athens": [
+   23.73,
+   37.98,
+   1
+  ],
+  "Vienna": [
+   16.37,
+   48.21,
+   1
+  ],
+  "Salonika": [
+   22.94,
+   40.64,
+   2
+  ],
+  "Dunkirk": [
+   2.38,
+   51.03,
+   2
+  ],
+  "Leningrad": [
+   30.32,
+   59.94,
+   1
+  ],
+  "Moscow": [
+   37.62,
+   55.75,
+   1
+  ],
+  "Minsk": [
+   27.57,
+   53.9,
+   1
+  ],
+  "Smolensk": [
+   32.05,
+   54.78,
+   2
+  ],
+  "Kyiv": [
+   30.52,
+   50.45,
+   1
+  ],
+  "Riga": [
+   24.11,
+   56.95,
+   1
+  ],
+  "Vilnius": [
+   25.28,
+   54.69,
+   2
+  ],
+  "Odesa": [
+   30.72,
+   46.48,
+   1
+  ],
+  "Kharkiv": [
+   36.23,
+   49.99,
+   1
+  ],
+  "Rostov": [
+   39.71,
+   47.23,
+   1
+  ],
+  "Kursk": [
+   36.19,
+   51.73,
+   2
+  ],
+  "Orel": [
+   36.08,
+   52.97,
+   2
+  ],
+  "Voronezh": [
+   39.2,
+   51.67,
+   2
+  ],
+  "Poltava": [
+   34.55,
+   49.59,
+   2
+  ],
+  "Zhytomyr": [
+   28.66,
+   50.25,
+   2
+  ],
+  "Cherkasy": [
+   32.06,
+   49.44,
+   2
+  ],
+  "Donetsk": [
+   37.8,
+   48,
+   2
+  ],
+  "Astrakhan": [
+   48.03,
+   46.35,
+   2
+  ],
+  "Stalingrad": [
+   44.5,
+   48.7,
+   1
+  ],
+  "Belgorod": [
+   36.59,
+   50.6,
+   2
+  ],
+  "Bryansk": [
+   34.36,
+   53.24,
+   2
+  ],
+  "Tula": [
+   37.62,
+   54.19,
+   2
+  ],
+  "Tunis": [
+   10.18,
+   36.8,
+   1
+  ],
+  "Tripoli": [
+   13.19,
+   32.89,
+   1
+  ],
+  "Benghazi": [
+   20.07,
+   32.12,
+   1
+  ],
+  "Tobruk": [
+   23.98,
+   32.08,
+   2
+  ],
+  "Alexandria": [
+   29.92,
+   31.2,
+   1
+  ],
+  "Cairo": [
+   31.24,
+   30.04,
+   1
+  ],
+  "Mareth": [
+   10.3,
+   33.62,
+   2
+  ],
+  "El Agheila": [
+   19.2,
+   30.25,
+   2
+  ],
+  "Malta": [
+   14.45,
+   35.9,
+   2
+  ],
+  "Naples": [
+   14.27,
+   40.85,
+   1
+  ],
+  "Palermo": [
+   13.36,
+   38.12,
+   2
+  ],
+  "Messina": [
+   15.55,
+   38.19,
+   2
+  ],
+  "Florence": [
+   11.26,
+   43.77,
+   1
+  ],
+  "Bologna": [
+   11.34,
+   44.49,
+   2
+  ],
+  "Bari": [
+   16.87,
+   41.12,
+   2
+  ],
+  "Taranto": [
+   17.24,
+   40.47,
+   2
+  ],
+  "Pescara": [
+   14.21,
+   42.46,
+   2
+  ],
+  "Venice": [
+   12.33,
+   45.44,
+   2
+  ],
+  "Caen": [
+   -0.37,
+   49.18,
+   3
+  ],
+  "Bayeux": [
+   -0.7,
+   49.28,
+   3
+  ],
+  "Le Havre": [
+   0.11,
+   49.49,
+   3
+  ],
+  "Rouen": [
+   1.1,
+   49.44,
+   2
+  ],
+  "Avranches": [
+   -1.36,
+   48.69,
+   3
+  ],
+  "Falaise": [
+   -0.2,
+   48.89,
+   3
+  ],
+  "Vire": [
+   -0.89,
+   48.84,
+   3
+  ],
+  "Argentan": [
+   -0.02,
+   48.74,
+   3
+  ],
+  "Coutances": [
+   -1.44,
+   49.05,
+   3
+  ],
+  "Amsterdam": [
+   4.9,
+   52.37,
+   2
+  ],
+  "Rotterdam": [
+   4.48,
+   51.92,
+   2
+  ],
+  "Eindhoven": [
+   5.48,
+   51.44,
+   3
+  ],
+  "Antwerp": [
+   4.4,
+   51.22,
+   2
+  ],
+  "Arnhem": [
+   5.91,
+   51.99,
+   3
+  ],
+  "Venlo": [
+   6.17,
+   51.37,
+   3
+  ],
+  "Wesel": [
+   6.62,
+   51.66,
+   3
+  ],
+  "Düsseldorf": [
+   6.78,
+   51.23,
+   2
+  ],
+  "Utrecht": [
+   5.12,
+   52.09,
+   3
+  ],
+  "Essen": [
+   7.01,
+   51.46,
+   3
+  ],
+  "Cologne": [
+   6.96,
+   50.94,
+   2
+  ],
+  "Liège": [
+   5.57,
+   50.63,
+   3
+  ],
+  "Namur": [
+   4.87,
+   50.47,
+   3
+  ],
+  "Dinant": [
+   4.91,
+   50.26,
+   3
+  ],
+  "Luxembourg": [
+   6.13,
+   49.61,
+   3
+  ],
+  "Aachen": [
+   6.08,
+   50.78,
+   3
+  ],
+  "Trier": [
+   6.64,
+   49.75,
+   3
+  ],
+  "Prüm": [
+   6.42,
+   50.21,
+   3
+  ],
+  "Malmedy": [
+   6.03,
+   50.43,
+   3
+  ],
+  "Marche": [
+   5.34,
+   50.23,
+   3
+  ],
+  "Budapest": [
+   19.04,
+   47.5,
+   1
+  ],
+  "Bratislava": [
+   17.11,
+   48.15,
+   2
+  ],
+  "Szeged": [
+   20.15,
+   46.25,
+   2
+  ],
+  "Győr": [
+   17.63,
+   47.69,
+   2
+  ],
+  "Pécs": [
+   18.23,
+   46.07,
+   2
+  ],
+  "Miskolc": [
+   20.78,
+   48.1,
+   2
+  ],
+  "Oradea": [
+   21.92,
+   47.05,
+   2
+  ],
+  "Cluj": [
+   23.59,
+   46.77,
+   2
+  ],
+  "Graz": [
+   15.44,
+   47.07,
+   2
+  ],
+  "Dresden": [
+   13.74,
+   51.05,
+   2
+  ],
+  "Stettin": [
+   14.55,
+   53.43,
+   2
+  ],
+  "Prague": [
+   14.42,
+   50.08,
+   1
+  ]
+ }
+}

@@ -24,13 +24,13 @@ Panzer General II (SSI, 1997) and the open community documentation around it, to
 | Supply points | Earned each turn, for captures and for destroyed units. Spent on units, replacements and new equipment. |
 | Experience | Five stars. Each star brings one skill to choose from eleven, with up to three grades each. |
 | Leaders | A new star may bring an officer with three superior skills, out of fourteen. The first always suits the officer's own arm. |
-| Campaigns | Twelve campaigns of seven to ten battles, tied into a tree. One army of up to 36 units goes through it. See below. |
+| Campaigns | Twelve campaigns of twelve battles each, tied into a tree. One army of up to 36 units goes through it. See below. |
 | Rivers | Slow to cross. A road crosses on a bridge. |
 | Reinforcements | Fresh units arrive on the turns that history sent them. |
 
 ## What is our own
 
-- The setting: 101 real battles on real terrain, each with its own light, season and weather, turn by turn. See `battles.md`.
+- The setting: 144 real battles on real terrain, each with its own light, season and weather, turn by turn. See `battles.md`.
 - The look: true to life in shape and paint, with a plain gray interface, described in [the look](style.md). A 3D landscape you can turn and zoom, with formations that thin out as a unit loses strength. All models were made for this game or come from the owner's sailing game.
 - The interface, unit values, combat formula, skills, leaders, hex maps and writing.
 
@@ -42,10 +42,16 @@ Panzer General II (SSI, 1997) and the open community documentation around it, to
 - Between battles supply buys new units, better equipment and replacements. Recruits are cheap and thin out experience. Trained men cost double and do not.
 - A destroyed unit may come back as a cadre at strength 3. Its leader may survive and take over another unit of the same arm.
 - A defeat can be fought again, or accepted. Two accepted defeats end the campaign.
-- The enemy gains experience with every stage too.
-- After each battle the player picks from one to three next battles on the campaign map. A win and an accepted defeat open different ones (`tree` in `CAMPAIGNS`, `A` when the Allied side won and `G` when the German side did). Paths only lead forward in time, so no battle can come twice.
+- The enemy does not grow with the stages. It meets the player as experienced and as strong as the real formations were.
+- After each battle the player picks from one to three next battles on the campaign map. A win and an accepted defeat open different ones (`tree` in `CAMPAIGNS`, `A` when the Allied side won and `G` when the German side did). Paths only lead forward in time, so no battle can come twice. Each campaign has 16 to 20 points where the player chooses, and from 144 to 446 different routes through it.
 - Between battles a unit can also be upgraded: new equipment of its own arm, or a skill for the stars it earned.
 - Campaigns saved when battles came in a row still load: `mend()` in `campaign.js` leaves the player in the battle they are in, and from there they follow the paths.
+
+## Size and numbers
+
+- The number of ground units in each battle, reinforcements included, is the real number of battalions divided by what one unit stands for: a company, half a battalion, a battalion, two battalions or a regiment, the same on both sides. `forces.md` compares them one by one. `tools/forces/check.py` and `table.mjs` check it.
+- Each formation has its own experience (green to picked) and strength (as a share of its full numbers).
+- The size of a map follows from the number of units, about eight hexes for each, from 24 by 16 hexes at Best to 48 by 32 at Stalingrad.
 
 ## Known limits
 
