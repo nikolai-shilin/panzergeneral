@@ -20,6 +20,7 @@ MODELS = {
     **{i: ('planes3', f) for i, f in dict(r_la5='la5', r_i16='i16', r_il2='il2', g_109e='bf109e', g_109='bf109', g_190='fw190', g_87b='ju87b', g_87='ju87', p_11='p11', p_23='karas', f_ms='ms406', b_hur='hurricane', b_kit='kittyhawk', b_typ='typhoon', i_mc='c202').items()},
     **{i: ('planes2', f) for i, f in dict(b_spit='spitfire', u_p51='p51', r_yak9='yak9', f_d520='d520', i_g50='g50', e_24='p24', r_pe2='pe2', g_110='bf110').items()},
     **{i: ('light2', f) for i, f in dict(f_r35='r35', i_l6='l6', i_l3='l3').items()},
+    **{i: ('lent', f) for i, f in dict(y_r35='r35', t_stu='stuart', c_38='lt38', y_109='bf109y', i_87='ju87i').items()},
     **{i: ('american', f) for i, f in dict(b_gra='grant', u_m18='m18', u_m7='m7').items()},
     **{i: ('continental', f) for i, f in dict(f_h39='h39', f_s35='s35', f_b1='b1', p_7tp='tp7', i_m13='m13', i_sem='semovente').items()},
     **{i: ('british', f) for i, f in dict(b_mk6='mk6', b_mat='matilda', b_cru='crusader', b_chu='churchill').items()},
@@ -27,5 +28,5 @@ MODELS = {
         b_17='pounder17', r_zis='zis3', r_m30='m30', u_m2='m2a1', g_lefh='lefh', g_lefhe='lefh_early', b_25pdr='gun25pdr', p_75='gun75', f_75='gun75', i_75='gun75', n_76='gun75', g_werfer='werfer', g_88='flak88', g_88e='flak88',
         r_61k='light_flak', p_40='bofors40', f_40='bofors40', b_40='bofors40').items()},
     'p_cav': ('horse', 'horse'),
-    **{'s_' + n: ('soldiers', n) for n in 'us su de gb fr it pl rd fj fi vs t_su t_de t_us t_gb t_fr t_pl t_it'.split()},
+    **{'s_' + n: ('soldiers', n) for n in 'us su de gb fr it pl rd fj fi vs yp t_su t_de t_us t_gb t_fr t_pl t_it'.split()},
 }

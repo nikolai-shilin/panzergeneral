@@ -382,6 +382,15 @@ def vs(k):  # the Volkssturm: his own coat and trousers, an army belt, sometimes
     bag(M, 2.2, .02, .21, .2, .07); return done(M, 'DE', sub='')
 
 
+def yp(k):  # the Yugoslav Partisans: a captured tunic, wrapped legs, the side cap with its red star
+    M = Man(k, 'jacket-tunic', 'trousers-breeches'); M.flesh(); M.cloth(); M.boots(-.70, n=400); M.leggings(-.80, -.42, .015, wound=True)
+    cap(M, [(.742, .108, .090, 0, lambda a: .010 * math.cos(a) ** 2), (.772, .110, .088, 0), (.806, .108, .062, 0), (.826, .096, .022, 0), (.829, .07, .007, 0)], 'm_helmet'); M.rigid(k.box(.008, .026, .026, .110, .785, 0, 'red', rx=PI / 4, bevel=.004), 3)
+    M.collar(.036, .05, .4, .055); M.cuffs(.05); placket(M, -.10, .50, 5); pockets(M, (.62, .40, .25, .12), (.66, .045, .29, .15)); belt(M, w=.042); M.pouch(.45, .104, .10, .085, .045); M.pouch(-.45, .104, .10, .085, .045)
+    bag(M, 2.2, .02, .21, .19, .07); bottle(M, -2.2, .02, .062, .16, cup=False)
+    def pack(): m = M.frame(PI, .30); k.pod(.15, .32, .29, .075, 0, 0, 'm_pack', e=.6, up=.55, n=16, lump=.06, seed=6, at=m)
+    loaded(M, pack); return done(M, 'IT')
+
+
 # ---- tank crews: overalls or short jackets, and what they wore on their heads
 def goggles(M, y=.775):
     k = M.k; M.rigid([o for s in (-1, 1) for o in (k.pod(.022, .044, .058, .117, y, s * .034, 'dark', e=.7, n=16), k.pod(.012, .032, .044, .126, y, s * .034, 'iris', e=.7, n=16))] + [k.rod([V((.004 + .131 * math.cos(q) * (1 - .3 * ss(y, .77, .82)), y, .116 * math.sin(q) * (1 - .3 * ss(y, .77, .82)))) for q in spread(30, 0, 2 * PI)], .006, 'leather', seg=6)], 3)

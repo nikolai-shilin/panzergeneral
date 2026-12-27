@@ -1,6 +1,6 @@
 # Hard Ground
 
-An original turn-based hex wargame in 3D for the browser. It puts 226 battles of the Second World War on the real ground where they were fought, from Poland in 1939 to Berlin in 1945. 19 campaigns each follow one real army or army group on the way it went: Army Group North, Centre and South, the Western Front, the 62nd Army from Stalingrad to Berlin, the Eighth Army from Egypt to the Po, the US First Army, the Polish, French and Finnish armies and others. They have from 12 to 66 battles, in chapters by year and season, each with the objective the army was given, and can begin at any chapter. A win and a loss open different ways on. The units gain experience, skills and leaders as they go. Every battle can also be played on its own. The game belongs to the same genre as the classic "general" games of the 1990s, with its own name, maps, art, code and unit numbers.
+An original turn-based hex wargame in 3D for the browser. It puts 288 battles of the Second World War on the real ground where they were fought, from Poland in 1939 to Berlin in 1945. 29 campaigns each follow one real army or army group on the way it went: Army Group North, Centre and South, the Western Front, the 62nd Army from Stalingrad to Berlin, the Eighth Army from Egypt to the Po, the US First Army, the Polish, French, Finnish, Greek and Italian armies, the Yugoslav Partisans and others. They have from 12 to 66 battles, in chapters by year and season, each with the objective the army was given, and can begin at any chapter. A win and a loss open different ways on. The units gain experience, skills and leaders as they go. Every battle can also be played on its own. The game belongs to the same genre as the classic "general" games of the 1990s, with its own name, maps, art, code and unit numbers.
 
 Built with Next.js, React and Three.js.
 
@@ -26,7 +26,7 @@ Visits are counted with Vercel Web Analytics (`app/layout.jsx`), one page view f
 | `lib/game/data.js` | Terrain, unit types and nations, and the campaigns put together from `routes.js`. Start here to change balance. |
 | `lib/game/routes.js` | The campaigns: one real army each, with its chapters, objectives and battles. |
 | `lib/game/before.js` | The campaigns by theatre from before December 2026. They are not on the menu; they are kept so that players can finish them. |
-| `lib/game/battles/` | The battles, in one file for each theatre. `armies.js` and `routes.js` hold those that were added for the campaigns of single armies. |
+| `lib/game/battles/` | The battles, in one file for each theatre. `armies.js`, `routes.js`, `balkans.js`, `crete.js`, `crimea.js` and `fronts.js` hold those that were added for the campaigns of single armies. |
 | `lib/game/balance.js` | A small correction for each battle, so that both sides can win it, found by `tools/balance.mjs`. |
 | `lib/game/forces.js` | How many battalions were there and what one unit stands for, written by `tools/forces/table.mjs`. |
 | `lib/game/theatres.js` | The campaign maps, written by `tools/theatre/build.py`. |

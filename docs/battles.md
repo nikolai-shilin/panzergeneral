@@ -499,26 +499,36 @@ Each campaign follows one real army or army group through the battles it fought,
 | Campaign | You lead | Battles | Chapters |
 | --- | --- | --- | --- |
 | Army Group North | German forces | 18 | Summer 1941: Raseiniai, Soltsy, The Luga Line<br>Autumn 1941: The Nevsky Bridgehead, Tikhvin<br>Winter 1942: Demyansk, Kholm<br>Autumn 1942: Sinyavino<br>Winter 1943: Operation Spark, Krasny Bor<br>Winter 1944: Ropsha, The Narva Bridgeheads<br>Summer 1944: The Blue Hills, Šiauliai<br>Autumn 1944: Tehumardi, Memel<br>Winter and spring 1945: Priekule, Königsberg |
-| Army Group Centre | German forces | 42 | Autumn 1939: The Tuchola Forest, Mława, Wizna, Kępa Oksywska, Modlin, Brześć<br>Spring 1940: Hannut, The Gembloux Gap, Lille<br>Summer 1940: Abbeville, Amiens<br>Summer 1941: Brest Fortress, Smolensk, Mogilev, Yartsevo, Yelnya<br>Autumn 1941: Mtsensk, Vyazma, Borodino, Volokolamsk, Tula, Istra<br>Winter 1941 to 1942: Kryukovo, Klin, Sukhinichi<br>Summer and autumn 1942: Rzhev, Pogoreloye Gorodishche, Bely, Velikiye Luki<br>Summer 1943: Ponyri, Oryol<br>Autumn 1943: Lenino, Loyev, The Orsha Highway<br>Winter 1944: Rogachev<br>Summer 1944: Vitebsk, Bobruisk, Borisov, Vilnius, Radzymin, Studzianki<br>Autumn 1944: Gumbinnen |
+| Army Group Centre | German forces | 45 | Autumn 1939: The Tuchola Forest, Mława, Wizna, Kępa Oksywska, Modlin, Brześć<br>Spring 1940: Hannut, The Gembloux Gap, Lille<br>Summer 1940: Abbeville, Amiens<br>Summer 1941: Brest Fortress, Smolensk, Mogilev, Yartsevo, Yelnya<br>Autumn 1941: Mtsensk, Vyazma, Borodino, Volokolamsk, Tula, Istra<br>Winter 1941 to 1942: Kryukovo, Klin, Sukhinichi<br>Summer and autumn 1942: Rzhev, Pogoreloye Gorodishche, Bely, Velikiye Luki<br>Summer 1943: Ponyri, Oryol<br>Autumn 1943: Lenino, Loyev, The Orsha Highway<br>Winter 1944: Rogachev<br>Summer 1944: Vitebsk, Bobruisk, Borisov, Vilnius, Radzymin, Studzianki<br>Autumn 1944: Gumbinnen<br>Winter 1945: From the Narew to Mława, Elbing<br>Spring 1945: Danzig and Gotenhafen |
 | Army Group South | German forces | 66 | Autumn 1939: Mokra, Jordanów, Piotrków, Warsaw, The Bzura, Lwów, Tomaszów Lubelski, Kock<br>Spring 1940: Dinant, Monthermé, Sedan, Stonne, Arras, Calais<br>Summer 1940: Rethel<br>Summer 1941: Dubno, Uman<br>Autumn 1941: Lokhvytsia, Perekop, Rostov<br>Spring 1942: The Barvinkove Salient, Sevastopol<br>Summer 1942: Voronezh, Kalach, Abganerovo, From the Don to the Volga<br>Autumn 1942: Stalingrad, Kotluban, The Tractor Factory, Lyudnikov’s Island, Uranus: Kletskaya<br>Winter 1942 to 1943: Verkhne-Kumsky, Tatsinskaya, The ring, Pavlohrad, Third Battle of Kharkiv<br>Summer 1943: Cherkasskoye, Prokhorovka, Belgorod, Okhtyrka, Kharkov<br>Autumn 1943: Zaporizhzhia, Bukryn, Pyatykhatky, Kyiv, Zhytomyr, Brusyliv<br>Winter 1944: Kirovohrad, Nikopol, Korsun<br>Spring 1944: Kamianets-Podilskyi<br>Summer 1944: Brody, Staszów, Iași<br>Autumn 1944: Torda, Debrecen, Nyíregyháza, Kecskemét<br>Winter 1945: Bicske, Budapest, Székesfehérvár, The Hron<br>Spring 1945: Lake Balaton, Bratislava, Vienna, Ořechov |
 | Army Group B in the west | German forces | 35 | June 1944: Omaha Beach, La Fière, The Road to Caen, Montebourg, Carentan, Villers-Bocage, Cherbourg, Epsom<br>July 1944: La Haye-du-Puits, Saint-Lô, Goodwood, Roncey, Bluecoat<br>August 1944: Mortain, Totalize, Chambois<br>Autumn 1944: Best, Nijmegen, Arnhem, Woensdrecht, Aachen, Overloon and Venray, Schmidt<br>December 1944: The Losheim Gap, Echternach, Clervaux, Krinkelt, Saint-Vith, Bastogne, La Gleize, Hotton, Manhay, Celles<br>Winter 1945: Houffalize, Remagen |
+| Army Group A | German forces | 17 | Autumn 1941: Perekop<br>Spring 1942: The Kerch Peninsula, Sevastopol<br>Autumn 1942: Malgobek, The road to Tuapse, Gizel<br>Spring 1943: Malaya Zemlya, Krymskaya<br>Autumn 1943: Melitopol, Eltigen<br>Winter 1944: Nikopol<br>Spring 1944: Perekop and the Sivash, Sapun Ridge<br>Autumn 1944: Telgárt, The Dukla Pass<br>Spring 1945: Ostrava, Prague |
+| Army Group C in Italy | German forces | 12 | Summer 1943: Primosole Bridge, Troina<br>Autumn 1943: Salerno, Termoli, The Volturno, The Sangro, Ortona<br>Winter 1944: The Garigliano, Anzio<br>Spring 1944: Monte Cassino<br>Autumn 1944: Rimini<br>Spring 1945: The Argenta Gap |
 | Panzer Army Africa | German forces | 13 | Spring 1941: The Siege of Tobruk, Halfaya Pass<br>Autumn 1941: Sidi Rezegh<br>Summer 1942: Bir Hakeim, Knightsbridge, The fall of Tobruk, Ruweisat Ridge<br>Autumn 1942: Alam el Halfa, El Alamein<br>Winter and spring 1943: Kasserine and Thala, Medenine, Tebaga Gap, Longstop Hill |
 | The Western Front | Red Army | 22 | Summer 1941: Brest Fortress, Smolensk, Mogilev, Yartsevo, Yelnya<br>Autumn 1941: Vyazma, Borodino, Volokolamsk, Tula, Istra<br>Winter 1941 to 1942: Kryukovo, Klin, Sukhinichi<br>Summer 1942: Rzhev, Pogoreloye Gorodishche<br>Autumn 1943: Lenino, The Orsha Highway<br>Summer 1944: Vitebsk, Borisov, Vilnius<br>Autumn 1944: Gumbinnen<br>Spring 1945: Königsberg |
 | From the Don Front to the 1st Belorussian | Red Army | 17 | Autumn 1942: Kotluban, Uranus: Kletskaya<br>Winter 1943: The ring<br>Summer 1943: Ponyri<br>Autumn 1943 to winter 1944: Loyev, Rogachev<br>Summer 1944: Bobruisk, Radzymin, Studzianki<br>Winter 1945: Out of the Magnuszew bridgehead, Poznań, Arnswalde<br>Spring 1945: Kolberg, Küstrin, Seelow Heights, Halbe, Berlin |
 | From the Voronezh Front to the 1st Ukrainian | Red Army | 18 | Summer 1942: Voronezh<br>Winter 1943: Ostrogozhsk, Third Battle of Kharkiv<br>Summer 1943: Cherkasskoye, Prokhorovka, Belgorod, Okhtyrka<br>Autumn 1943: Bukryn, Kyiv, Zhytomyr, Brusyliv<br>Spring 1944: Kamianets-Podilskyi<br>Summer 1944: Brody, Staszów<br>Winter 1945: Breslau<br>Spring 1945: Bautzen, Halbe, Berlin |
 | From the Steppe Front to the 2nd Ukrainian | Red Army | 14 | Summer 1943: Belgorod, Kharkov<br>Autumn 1943: Pyatykhatky<br>Winter 1944: Kirovohrad, Korsun<br>Summer 1944: Iași<br>Autumn 1944: Torda, Debrecen, Nyíregyháza, Kecskemét<br>Winter 1945: Budapest, The Hron<br>Spring 1945: Bratislava, Ořechov |
 | From the Southwestern Front to the 3rd Ukrainian | Red Army | 12 | Autumn and winter 1942: Uranus: Kletskaya, Tatsinskaya<br>Winter 1943: Pavlohrad<br>Autumn 1943: Zaporizhzhia<br>Winter 1944: Nikopol<br>Spring 1944: Odesa<br>Summer and autumn 1944: Iași, Belgrade<br>Winter 1945: Bicske, Székesfehérvár<br>Spring 1945: Lake Balaton, Vienna |
+| From the Crimea to the 4th Ukrainian Front | Red Army | 17 | Autumn 1941: Perekop<br>Spring 1942: The Kerch Peninsula, Sevastopol<br>Autumn 1942: Malgobek, The road to Tuapse, Gizel<br>Spring 1943: Malaya Zemlya, Krymskaya<br>Autumn 1943: Melitopol, Eltigen<br>Winter 1944: Nikopol<br>Spring 1944: Perekop and the Sivash, Sapun Ridge<br>Autumn 1944: Telgárt, The Dukla Pass<br>Spring 1945: Ostrava, Prague |
+| From Yartsevo to the 2nd Belorussian Front | Red Army | 13 | Summer 1941: Yartsevo<br>Autumn 1941: Volokolamsk, Istra<br>Winter 1942: Sukhinichi<br>Winter 1943: The ring<br>Summer 1943: Ponyri<br>Autumn 1943 to winter 1944: Loyev, Rogachev<br>Summer 1944: Bobruisk, Radzymin<br>Winter 1945: From the Narew to Mława, Elbing<br>Spring 1945: Danzig and Gotenhafen |
 | The Leningrad and Volkhov Fronts | Red Army | 13 | Summer 1941: Soltsy, The Luga Line<br>Autumn 1941: The Nevsky Bridgehead, Tikhvin<br>Autumn 1942: Sinyavino<br>Winter 1943: Operation Spark, Krasny Bor<br>Winter 1944: Ropsha, The Narva Bridgeheads<br>Summer 1944: Tali and Ihantala, Vuosalmi, The Blue Hills<br>Autumn 1944: Tehumardi |
 | The 62nd Army, later 8th Guards | Red Army | 15 | Summer 1942: Kalach, From the Don to the Volga<br>Autumn 1942: Stalingrad, The Tractor Factory, Lyudnikov’s Island<br>Winter 1943: The ring<br>Autumn 1943: Zaporizhzhia<br>Winter and spring 1944: Nikopol, Odesa<br>Summer 1944: Studzianki<br>Winter 1945: Out of the Magnuszew bridgehead, Poznań<br>Spring 1945: Küstrin, Seelow Heights, Berlin |
-| The Eighth Army | British forces | 17 | Summer 1941: Halfaya Pass<br>Autumn 1941: Sidi Rezegh<br>Summer 1942: Bir Hakeim, Knightsbridge, The fall of Tobruk, Ruweisat Ridge<br>Autumn 1942: Alam el Halfa, El Alamein<br>Spring 1943: Medenine, Tebaga Gap<br>Summer 1943: Primosole Bridge<br>Autumn 1943: Termoli, The Sangro, Ortona<br>Spring 1944: Monte Cassino<br>Autumn 1944: Rimini<br>Spring 1945: The Argenta Gap |
+| The Eighth Army | British forces | 21 | Winter 1940 to 1941: Sidi Barrani, Bardia, Beda Fomm<br>Spring 1941: Keren<br>Summer 1941: Halfaya Pass<br>Autumn 1941: Sidi Rezegh<br>Summer 1942: Bir Hakeim, Knightsbridge, The fall of Tobruk, Ruweisat Ridge<br>Autumn 1942: Alam el Halfa, El Alamein<br>Spring 1943: Medenine, Tebaga Gap<br>Summer 1943: Primosole Bridge<br>Autumn 1943: Termoli, The Sangro, Ortona<br>Spring 1944: Monte Cassino<br>Autumn 1944: Rimini<br>Spring 1945: The Argenta Gap |
 | The 15th Army Group in Italy | British forces | 12 | Summer 1943: Primosole Bridge, Troina<br>Autumn 1943: Salerno, Termoli, The Volturno, The Sangro, Ortona<br>Winter 1944: The Garigliano, Anzio<br>Spring 1944: Monte Cassino<br>Autumn 1944: Rimini<br>Spring 1945: The Argenta Gap |
 | The 21st Army Group | British forces | 19 | June 1944: The Road to Caen, Villers-Bocage, Epsom<br>July 1944: Goodwood, Bluecoat<br>August 1944: Totalize, Chambois<br>September 1944: Best, Nijmegen, Arnhem<br>Autumn 1944: Woensdrecht, The Breskens Pocket, Overloon and Venray, ’s-Hertogenbosch, Walcheren<br>Winter 1945: Reichswald, Hochwald<br>Spring 1945: Across the Rhine, Groningen |
 | The US First Army and the 12th Army Group | US Army | 25 | June 1944: Omaha Beach, La Fière, Montebourg, Carentan, Cherbourg<br>July 1944: La Haye-du-Puits, Saint-Lô, Roncey<br>August and September 1944: Saint-Malo, Mortain, Brest<br>Autumn 1944: Aachen, Schmidt<br>December 1944: The Losheim Gap, Echternach, Clervaux, Krinkelt, Saint-Vith, Bastogne, La Gleize, Hotton, Manhay, Celles<br>Winter 1945: Houffalize, Remagen |
+| The US Seventh Army and the 6th Army Group | US Army | 12 | Summer 1943: Troina<br>Autumn 1943: Salerno, The Volturno<br>Winter 1944: The Garigliano, Anzio<br>August 1944: Toulon, Montélimar<br>Autumn 1944: Arracourt, Metz<br>Winter 1945: Hatten and Rittershoffen, The Colmar pocket<br>Spring 1945: Nuremberg |
 | The Polish Army | Polish Army | 14 | 1 to 7 September 1939: Mokra, The Tuchola Forest, Jordanów, Mława, Piotrków<br>7 to 20 September 1939: Wizna, Warsaw, The Bzura, Lwów, Kępa Oksywska<br>13 September to 5 October 1939: Modlin, Brześć, Tomaszów Lubelski, Kock |
 | The French Army | French Army | 12 | Spring 1940: Norway and Belgium: Hannut, Narvik, The Gembloux Gap<br>Spring 1940: the Meuse: Dinant, Monthermé, Sedan, Stonne<br>May to June 1940: the pocket: Abbeville, Lille<br>June 1940: Amiens, Rethel, The cadets of Saumur |
 | The Finnish Army | Finnish Army | 12 | December 1939: Taipale, Kollaa, Suomussalmi, Tolvajärvi<br>January to March 1940: The Raate Road, Kuhmo, Summa, Viipuri<br>Summer 1941: Porlampi<br>Summer 1944: Tali and Ihantala, Vuosalmi, Ilomantsi |
+| The Yugoslav Army and the Partisans | Yugoslav Army and Partisans | 16 | Spring 1941: Skopje, The road to Shkodër, Niš<br>Autumn 1941: Užice and Kadinjača<br>Summer 1942: The way out of Kozara<br>Autumn 1942: Bihać<br>Spring 1943: The Neretva, The Sutjeska<br>Spring 1944: Drvar<br>Autumn 1944: Belgrade, Batina, Knin<br>Winter and spring 1945: Široki Brijeg and Mostar, Bihać and the Lika, The Syrmian Front, Rijeka |
+| The Greek Army | Greek Army | 15 | Autumn 1940: Kalpaki, The Pindus, Morava and Ivan, Himarë<br>Winter 1941: The Klisura Pass, Hill 731<br>April 1941: The Metaxas Line, Vevi, Thermopylae<br>May 1941: Maleme, Rethymno, Heraklion, Kastelli<br>1942 to 1944, abroad: El Alamein, Rimini |
+| Creforce: Greece and Crete | British forces | 12 | April 1941: Vevi, Thermopylae<br>20 May 1941: Maleme, Prison Valley, Rethymno, Heraklion<br>22 to 25 May 1941: Counter-attack at Pirgos, Kastelli, Galatas<br>End of May 1941: Forty-Second Street, Stylos and Babali Hani, The road to Sfakia |
+| The 12th Army and Army Group F | German forces | 24 | Spring 1941: Skopje, The Metaxas Line, Niš, Vevi, Thermopylae<br>May 1941: Maleme, Prison Valley, Rethymno, Heraklion, Counter-attack at Pirgos, Galatas, Forty-Second Street, Stylos and Babali Hani<br>1943: The Neretva, The Sutjeska, Leros<br>Spring 1944: Drvar<br>Autumn 1944: Belgrade, Batina, Knin<br>Winter and spring 1945: Široki Brijeg and Mostar, Bihać and the Lika, The Syrmian Front, Rijeka |
+| The Royal Italian Army | Italian Army | 16 | Autumn 1940: Kalpaki, The Pindus, Morava and Ivan, Himarë<br>Winter and spring 1941: The Klisura Pass, Hill 731, The road to Shkodër<br>Winter 1940 to 1941: Sidi Barrani, Bardia, Beda Fomm<br>Spring 1941: Eritrea: Keren<br>1941: Libya: The Siege of Tobruk, Sidi Rezegh<br>1942: Libya and Egypt: Bir Hakeim, Ruweisat Ridge, El Alamein |
 
-Four battles belong to no campaign and are single battles only: Kvam, Vevi, Thermopylae and Maleme.
+Three battles belong to no campaign and are single battles only: Kvam, The Litsa and Petsamo.
 
 ## More battles of these armies
 
@@ -765,11 +775,215 @@ Four battles belong to no campaign and are single battles only: Kvam, Vevi, Ther
 
 **Aachen.** The ring and the fight in the city are one battle.
 
-**Belgrade.** The partisans are drawn as Soviet infantry of 1941.
+**Belgrade.** The Soviet corps and the Partisans fight side by side, each with its own soldiers.
 
 **Priekule.** The last week of February 1945. The Latvian soldiers on both sides are part of the divisions named.
 
 **Remagen.** The bridge is there from the first turn to the last. In truth it fell down on the day the battle ends.
+
+## Yugoslavia, Greece and Crete
+
+Battles of the five campaigns that begin in the Balkans. They are in `battles/balkans.js` and `battles/crete.js`.
+
+| Battle | Date | A turn | A hex | Attacker |
+| --- | --- | --- | --- | --- |
+| The Pindus | 28 October to 13 November 1940 | half a day | 1500 m | Italian Army |
+| Kalpaki | 2 to 8 November 1940 | half a day | 1100 m | Italian Army |
+| Morava and Ivan | 14 to 22 November 1940 | half a day | 1200 m | Greek Army |
+| Himarë | 13 to 24 December 1940 | half a day | 900 m | Greek Army |
+| The Klisura Pass | 6 to 11 January 1941 | half a day | 1100 m | Greek Army |
+| Hill 731 | 9 to 24 March 1941 | half a day | 800 m | Italian Army |
+| Skopje | 6 to 9 April 1941 | part of a day | 2800 m | German forces |
+| The Metaxas Line | 6 to 9 April 1941 | part of a day | 1100 m | German forces |
+| The road to Shkodër | 7 to 13 April 1941 | half a day | 1400 m | Yugoslav Army |
+| Niš | 8 to 9 April 1941 | part of a day | 2400 m | German forces |
+| Heraklion | 20 to 29 May 1941 | half a day | 600 m | German forces |
+| Prison Valley | 20 to 22 May 1941 | part of a day | 500 m | German forces |
+| Rethymno | 21 to 26 May 1941 | part of a day | 800 m | British forces |
+| Counter-attack at Pirgos | 22 to 23 May 1941 | part of a day | 420 m | British forces |
+| Kastelli | 24 to 27 May 1941 | part of a day | 400 m | German forces |
+| Galatas | 25 May 1941 | three quarters of an hour | 280 m | German forces |
+| Forty-Second Street | 26 to 27 May 1941 | part of a day | 500 m | German forces |
+| Stylos and Babali Hani | 28 May 1941 | an hour | 500 m | German forces |
+| The road to Sfakia | 29 to 31 May 1941 | part of a day | 700 m | German forces |
+| Užice and Kadinjača | 25 to 30 November 1941 | part of a day | 1200 m | German forces |
+| The way out of Kozara | 3 to 5 July 1942 | part of a day | 1800 m | Yugoslav Partisans |
+| Bihać | 2 to 4 November 1942 | part of a day | 1200 m | Yugoslav Partisans |
+| The Neretva | 6 to 15 March 1943 | part of a day | 1600 m | Yugoslav Partisans |
+| The Sutjeska | 5 to 13 June 1943 | part of a day | 1400 m | Yugoslav Partisans |
+| Leros | 12 to 16 November 1943 | part of a day | 550 m | German forces |
+| Drvar | 25 to 26 May 1944 | 90 minutes | 900 m | German forces |
+| Batina | 11 to 29 November 1944 | half a day | 1000 m | Red Army |
+| Knin | 25 November to 4 December 1944 | half a day | 1400 m | Yugoslav Partisans |
+| Široki Brijeg and Mostar | 6 to 15 February 1945 | half a day | 1300 m | Yugoslav Partisans |
+| Bihać and the Lika | 20 March to 7 April 1945 | half a day | 1900 m | Yugoslav Partisans |
+| The Syrmian Front | 12 to 13 April 1945 | part of a day | 1500 m | Yugoslav Partisans |
+| Rijeka | 17 April to 3 May 1945 | half a day | 1100 m | Yugoslav Partisans |
+
+**The Pindus.** The Julia Division’s march and its retreat are one battle.
+
+**Kalpaki.** Only the middle of the front, where the Centauro’s tanks attacked. The river stands for the marshes they stuck in.
+
+**Morava and Ivan.** The Morava heights and the town. The Italian garrison of the plateau is an estimate.
+
+**Himarë.** The road along the coast in December, with snow above it.
+
+**The Klisura Pass.** The pass and the heights on both sides of it.
+
+**Hill 731.** The Italian spring offensive, shortened to the days when most divisions attacked.
+
+**Skopje.** The road from the border and the pass at Stracin. The Yugoslav units were still being called up, so they are weak.
+
+**The Metaxas Line.** The forts are drawn as dug-in troops in villages and on heights, not as concrete.
+
+**The road to Shkodër.** The Yugoslav attack, which got to the edge of the town.
+
+**Niš.** The advance guard of Panzer Group 1 against the Yugoslav 5th Army.
+
+**Heraklion.** From the landing to the night the ships came. The evacuation itself is not played.
+
+**Prison Valley.** The battles round the prison, up to the moment when the reservoir is lost.
+
+**Rethymno.** Both groups of paratroopers, east and west of the airstrip.
+
+**Counter-attack at Pirgos.** The counter-attack of 22 May towards the airfield, which began hours too late.
+
+**Kastelli.** The first landing and the attack that took the town are one battle. The New Zealand advisers are not separate units.
+
+**Galatas.** One day, 25 May, with the counter-attack in the evening.
+
+**Forty-Second Street.** The bayonet charge at 42nd Street and the loss of Canea are one battle.
+
+**Stylos and Babali Hani.** The rearguards of one day. The Italian landing in the east is left out.
+
+**The road to Sfakia.** The rearguard on the plateau and the road down to the sea.
+
+**Užice and Kadinjača.** The Workers’ Battalion is one group. Chetniks, who were fighting the Partisans at the same time, are left out.
+
+**The way out of Kozara.** Only the night when part of the encircled people got out. It is played from the Partisan side in its campaign. The German campaign leaves it out, as it does Užice.
+
+**Bihać.** The brigades from three sides are all there on the first evening.
+
+**The Neretva.** The crossing and the way to the Drina. The defence at Gornji Vakuf is played by the group that holds the road from Prozor.
+
+**The Sutjeska.** The breakout of the main group. The 3rd Division, which was destroyed, begins far back.
+
+**Leros.** The Italian garrison of the island fights on the British side and is drawn as British infantry with its own name.
+
+**Drvar.** The Partisans of the town are few, and the brigades arrive hour by hour. Tito himself is not a unit.
+
+**Batina.** The Soviet 57th Army and the Partisans of Vojvodina fight side by side.
+
+**Knin.** The tanks are the M3A3 Stuarts of the 1st Tank Brigade.
+
+**Široki Brijeg and Mostar.** Široki Brijeg and Mostar are one battle.
+
+**Bihać and the Lika.** The first part of the last offensive. Gospić lies off the map.
+
+**The Syrmian Front.** Two days of April 1945. The winter in the trenches is told in the text.
+
+**Rijeka.** The line on the Rječina and the way round it. The race to Trieste is told in the text.
+
+The Partisans’ M3A3 Stuarts are drawn with the hull of the M5A1, which was built the same way in front. Chetniks and Croatian troops are drawn as German infantry.
+
+## The other fronts
+
+Battles on fronts that had none before: Libya and Eritrea, the Crimea and the Caucasus, the Arctic, southern France, Lorraine and Alsace, Slovakia, Moravia and Prague, and the coast of East Prussia. They are in `battles/crimea.js` and `battles/fronts.js`.
+
+| Battle | Date | A turn | A hex | Attacker |
+| --- | --- | --- | --- | --- |
+| Sidi Barrani | 9 to 11 December 1940 | part of a day | 2200 m | British forces |
+| Bardia | 3 to 5 January 1941 | part of a day | 900 m | British forces |
+| Beda Fomm | 5 to 7 February 1941 | part of a day | 2000 m | Italian Army |
+| Keren | 15 to 27 March 1941 | half a day | 700 m | British forces |
+| The Litsa | 7 to 18 September 1941 | half a day | 1600 m | German forces |
+| The Kerch Peninsula | 8 to 19 May 1942 | half a day | 2600 m | German forces |
+| Malgobek | 12 to 28 September 1942 | half a day | 1800 m | German forces |
+| The road to Tuapse | 14 to 24 October 1942 | half a day | 1700 m | German forces |
+| Gizel | 2 to 11 November 1942 | half a day | 1400 m | German forces |
+| Malaya Zemlya | 17 to 24 April 1943 | half a day | 900 m | German forces |
+| Krymskaya | 29 April to 8 May 1943 | half a day | 1200 m | Red Army |
+| Melitopol | 9 to 23 October 1943 | half a day | 1200 m | Red Army |
+| Eltigen | 1 to 11 November 1943 | half a day | 900 m | Red Army |
+| Perekop and the Sivash | 8 to 11 April 1944 | part of a day | 2200 m | Red Army |
+| Sapun Ridge | 7 to 12 May 1944 | part of a day | 900 m | Red Army |
+| Toulon | 20 to 27 August 1944 | half a day | 900 m | French forces |
+| Montélimar | 23 to 29 August 1944 | half a day | 1100 m | German forces |
+| Telgárt | 4 to 8 September 1944 | part of a day | 1600 m | Czechoslovak forces |
+| The Dukla Pass | 9 September to 6 October 1944 | half a day | 1500 m | Red Army |
+| Arracourt | 19 to 22 September 1944 | part of a day | 1000 m | German forces |
+| Petsamo | 7 to 15 October 1944 | half a day | 2600 m | Red Army |
+| Metz | 14 to 22 November 1944 | half a day | 1200 m | US Army |
+| Hatten and Rittershoffen | 9 to 20 January 1945 | half a day | 800 m | German forces |
+| From the Narew to Mława | 14 to 19 January 1945 | part of a day | 2600 m | Red Army |
+| The Colmar pocket | 22 January to 5 February 1945 | half a day | 1300 m | French forces |
+| Elbing | 23 January to 10 February 1945 | half a day | 1200 m | Red Army |
+| Danzig and Gotenhafen | 15 to 30 March 1945 | half a day | 1500 m | Red Army |
+| Ostrava | 15 to 30 April 1945 | half a day | 1600 m | Red Army |
+| Nuremberg | 16 to 20 April 1945 | part of a day | 700 m | US Army |
+| Prague | 5 to 9 May 1945 | part of a day | 800 m | German forces |
+
+**Sidi Barrani.** The three days in Egypt only. The camps are villages with dug-in troops.
+
+**Bardia.** The whole ring is on the map, but only the posts that were fought over are marked.
+
+**Beda Fomm.** Played by the Italians against the road block. The Australians, who followed behind them, are left out.
+
+**Keren.** The second battle of March. The first one, in February, is told in the text.
+
+**The Litsa.** The third attack. The Finnish border in the south lies off the map.
+
+**The Kerch Peninsula.** The German attack from the first day to the harbour. The quarries of Adzhimushkay are told in the text.
+
+**Malgobek.** The three weeks round Malgobek. The Elkhotovo Gate lies at the edge.
+
+**The road to Tuapse.** The second of three German attacks towards the town.
+
+**Gizel.** The city was called Ordzhonikidze then. The attack and the ring at Gizel are one battle.
+
+**Malaya Zemlya.** Operation Neptune against the beachhead. The landing in February and the capture of the city in September are told in the text.
+
+**Krymskaya.** The town and the first hills behind it. The air battle over the Kuban is shown by a few aircraft.
+
+**Melitopol.** The last phase, in and round the town.
+
+**Eltigen.** Both landings, south and north of Kerch. The breakout in December is told in the text.
+
+**Perekop and the Sivash.** Four days on two roads into the Crimea. The bridges over the Sivash are drawn as a dam.
+
+**Sapun Ridge.** From Sapun Ridge to Cape Chersonese. Ships are not played.
+
+**Toulon.** French troops with American equipment. The coastal guns are guns in position.
+
+**Montélimar.** Played by the Germans, who need the road open. The Rhône is the western edge.
+
+**Telgárt.** The first battles of the Slovak rising. Insurgents wear the coats of the Slovak army.
+
+**The Dukla Pass.** The way from Krosno to the pass. The fighting beyond it until November is told in the text.
+
+**Arracourt.** The first days, with the two new panzer brigades. In the morning fog aircraft are worth half.
+
+**Petsamo.** From the Titovka to Petsamo. The way on to Kirkenes is told in the text.
+
+**Metz.** Only the ring in November. The forts that were passed by are dug-in troops.
+
+**Hatten and Rittershoffen.** Both villages, with the families in the cellars told in the text.
+
+**From the Narew to Mława.** One division stands for several of the second line.
+
+**The Colmar pocket.** French and Americans fight on one side. The south of the pocket is left out.
+
+**Elbing.** The ring and the town. The people on the ice are told in the text.
+
+**Danzig and Gotenhafen.** Both cities and Zoppot. The ships of both navies are not played.
+
+**Ostrava.** The attack from the north and the west. The Czechoslovak forts of 1938 are dug-in troops.
+
+**Nuremberg.** The anti-aircraft guns fire at tanks and infantry, as they did there.
+
+**Prague.** The rising and the last days of the war. The 1st Division of Vlasov’s army fights on the Czech side, as it did for two days, and is drawn as Czechoslovak infantry.
+
+The Czechoslovak forces are a nation of their own, with Soviet uniforms and tanks, and with the LT-38 for the insurgents of 1944. French troops of 1944 and 1945 are French infantry with American vehicles. Romanians are drawn as German infantry, Libyans and Blackshirts as Italian infantry, and the British cruiser tanks of 1940 as Crusaders. The Pacific is left out, because there is no Japanese army in the game.
 
 ## Which types were there
 
@@ -792,7 +1006,7 @@ The units of a battle are written with a small set of types. `lib/game/real.js` 
 
 ## Bent for play
 
-- Infantry of one side often shares one look, also where Norwegians, Greeks, Australians, Canadians or Poles fought. On the German side Romanian and most Hungarian infantry looks German, and on the Soviet side Poles and Romanians look Soviet.
+- Infantry of one side often shares one look, also where Norwegians, Australians, Canadians or Poles fought. On the German side Romanian and most Hungarian infantry looks German, and on the Soviet side Poles and Romanians look Soviet.
 - The Finnish army has its own uniform and guns, but its field guns and trucks are drawn as those of other armies. In the Winter War battles lakes and rivers are frozen: `ice: true` turns water into ice, which can be crossed and gives no cover.
 - What a unit stands for differs from battle to battle: a company in the small ones, a battalion in most, a regiment in the greatest. The game says which on the briefing. [forces.md](forces.md) compares every battle with the battalions that were there, with sources and what is only estimated.
 - Some places moved by up to a hex so that roads and villages fall in hex centres.
