@@ -37,13 +37,12 @@ const HELP = [
   ['Supply', 'Units that have not moved or attacked can resupply or take replacements. Enemies next door cut the amount. Aircraft refit at the airfields behind your own map edge, within two hexes of it: look for the blue plate with an aircraft. Select an aircraft and those hexes turn blue.', 'crate'],
   ['Weather', 'Low cloud halves air attacks. Rain and snow ground aircraft and slow everything on wheels and tracks. The weather follows what happened on the day, turn by turn.', 'cloud'],
   ['The beach', 'Coming ashore takes a whole turn, and troops in the surf are very exposed. Destroyers stay in the water and reach five hexes.', 'boot'],
-  ['Controls', 'Rest the pointer on a unit, or keep a finger on it, for its details. Aircraft can be picked by the aircraft itself, not only by the hex below. The buttons at the right edge give the orders. The Controls screen lists every key, mouse and touch action.', 'keys']];
+  ['Controls', 'Right click a unit, or keep a finger on it, for its details. Aircraft can be picked by the aircraft itself, not only by the hex below. The buttons at the right edge give the orders. The Controls screen lists every key, mouse and touch action.', 'keys']];
 
 // [what it does, mouse or trackpad, touch screen]
 const MOVES = [
   ['Select a unit, move it, attack', 'Click', 'Tap. For an attack tap Attack, or the target again'],
-  ['See the details of a unit', 'Rest the pointer on it for a moment', 'Keep a finger on it, or tap it again'],
-  ['Keep them open, with the buttons', 'Right click, or two-finger click on a touchpad', 'The same'],
+  ['See the details of a unit', 'Right click, or two-finger click on a touchpad', 'Keep a finger on it, or tap it again'],
   ['Close the panel, drop the selection', 'Click empty ground, or Esc', 'Tap empty ground'],
   ['See the expected losses', 'Point at a target', 'Tap a target once'],
   ['Move the view', 'Drag, or the arrow keys', 'Drag with one finger'],
