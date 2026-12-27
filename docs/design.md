@@ -52,6 +52,26 @@ Panzer General II (SSI, 1997) and the open community documentation around it, to
 - Between battles a unit can also be upgraded: new equipment of its own arm, or a skill for the stars it earned.
 - Campaigns saved when battles came in a row still load: `mend()` in `campaign.js` leaves the player in the battle they are in, and from there they follow the paths.
 
+## Levels
+
+- The enemy always has its real count and plays the same way on every level. The player has the real count on Hard, a quarter more units on Normal and half as many again on Easy (`LEVELS` in `lib/game/levels.js`). Normal is the default.
+- The extra units come evenly from the battle's own list, reinforcements included, and stand beside the ones they take after. Ships and machine gun nests are not doubled. Experience and strength stay as the record has them. Where a beach is full, the rest land when there is room (`due` in the state).
+- The limit on units rises with the level, so that a bigger army can still buy.
+- `newGame` without a level gives the real count. That is what a battle or campaign begun before there were levels goes on with.
+- A campaign keeps its level (`C.level`) and it can be changed before each battle.
+
+## Turns
+
+- **Placing the troops.** Before the first turn (`deploy` in the state, the list of hexes) the player moves ground units about within two hexes of where they start, never within three of the enemy, or lets two change places. Troops in the surf change places only with each other. What the troops see does not change while they are being placed.
+- **Groups** (`lib/game/group.js`). A group is the formation near the selected unit. `march` moves the nearest first and stops at contact, `assault` fires guns first and leaves out whoever would lose far more than it does. Both use only the orders a player could give one by one, by the same rules.
+- **The enemy's turn** can be skipped at any time or always. The rest of it then happens without being shown (`pass` in `lib/play/session.js`), and a report built from the same events (`lib/play/news.js`) lists what the player's side knows.
+- **The camera** comes back at the start of the player's turn to where the player last looked, or to the nearest own unit when none is there (`home`).
+
+## The save file
+
+- The browser keeps three things: the campaign, its battle and a single battle. The save file (`lib/play/saves.js`) is all three as JSON. Loading one replaces all three, after a question.
+- A file comes from outside, so every name in it is checked against the game's own tables before anything is replaced. A new field in the state that the game looks up or draws needs its check in `battleOk` or `campaignOk`.
+
 ## Size and numbers
 
 - The number of ground units in each battle, reinforcements included, is the real number of battalions divided by what one unit stands for: a company, half a battalion, a battalion, two battalions or a regiment, the same on both sides. `forces.md` compares them one by one. `tools/forces/check.py` and `table.mjs` check it.
@@ -60,6 +80,7 @@ Panzer General II (SSI, 1997) and the open community documentation around it, to
 
 ## Known limits
 
-- No paratroop drops, bridge building or deployment phase.
-- Balance has only been measured with the computer on both sides, about ten games for each battle. `lib/game/balance.js` corrects each one so that the attacker wins between a third and two thirds of them. Ten games are a small sample. It needs human play to tune.
+- No paratroop drops or bridge building.
+- Inside a frame that forbids downloads, saving to a file does nothing. On the site itself it works.
+- Balance has only been measured with the computer on both sides, twelve games for each battle. `tools/balance.mjs` looks for the correction in `lib/game/balance.js` with which the attacker wins between a third and two thirds of them, by supply, income, turns, digging in and the number of places needed, never by the troops. Twelve games are a small sample (`--check` measures again with other games). With the computer also on the player's side, in 113 of the battles from both sides, it won 51% of the games on Hard, 79% on Normal and 96% on Easy. It needs human play to tune.
 - The frame rate has not been measured on a real phone or graphics card.
