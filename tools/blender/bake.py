@@ -90,7 +90,7 @@ for key, o in G.items():
 S.render.engine = 'CYCLES'; S.cycles.device = 'CPU'; S.render.threads_mode = 'AUTO'; S.cycles.use_denoising = False
 W = S.world = D.worlds.new('w'); bk = S.render.bake; bk.margin = 4; bk.margin_type = 'EXTEND'; bk.use_clear = False
 def image(name, v): i = D.images.new(name, N, N, float_buffer=True, is_data=True); i.pixels.foreach_set(np.tile(np.array([*v, 1], np.float32), N * N)); return i
-cage, reach = info.get('cage', (.012, .03)); IN, IA, IW = image('n', (.5, .5, 1)), image('a', (1, 1, 1)), image('w', (0, 0, 0)); IT = image('t', (.42, .27, .19)) if info.get('tint') else None
+cage, reach = info.get('cage', (.012, .03)); IN, IA, IW = image('n', (.5, .5, 1)), image('a', (1, 1, 1)), image('w', (0, 0, 0)); IT = image('t', (.42, .27, .19)) if info.get('tint') else None; IC = image('c', (1, 1, 1))
 nodes = []
 for m in D.materials:
     m.use_nodes = True; t = m.node_tree; n = t.nodes.new('ShaderNodeTexImage'); t.nodes.active = n; nodes.append(n)
@@ -98,9 +98,9 @@ for m in D.materials:
     if info.get('tint'): # what colours the cloth beside the army's own: the skin's picture, buttons, laces
         e2 = t.nodes.new('ShaderNodeEmission'); m['tint'] = e2.name; c = STUFF[m.name][1]; e2.inputs[0].default_value = (*(srgb(c) if c else (1, 1, 1)), 1)
         if m.name == 'm_skin': q = t.nodes.new('ShaderNodeTexImage'); q.image = D.images.load(info['skin']); u = t.nodes.new('ShaderNodeUVMap'); u.uv_map = 'skin'; t.links.new(u.outputs[0], q.inputs[0]); t.links.new(q.outputs[0], e2.inputs[0])
-    t.nodes.active = n; ao.name = 'inside'; m['x'] = 0; m['out'] = out.name; m['bs'] = next(q.name for q in t.nodes if q.type == 'BSDF_PRINCIPLED')
+    t.nodes.active = n; ao.name = 'inside'; cr = t.nodes.new('ShaderNodeAmbientOcclusion'); cr.inputs['Distance'].default_value = info.get('grime', .07); cr.samples = 12; e3 = t.nodes.new('ShaderNodeEmission'); t.links.new(cr.outputs['AO'], e3.inputs[0]); m['cr'] = e3.name; m['out'] = out.name; m['bs'] = next(q.name for q in t.nodes if q.type == 'BSDF_PRINCIPLED')
 def shader(edge):
-    for m in D.materials: t = m.node_tree; t.links.new(t.nodes[m['tint'] if edge == 2 else m['em'] if edge else m['bs']].outputs[0], t.nodes[m['out']].inputs[0])
+    for m in D.materials: t = m.node_tree; t.links.new(t.nodes[m['cr'] if edge == 3 else m['tint'] if edge == 2 else m['em'] if edge else m['bs']].outputs[0], t.nodes[m['out']].inputs[0])
 def bake(kind, img, l, h, samples, **k):
     for n in nodes: n.image = img
     S.cycles.samples = samples; select([h, l] if h else [l]); bpy.context.view_layer.objects.active = l; bpy.ops.object.bake(type=kind, use_selected_to_active=bool(h), cage_extrusion=cage, max_ray_distance=reach, use_clear=False, margin=4, **k)
@@ -124,24 +124,26 @@ for key, l in G.items():
     layer, g, mv = key[:3]; h = H.get((layer, g, mv)); own = g in inst
     show = {h, l} if own else {o for k2, o in list(H.items()) + list(twins.items()) if k2[0] == layer and k2[1] not in inst} | {l} | {c for c in crowd if c['layer'] == layer} | ({floor} if layer == 'body' and not info.get('fly') else set())
     for o in everything: o.hide_render = o not in show
-    shader(False); bake('NORMAL', IN, l, h, 1, normal_space='TANGENT'); W.light_settings.distance = .25 if own else 1.4; bake('AO', IA, l, h, 12 if A.quick else 48); shader(True); bake('EMIT', IW, l, h, 4 if A.quick else 12)
+    shader(False); bake('NORMAL', IN, l, h, 1, normal_space='TANGENT'); W.light_settings.distance = .25 if own else 1.4; bake('AO', IA, l, h, 12 if A.quick else 48); shader(True); bake('EMIT', IW, l, h, 4 if A.quick else 12); shader(3); bake('EMIT', IC, l, h, 6 if A.quick else 16)
     if info.get('tint'): shader(2); bake('EMIT', IT, l, h, 4)
     log('baked', key[:2])
-if info.get('draw'): # joints, rivets and dirt by where on the model a point of the sheet lies
-    IP, IG = image('p', (0, 0, 0)), image('g', (0, 0, 0)); shader(False)
-    for key, l in G.items():
-        if not key[3] and key[1] not in inst and key[2] == 'null':
-            for o in everything: o.hide_render = o is not l
-            bake('POSITION', IP, l, None, 1); bake('NORMAL', IG, l, None, 1, normal_space='OBJECT')
+IP, IG = image('p', (0, 0, 0)), image('g', (0, 0, 0)); shader(False) # where on the model a point of the sheet lies, and which way it faces
+for key, l in G.items():
+    if not key[3]:
+        for o in everything: o.hide_render = o is not l
+        bake('POSITION', IP, l, None, 1); bake('NORMAL', IG, l, None, 1, normal_space='OBJECT')
 
 def px(i): a = np.empty(N * N * 4, np.float32); i.pixels.foreach_get(a); return a.reshape(N, N, 4)
 def soft(a): # the grain of few rays, smoothed over
     p = np.pad(a, 1, mode='edge'); return (p[1:-1, 1:-1] * 4 + (p[:-2, 1:-1] + p[2:, 1:-1] + p[1:-1, :-2] + p[1:-1, 2:]) * 2 + p[:-2, :-2] + p[2:, 2:] + p[:-2, 2:] + p[2:, :-2]) / 16
-n, a, w = px(IN), soft(px(IA)[..., 0]), soft(px(IW)[..., 0]); w = np.clip((w - .3) / .3, 0, 1); a = np.clip(a, 0, 1) ** .9
+n, a, w = px(IN), soft(px(IA)[..., 0]), soft(px(IW)[..., 0]); w = np.clip((w - .3) / .3, 0, 1); a = np.clip(a, 0, 1) ** .9; cr = soft(px(IC)[..., 0])
+p, g = px(IP)[..., :3].reshape(-1, 3), px(IG)[..., :3].reshape(-1, 3); on = np.abs(p).sum(1) > 1e-6
 if info.get('draw'):
-    p, g = px(IP)[..., :3].reshape(-1, 3), px(IG)[..., :3].reshape(-1, 3); on = np.abs(p).sum(1) > 1e-6; step = np.linalg.norm(np.diff(px(IP)[..., :3], axis=1), axis=2); step = float(np.median(step[(step > 1e-4) & (step < .1)])); log('a point of the sheet is', round(step * 1000, 1), 'mm')
+    step = np.linalg.norm(np.diff(px(IP)[..., :3], axis=1), axis=2); step = float(np.median(step[(step > 1e-4) & (step < .1)])); log('a point of the sheet is', round(step * 1000, 1), 'mm')
     f = np.ones(len(p)); f[on] = info['draw'](p[on].astype(float), g[on].astype(float) * 2 - 1, step); f = f.reshape(N, N); a *= f; w *= np.clip((f - .75) * 4, 0, 1)
 from PIL import Image as Pic
+if not info.get('tint'):
+    import weather; w, d = weather.sheet(p, g * 2 - 1, on, a, w, cr, N, info); os.makedirs(A.out, exist_ok=True); Pic.fromarray((np.clip(d, 0, 1) * 255 + .5).astype(np.uint8)[::-1]).save(os.path.join(A.out, A.id + '-d.webp'), quality=84, method=6)
 rgb = np.stack([n[..., 0], n[..., 1], np.where(w > .04, .5 + .5 * w, .5 * a)], -1); pic = Pic.fromarray((np.clip(rgb, 0, 1) * 255 + .5).astype(np.uint8)[::-1]); os.makedirs(A.out, exist_ok=True); pic.save(os.path.join(A.out, A.id + '.webp'), quality=88, method=6)
 
 if IT: q = px(IT)[..., :3]; q = np.where(q <= .0031308, q * 12.92, 1.055 * np.maximum(q, 1e-6) ** (1 / 2.4) - .055); Pic.fromarray((np.clip(q, 0, 1) * 255 + .5).astype(np.uint8)[::-1]).save(os.path.join(A.out, A.id + '-c.webp'), quality=86, method=6)
