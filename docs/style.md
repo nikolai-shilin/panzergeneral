@@ -22,9 +22,10 @@ Sober and close to life: true shapes and proportions, worn field paint, natural 
 
 ## Interface
 
-- Flat **dark gray** panels (`--steel` #1f2224) and controls with a 1 px dark edge and small corners; mid gray paper for orders and reports (`.sheet.paper`: briefing, result, help, credits). No tilts, stamps or stencil letters.
+- Flat **dark gray** panels (`--steel` #1f2224) and controls with a 1 px dark edge and small corners. No tilts, stamps or stencil letters.
 - **Amber** only for the main action, **red** only for an attack. On maps and unit tags our own side is **blue** and the enemy **red**, whichever army you lead.
-- **Steel in a battle.** The turn notice, the attack forecast and the unit panel are small plates of the menu's matt, worn steel (`.steel.plate`, the end of `app/menu.css`); everything else over the map stays flat. The stripe on a notice is blue for your turn and red for the enemy's.
+- **Steel.** Every window (`.window` in `components/Dialogs.jsx`: orders, reports, army, workshop, settings, help), the loading screen, the turn notice, the attack forecast and the unit panel are plates of the menu's matt, worn steel (`.steel.plate`, in `app/menu.css`). The line at the top, the buttons at the right edge, the objectives and the short messages stay flat.
+- **No pictures of the game as decoration.** Orders and results begin with the flag, the name and the date (`Heading` in `components/Army.jsx`). A battle to choose shows its staff map. Portraits of units stay, because they say which unit it is. The stripe on a notice is blue for your turn and red for the enemy's.
 - **The attack forecast** (`components/Odds.jsx`) has two rows, one for each side: name, expected loss, a bar with what is left, pinned (amber) and lost (hatched). Under them only what matters in this attack, an icon and a word or two each, green if it helps the player and orange if it does not. No sentences.
 - **The map comes first.** In a battle there are no bars and no frame: one line of text at the top, and a column of small icon buttons at the right edge (`buttons()` in `components/Hud.jsx`, which the Controls screen also lists). The unit panel shows in the middle of the window while the mouse rests on a unit (`Glance`; clicks go through it), and stays with a right click or the I key. It stands beside the unit when the unit is in the middle. When a click would attack, the forecast shows instead. On a phone it is at the bottom and opens by a long press or a second tap. Objectives, the staff map and the hex grid are off until asked for.
 - **Hex borders** are drawn only around the selected unit (pale) and what it can attack (red). Where it can go is lighter ground without edges. The shader is at the end of `ground()` in `lib/three/land.js`.
@@ -34,9 +35,9 @@ Sober and close to life: true shapes and proportions, worn field paint, natural 
 
 ## Adding things
 
-- **The main menu** is a map room: painted steel plates round a printed map, matt and worn: chipped edges, a few pits and stains, screws, no shine and no gradients (`tools/art/steel.py` draws the metal). In battle only three small plates share it, see Interface. No photographs or battle pictures behind it. Its styles are in `app/menu.css`. Below 960 px wide or 560 px high it is one column, and a campaign or battle opens on a page of its own.
+- **The main menu** is a map room: painted steel plates round a printed map, matt and worn: chipped edges, a few pits and stains, screws, no shine and no gradients (`tools/art/steel.py` draws the metal). The windows and the plates in a battle share it, see Interface. No photographs or battle pictures behind it. Its styles are in `app/menu.css`. Below 960 px wide or 560 px high it is one column, and a campaign or battle opens on a page of its own.
 - **A battle** needs `public/sheets/<battle id>.webp` and `-s.webp` for the menu: build, then run `node tools/art/sheets.mjs <battle id>`.
-- **A battle** also needs `public/art/<battle id>.jpg`. Build, then run `node tools/art/paint.mjs <battle id>` and look at the picture. `<battle id>:3.6:1` tries another angle and another group of armour.
+- `public/art/` holds pictures of the battles that the game no longer shows (since 27 December 2026). `tools/art/paint.mjs` makes them, for use outside the game; a new battle does not need one.
 - **An army** needs a coat in `COATS`, a portrait background in `backdrop()` in `stage.js`, and a flag in `public/flags/`.
 - **A unit type** gets its map symbol from its class; an exception goes in `ONE` in `lib/play/mapsigns.js`.
 - **A skill** needs an entry in `SKILL_ICON`.
