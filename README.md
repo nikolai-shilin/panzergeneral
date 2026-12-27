@@ -36,10 +36,11 @@ Needs Node 20 or later. There is no server side: the whole game runs in the brow
 | `lib/three/land.js`, `scenery.js` | The ground, woods, hedges, villages, roads and field works; the houses and churches themselves. |
 | `lib/three/trees.js`, `water.js` | Trees, bushes and reeds by country and season; the water of rivers, lakes, floods and the sea. |
 | `lib/three/sky.js`, `sea.js` | Sun, clouds, rain, snow and the sea. `atmosphere.js` is ryc-regatta's file, unchanged. |
-| `lib/three/tanks.js`, `cars.js`, `guns.js`, `planes.js`, `ships.js` | The vehicles, guns, aircraft and ships, shaped from dimensions and photographs (`docs/vehicle-photos.md`). |
+| `lib/three/tanks.js`, `cars.js`, `lorries.js`, `guns.js`, `planes.js`, `ships.js` | The vehicles, guns, aircraft and ships, shaped from dimensions and photographs (`docs/vehicle-photos.md`). |
 | `lib/three/build.js`, `parts.js`, `finish.js`, `models.js` | Modelling helpers, shared fittings, edges and baked shading, and the paint: wear, welds, panel joints, reflections, mud and snow. |
 | `lib/three/viewer.js`, `stand.js` | "Look closer": one model on its own, to turn and zoom, and the field or sea it stands in. |
-| `lib/three/soldiers.js`, `pieces.js` | Soldiers and vehicle crews, and how a unit stands on the map at each strength. |
+| `lib/three/soldiers.js`, `poses.js`, `arms.js` | Soldiers and vehicle crews: uniforms and kit, the postures and the run, and each army's own weapons. |
+| `lib/three/pieces.js`, `motion.js` | How a unit stands on the map at each strength; how each vehicle and man drives, runs, turns, takes cover and falls. |
 | `lib/three/effects.js`, `stage.js` | Smoke, fire and tracers; the camera, picking, labels and played moves. |
 | `lib/play/` | A battle being played: orders, saving, input, sound. |
 | `components/`, `app/` | The panels and the page. |

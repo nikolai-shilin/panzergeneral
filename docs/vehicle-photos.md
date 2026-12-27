@@ -2,7 +2,7 @@
 
 All from [Wikimedia Commons](https://commons.wikimedia.org/), looked at on 24 December 2026 for shape, proportion, fittings, paint and wear. **No photograph is part of the game**: the paint is worked out by a shader. The first picture in each row is the one the finished model was compared with side by side; a few entries are drawings.
 
-Where a photo shows a different version from the one in the battle, the model follows the battle: for example, some of the T-34 photos show captured tanks and one an early type. Party emblems on original vehicles are left out.
+Where a photo shows a different version from the one in the battle, the model follows the battle: for example, some of the T-34 photos show captured tanks and one an early type. Party emblems on original vehicles are left out. The last rows, the lorries, were looked at on 27 December 2026. The French lorry (a Citroën 45), the horse and the early Bf 109 E follow published dimensions, without a photograph of their own.
 
 | Model | Photograph | Author | Licence |
 | --- | --- | --- | --- |
@@ -114,3 +114,8 @@ Where a photo shows a different version from the one in the battle, the model fo
 |  | [DDayMuseumHigginsPA22-21 Sept07](https://commons.wikimedia.org/wiki/File:DDayMuseumHigginsPA22-21_Sept07.jpg) | Infrogmation of New Orleans | CC BY-SA 3.0 |
 |  | [LCVP off Chinnampo](https://commons.wikimedia.org/wiki/File:LCVP_off_Chinnampo.jpg) | Naval Historical Center photo 94616 | Public domain |
 | Destroyer | [USS Buchanan (DD-484) refueling from USS Wasp (CV-7) 1942](https://commons.wikimedia.org/wiki/File:USS_Buchanan_%28DD-484%29_refueling_from_USS_Wasp_%28CV-7%29_1942.jpg) | USN | Public domain |
+| Bedford QL | [Bedford QLD GS (1941) owner Fred Hughes pic2](https://commons.wikimedia.org/wiki/File:Bedford_QLD_GS_%281941%29_owner_Fred_Hughes_pic2.JPG) | AlfvanBeem | CC0 |
+|  | [Bedford QL Breakdown truck 1945 2800 cc](https://commons.wikimedia.org/wiki/File:Bedford_QL_Breakdown_truck_1945_2800_cc.JPG) | Charles01 | CC BY-SA 3.0 |
+|  | [Bedford Q series truck 1944 2800cc](https://commons.wikimedia.org/wiki/File:Bedford_Q_series_truck_1944_2800cc.jpg) | Charles01 | CC BY-SA 3.0 |
+| Polski Fiat 621 | [Commercial vehicle, tank, bicycle, number plate, Polish soldier, Polish brand, motorcycle, convoy Fortepan 78266 crop](https://commons.wikimedia.org/wiki/File:Commercial_vehicle%2C_tank%2C_bicycle%2C_number_plate%2C_Polish_soldier%2C_Polish_brand%2C_motorcycle%2C_convoy_Fortepan_78266_crop.jpg) | Fortepan 78266, donated by Berkó Pál | CC BY-SA 3.0 |
+| Fiat 626 | [Fiat 626 NM, Pritsche und Plane](https://commons.wikimedia.org/wiki/File:Fiat_626_NM%2C_Pritsche_und_Plane.jpg) | Regio Esercito | Public domain |
