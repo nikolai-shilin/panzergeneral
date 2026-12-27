@@ -993,16 +993,16 @@ The units of a battle are written with a small set of types. `lib/game/real.js` 
 | --- | --- | --- |
 | Panzer I | Panzer II | About half of the light tanks in Poland, and still many in France in 1940. |
 | Panzer 35(t) | Panzer 38(t) | The 6th Panzer Division had it: at Monthermé, Raseiniai and on the Luga. |
-| Bf 110 | Ju 87 B | The heavy fighter flew ground attacks beside the dive bombers from Poland to France. |
-| Jagdpanzer IV, Jagdpanther | StuG, Panther | The tank destroyer battalions of 1944 and 1945. |
+| Bf 110 | Ju 87 B | The heavy fighter flew ground attacks beside the dive bombers from Poland to France, over Skopje and Crete (Zerstörergeschwader 26) and from Kirkenes. |
+| Jagdpanzer IV, Jagdpanther | StuG, Panther | The tank destroyer battalions of 1944 and 1945; at Colmar the Jagdpanthers of Panzerjäger-Abteilung 654. |
 | Renault R35, Dewoitine D.520 | Hotchkiss H39, Morane 406 | The most numerous French tank of 1940; the best French fighter, over Sedan from May 1940. |
-| Cruiser Mk IV, Stuart, Valentine | Crusader, Matilda | The 1st Armoured Division in France; the 4th Armoured Brigade and the army tank brigades in the desert. |
+| Cruiser Mk IV, Stuart, Valentine | Crusader, Matilda | The 1st Armoured Division in France, and Libya in the first winter, before the Crusader came; the 4th Armoured Brigade and the army tank brigades in the desert. |
 | Cromwell, Achilles | Sherman, Firefly | The 7th Armoured Division and the reconnaissance regiments; the anti-tank regiments. |
 | Spitfire | Hurricane | Took over in the desert and Italy from the summer of 1942. |
-| T-60, KV-2 | T-70, KV-1 | The T-60 was still a large share of the light tanks into 1943; the few KV-2 were lost in 1941. |
+| T-60, KV-2 | T-70, KV-1 | The T-60 was still a large share of the light tanks into 1943, and in the Crimea in May 1942 there was no T-70 yet; the few KV-2 were lost in 1941. |
 | SU-76, SU-85, SU-100 | SU-122, T-34-85 | From 1944 the SU-76 went with the infantry, and the SU-85 and from January 1945 the SU-100 with the tanks. |
 | Yak-9, Pe-2 | La-5, Il-2 | The most numerous late Soviet fighter and the standard dive bomber. |
-| M10 | M18 | Most American tank destroyer battalions had the M10 in 1944. |
+| M10 | M18 | Most American tank destroyer battalions had the M10 in 1944, also those at Montélimar and Colmar. The 704th at Arracourt and the 827th at Hatten had the M18. |
 
 ## Bent for play
 
