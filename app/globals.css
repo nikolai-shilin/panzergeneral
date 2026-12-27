@@ -30,7 +30,7 @@ button.fire { --face: #96382a; --light: #a34132; }
 .tag::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; background: linear-gradient(90deg, #d5d9d6 calc((var(--str, 1) - var(--pin, 0)) * 100%), #d08a35 calc((var(--str, 1) - var(--pin, 0)) * 100%) calc(var(--str, 1) * 100%), #0007 0); }
 .tag .mil { height: 13px; stroke-width: 2.6; opacity: .9; }
 .tag.own { --a: #1d3a5c; } .tag.foe { --a: #742721; }
-.tag.done { opacity: .55; } .tag.on { background: var(--a); z-index: 3; }
+.tag.done { opacity: .55; } .tag.on { background: var(--a); z-index: 3; outline: 1.5px solid #e6c777; }
 .tag.low::after { content: ""; position: absolute; right: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%; background: var(--brass); box-shadow: 0 0 0 1px #0f1113; }
 .tag .m { position: absolute; left: 50%; bottom: 100%; transform: translate(-50%, 0); font-size: 8px; line-height: .9; color: #d9c08a; text-shadow: 0 0 2px #000, 0 1px 1px #000; } .tag .m:empty { display: none; }
 .tag.small { font-size: 10px; padding: 0 2px 2px; gap: 2px; } .tag.small .mil { height: 10px; stroke-width: 3; } .tag.small .m { display: none; }
@@ -143,3 +143,11 @@ dialog { border: 0; padding: 0; background: none; color: inherit; max-width: non
 @media (prefers-reduced-motion: reduce) { .sheet, .verdict p:not(.date) { animation: none; } .banner > div { animation: none; } }
 @media (pointer: coarse) { .keys kbd { display: none; } .tools { width: 40px; gap: 5px; } .tools button { width: 40px; height: 40px; } .close { width: 34px; min-height: 34px; } .who { padding-right: 30px; } }
 @media (max-width: 620px) { .strip { font-size: 13px; } .strip .hush { display: none; } .strip b { font-size: 16px; } .moves { font-size: 13.5px; } .keys kbd { min-width: 28px; font-size: 13px; } }
+
+/* what is going on when it is not simply the player's turn: placing troops, a group, the enemy */
+.status { position: absolute; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; align-items: center; gap: 14px; max-width: calc(100vw - 116px); padding: 8px 8px 8px 14px; background: rgb(31 34 36 / .96); border: 1px solid var(--line); border-radius: 4px; box-shadow: 0 6px 22px #00000073; font-size: 14px; line-height: 1.25; } .status:has(> button:only-child) { padding: 0; background: none; border: 0; }
+.status b { display: block; font: 800 17px/1.1 var(--head), sans-serif; } .status p { color: var(--soft); } .status p b { color: var(--ink); } .status button { flex: none; white-space: nowrap; } .status kbd { margin-left: 8px; padding: 0 6px; border: 1px solid #17130b66; border-radius: 3px; font: 600 13px var(--body); }
+.level { display: grid; gap: 5px; } .level > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 420px; } .level button { min-height: 40px; padding: 6px; } .level p { color: var(--soft); font-size: 14px; line-height: 1.3; }
+.news { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 4px; } .news button { width: 100%; justify-content: flex-start; display: flex; align-items: center; gap: 9px; text-align: left; } .news small { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 400; opacity: .8; } .news em { margin-left: auto; font-style: normal; white-space: nowrap; } .hurt[role=alert] { color: #ffa98e; font-weight: 600; }
+@media (max-width: 620px) { .title .battles.long, .title .battles.few { max-height: 29dvh; } .is-news { grid-template-columns: minmax(0, 1fr); } .status:not(:has(> button:only-child)) { left: calc(10px + env(safe-area-inset-left)); transform: none; right: 60px; max-width: none; gap: 8px; } }
+@media (pointer: coarse) { .status kbd { display: none; } }

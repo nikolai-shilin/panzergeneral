@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { CAMPAIGNS, SCENARIOS, campaignOf, flagOf, nationOf } from '../lib/game/data';
 import { sceneOf } from '../lib/game/campaign';
 import { Theatre } from './Theatre';
+import { Level } from './Level';
 import { Icon } from './Icon';
 
 export const Art = ({ scn }) => <img className="art" src={`./art/${scn}.jpg`} alt="" width="640" height="360" />;
@@ -27,9 +28,10 @@ export default function Title({ play }) {
       <div className="sides" role="radiogroup" aria-label="Your side">
         {(only ? [only] : ['A', 'G']).map((s) => <button key={s} role="radio" aria-checked={s === side} onClick={() => setSide(s)}><img src={flagOf(play.pick, s)} alt="" /><span>{nationOf(play.pick, s).name}{single && <small>{sc.attacker === s ? 'attacks' : 'defends'}</small>}</span></button>)}
       </div>
+      <Level now={play.level} pick={(k) => play.setLevel(k)} />
       <button className={(single ? save : going) ? 'wide' : 'go wide'} disabled={play.loading} onClick={() => (single ? play.start(play.pick, side) : start())}>{play.loading ? 'Loading the map' : single ? `Fight ${sc.title}` : `Begin ${CAMPAIGNS[id].title}`}</button>
       {single && <p className="when">In a campaign your units keep their experience and upgrades from battle to battle.</p>}
-      <p className="links"><button onClick={() => play.show('help')}><Icon n="book" />How to play</button><button onClick={() => play.show('credits')}>Sources and credits</button></p>
+      <p className="links"><button onClick={() => play.show('help')}><Icon n="book" />How to play</button><button onClick={() => play.show('files')}>Save file</button><button onClick={() => play.show('credits')}>Sources and credits</button></p>
     </section>
   );
 }

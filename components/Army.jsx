@@ -6,6 +6,8 @@ import { strengthOf } from '../lib/play/mapsigns';
 import { Portrait } from './Card';
 import { Badge, Leader, Learned, Lessons, Stars } from './Skills';
 import { Theatre } from './Theatre';
+import { Level } from './Level';
+import { levelOf } from '../lib/game/levels';
 import { Fitted, Workshop } from './Workshop';
 import { Icon, Pips, Sign } from './Icon';
 
@@ -51,6 +53,7 @@ export function Army({ play }) {
       </li>)}</ul>
       {C.officers.length > 0 && <div className="pool"><h3>Officers without a command</h3>{C.officers.map((o) => <div key={o.name}><Leader leader={o} nat={nat} /><p className="when">Leads {ARMS[o.arm].name.toLowerCase()} units. Choose one above to hand over the command.</p></div>)}</div>}
     </div>
+    <h3>Difficulty of the next battle</h3><Level now={levelOf(C)} pick={(k) => order((q, c) => { c.level = k; })} />
     <div className="row foot"><button className="go" disabled={play.loading} onClick={() => play.march()}>{play.loading ? 'Loading the map' : `Begin ${sc.title}`}</button><button onClick={() => play.showTitle(scn)}>Leave to the title</button></div></>;
 }
 
