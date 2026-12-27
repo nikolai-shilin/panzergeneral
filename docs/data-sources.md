@@ -14,7 +14,7 @@ The same credits are shown in the game under "Sources and credits".
 | Flags of Germany (1935 to 1945), Poland, Finland, France and Britain | Drawn for this game from their published proportions and colours | Our own drawings |
 | Map symbols | [FM 21-30, October 1943](https://collections.nlm.nih.gov/catalog/nlm:nlmuid-1308032R-bk), US War Department, scanned by the National Library of Medicine | Public domain. Redrawn for this game in `lib/play/mapsigns.js` |
 | Human figure | MakeHuman body, by way of ryc-regatta's `crew.bin` | CC0 body; posed again here by `tools/figures/bake.mjs` |
-| Sky, sea, cloud, rain, trees, building method | ryc-regatta, the owner's own project | `atmosphere.js` and `ocean.js` are copied unchanged |
+| Sky, sea, cloud, rain, trees, building method | ryc-regatta, the owner's own project | `atmosphere.js` is copied unchanged |
 | Fonts | Sofia Sans, from Google Fonts | SIL Open Font License |
 
 There are 226 areas, one for each battle. The satellite pictures are recent, so fields, woods and streets differ from the 1940s, and rivers follow their course today; on the Omaha bluffs most of today's trees are left out. In `areas.json`, `posts` are places that no map names, given by latitude and longitude, and `narrow` marks a river that a dam has widened since the war. At Bukryn the Kaniv reservoir could not be taken away altogether. The snow in the Ardennes is painted on from the land cover, because no cloudless snow picture of Bastogne was found. Heights are stretched so that the relief can be read.
