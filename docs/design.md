@@ -81,5 +81,5 @@ Panzer General II (SSI, 1997) and the open community documentation around it, to
 
 - No paratroop drops or bridge building.
 - Inside a frame that forbids downloads, saving to a file does nothing. On the site itself it works.
-- Balance has only been measured with the computer on both sides, twelve games for each battle. `tools/balance.mjs` looks for the correction in `lib/game/balance.js` with which the attacker wins between a third and two thirds of them, by supply, income, turns, digging in and the number of places needed, never by the troops. Twelve games are a small sample (`--check` measures again with other games). It needs human play to tune.
+- Balance has only been measured with the computer on both sides, twelve games for each battle. `tools/balance.mjs` looks for the correction in `lib/game/balance.js` with which the attacker wins between a third and two thirds of them, by supply, income, turns, digging in and the number of places needed, never by the troops. Twelve games are a small sample (`--check` measures again with other games). With the computer also on the player's side, in 113 of the battles from both sides, it won 51% of the games on Hard, 79% on Normal and 96% on Easy. It needs human play to tune.
 - The frame rate has not been measured on a real phone or graphics card.
