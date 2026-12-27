@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { SCENARIOS } from '../lib/game/data';
 import { BOARD } from '../lib/three/land';
 import { sheet, situation } from '../lib/play/staffmap';
+import { ICONS } from '../lib/play/symbols';
 
 // The staff map of the whole battlefield, small in the corner or large in its own window. Tap it to go there.
 export default function Minimap({ play, onGo }) {
@@ -21,4 +22,4 @@ export default function Minimap({ play, onGo }) {
   const map = <canvas ref={cv} className="minimap" width={w} height={h} role="img" aria-label="Map of the whole battlefield. Tap to go to a place." onPointerDown={(e) => { if (!onGo) go(e); }} onPointerMove={(e) => { if (!onGo && e.buttons) go(e); }} onClick={(e) => { if (onGo) go(e); }} />;
   return big ? <><div className="mapscroll">{map}</div><MapKey km={km} /></> : map;
 }
-const MapKey = ({ km }) => <ul className="mapkey"><li><i className="own" />Your side</li><li><i className="foe" />Enemy, as far as known</li><li><svg viewBox="0 0 30 12"><path d="M1 3h28M5 3 3 10M11 3 9 10M17 3l-2 7M23 3l-2 7M29 3l-2 7" /></svg>Front line</li><li><svg viewBox="0 0 30 12"><path d="M1 8 20 7V11L29 6 20 1V5L1 4z" /></svg>Attack, this turn or last</li><li><svg viewBox="0 0 30 12"><ellipse cx="15" cy="6" rx="9" ry="5" /></svg>Objective</li><li><svg viewBox="0 0 30 12"><path d="M1 1h28M8 0v12M22 0v12" /></svg>Grid, {km} km</li></ul>;
+const MapKey = ({ km }) => <ul className="mapkey"><li><i className="own" />Your side</li><li><i className="foe" />Enemy, as far as known</li><li><svg viewBox="0 0 30 12"><path d="M1 3h28M5 3 3 10M11 3 9 10M17 3l-2 7M23 3l-2 7M29 3l-2 7" /></svg>Front line</li><li><svg viewBox="0 0 30 12"><path d="M1 8 20 7V11L29 6 20 1V5L1 4z" /></svg>Attack, this turn or last</li><li><svg viewBox="0 0 30 12"><ellipse cx="15" cy="6" rx="9" ry="5" /></svg>Objective</li><li><svg viewBox="0 0 30 24"><circle cx="15" cy="12" r="11" style={{ fill: '#1f4e8c' }} /><g transform="translate(6.5 3.5) scale(.7)" dangerouslySetInnerHTML={{ __html: ICONS.plane.replace(/<path /, '<path style="fill:#fff;stroke:none" ') }} /></svg>Airfield</li><li><svg viewBox="0 0 30 12"><path d="M1 1h28M8 0v12M22 0v12" /></svg>Grid, {km} km</li></ul>;

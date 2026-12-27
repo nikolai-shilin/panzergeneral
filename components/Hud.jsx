@@ -34,7 +34,7 @@ function Strip({ play }) {
   return (
     <header className="strip">
       <p><b>{clock(s.scn, s.turn)}</b><span>{play.mine || s.result || s.side === s.human ? `Turn ${s.turn} of ${sc.turns}` : 'Enemy turn'}</span><span title={FLYING[s.sky]}><Icon n={skyIcon(s)} />{skyName(s)}</span><span title="Supply"><Icon n="crate" />{s.supply[s.human]}<i className="hush">supply</i></span></p>
-      {h && !play.busy && <p className="where">{u ? <><b>{E.T(u).name} {u.str}</b> </> : null}{sc.names[h.join()] || E.terrainAt(s, ...h).name} ({h.join(', ')})</p>}
+      {h && !play.busy && <p className="where">{u ? <><b>{E.T(u).name} {u.str}</b> </> : null}{sc.names[h.join()] || E.terrainAt(s, ...h).name} ({h.join(', ')}){play.sel && E.isAir(play.sel) && E.refits(s, s.human, ...h) ? ' · aircraft refit here' : ''}</p>}
     </header>
   );
 }
