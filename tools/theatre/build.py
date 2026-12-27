@@ -6,20 +6,28 @@
 Sources (see docs/data-sources.md): AWS Terrain Tiles for the relief, Natural Earth 1:10m for coasts, rivers and lakes. The map
 is laid round the campaign's battles, whose places come from tools/terrain/areas.json, so run this after adding a battle.
 A campaign with chapters (lib/game/routes.js) gets several maps, each for one chapter or for a few that lie close together, and the
-names and towns on them come from all of theatres.json. Output: public/theatre/<campaign>-<n>.jpg and lib/game/theatres.js.
+names and towns on them come from all of theatres.json. Those maps go on for PAD rows above and below what the
+campaign window shows, so that the main menu can show a chapter in a high window too.
+Output: public/theatre/<campaign>-<n>.webp (<campaign>.jpg for the campaigns without chapters) and lib/game/theatres.js.
 """
-import io, json, math, os, subprocess, sys, urllib.request, zipfile
-from concurrent.futures import ThreadPoolExecutor
+import io, json, math, os, subprocess, sys, threading, time, urllib.request, zipfile
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 import numpy as np, shapefile
 from PIL import Image, ImageDraw
 from scipy.ndimage import gaussian_filter
 
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..', '..'); W, SS = 1600, 2
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..', '..'); W, SS, PAD = 1600, 2, 300
 CACHE = os.environ.get('THEATRE_CACHE', '/tmp/theatre'); os.makedirs(CACHE, exist_ok=True)
-get = lambda u: urllib.request.urlopen(u, timeout=60).read()
+def get(u, tries=4):
+    for n in range(tries):
+        try: return urllib.request.urlopen(u, timeout=60).read()
+        except OSError: # the server hangs up now and then
+            if n == tries - 1: raise
+            time.sleep(1 + n)
 def cached(name, url):
     p = os.path.join(CACHE, name)
-    if not os.path.exists(p): open(p, 'wb').write(get(url))
+    if not os.path.exists(p): # several maps are drawn at once, so nobody may see half a file
+        part = f'{p}.{os.getpid()}.{threading.get_ident()}'; open(part, 'wb').write(get(url)); os.replace(part, p)
     return open(p, 'rb').read()
 
 def shapes(folder, name):
@@ -50,8 +58,8 @@ def relief(x0, y0, w, H):
 
 LAND, RIVERS, EUROPE, LAKES = [shapes('10m_physical', k) for k in ('ne_10m_land', 'ne_10m_rivers_lake_centerlines', 'ne_10m_rivers_europe', 'ne_10m_lakes')]
 
-def draw(name, pts, least, desert, H):
-    x0, y0, w = frame(pts, least, H); k = W / w; to = lambda q, s=SS: ((mx(q[0]) - x0) * k * s, (my(max(-80, min(84, q[1]))) - y0) * k * s)
+def draw(name, pts, least, desert, H, pad=0):
+    x0, y0, w = frame(pts, least, H); y0 -= pad / W * w; H += 2 * pad; k = W / w; to = lambda q, s=SS: ((mx(q[0]) - x0) * k * s, (my(max(-80, min(84, q[1]))) - y0) * k * s)
     lat = lambda y: math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * y)))); west, east, north, south = x0 * 360 - 180, (x0 + w) * 360 - 180, lat(y0), lat(y0 + w * H / W); seen = lambda b: b[0] < east and b[2] > west and b[1] < north and b[3] > south
     h = relief(x0, y0, w, H); m = 40075000 * w / W * math.cos(math.radians((north + south) / 2)) # metres to a pixel
     land = Image.new('L', (W * SS, H * SS), 0); d = ImageDraw.Draw(land)
@@ -75,8 +83,10 @@ def draw(name, pts, least, desert, H):
                 for p in parts: d.line([to(q) for q in p], fill=(66, 88, 100, 235), width=max(2, round((3.4 - r * 0.22) * SS * (1.25 if span < 8 else 1))), joint='curve')
     for b, _, parts in LAND:
         if seen(b): [d.line([to(q) for q in p], fill=(48, 56, 58, 220), width=2 * SS // 2, joint='curve') for p in parts]
-    img.resize((W, H), Image.LANCZOS).save(os.path.join(ROOT, 'public', 'theatre', name + '.jpg'), quality=84, progressive=True)
-    return [x0, y0, w]
+    img = img.resize((W, H), Image.LANCZOS); file = os.path.join(ROOT, 'public', 'theatre', name)
+    if pad: img.save(file + '.webp', quality=78, method=4)
+    else: img.save(file + '.jpg', quality=84, progressive=True)
+    print(name, round(w * 360, 1), 'degrees wide', flush=True)
 
 def sheets(chapters, at, most=9):
     """Puts chapters that follow each other on one map as long as they are few battles and none has to become much smaller for the other."""
@@ -94,14 +104,16 @@ if __name__ == '__main__':
     for name, battles in camps.items():
         if isinstance(battles[0], list): jobs += [(f'{name}-{n}', name, l, {'least': 2.6, 'desert': sum(at(b)[1] for b in l) / len(l) < 36.9}) for n, l in enumerate(sheets(battles, at))]
         else: jobs.append((name, name, battles, conf[name]))
+    todo = [j for j in jobs if j[1] in sys.argv[1:] or len(sys.argv) == 1 or j[0] not in old]; spot = lambda battles, c: [at(b) for b in battles] + c.get('also', [])
+    with ProcessPoolExecutor(os.cpu_count()) as ex: list(ex.map(draw, *zip(*[(name, spot(battles, c), c.get('least', 3), c.get('desert'), c.get('high', 1000), 0 if camp == name else PAD) for name, camp, battles, c in todo]))) if todo else None
     for name, camp, battles, c in jobs:
-        H = c.get('high', 1000); pts = [at(b) for b in battles]
-        if camp in sys.argv[1:] or len(sys.argv) == 1 or name not in old: x0, y0, w = draw(name, pts + c.get('also', []), c.get('least', 3), c.get('desert'), H); print(name, round(w * 360, 1), 'degrees wide', flush=True)
-        else: out[name] = old[name]; continue
-        px = lambda p: [round((mx(p[0]) - x0) / w * W), round((my(p[1]) - y0) / w * W)]; inside = lambda q: 20 < q[0] < W - 20 and 20 < q[1] < H - 20
+        H = c.get('high', 1000); pts = [at(b) for b in battles]; pad = 0 if camp == name else PAD
+        if (name, camp, battles, c) not in todo: out[name] = old[name]; continue
+        x0, y0, w = frame(spot(battles, c), c.get('least', 3), H)
+        px = lambda p: [round((mx(p[0]) - x0) / w * W), round((my(p[1]) - y0) / w * W)]; inside = lambda q: 20 < q[0] < W - 20 and 20 - pad < q[1] < H + pad - 20
         towns = [[k, *px(v[:2]), v[2]] for k, v in conf['towns'].items() if v[2] <= c.get('towns', 2) and k not in c.get('without', []) and inside(px(v[:2]))]; names = {}
         for n, lon, la, kind in c.get('names', every): # of a name that stands in several places the one nearest the middle
             q = px([lon, la]); far = math.hypot(q[0] - W / 2, q[1] - H / 2)
             if (inside(q) if camp != name else True) and (n not in names or far < names[n][0]): names[n] = (far, [n, *q, kind])
-        out[name] = {'at': {b: px(p) for b, p in zip(battles, pts)}, 'towns': towns, 'names': [v for _, v in names.values()], 'high': H, 'km': round(40075 * w * math.cos(math.radians(pts[0][1])) / W, 4)}
-    open(js, 'w').write('// Written by tools/theatre/build.py: where each battle, town and name lies on the campaign maps, in pixels of a 1600 by 1000\n// picture; km: how many kilometres a pixel is.\nexport const THEATRES = ' + json.dumps(out, ensure_ascii=False, separators=(',', ':')).replace('},"', '},\n"') + ';\n')
+        out[name] = {'at': {b: px(p) for b, p in zip(battles, pts)}, 'towns': towns, 'names': [v for _, v in names.values()], 'high': H, **({'pad': pad, 'box': [round(x0, 7), round(y0 - pad / W * w, 7), round(w, 7)]} if pad else {}), 'km': round(40075 * w * math.cos(math.radians(pts[0][1])) / W, 4)}
+    open(js, 'w').write('// Written by tools/theatre/build.py: where each battle, town and name lies on the campaign maps, in pixels of a 1600 by 1000\n// picture; km: how many kilometres a pixel is;\n// pad: how many rows the picture goes on above and below that; box: its left and upper edge and its width in Mercator, as parts of the world.\nexport const THEATRES = ' + json.dumps(out, ensure_ascii=False, separators=(',', ':')).replace('},"', '},\n"') + ';\n')
