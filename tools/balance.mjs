@@ -16,7 +16,7 @@ const fair = (r) => r >= 1 / 3 && r <= 2 / 3;
 function lean(n, raw, spare) {
   const a = Math.abs(n), p = Math.min(1, a / 6), least = Math.min(0, 5 - raw.turns); if (!n) return [0, 0, 0, spare];
   if (n < 0) return [-p, Math.max(least, -Math.round(raw.turns * Math.max(0, a - 5) * 0.08)), Math.round(p * 5) + Math.min(3, Math.max(0, Math.floor(a - 8))), spare];
-  return [p, Math.round(raw.turns * Math.max(0, a - 3) * 0.06), -Math.min(2, Math.round(a / 4)), Math.min(raw.objectives.length - 1, spare + Math.max(0, a - 9))];
+  return [p, Math.round(raw.turns * Math.max(0, a - 3) * 0.06), -Math.min(2, Math.round(a / 4)), Math.min(raw.objectives.length - 1, spare + Math.max(0, Math.floor(a - 9)))];
 }
 const dial = ([p, more], raw) => Math.round(p < 0 ? (p > -0.95 ? p * 6 : -5 + Math.min(-1, more / raw.turns / 0.08)) : p > 0.95 ? 3 + Math.max(3, more / raw.turns / 0.06) : p * 6);
 const tidy = (e) => { const l = e.map((v) => Math.round(v * 100) / 100 + 0); while (l.length > 2 && !l[l.length - 1]) l.pop(); return l; };
