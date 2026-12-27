@@ -26,6 +26,7 @@ Panzer General II (SSI, 1997) and the open community documentation around it, to
 | Leaders | A new star may bring an officer with three superior skills, out of fourteen. The first always suits the officer's own arm. |
 | Campaigns | 19 campaigns of 12 to 66 battles. Each follows one real army or army group, in chapters by year and season. One army of up to 36 units goes through it. See below. |
 | Rivers | Slow to cross. A road crosses on a bridge. |
+| Airfields | Aircraft refit within two hexes of their own map edge, where the airfields are drawn. They refill there at the start of a turn. |
 | Reinforcements | Fresh units arrive on the turns that history sent them. |
 
 ## What is our own
