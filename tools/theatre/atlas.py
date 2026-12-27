@@ -57,17 +57,20 @@ def places(box, H, battles, conf, names, large=False):
     return {'high': H, 'box': [round(v, 7) for v in box], 'at': {b: px(p) for b, p in battles.items()}, 'towns': [[n, *px(v[:2]), v[2]] for n, v in conf['towns'].items() if v[2] <= (1 if large else 2) and inside(px(v[:2]))], 'names': [v for _, v in found.values()]}
 
 if __name__ == '__main__':
-    menu, every = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', "import { CAMPAIGNS, MENU, SCENARIOS } from './lib/game/data.js'; console.log(JSON.stringify([Object.fromEntries(MENU.map((k) => [k, CAMPAIGNS[k].battles])), Object.keys(SCENARIOS)]))"], cwd=ROOT))
+    menu, every, chapters = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', "import { CAMPAIGNS, MENU, SCENARIOS } from './lib/game/data.js'; console.log(JSON.stringify([Object.fromEntries(MENU.map((k) => [k, CAMPAIGNS[k].battles])), Object.keys(SCENARIOS), Object.fromEntries(MENU.map((k) => [k, CAMPAIGNS[k].chapters.map((q) => q.battles)]))]))"], cwd=ROOT))
     areas = json.load(open(os.path.join(ROOT, 'tools', 'terrain', 'areas.json'))); conf = json.load(open(os.path.join(B.HERE, 'theatres.json'))); names = [n for k, c in conf.items() if k != 'towns' for n in c.get('names', [])]
     def at(b): a = areas[b]; return (a['west'] + a['cols'] * a['hexKm'] / 2 / (111.32 * math.cos(math.radians(a['north']))), a['north'] - a['rows'] * a['hexKm'] * 0.866 / 2 / 111.13)
     want = sys.argv[1:] or ['all', *menu]; old = json.loads(open(JS).read().split('= ', 1)[1].rstrip().rstrip(';')) if os.path.exists(JS) else {}; out = {}; os.makedirs(OUT, exist_ok=True)
     x0, x1, y0, y1 = B.mx(EUROPE[0]), B.mx(EUROPE[1]), B.my(EUROPE[2]), B.my(EUROPE[3]); box = (x0, y0, x1 - x0); H = round(1600 * (y1 - y0) / (x1 - x0))
-    # Narvik lies so far north that it would make all the rest small: it stands at the upper edge, and is left off the map of its campaign
-    out['all'] = places(box, H, {b: (at(b)[0], min(at(b)[1], EUROPE[2] - 0.35)) for b in every}, conf, names, True)
+    # Narvik and Murmansk lie so far north, and Keren so far south, that they would make all the rest small: they stand at the edge. On the
+    # map of their campaign they stand at the edge too if their chapter has no other battle, and are left off it otherwise.
+    out['all'] = places(box, H, {b: (at(b)[0], max(EUROPE[3] + 0.35, min(at(b)[1], EUROPE[2] - 0.35))) for b in every}, conf, names, True)
     if 'all' in want: draw('all', *box, 2400, round(H * 1.5)); print('all', flush=True)
     for c, battles in menu.items():
-        near = {b: at(b) for b in battles if at(b)[1] < EUROPE[2] or all(at(q)[1] > 60 for q in battles)}; xs, ys = [B.mx(p[0]) for p in near.values()], [B.my(p[1]) for p in near.values()]
+        near = {b: at(b) for b in battles if EUROPE[3] < at(b)[1] < EUROPE[2] or all(at(q)[1] > 60 for q in battles)}; xs, ys = [B.mx(p[0]) for p in near.values()], [B.my(p[1]) for p in near.values()]
         w = max((max(xs) - min(xs)) * 1.4, (max(ys) - min(ys)) * 2.25, 3 / 360); box = ((max(xs) + min(xs) - w) / 2, (max(ys) + min(ys) - w) / 2, w) # square, with room for a flat window and a tall one
         if c not in want and c in old: out[c] = old[c]; continue
-        draw(c, *box, 1600, 1600, 480); out[c] = places(box, 1600, near, conf, names); print(c, round(w * 360, 1), 'degrees wide', flush=True)
+        draw(c, *box, 1600, 1600, 480); out[c] = places(box, 1600, near, conf, names)
+        for b in (b for l in chapters[c] if not any(q in near for q in l) for b in l): out[c]['at'][b] = [max(60, min(1540, round(v / box[2] * 1600, 1))) for v in (B.mx(at(b)[0]) - box[0], B.my(at(b)[1]) - box[1])]
+        print(c, round(w * 360, 1), 'degrees wide', flush=True)
     open(JS, 'w').write('// Written by tools/theatre/atlas.py: where each battle, town and name lies on the maps of the menu, in parts of a map 1600 wide;\n// box: its left and upper edge and its width in Mercator, as parts of the world.\nexport const ATLAS = ' + json.dumps(out, ensure_ascii=False, separators=(',', ':')).replace('},"', '},\n"') + ';\n')

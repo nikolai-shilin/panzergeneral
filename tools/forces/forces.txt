@@ -775,3 +775,93 @@ G: 41st Fortress Division=6; 22nd Volksgrenadier Division=6; 11th Luftwaffe Fiel
 rijeka | Trieste operation; Lika-Primorje operation; 373rd (Croatian) Infantry Division; 8th Corps (Yugoslav Partisans)
 A: 13th Littoral Division=8; 19th Dalmatian Division=8; 43rd Istrian Division=6; 26th Dalmatian Division=9; 20th Dalmatian Division=8; 2nd Tank Brigade, part=2
 G: 237th Infantry Division=7; 188th Mountain Division=7; Fortress battalions=4; 392nd Division, remains=3; Police and coastal artillery=2
+sidibarrani | Operation Compass; Battle of Nibeiwa
+A: 11th Indian Infantry Brigade=3; 7th Royal Tank Regiment=1; 5th Indian Infantry Brigade=3; 16th Infantry Brigade=3; 4th Armoured Brigade=3; 11th Hussars=1; Selby Force=1
+G: Maletti Group=3; 2nd Libyan Division=6; 1st Libyan Division=6; 4th Blackshirt Division=6; Catanzaro Division=5; 2nd Tank Battalion=1
+bardia | Battle of Bardia; Operation Compass
+A: 16th Australian Brigade=3; 17th Australian Brigade=3; 19th Australian Brigade=3; 7th Royal Tank Regiment=0.5; 7th Armoured Division, Support Group=1.5
+G: Marmarica Division=6; Cirene Division=6; 28 Ottobre Division=5; 23 Marzo Division=5; Tankettes and medium tanks=2; Frontier guards=2
+bedafomm | Battle of Beda Fomm; Operation Compass
+A: 2nd Rifle Brigade=1; 11th Hussars and King’s Dragoon Guards=1.25; 3rd and 7th Hussars=1; 2nd Royal Tank Regiment=0.75; 1st Royal Tank Regiment=0.5; 1st King’s Royal Rifle Corps=1
+G: Babini Group=4; 10th Bersaglieri Regiment=3; Sabratha Division, part=3; Columns from Benghazi=4
+keren | Battle of Keren; East African campaign (World War II)
+A: 11th Indian Brigade=5; 5th Indian Brigade, 4th Division=3; 9th Indian Brigade=3; 10th Indian Brigade=3; 29th Indian Brigade=3; Briggsforce=4; 4th Royal Tank Regiment, a squadron=0.5
+G: 11th Savoy Grenadiers=3; 10th Savoy Grenadiers=3; Alpini Battalion Uork Amba=1; 2nd Colonial Brigade=4; 5th Colonial Brigade=4; 11th Colonial Brigade=4; 6th Colonial Brigade=3; 44th Colonial Brigade=3
+litsa | Operation Silver Fox; Operation Platinum Fox; 2nd Mountain Division (Wehrmacht); 3rd Mountain Division (Wehrmacht); 14th Army (Soviet Union)
+A: 14th Rifle Division=8; 52nd Rifle Division=8; Naval battalions of the Northern Fleet=2; Polar Division=7
+G: 2nd Mountain Division=6; 3rd Mountain Division=6; 388th Infantry Regiment=3; 9th SS Infantry Regiment=2
+kerch | Battle of the Kerch Peninsula; 22nd Panzer Division; 44th Army (Soviet Union); 51st Army (Soviet Union)
+A: 63rd Mountain Rifle Division=8; 276th Rifle Division=8; 157th Rifle Division=8; 396th and 404th Rifle Divisions=14; 51st Army, first line=24; 51st Army, second line=16; 47th Army=18; 39th, 40th and 55th Tank Brigades=6; 56th Tank Brigade=2; 72nd Cavalry Division=3; Reserves and air base troops=3
+G: 28th Light Division=6; 50th Infantry Division=7; 132nd Infantry Division=7; 22nd Panzer Division=7; 170th Infantry Division=6; 46th Infantry Division=7; Grodeck Brigade=3; Romanian infantry divisions=14; 8th Romanian Cavalry Brigade=4
+malgobek | Battle of the Caucasus; 13th Panzer Division (Wehrmacht)
+A: 9th Guards Rifle Brigade=3; 62nd Naval Rifle Brigade=3; 8th Guards Rifle Brigade=3; 176th Rifle Division=8; 417th Rifle Division=8; 10th Guards Rifle Corps=9; 52nd Tank Brigade=2; 75th Tank Brigade=1.5; 337th Rifle Division=7; 89th Rifle Division=6
+G: 370th Infantry Division=7; 111th Infantry Division=7; 13th Panzer Division=6; 3rd Panzer Division, part=3; Viking Division=7
+tuapse | Battle of the Caucasus; 18th Army (Soviet Union)
+A: 328th Rifle Division=7; 383rd Rifle Division=8; 32nd Guards Rifle Division=7; 236th Rifle Division=7; 40th Rifle Brigade=3; 395th Rifle Division=7; 83rd Mountain Rifle Division=7; 10th and 107th Rifle Brigades=6; 323rd Naval Infantry Battalion=1; Garrison of Tuapse=2
+G: 101st Jäger Division=6; 97th Jäger Division=6; Lanz Division, mountain troops=6; 46th Infantry Division=5; 198th Infantry Division=4
+vladikavkaz | Battle of the Caucasus; 13th Panzer Division (Wehrmacht); 37th Army (Soviet Union)
+A: 10th Guards Rifle Corps=7; 34th Rifle Brigade, naval cadets=3; NKVD Division Ordzhonikidze=6; 351st Rifle Division=5; 57th Rifle Brigade=3; 11th Guards Rifle Corps=6; 5th Guards Tank Brigade=2; 63rd and 2nd Tank Brigades=3; 276th Rifle Division=5
+G: 13th Panzer Division=7; 23rd Panzer Division=6; 2nd Romanian Mountain Division=5; Brandenburg battalion and 99th Alpine battalion=2; Battle Group of the 370th Division=2
+novorossiysk | Battle of the Caucasus; 18th Army (Soviet Union); Kuban bridgehead
+A: 8th Guards Rifle Brigade=3; 83rd Naval Rifle Brigade=3; 255th Naval Rifle Brigade=3; 51st Rifle Brigade=3; 107th Rifle Brigade=3; 176th Rifle Division=6; 144th Rifle Brigade=2; Partisans=0.5
+G: 4th Mountain Division=6; 125th Infantry Division=5; 73rd Infantry Division=5; 101st Jäger Division, part=2; Assault troops of the 9th Division=2
+krymskaya | Kuban bridgehead; Battle of the Caucasus; 56th Army (Soviet Union)
+A: 10th Guards Rifle Corps=11; 2nd Guards Rifle Division=8; 32nd Guards Rifle Division=8; 383rd Rifle Division=7; 61st Rifle Division=7; 328th Rifle Division=7; 11th NKVD Rifle Division=8; Tank regiments and brigades=4
+G: 97th Jäger Division=6; 101st Jäger Division=6; 98th Infantry Division=6; 9th Infantry Division=5; 19th Romanian Infantry Division=6; 79th Infantry Division, part=3
+melitopol | Battle of Melitopol; Lower Dnieper offensive; 51st Army (Soviet Union)
+A: 54th Rifle Corps=24; 63rd Rifle Corps=16; 28th Army=24; 55th Rifle Corps=16; 19th Tank Corps=7; 11th Tank Corps=6; 4th Guards Kuban Cavalry Corps=6
+G: 111th Infantry Division=6; 73rd Infantry Division=6; 9th Infantry Division=6; 336th Infantry Division=5; 15th Luftwaffe Field Division=4; 13th Panzer Division=5; 17th Panzer Division, part=3; 79th Infantry Division=4
+eltigen | Kerch–Eltigen operation; Battle of the Caucasus; 98th Infantry Division (Wehrmacht)
+A: 318th Mountain Rifle Division=6; 386th Naval Infantry Battalion=1; 117th Guards Rifle Regiment=2; 2nd Guards Rifle Division=7; 55th Guards Rifle Division=7; 32nd Rifle Division=6; Tank battalions=1
+G: 98th Infantry Division=6; 6th Romanian Cavalry Division=4; 3rd Romanian Mountain Division=5; Naval gunners and alarm units=2; 50th Infantry Division, part=2
+perekop44 | Crimean offensive; Battle of the Crimea (1944); 51st Army (Soviet Union); 2nd Guards Army
+A: 13th Guards Rifle Corps=22; 54th Rifle Corps=16; 55th Rifle Corps=14; 1st Guards Rifle Corps=24; 10th Rifle Corps=20; 63rd Rifle Corps=22; 19th Tank Corps=8
+G: 50th Infantry Division=7; 336th Infantry Division=7; 10th Romanian Infantry Division=9; 19th Romanian Infantry Division=8; 111th Infantry Division, part=3; Alarm units and Slovaks=2
+sevastopol44 | Crimean offensive; Battle of the Crimea (1944); 51st Army (Soviet Union); 2nd Guards Army
+A: 11th Guards Rifle Corps=22; 3rd Mountain Rifle Corps=20; 16th Rifle Corps=14; 63rd Rifle Corps=22; 1st Guards Rifle Corps=20; 13th Guards Rifle Corps=18; 55th Rifle Corps=14; 19th Tank Corps=4
+G: 98th Infantry Division=4; 111th Infantry Division=4; 73rd Infantry Division=4; 50th Infantry Division=4; 336th Infantry Division=4; Romanian mountain battalions=4; Gunners and alarm units=4
+toulon | Operation Dragoon; Battle of Toulon (1944); 1st Free French Division; 19th Army (Wehrmacht)
+A: 1st Free French Division=8; 9th Colonial Division=9; 3rd Algerian Division=5; African Commandos=1; Shock Battalion=1; Armoured regiments=2
+G: 242nd Infantry Division=6; Naval infantry and fortress troops=5; Flak and marine artillery=2; 244th Infantry Division, part=1
+montelimar | Montélimar; Operation Dragoon; 11th Panzer Division (Wehrmacht); 36th Infantry Division (United States); 19th Army (Wehrmacht)
+A: 117th Cavalry Squadron=1; 143rd Infantry Regiment=3; 141st Infantry Regiment=3; 142nd Infantry Regiment=3; 753rd Tank Battalion=1; 157th Infantry Regiment=3; French resistance=2; 3rd Infantry Division=4
+G: 11th Panzer Division=6; 198th Infantry Division=6; 338th Infantry Division=3; Battle Group Thieme=1.5; 63rd Luftwaffe Training Regiment=2; Rearguards from the Rhône=2
+telgart | Slovak National Uprising; 1st Czechoslovak Army in Slovakia
+A: 2nd Tactical Group, Brezno=4; Reserve battalions=2; Stalin Partisan Brigade=1.5; 1st Partisan Brigade Štefánik=1; Tank company of Martin=0.5; 4th Tactical Group, part=1
+G: Battle Group Mathias=2; 86th Division depot battalions=1.5; Battle Group from Dobšiná=1.5; Security company and gendarmes=0.5
+dukla | Battle of the Dukla Pass; 1st Czechoslovak Army Corps; 38th Army (Soviet Union); Slovak National Uprising
+A: 101st Rifle Corps=18; 67th Rifle Corps=18; 1st Czechoslovak Army Corps=8; 1st Czechoslovak Tank Brigade=1; 25th Tank Corps=5; 1st Guards Cavalry Corps=6; 4th Guards Tank Corps=5; 31st Tank Corps=4
+G: 68th Infantry Division=5; 208th Infantry Division=5; 75th Infantry Division=4; 1st Panzer Division=5; 8th Panzer Division=5; 101st Jäger Division=5; Security battalions at the pass=3
+arracourt | Battle of Arracourt; 4th Armored Division (United States); Lorraine campaign
+A: 37th Tank Battalion=1; 10th Armored Infantry Battalion=1; 53rd Armored Infantry Battalion=1; 35th Tank Battalion=1; 25th Cavalry Squadron=0.75; 51st Armored Infantry Battalion=0.5; 24th Engineer Battalion=0.5
+G: 113th Panzer Brigade=4; 111th Panzer Brigade=3.5; 11th Panzer Division, part=2.5
+petsamo | Petsamo–Kirkenes offensive; 14th Army (Soviet Union); 2nd Mountain Division (Wehrmacht)
+A: 131st Rifle Corps=16; 99th Rifle Corps=22; 126th Light Rifle Corps=6; 127th Light Rifle Corps=6; 31st Rifle Corps=12; 7th Guards Tank Brigade=1.5; Naval infantry brigades=6
+G: 2nd Mountain Division=7; 6th Mountain Division=8; Division Group van der Hoop=4; Bicycle Brigade Norway=2.5; 163rd Infantry Division, part=4; Coast and supply troops=2
+metz | Battle of Metz; Lorraine campaign; 5th Infantry Division (United States); 90th Infantry Division (United States)
+A: 5th Infantry Division=9; 95th Infantry Division=9; 90th Infantry Division=9; 6th Armored Division, part=3; Task Force Bacon=1.5
+G: 462nd Volksgrenadier Division=8; Fortress regiments and cadets=4; 17th Division Götz von Berlichingen, part=4; 19th Volksgrenadier Division, part=3; 21st Panzer Division, part=1.5
+hatten | Operation Nordwind; 14th Armored Division (United States); 42nd Infantry Division (United States); 79th Infantry Division (United States)
+A: 242nd Infantry Regiment=3; 315th Infantry Regiment=3; 14th Armored Division, Combat Command A=3; 14th Armored Division, Combat Command B=3; 827th Tank Destroyer Battalion and engineers=0.5
+G: 25th Panzergrenadier Division=5; 21st Panzer Division=5; 20th Parachute Regiment=2; 104th Infantry Regiment=2
+mlawa45 | East Prussian offensive; 2nd Shock Army; 5th Guards Tank Army
+A: 48th Army, first line=36; 3rd Army, first line=32; 2nd Shock Army, right wing=18; 48th and 3rd Armies, second line=24; 8th Guards Tank Corps=7; 5th Guards Tank Army=14; 3rd Guards Cavalry Corps=5
+G: 7th Infantry Division=6; 299th Infantry Division=6; 129th Infantry Division=6; 292nd Infantry Division=5; 7th Panzer Division=5; Division Grossdeutschland=7; 18th Panzergrenadier Division=4; Fortress battalions and Volkssturm=4
+colmar | Colmar Pocket; 1st Free French Division; 3rd Infantry Division (United States); 19th Army (Wehrmacht)
+A: 3rd US Infantry Division=9; 1st Free French Division=8; 28th US Infantry Division=9; 5th French Armoured Division=7; 2nd French Armoured Division=6; 75th US Infantry Division=9; Moroccan and Algerian troops=5
+G: 708th Volksgrenadier Division=6; 198th Infantry Division=6; 189th Infantry Division=5; 16th Volksgrenadier Division=5; 2nd Mountain Division=5; 106th Panzer Brigade=1.5; 338th Infantry Division=4
+elbing | East Prussian offensive; 2nd Shock Army
+A: 98th Rifle Corps=18; 116th Rifle Corps=16; 381st Rifle Division=7; 29th Tank Corps=5; 108th Rifle Corps, part=8; Assault engineers=2
+G: Alarm and depot battalions=6; Grenadier school and officer cadets=2; 61st Infantry Division, part=3; 7th Panzer Division, part=3; 23rd Infantry Division=5; Volkssturm=3
+danzig | East Pomeranian offensive; 2nd Shock Army; Siege of Danzig; Free City of Danzig
+A: 49th Army=22; 70th Army=18; 65th Army=18; 2nd Shock Army=18; 19th Army=18; 1st Guards Tank Army, part=10; 8th Guards Tank Corps=5; 1st Polish Tank Brigade=2
+G: 4th Panzer Division=5; 7th Panzer Division=4; 215th Infantry Division=5; 83rd Infantry Division=5; 389th Infantry Division=4; 252nd Infantry Division=5; 35th Infantry Division=5; 4th SS Police Division=4; Naval battalions=5; Fortress and alarm units=5
+ostrava | Moravia–Ostrava offensive; 38th Army (Soviet Union); 4th Ukrainian Front
+A: 3rd Guards Mountain Rifle Corps=16; 28th Rifle Corps=14; 101st Rifle Corps=14; 126th Light Mountain Rifle Corps=12; 95th Rifle Corps=14; 31st Tank Corps=7; 1st Czechoslovak Tank Brigade=2; 127th Light Mountain Rifle Corps=9
+G: 371st Infantry Division=5; 254th Infantry Division=5; 4th Mountain Division=5; 78th Volks Assault Division=5; 715th Infantry Division=4; 8th Panzer Division=4; 16th Panzer Division=4; Fortress battalions and Volkssturm=4
+nuremberg | Battle of Nuremberg (1945); 3rd Infantry Division (United States); 45th Infantry Division (United States); 42nd Infantry Division (United States)
+A: 3rd Infantry Division=9; 45th Infantry Division=9; 42nd Infantry Division=6; 106th Cavalry Group=1.5; Tank battalions=2
+G: 17th Division Götz von Berlichingen, remains=4; 2nd Mountain Division, part=2; Police, alarm units and engineers=4; Volkssturm=4; Luftwaffe ground troops=2
+prague | Prague uprising; Prague offensive; Russian Liberation Army
+A: Insurgents, Alex command=5; Insurgents, Bartoš command=5; Insurgents of the northern districts=2; Government troops and police=2.5; 1st Division of the Russian Liberation Army=6; 63rd Guards Tank Brigade=1.5; 70th Mechanised Brigade=1.5
+G: Battle Group Wallenstein=4; Battle Group Reimann=3; Regiment Der Führer=2; Garrison and police=3; Airfield troops=1.5; Battle Group Milowitz=2

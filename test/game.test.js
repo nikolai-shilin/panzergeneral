@@ -275,6 +275,6 @@ test('the front line keeps our side on its left and stays between the two', asyn
   const own = [[100, 100], [100, 200]], foe = [[200, 100], [200, 200]], [run] = front(own, foe, 5, 300, 300); assert.ok(run.every(([x]) => Math.abs(x - 150) < 6)); assert.deepEqual(front(own, [], 5, 300, 300), []);
 });
 test('where the attacker may leave some marked places, both orders give the right number', () => {
-  const W = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
+  const W = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
   for (const [id, sc] of Object.entries(SCENARIOS)) { const all = sc.objectives.length, need = E.goal(sc); if (need === all) continue; assert.ok(sc.brief.includes(`Hold ${W[need]} of the ${W[all]} marked places at once.`), id); assert.ok(sc.briefDef.includes(`at least ${W[all - need + 1]} marked places`), id); }
 });
