@@ -31,7 +31,7 @@ Sober and close to life: true shapes and proportions, worn field paint, natural 
 
 ## Adding things
 
-- **The main menu** is a map room: brushed steel plates with bevels and screws round a printed map. This is the only place for that; panels in battle stay flat. No photographs or battle pictures behind it. Its styles are in `app/menu.css`. Below 960 px wide or 560 px high it is one column, and a campaign or battle opens on a page of its own.
+- **The main menu** is a map room: painted steel plates round a printed map, matt and worn: chipped edges, a few pits and stains, screws, no shine and no gradients (`tools/art/steel.py` draws the metal). This is the only place for that; panels in battle stay flat. No photographs or battle pictures behind it. Its styles are in `app/menu.css`. Below 960 px wide or 560 px high it is one column, and a campaign or battle opens on a page of its own.
 - **A battle** needs `public/sheets/<battle id>.webp` and `-s.webp` for the menu: build, then run `node tools/art/sheets.mjs <battle id>`.
 - **A battle** also needs `public/art/<battle id>.jpg`. Build, then run `node tools/art/paint.mjs <battle id>` and look at the picture. `<battle id>:3.6:1` tries another angle and another group of armour.
 - **An army** needs a coat in `COATS`, a portrait background in `backdrop()` in `stage.js`, and a flag in `public/flags/`.
