@@ -17,6 +17,8 @@ On Vercel, `vercel.json` runs plain `next build`: Vercel serves the scripts itse
 
 Needs Node 20 or later. There is no server side: the whole game runs in the browser and saves there.
 
+Visits are counted with Vercel Web Analytics (`app/layout.jsx`), one page view for each time the page is opened and no cookies. Only builds made on Vercel include it, so a local build or a copy on another host counts nothing.
+
 ## Where things are
 
 | Path | What it holds |
