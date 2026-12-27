@@ -161,13 +161,13 @@ Where a photo shows a different version from the one in the battle, the model fo
 | M.S.406 | [Morane-Saulnier D-3801 HB-RCF OTT 2013 04](https://commons.wikimedia.org/wiki/File:Morane-Saulnier_D-3801_HB-RCF_OTT_2013_04.jpg) | Julian Herzog (Website) | CC BY 4.0 |
 |  | [Morane-Saulnier M.S.406 lähtemässä partiolennolle, Äänislinna, Viitana 17.3.1942](https://commons.wikimedia.org/wiki/File:Morane-Saulnier_M.S.406_l%C3%A4htem%C3%A4ss%C3%A4_partiolennolle%2C_%C3%84%C3%A4nislinna%2C_Viitana_17.3.1942.jpg) | Heikki Roivainen, | Public domain |
 |  | [Morane D-3801 J-143 flying](https://commons.wikimedia.org/wiki/File:Morane_D-3801_J-143_flying.jpg) | Kogo | GFDL |
-| Humber armoured car (fourth round) | [Humber Mk IV front](https://commons.wikimedia.org/wiki/File:Humber_Mk_IV_front.jpg) | See its page | See its page |
-|  | [IWM-H-17835-Humber-Armoured-Car](https://commons.wikimedia.org/wiki/File:IWM-H-17835-Humber-Armoured-Car.jpg) | See its page | See its page |
-| AB 41 (fourth round) | [Autoblinda-AB-41-haugh-1](https://commons.wikimedia.org/wiki/File:Autoblinda-AB-41-haugh-1.jpg) | See its page | See its page |
-|  | [Autoblindo AB-43](https://commons.wikimedia.org/wiki/File:Autoblindo_AB-43.jpg) | See its page | See its page |
-| Universal Carrier (fourth round) | [Universal Carrier Mk II KID1033](https://commons.wikimedia.org/wiki/File:Universal_Carrier_Mk_II_KID1033.jpg) | See its page | See its page |
-|  | [Universal Carrier Mk II pic-10](https://commons.wikimedia.org/wiki/File:Universal_Carrier_Mk_II_pic-10.JPG) | See its page | See its page |
-|  | [Bren-carrier-latrun-1](https://commons.wikimedia.org/wiki/File:Bren-carrier-latrun-1.jpg) | See its page | See its page |
+| Humber armoured car (fourth round) | [Humber Mk IV front](https://commons.wikimedia.org/wiki/File:Humber_Mk_IV_front.jpg) | Sapper79z | CC0 |
+|  | [IWM-H-17835-Humber-Armoured-Car](https://commons.wikimedia.org/wiki/File:IWM-H-17835-Humber-Armoured-Car.jpg) | See its page | Public domain |
+| AB 41 (fourth round) | [Autoblinda-AB-41-haugh-1](https://commons.wikimedia.org/wiki/File:Autoblinda-AB-41-haugh-1.jpg) | See its page | Public domain |
+|  | [Autoblindo AB-43](https://commons.wikimedia.org/wiki/File:Autoblindo_AB-43.jpg) | Causa83 | Public domain |
+| Universal Carrier (fourth round) | [Universal Carrier Mk II KID1033](https://commons.wikimedia.org/wiki/File:Universal_Carrier_Mk_II_KID1033.jpg) | Unknown author | Public domain |
+|  | [Universal Carrier Mk II pic-10](https://commons.wikimedia.org/wiki/File:Universal_Carrier_Mk_II_pic-10.JPG) | Alf van Beem | CC0 |
+|  | [Bren-carrier-latrun-1](https://commons.wikimedia.org/wiki/File:Bren-carrier-latrun-1.jpg) | No machine-readable author provided. Bukvoed assumed (based on copyright claims) | GFDL |
 | TKS (fourth round) | [TKS P1010141 2](https://commons.wikimedia.org/wiki/File:TKS_P1010141_2.jpg) | See its page | See its page |
 |  | [TK-S Tankette (37784463982)](https://commons.wikimedia.org/wiki/File:TK-S_Tankette_%2837784463982%29.jpg) | See its page | See its page |
 |  | [EST-TKS-2](https://commons.wikimedia.org/wiki/File:EST-TKS-2.jpg) | See its page | See its page |
@@ -298,8 +298,8 @@ Where a photo shows a different version from the one in the battle, the model fo
 |  | [LCVP](https://commons.wikimedia.org/wiki/File:LCVP.jpg) | See its page | See its page |
 |  | [Higgins boat](https://commons.wikimedia.org/wiki/File:Higgins_boat.jpg) | See its page | See its page |
 | Citroën 45 (fourth round) | [Citroen 45](https://commons.wikimedia.org/wiki/File:Citroen_45.jpg) | TycoonX | CC BY-SA 3.0 |
-| BM-13 Katyusha (fourth round) | [Katjuscha 1938 Moscow](https://commons.wikimedia.org/wiki/File:Katjuscha_1938_Moscow.jpg) | See its page | See its page |
-| BA-10 (fourth round) | [Ba10 parola 1](https://commons.wikimedia.org/wiki/File:Ba10_parola_1.jpg) | See its page | See its page |
+| BM-13 Katyusha (fourth round) | [Katjuscha 1938 Moscow](https://commons.wikimedia.org/wiki/File:Katjuscha_1938_Moscow.jpg) | Nick Lobeck | CC BY-SA 2.5 |
+| BA-10 (fourth round) | [Ba10 parola 1](https://commons.wikimedia.org/wiki/File:Ba10_parola_1.jpg) | Balcer | GFDL |
 | Cavalry horse and its tack | [Polski ułan z karabinem przeciwpancernym UR](https://commons.wikimedia.org/wiki/File:Polski_u%C5%82an_z_karabinem_przeciwpancernym_UR.jpg), 1938 | Unknown | Public domain |
 |  | [BayMare](https://commons.wikimedia.org/wiki/File:BayMare.jpg) | Montanabw | CC BY-SA 3.0 |
 |  | [Ulani RB2](https://commons.wikimedia.org/wiki/File:Ulani_RB2.jpg) | Not named on its page | CC BY-SA 3.0 |
