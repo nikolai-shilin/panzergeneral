@@ -961,7 +961,7 @@ Battles on fronts that had none before: Libya and Eritrea, the Crimea and the Ca
 
 **The Dukla Pass.** The way from Krosno to the pass. The fighting beyond it until November is told in the text.
 
-**Arracourt.** The first days, with the two new panzer brigades. The fog is in the look of the battle, not in its rules.
+**Arracourt.** The first days, with the two new panzer brigades. In the morning fog aircraft are worth half.
 
 **Petsamo.** From the Titovka to Petsamo. The way on to Kirkenes is told in the text.
 
@@ -1028,7 +1028,7 @@ Battles are in `lib/game/battles/`. `compose()` in `lib/game/data.js` turns an e
 | `turns`; `hours` or `days` | How many turns, and what the clock says. `hours: ['05:00', 60]` is a start and minutes in a turn. `days` has the first day (`from`), the last (`to`) and the parts of a day that are played. |
 | `attacker`, `start` | Who must take every objective, and who moves first. `A` is the Allied side, `G` the German side. |
 | `edge` | The map edge each side comes from: `n`, `e`, `s` or `w`. |
-| `sky`, `wet`, `snow`, `sun` | One letter of weather for each turn (`c` clear, `o` overcast, `r` rain or snow), mud, and the date and latitude for the light. |
+| `sky`, `wet`, `snow`, `sun` | One letter of weather for each turn (`c` clear, `o` overcast, `f` fog, `r` rain, `s` snow; `r` is snow too where `snow` is set). By the rules fog is low cloud and snow is rain, mud, and the date and latitude for the light. |
 | `names`, `roads`, `rails` | Extra places by hex, and lines through places. A place is a name from the map or a hex such as `'14,19'`. |
 | `relief`, `chapel`, `allies` | Optional: how much heights are exaggerated, the style whose church stands in the villages (`omaha` for a western one), and other nations that fight on either side, such as the Italians. |
 | `hot`, `city` | Optional: desert dress and paint outside the desert, and town houses of four floors in the big towns. |
