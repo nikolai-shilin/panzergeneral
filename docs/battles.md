@@ -781,7 +781,7 @@ Four battles belong to no campaign and are single battles only: Kvam, Vevi, Ther
 - A result decides which battles come next, but all of them are battles that were fought. The game does not invent a war that went another way.
 - Experience and strength are given to whole formations. The numbers of battalions come from sources or are marked as estimates. How seasoned and how strong a formation was is our judgement of its record, since hardly any source gives a figure.
 - The clock spreads the real days of a battle over its turns, so a turn is not always the same length.
-- Many battles were one-sided. The numbers, experience and strength of the units stay as the record has them, so `lib/game/balance.js` evens a battle out in other ways, found by letting the computer play both sides: more or less supply, more or fewer turns, and how well the defender is dug in. At Arras the attacker has to hold only four of the five marked places at once, and at Dubno two of the five, because neither attack ever had the strength to take them all.
+- Many battles were one-sided. The numbers, experience and strength of the units stay as the record has them (on Easy and Normal the player gets more units on top, see [design.md](design.md)), so `lib/game/balance.js` evens a battle out in other ways, found by letting the computer play both sides: more or less supply, more or fewer turns, and how well the defender is dug in. At Arras the attacker has to hold only four of the five marked places at once, and at Dubno two of the five, because neither attack ever had the strength to take them all.
 - Unit values are our own tuning, not measurements.
 - Officers' names are invented. The game shows no party symbols.
 

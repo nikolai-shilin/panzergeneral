@@ -33,7 +33,7 @@ function Panels({ play }) {
   useSyncExternalStore(play.subscribe, play.version, () => 0);
   return (
     <>
-      {play.title ? <Title play={play} /> : play.s && !play.loading && <><Hud play={play} /><Card play={play} /><Odds play={play} /></>}
+      {play.title ? <Title play={play} key={play.loads} /> : play.s && !play.loading && <><Hud play={play} /><Card play={play} /><Odds play={play} /></>}
       {play.loading && !play.title && <div className="loading" role="status" style={{ backgroundImage: `url(./art/${play.stage.scn || play.pick}.jpg)` }}><p><b>{SCENARIOS[play.stage.scn || play.pick].title}</b>Loading the map</p></div>}
       {play.banner && <Banner banner={play.banner} />}
       {play.failed && <div className="notice" role="alert"><p>{play.failed}</p><button className="go" onClick={() => play.showTitle()}>Try again</button></div>}
