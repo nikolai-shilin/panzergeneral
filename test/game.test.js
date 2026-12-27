@@ -119,6 +119,24 @@ test('hidden units ambush movers', () => {
   assert.ok(ev.revealed); assert.ok(E.dist(t.x, t.y, 8, 6) >= 1);
 });
 
+test('whoever passes right beside an unseen enemy is ambushed, on both sides', () => {
+  for (const type of ['r_t34', 'r_ba64']) { // recon too
+    const s = field(4), u = E.makeUnit(s, type, 3, 6), d = E.makeUnit(s, 'g_pak', 8, 6); u.mp = 20; assert.ok(!E.seenEnemies(s, 'A').includes(d));
+    const [to] = [...E.reachable(s, u)].find(([, r]) => { const near = r.path.map(([x, y]) => E.dist(x, y, 8, 6)); return near.includes(1) && !near.includes(0) && near.at(-1) > 1; }), ev = E.moveUnit(s, u, ...E.unkey(to));
+    assert.equal(ev.find((e) => e.text === 'Ambush').by, d.id, type); assert.equal(ev.find((e) => e.t === 'fire').id, d.id); assert.ok(ev.revealed);
+    assert.ok(s.units.includes(u)); assert.equal(E.dist(u.x, u.y, 8, 6), 1); assert.ok(u.attacked && !E.canMove(u) && !E.targets(s, u).length); assert.ok(E.canSee(s, 'A', d));
+  }
+  // beside it at the very end of the move counts as well; an enemy already in sight, one that has no ammunition and a leader who slips through do not
+  const end = (foe, change = () => {}) => { const s = field(4), u = E.makeUnit(s, 'r_t34', 3, 6), d = E.makeUnit(s, foe, 8, 6); u.mp = 9; change(s, u, d); const ev = E.moveUnit(s, u, 7, 6); assert.ok(ev); return ev.some((e) => e.text === 'Ambush'); };
+  assert.ok(end('g_pak')); assert.ok(!end('g_pak', (s) => E.makeUnit(s, 'r_rifle', 8, 8))); assert.ok(!end('g_pak', (s, u, d) => { d.ammo = 0; })); assert.ok(!end('g_pak', (s, u) => { u.leader = { skills: ['ghost'] }; }));
+  // the enemy falls into the same trap
+  const s = field(4), d = E.makeUnit(s, 'g_pz4', 3, 6); s.side = 'G'; d.mp = 9; const at = E.makeUnit(s, 'r_t34', 8, 6), ev = E.moveUnit(s, d, 7, 6); assert.equal(ev.find((e) => e.text === 'Ambush').by, at.id);
+});
+test('aircraft are ambushed in passing by fighters and anti-air guns only', () => {
+  const past = (foe) => { const s = field(4), u = E.makeUnit(s, 'r_il2', 1, 6), d = E.makeUnit(s, foe, 9, 6); assert.ok(!E.seenEnemies(s, 'A').includes(d)); const ev = E.moveUnit(s, u, 10, 5) || E.moveUnit(s, u, 10, 6); assert.ok(ev, foe); return ev.some((e) => e.text === 'Ambush' && e.by === d.id); };
+  assert.ok(past('g_88')); assert.ok(past('g_109')); assert.ok(!past('g_pz4'));
+});
+
 test('anti-tank guns cover neighbours against armour only', () => {
   const s = field(), d = E.makeUnit(s, 'g_gren', 5, 6), pak = E.makeUnit(s, 'g_pak', 6, 6);
   const t = E.makeUnit(s, 'r_t34', 4, 6), i = E.makeUnit(s, 'r_rifle', 4, 7);

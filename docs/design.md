@@ -18,7 +18,7 @@ Panzer General II (SSI, 1997) and the open community documentation around it, to
 | Rugged defence | A chance shown before the attack, rising with entrenchment and the defender's experience. |
 | Support fire | Artillery, anti-tank, anti-air and fighters cover units next to them. |
 | Overrun | Tanks destroy broken units in open ground and keep their attack. |
-| Zones of control, hidden units | Ground moves stop beside an enemy. Moving into an unseen unit is an ambush. |
+| Zones of control, hidden units | Ground moves stop beside an enemy. Moving into an unseen enemy, or into a hex beside one, is an ambush: the enemy fires first, by surprise, and the unit's move and attack are over for the turn. It is the same for both sides, for recon and for ships. Aircraft are only ambushed in passing by fighters and anti-air guns. Unseen means not seen when the order was given. A leader who "slips through" is not caught in passing. |
 | Recon | Moves in several bounds and is slowed, not stopped, by enemies. |
 | Supply | Ammunition and fuel, reduced for each enemy next door. |
 | Supply points | Earned each turn, for captures and for destroyed units. Spent on units, replacements and new equipment. |
@@ -82,5 +82,5 @@ Panzer General II (SSI, 1997) and the open community documentation around it, to
 
 - No paratroop drops or bridge building.
 - Inside a frame that forbids downloads, saving to a file does nothing. On the site itself it works.
-- Balance has only been measured with the computer on both sides, twelve games for each battle. `tools/balance.mjs` looks for the correction in `lib/game/balance.js` with which the attacker wins between a third and two thirds of them, by supply, income, turns, digging in and the number of places needed, never by the troops. Twelve games are a small sample (`--check` measures again with other games). With the computer also on the player's side, in 113 of the battles from both sides, it won 51% of the games on Hard, 79% on Normal and 96% on Easy. It needs human play to tune.
+- Balance has only been measured with the computer on both sides, twelve games for each battle. `tools/balance.mjs` looks for the correction in `lib/game/balance.js` with which the attacker wins between a third and two thirds of them, by supply, income, turns, digging in and the number of places needed, never by the troops. Twelve games are a small sample (`--check` measures again with other games). Before units were ambushed in passing, with the computer also on the player's side, in 113 of the battles from both sides, it won 51% of the games on Hard, 79% on Normal and 96% on Easy. It needs human play to tune.
 - The frame rate has not been measured on a real phone or graphics card.
