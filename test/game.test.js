@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { BATTLES, CAMPAIGNS, MENU, SEASON_LIST, SCENARIOS, TYPES, TERRAIN, clock } from '../lib/game/data.js';
+import { BATTLES, CAMPAIGNS, MENU, SEASON_LIST, SCENARIOS, TYPES, TERRAIN, SKY, clock, skyAt } from '../lib/game/data.js';
 import { SKILLS, TRAITS, fits, newLeader } from '../lib/game/skills.js';
 import * as K from '../lib/game/campaign.js';
 import * as E from '../lib/game/engine.js';
@@ -75,6 +75,12 @@ test('history sends its reinforcements and its weather', () => {
   const s = E.newGame({ scn: 'bastogne' }), n = s.units.length; assert.equal(s.sky, 'cloud'); let came = 0;
   while (s.turn < 14 || s.side !== 'A') for (const e of E.endTurn(s)) if (e.t === 'arrive') came += e.ids.length;
   assert.equal(came, SCENARIOS.bastogne.waves.reduce((a, w) => a + w.units.length, 0)); assert.ok(came > 9); assert.equal(s.units.length, n + came); assert.equal(s.sky, 'clear');
+});
+
+test('every battle has weather the rules know on every turn', () => {
+  for (const [id, sc] of Object.entries(SCENARIOS)) for (let t = 1; t <= sc.turns; t++) assert.ok(SKY[sc.sky[t - 1]], `${id}, turn ${t}: ${sc.sky[t - 1]}`);
+  for (const id of Object.keys(SCENARIOS)) assert.ok(['clear', 'cloud', 'rain'].includes(E.newGame({ scn: id }).sky), id);
+  assert.deepEqual([skyAt('brest41', 1), skyAt('borodino', 5), skyAt('borodino', 1), skyAt('borodino', 2)], [{ sky: 'cloud', fog: true, snow: false }, { sky: 'rain', snow: true }, { sky: 'cloud', snow: false }, { sky: 'rain', snow: false }]);
 });
 
 test('entrenchment protects, and engineers get around it', () => {

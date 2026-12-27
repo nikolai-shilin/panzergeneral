@@ -1,10 +1,10 @@
-import { SCENARIOS, clock, nationOf, flagOf } from '../lib/game/data';
+import { SCENARIOS, clock, nationOf, flagOf, skyAt } from '../lib/game/data';
 import * as E from '../lib/game/engine';
 import { Icon, Screws } from './Icon';
 
 const COUNT = ['none', 'one', 'two', 'three', 'four', 'five', 'six'];
-export const skyName = (s) => (SCENARIOS[s.scn].snow ? { clear: 'Clear, frost', cloud: 'Low cloud', rain: 'Snowing' } : { clear: 'Clear', cloud: 'Overcast', rain: 'Rain' })[s.sky] + (s.mud ? (SCENARIOS[s.scn].snow ? ', deep snow' : ', mud') : '');
-export const skyIcon = (s) => ({ clear: 'sun', cloud: 'cloud', rain: SCENARIOS[s.scn].snow ? 'snow' : 'rain' })[s.sky];
+export const skyName = (s) => { const { fog, snow } = skyAt(s.scn, s.turn), cold = SCENARIOS[s.scn].snow; return { clear: cold ? 'Clear, frost' : 'Clear', cloud: fog ? 'Fog' : cold ? 'Low cloud' : 'Overcast', rain: snow ? 'Snowing' : 'Rain' }[s.sky] + (s.mud ? (SCENARIOS[s.scn].snow ? ', deep snow' : ', mud') : ''); };
+export const skyIcon = (s) => ({ clear: 'sun', cloud: 'cloud', rain: skyAt(s.scn, s.turn).snow ? 'snow' : 'rain' })[s.sky];
 const FLYING = { clear: 'Aircraft can strike', cloud: 'Air attacks halved', rain: 'Aircraft grounded' };
 
 // The buttons at the right edge, from top to bottom. The same list is on the Controls screen. [icon, name, key, what it does, when it can be used]

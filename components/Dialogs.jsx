@@ -35,7 +35,7 @@ const HELP = [
   ['How big is a unit?', 'It depends on the battle. In a small action a unit of men or tanks is a company or half a battalion, in most battles a battalion, and in the greatest two battalions or a regiment, always the same on both sides. Guns, tank destroyers and Tiger tanks come as a battery or company, aircraft as a squadron. The briefing and the unit panel say which.', 'men'],
   ['Rivers', 'Trucks and wheels need a bridge. Everyone else can ford a river, but it takes a whole turn, and troops in the water are exposed.', 'truck'],
   ['Supply', 'Units that have not moved or attacked can resupply or take replacements. Enemies next door cut the amount. Aircraft refit at the airfields behind your own map edge, within two hexes of it: look for the blue plate with an aircraft. Select an aircraft and those hexes turn blue.', 'crate'],
-  ['Weather', 'Low cloud halves air attacks. Rain and snow ground aircraft and slow everything on wheels and tracks. The weather follows what happened on the day, turn by turn.', 'cloud'],
+  ['Weather', 'Low cloud and fog halve air attacks. Rain and snow ground aircraft and slow everything on wheels and tracks. The weather follows what happened on the day, turn by turn.', 'cloud'],
   ['The beach', 'Coming ashore takes a whole turn, and troops in the surf are very exposed. Destroyers stay in the water and reach five hexes.', 'boot'],
   ['Controls', 'Rest the pointer on a unit, or keep a finger on it, for its details. Aircraft can be picked by the aircraft itself, not only by the hex below. The buttons at the right edge give the orders. The Controls screen lists every key, mouse and touch action.', 'keys']];
 
