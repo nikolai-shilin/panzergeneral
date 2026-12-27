@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Session } from '../lib/play/session.js';
+import { swipe, touchpad } from '../lib/play/input.js';
 import * as E from '../lib/game/engine.js';
 
 function setUp() {
@@ -31,3 +32,21 @@ test('on a touch screen a second tap opens the panel', () => {
   const { p, tank, to } = setUp(); to(tank.x, tank.y); p.click(0, 0, true); assert.ok(!p.panel); p.click(0, 0, true); assert.ok(p.panel);
 });
 test('objectives start hidden', () => { const { p } = setUp(); assert.equal(p.goals, false); p.showGoals(); assert.equal(p.goals, true); });
+test('placing the troops: one click picks a unit up, the next puts it down, and nothing else can be ordered', () => {
+  const { p, to } = setUp(), s = p.s = E.newGame({ scn: 'prokhorovka', human: 'A', deploy: true }); p.stage.pieces = { views: new Map() }; p.refresh(null); assert.ok(p.deploying && !p.mine);
+  const [a, b] = s.units.filter((u) => u.side === 'A' && E.posts(s, u).length), was = [b.x, b.y]; to(a.x, a.y); p.click(0, 0); assert.equal(p.sel, a); assert.equal(p.tgts.length, 0); to(b.x, b.y); p.click(0, 0); assert.deepEqual([a.x, a.y], was); assert.equal(p.sel, null);
+});
+test('a click adds a unit to the group or leaves it out, and selecting ends the group', () => {
+  const { p, s, tank, to } = setUp(), far = s.units.find((u) => u.side === 'A' && !E.isAir(u) && u.name !== tank.name); p.select(tank); p.toggleGroup(); assert.ok(p.group.includes(tank)); const n = p.group.length;
+  to(far.x, far.y); p.click(0, 0); assert.equal(p.group.length, n + 1); p.click(0, 0); assert.equal(p.group.length, n); p.select(far); assert.equal(p.group, null); clearTimeout(p.tt);
+});
+test('the turn begins where the player last looked, or at the nearest own unit', () => {
+  const { p, s } = setUp(), seen = []; p.stage.look = (...a) => seen.push(a); const u = s.units.find((q) => q.side === 'A' && !E.isAir(q)), x = u.x * 10, z = u.y * 8.66;
+  p.spot = { x, z, d: 90 }; p.home(); assert.deepEqual(p.stage.to, { x, z, d: 90 }); assert.equal(seen.length, 0); p.spot = { x: -900, z: -900, d: 90 }; p.home(); assert.equal(seen.length, 1); assert.ok(s.units.some((q) => q.side === 'A' && q.x === seen[0][0] && q.y === seen[0][1]));
+});
+test('a touchpad is told apart from a mouse wheel', () => {
+  const w = (deltaX, deltaY, wheelDeltaX, wheelDeltaY, deltaMode = 0) => ({ deltaX, deltaY, wheelDeltaX, wheelDeltaY, deltaMode });
+  assert.ok(!touchpad(w(0, 100, 0, -120)), 'a notch on Windows'); assert.ok(!touchpad(w(0, 3, 0, -120, 1)), 'lines in Firefox'); assert.ok(!touchpad(w(0, 4.000244140625, 0, -12)), 'a slow wheel on a Mac');
+  assert.ok(touchpad(w(0, 4, 0, -12))); assert.ok(touchpad(w(-7, 1, 21, -3)));
+  assert.deepEqual(swipe(-10, 3).map((n) => n + 0), [10, 0]); assert.deepEqual(swipe(2, 9).map((n) => n + 0), [0, -9]); assert.deepEqual(swipe(6, 6), [-6, -6]);
+});

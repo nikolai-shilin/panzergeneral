@@ -1,11 +1,12 @@
-"""Draws the map of each campaign's theatre. Needs: pip install numpy pillow scipy pyshp
+"""Draws the maps of the campaigns. Needs: pip install numpy pillow scipy pyshp
 
   python tools/theatre/build.py            all campaigns
-  python tools/theatre/build.py italy      one campaign
+  python tools/theatre/build.py south      one campaign
 
 Sources (see docs/data-sources.md): AWS Terrain Tiles for the relief, Natural Earth 1:10m for coasts, rivers and lakes. The map
 is laid round the campaign's battles, whose places come from tools/terrain/areas.json, so run this after adding a battle.
-Output: public/theatre/<campaign>.jpg and lib/game/theatres.js.
+A campaign with chapters (lib/game/routes.js) gets several maps, each for one chapter or for a few that lie close together, and the
+names and towns on them come from all of theatres.json. Output: public/theatre/<campaign>-<n>.jpg and lib/game/theatres.js.
 """
 import io, json, math, os, subprocess, sys, urllib.request, zipfile
 from concurrent.futures import ThreadPoolExecutor
@@ -77,15 +78,30 @@ def draw(name, pts, least, desert, H):
     img.resize((W, H), Image.LANCZOS).save(os.path.join(ROOT, 'public', 'theatre', name + '.jpg'), quality=84, progressive=True)
     return [x0, y0, w]
 
+def sheets(chapters, at, most=9):
+    """Puts chapters that follow each other on one map as long as they are few battles and none has to become much smaller for the other."""
+    def size(l): lon, lat = zip(*[at(b) for b in l]); return max(max(lon) - min(lon), (max(lat) - min(lat)) * 2.6, 3)
+    out = []
+    for c in chapters:
+        if out and len(out[-1]) + len(c) <= most and size(out[-1] + c) <= 1.6 * min(size(out[-1]), size(c)): out[-1] = out[-1] + c
+        else: out.append(list(c))
+    return out
+
 if __name__ == '__main__':
-    camps = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', "import { CAMPAIGNS } from './lib/game/data.js'; console.log(JSON.stringify(Object.fromEntries(Object.entries(CAMPAIGNS).map(([k, c]) => [k, c.battles]))))"], cwd=ROOT)); areas = json.load(open(os.path.join(ROOT, 'tools', 'terrain', 'areas.json'))); conf = json.load(open(os.path.join(HERE, 'theatres.json')))
+    camps = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', "import { CAMPAIGNS } from './lib/game/data.js'; console.log(JSON.stringify(Object.fromEntries(Object.entries(CAMPAIGNS).map(([k, c]) => [k, c.chapters ? c.chapters.map((q) => q.battles) : c.battles]))))"], cwd=ROOT)); areas = json.load(open(os.path.join(ROOT, 'tools', 'terrain', 'areas.json'))); conf = json.load(open(os.path.join(HERE, 'theatres.json')))
     at = lambda b: (lambda a: [round(a['west'] + a['cols'] * a['hexKm'] / 2 / (111.32 * math.cos(math.radians(a['north']))), 3), round(a['north'] - a['rows'] * a['hexKm'] * 0.866 / 2 / 111.13, 3)])(areas[b]); js = os.path.join(ROOT, 'lib', 'game', 'theatres.js')
-    old = json.loads(open(js).read().split('= ', 1)[1].rstrip().rstrip(';')) if os.path.exists(js) else {}; out = {}
+    old = json.loads(open(js).read().split('= ', 1)[1].rstrip().rstrip(';')) if os.path.exists(js) else {}; out = {}; every = [n for k, c in conf.items() if k != 'towns' for n in c.get('names', [])]; jobs = []
     for name, battles in camps.items():
-        c = conf[name]; H = c.get('high', 1000); pts = [at(b) for b in battles]
-        if name in sys.argv[1:] or len(sys.argv) == 1 or name not in old: x0, y0, w = draw(name, pts + c.get('also', []), c.get('least', 3), c.get('desert'), H); print(name, round(w * 360, 1), 'degrees wide')
+        if isinstance(battles[0], list): jobs += [(f'{name}-{n}', name, l, {'least': 2.6, 'desert': sum(at(b)[1] for b in l) / len(l) < 36.9}) for n, l in enumerate(sheets(battles, at))]
+        else: jobs.append((name, name, battles, conf[name]))
+    for name, camp, battles, c in jobs:
+        H = c.get('high', 1000); pts = [at(b) for b in battles]
+        if camp in sys.argv[1:] or len(sys.argv) == 1 or name not in old: x0, y0, w = draw(name, pts + c.get('also', []), c.get('least', 3), c.get('desert'), H); print(name, round(w * 360, 1), 'degrees wide', flush=True)
         else: out[name] = old[name]; continue
         px = lambda p: [round((mx(p[0]) - x0) / w * W), round((my(p[1]) - y0) / w * W)]; inside = lambda q: 20 < q[0] < W - 20 and 20 < q[1] < H - 20
-        towns = [[k, *px(v[:2]), v[2]] for k, v in conf['towns'].items() if v[2] <= c.get('towns', 2) and k not in c.get('without', []) and inside(px(v[:2]))]; names = [[n, *px([lon, la]), kind] for n, lon, la, kind in c.get('names', [])]
-        out[name] = {'at': {b: px(p) for b, p in zip(battles, pts)}, 'towns': towns, 'names': names, 'high': H, 'km': round(40075 * w * math.cos(math.radians(pts[0][1])) / W, 4)}
+        towns = [[k, *px(v[:2]), v[2]] for k, v in conf['towns'].items() if v[2] <= c.get('towns', 2) and k not in c.get('without', []) and inside(px(v[:2]))]; names = {}
+        for n, lon, la, kind in c.get('names', every): # of a name that stands in several places the one nearest the middle
+            q = px([lon, la]); far = math.hypot(q[0] - W / 2, q[1] - H / 2)
+            if (inside(q) if camp != name else True) and (n not in names or far < names[n][0]): names[n] = (far, [n, *q, kind])
+        out[name] = {'at': {b: px(p) for b, p in zip(battles, pts)}, 'towns': towns, 'names': [v for _, v in names.values()], 'high': H, 'km': round(40075 * w * math.cos(math.radians(pts[0][1])) / W, 4)}
     open(js, 'w').write('// Written by tools/theatre/build.py: where each battle, town and name lies on the campaign maps, in pixels of a 1600 by 1000\n// picture; km: how many kilometres a pixel is.\nexport const THEATRES = ' + json.dumps(out, ensure_ascii=False, separators=(',', ':')).replace('},"', '},\n"') + ';\n')

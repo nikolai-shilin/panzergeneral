@@ -9,118 +9,161 @@ What follows the record, and what was bent to make a game of it.
 | Jordanów | 1 to 3 September 1939 | part of a day | 1000 m | German forces |
 | Mława | 1 to 4 September 1939 | part of a day | 900 m | German forces |
 | Piotrków | 4 to 6 September 1939 | part of a day | 1000 m | German forces |
-| The Bzura | 9 to 12 September 1939 | part of a day | 1300 m | undefined |
+| The Bzura | 9 to 12 September 1939 | part of a day | 1300 m | Polish Army |
 | Lwów | 12 to 22 September 1939 | half a day | 900 m | German forces |
-| Tomaszów Lubelski | 17 to 20 September 1939 | part of a day | 1000 m | undefined |
+| Brześć | 14 to 17 September 1939 | part of a day | 600 m | German forces |
+| Tomaszów Lubelski | 17 to 20 September 1939 | part of a day | 1000 m | Polish Army |
+| Kępa Oksywska | 12 to 19 September 1939 | half a day | 700 m | German forces |
 | Warsaw | 8 to 27 September 1939 | a day | 800 m | German forces |
+| Modlin | 13 to 29 September 1939 | half a day | 900 m | German forces |
 | Kock | 2 to 5 October 1939 | part of a day | 900 m | German forces |
 | **Norway to Greece** | | | | |
 | Kvam | 25 and 26 April 1940 | part of a day | 500 m | German forces |
-| Narvik | 12 to 28 May 1940 | a day | 1100 m | undefined |
+| Narvik | 12 to 28 May 1940 | a day | 1100 m | French forces |
 | Hannut | 12 to 14 May 1940 | part of a day | 600 m | German forces |
 | Sedan | 13 to 15 May 1940 | part of a day | 700 m | German forces |
-| Stonne | 15 to 18 May 1940 | part of a day | 600 m | undefined |
-| Arras | 21 May 1940 | half an hour | 600 m | undefined |
-| Abbeville | 27 May to 4 June 1940 | half a day | 700 m | undefined |
+| Stonne | 15 to 18 May 1940 | part of a day | 600 m | French forces |
+| Arras | 21 May 1940 | half an hour | 600 m | British forces |
+| Calais | 22 to 26 May 1940 | part of a day | 500 m | German forces |
+| Abbeville | 27 May to 4 June 1940 | half a day | 700 m | French forces |
+| The cadets of Saumur | 18 to 20 June 1940 | part of a day | 900 m | German forces |
 | Vevi | 10 to 12 April 1941 | part of a day | 700 m | German forces |
 | Thermopylae | 23 to 25 April 1941 | part of a day | 1000 m | German forces |
 | Maleme | 20 to 22 May 1941 | part of a day | 700 m | German forces |
 | **Russia 1941** | | | | |
 | Raseiniai | 23 to 27 June 1941 | part of a day | 1200 m | German forces |
-| Dubno | 26 to 29 June 1941 | part of a day | 1300 m | undefined |
+| Dubno | 26 to 29 June 1941 | part of a day | 1300 m | Red Army |
+| Mogilev | 20 to 26 July 1941 | half a day | 1100 m | German forces |
 | Smolensk | 15 to 17 July 1941 | part of a day | 800 m | German forces |
-| Yelnya | 30 August to 8 September 1941 | half a day | 900 m | undefined |
+| Yelnya | 30 August to 8 September 1941 | half a day | 900 m | Red Army |
 | Mtsensk | 4 to 11 October 1941 | half a day | 900 m | German forces |
 | Borodino | 13 to 18 October 1941 | part of a day | 700 m | German forces |
 | Tula | 29 October to 7 November 1941 | half a day | 1300 m | German forces |
 | Rostov | 17 to 21 November 1941 | part of a day | 1300 m | German forces |
+| Tikhvin | 12 November to 9 December 1941 | half a day | 1400 m | Red Army |
 | Istra | 24 November to 7 December 1941 | a day | 900 m | German forces |
+| Klin | 6 to 15 December 1941 | half a day | 1500 m | Red Army |
 | **North Africa** | | | | |
-| Sidi Rezegh | 21 to 27 November 1941 | half a day | 1300 m | undefined |
+| Halfaya Pass | 15 to 17 June 1941 | part of a day | 1600 m | British forces |
+| Sidi Rezegh | 21 to 27 November 1941 | half a day | 1300 m | British forces |
 | Bir Hakeim | 26 May to 11 June 1942 | a day | 1100 m | German forces |
 | Knightsbridge | 11 to 13 June 1942 | part of a day | 1300 m | German forces |
+| The fall of Tobruk | 20 to 21 June 1942 | part of a day | 1200 m | German forces |
+| Ruweisat Ridge | 14 to 27 July 1942 | half a day | 1300 m | British forces |
 | Alam el Halfa | 30 August to 5 September 1942 | part of a day | 1200 m | German forces |
-| El Alamein | 23 October to 4 November 1942 | a day | 1100 m | undefined |
+| El Alamein | 23 October to 4 November 1942 | a day | 1100 m | British forces |
 | Kasserine and Thala | 19 to 22 February 1943 | part of a day | 2000 m | German forces |
-| Tebaga Gap | 26 to 29 March 1943 | part of a day | 1300 m | undefined |
-| Longstop Hill | 21 to 26 April 1943 | part of a day | 1100 m | undefined |
+| Medenine | 6 March 1943 | an hour | 1400 m | German forces |
+| Tebaga Gap | 26 to 29 March 1943 | part of a day | 1300 m | British forces |
+| Longstop Hill | 21 to 26 April 1943 | part of a day | 1100 m | British forces |
 | **Stalingrad** | | | | |
 | Voronezh | 4 to 10 July 1942 | part of a day | 1300 m | German forces |
 | Kalach | 25 July to 11 August 1942 | a day | 1400 m | German forces |
 | Abganerovo | 9 to 20 August 1942 | half a day | 1400 m | German forces |
-| Kotluban | 18 to 27 September 1942 | half a day | 1100 m | undefined |
+| From the Don to the Volga | 21 to 23 August 1942 | part of a day | 1400 m | German forces |
+| Kotluban | 18 to 27 September 1942 | half a day | 1100 m | Red Army |
 | Stalingrad | 14 September to 1 October 1942 | a day | 750 m | German forces |
+| Uranus: Kletskaya | 19 to 22 November 1942 | part of a day | 1800 m | Red Army |
 | Verkhne-Kumsky | 12 to 19 December 1942 | half a day | 1400 m | German forces |
-| Tatsinskaya | 24 to 28 December 1942 | part of a day | 1300 m | undefined |
+| Tatsinskaya | 24 to 28 December 1942 | part of a day | 1300 m | Red Army |
+| The ring | 10 to 17 January 1943 | half a day | 1300 m | Red Army |
+| Pavlohrad | 19 to 25 February 1943 | half a day | 1900 m | German forces |
 | Third Battle of Kharkiv | 10 to 15 March 1943 | part of a day | 1400 m | German forces |
 | **Kursk to Korsun** | | | | |
 | Cherkasskoye | 5 July 1943 | an hour | 600 m | German forces |
 | Ponyri | 5 to 10 July 1943 | part of a day | 900 m | German forces |
-| Prokhorovka | 12 July 1943 | an hour | 700 m | undefined |
-| Belgorod | 3 to 5 August 1943 | part of a day | 900 m | undefined |
-| Kharkov | 18 to 23 August 1943 | part of a day | 900 m | undefined |
-| Bukryn | 12 to 24 October 1943 | half a day | 800 m | undefined |
-| Kyiv | 3 to 6 November 1943 | part of a day | 1400 m | undefined |
+| Prokhorovka | 12 July 1943 | an hour | 700 m | Red Army |
+| Oryol | 3 to 5 August 1943 | part of a day | 1300 m | Red Army |
+| Belgorod | 3 to 5 August 1943 | part of a day | 900 m | Red Army |
+| Kharkov | 18 to 23 August 1943 | part of a day | 900 m | Red Army |
+| Okhtyrka | 18 to 21 August 1943 | part of a day | 1300 m | German forces |
+| Bukryn | 12 to 24 October 1943 | half a day | 800 m | Red Army |
+| Kyiv | 3 to 6 November 1943 | part of a day | 1400 m | Red Army |
+| Zhytomyr | 17 to 20 November 1943 | half a day | 1500 m | German forces |
 | Brusyliv | 19 to 25 November 1943 | half a day | 1300 m | German forces |
 | Korsun | 11 to 17 February 1944 | part of a day | 1400 m | German forces |
 | **Sicily and Italy** | | | | |
-| Primosole Bridge | 14 to 17 July 1943 | part of a day | 1000 m | undefined |
-| Salerno | 10 to 15 September 1943 | part of a day | 1100 m | undefined |
-| Termoli | 3 to 6 October 1943 | part of a day | 700 m | undefined |
-| Ortona | 10 to 27 December 1943 | a day | 600 m | undefined |
+| Primosole Bridge | 14 to 17 July 1943 | part of a day | 1000 m | British forces |
+| Troina | 31 July to 6 August 1943 | half a day | 750 m | US Army |
+| Salerno | 10 to 15 September 1943 | part of a day | 1100 m | British forces |
+| Termoli | 3 to 6 October 1943 | part of a day | 700 m | British forces |
+| The Volturno | 12 to 14 October 1943 | part of a day | 1100 m | British forces |
+| The Sangro | 27 to 30 November 1943 | part of a day | 800 m | British forces |
+| Ortona | 10 to 27 December 1943 | a day | 600 m | British forces |
+| The Garigliano | 17 to 22 January 1944 | half a day | 900 m | British forces |
 | Anzio | 16 to 20 February 1944 | part of a day | 900 m | German forces |
-| Monte Cassino | 11 to 25 May 1944 | a day | 600 m | undefined |
-| Rimini | 12 to 21 September 1944 | half a day | 900 m | undefined |
-| The Argenta Gap | 12 to 19 April 1945 | half a day | 1100 m | undefined |
+| Monte Cassino | 11 to 25 May 1944 | a day | 600 m | British forces |
+| Rimini | 12 to 21 September 1944 | half a day | 900 m | British forces |
+| The Argenta Gap | 12 to 19 April 1945 | half a day | 1100 m | British forces |
 | **Normandy** | | | | |
-| Omaha Beach | 6 June 1944 | an hour | 400 m | undefined |
-| La Fière | 6 to 9 June 1944 | part of a day | 500 m | undefined |
-| Carentan | 10 to 13 June 1944 | part of a day | 400 m | undefined |
-| Cherbourg | 22 to 29 June 1944 | half a day | 700 m | undefined |
-| Saint-Lô | 11 to 18 July 1944 | half a day | 500 m | undefined |
-| Roncey | 28 to 30 July 1944 | part of a day | 700 m | undefined |
+| Omaha Beach | 6 June 1944 | an hour | 400 m | US Army |
+| La Fière | 6 to 9 June 1944 | part of a day | 500 m | US Army |
+| Montebourg | 7 to 12 June 1944 | half a day | 600 m | US Army |
+| Carentan | 10 to 13 June 1944 | part of a day | 400 m | US Army |
+| Cherbourg | 22 to 29 June 1944 | half a day | 700 m | US Army |
+| La Haye-du-Puits | 3 to 14 July 1944 | half a day | 600 m | US Army |
+| Saint-Lô | 11 to 18 July 1944 | half a day | 500 m | US Army |
+| Roncey | 28 to 30 July 1944 | part of a day | 700 m | US Army |
 | Mortain | 7 to 12 August 1944 | part of a day | 600 m | German forces |
-| Chambois | 18 to 21 August 1944 | part of a day | 500 m | undefined |
-| Brest | 25 August to 19 September 1944 | a day | 600 m | undefined |
+| Saint-Malo | 4 to 17 August 1944 | half a day | 500 m | US Army |
+| Chambois | 18 to 21 August 1944 | part of a day | 500 m | US Army |
+| Brest | 25 August to 19 September 1944 | a day | 600 m | US Army |
 | **Holland to the Rhine** | | | | |
-| Nijmegen | 17 to 20 September 1944 | part of a day | 800 m | undefined |
+| Best | 17 to 19 September 1944 | part of a day | 500 m | US Army |
+| Nijmegen | 17 to 20 September 1944 | part of a day | 800 m | British forces |
 | Arnhem | 18 to 25 September 1944 | half a day | 500 m | German forces |
-| Woensdrecht | 6 to 24 October 1944 | a day | 900 m | undefined |
-| Overloon and Venray | 12 to 18 October 1944 | half a day | 550 m | undefined |
-| Reichswald | 8 to 21 February 1945 | a day | 850 m | undefined |
-| Hochwald | 26 February to 4 March 1945 | part of a day | 800 m | undefined |
-| Across the Rhine | 23 to 26 March 1945 | part of a day | 800 m | undefined |
+| Woensdrecht | 6 to 24 October 1944 | a day | 900 m | British forces |
+| Overloon and Venray | 12 to 18 October 1944 | half a day | 550 m | British forces |
+| The Breskens Pocket | 6 October to 3 November 1944 | half a day | 1000 m | British forces |
+| ’s-Hertogenbosch | 22 to 27 October 1944 | half a day | 800 m | British forces |
+| Walcheren | 1 to 8 November 1944 | half a day | 800 m | British forces |
+| Reichswald | 8 to 21 February 1945 | a day | 850 m | British forces |
+| Hochwald | 26 February to 4 March 1945 | part of a day | 800 m | British forces |
+| Across the Rhine | 23 to 26 March 1945 | part of a day | 800 m | British forces |
+| Groningen | 13 to 16 April 1945 | part of a day | 450 m | British forces |
 | **The Ardennes** | | | | |
+| Schmidt | 2 to 9 November 1944 | half a day | 500 m | US Army |
 | Clervaux | 16 to 18 December 1944 | part of a day | 650 m | German forces |
 | Echternach | 16 to 20 December 1944 | part of a day | 600 m | German forces |
+| The Losheim Gap | 16 and 17 December 1944 | part of a day | 500 m | German forces |
 | Krinkelt | 17 to 20 December 1944 | part of a day | 600 m | German forces |
 | Saint-Vith | 17 to 23 December 1944 | half a day | 900 m | German forces |
-| La Gleize | 19 to 24 December 1944 | part of a day | 500 m | undefined |
+| La Gleize | 19 to 24 December 1944 | part of a day | 500 m | US Army |
 | Bastogne | 19 to 26 December 1944 | half a day | 900 m | German forces |
+| Hotton | 20 to 24 December 1944 | half a day | 600 m | German forces |
 | Manhay | 23 to 27 December 1944 | part of a day | 800 m | German forces |
-| Celles | 24 to 27 December 1944 | part of a day | 700 m | undefined |
-| Houffalize | 9 to 16 January 1945 | half a day | 800 m | undefined |
+| Celles | 24 to 27 December 1944 | part of a day | 700 m | US Army |
+| Houffalize | 9 to 16 January 1945 | half a day | 800 m | US Army |
 | **Hungary and Vienna** | | | | |
-| Debrecen | 10 to 20 October 1944 | half a day | 1600 m | undefined |
+| Torda | 13 September to 8 October 1944 | half a day | 1100 m | Red Army |
+| Debrecen | 10 to 20 October 1944 | half a day | 1600 m | Red Army |
+| Nyíregyháza | 21 to 29 October 1944 | half a day | 1600 m | German forces |
+| Kecskemét | 29 October to 4 November 1944 | half a day | 1900 m | Red Army |
 | Bicske | 1 to 6 January 1945 | part of a day | 1700 m | German forces |
 | Székesfehérvár | 18 to 27 January 1945 | half a day | 1500 m | German forces |
-| Budapest | 10 January to 13 February 1945 | a day | 750 m | undefined |
+| Budapest | 10 January to 13 February 1945 | a day | 750 m | Red Army |
 | The Hron | 17 to 24 February 1945 | half a day | 1100 m | German forces |
 | Lake Balaton | 6 to 15 March 1945 | half a day | 1950 m | German forces |
-| Vienna | 6 to 13 April 1945 | half a day | 800 m | undefined |
+| Bratislava | 1 to 4 April 1945 | part of a day | 800 m | Red Army |
+| Vienna | 6 to 13 April 1945 | half a day | 800 m | Red Army |
+| Ořechov | 18 to 26 April 1945 | half a day | 1000 m | Red Army |
 | **The road to Berlin** | | | | |
-| Bobruisk | 24 to 29 June 1944 | part of a day | 1300 m | undefined |
+| Bobruisk | 24 to 29 June 1944 | part of a day | 1300 m | Red Army |
 | Radzymin | 1 to 10 August 1944 | half a day | 1000 m | German forces |
 | Studzianki | 9 to 16 August 1944 | half a day | 900 m | German forces |
-| Poznań | 26 January to 23 February 1945 | a day | 550 m | undefined |
-| Königsberg | 6 to 9 April 1945 | part of a day | 650 m | undefined |
-| Seelow Heights | 16 to 19 April 1945 | part of a day | 900 m | undefined |
-| Halbe | 25 April to 1 May 1945 | part of a day | 1200 m | German forces |
-| Berlin | 26 April to 2 May 1945 | half a day | 750 m | undefined |
+| Poznań | 26 January to 23 February 1945 | a day | 550 m | Red Army |
+| Arnswalde | 15 to 18 February 1945 | part of a day | 1200 m | German forces |
+| Breslau | 15 February to 6 May 1945 | half a day | 750 m | Red Army |
+| Kolberg | 4 to 18 March 1945 | half a day | 500 m | Red Army |
+| Königsberg | 6 to 9 April 1945 | part of a day | 650 m | Red Army |
+| Seelow Heights | 16 to 19 April 1945 | part of a day | 900 m | Red Army |
+| Bautzen | 21 to 26 April 1945 | half a day | 1400 m | German forces |
+| Halbe | 25 April to 1 May 1945 | part of a day | 1200 m | Red Army |
+| Berlin | 26 April to 2 May 1945 | half a day | 750 m | Red Army |
 
 What happened on the day is told in the game after each battle, in the `after` line of its entry.
 
-To see which battle follows which, look at `tree` in each campaign in `lib/game/data.js`, or at the campaign map in the game.
+Which battle belongs to which campaign is listed under [The campaigns](#the-campaigns).
 
 ## Poland
 
@@ -136,16 +179,22 @@ To see which battle follows which, look at `tree` in each campaign in `lib/game/
 
 **Lwów.** The city holds out against the mountain division while Maczek's brigade attacks the hills in the north. The Red Army, which came from the east, is told in the text.
 
+**Brześć.** A small fortress fight. The old Polish tanks that blocked the gate are light tanks here. The arrival of the Red Army and the handing over of the town are told in the text.
+
 **Tomaszów Lubelski.** The largest force of Polish tanks in the campaign tries to break a way to the south.
 
+**Kępa Oksywska.** The men on the plateau have worn-out units and little supply, as they had. The murders in the forest of Piaśnica are told in the text.
+
 **Warsaw.** One turn is a day. The game ends on 27 September; the city surrendered on the 28th. Bombing of civilians is told in the text and is not something a player orders.
+
+**Modlin.** The forts are towns and hills to hold. The murder of prisoners and civilians at Zakroczym is told in the text.
 
 **Kock.** General Kleeberg's group against the 13th and then the 29th Motorised Division, the last battle of the campaign. The Polish shortage of ammunition is a small supply at the start.
 
 
 ## Norway to Greece
 
-The other side changes from battle to battle, so the campaign is played from the German side only. As single battles all of them can be fought from either side.
+The other side changes from battle to battle, so no campaign goes through all of them. As single battles all of them can be fought from either side.
 
 **Kvam.** The first stand of the British 15th Brigade, with 25 mm guns and no artillery. The Norwegians on the slopes are drawn as British infantry.
 
@@ -159,7 +208,11 @@ The other side changes from battle to battle, so the campaign is played from the
 
 **Arras.** Two columns with 88 heavy and light tanks. Rommel's 88s and field guns are at Mercatel. The French tanks on the right fight under British command here.
 
+**Calais.** British and French fight side by side and share a few looks. The ships off the coast are left out.
+
 **Abbeville.** The French armoured divisions come first and the Highlanders last. In truth these were several attacks with pauses between them.
+
+**The cadets of Saumur.** A unit is a company. The cadets are few and poorly armed, and a whole division comes at them.
 
 **Vevi.** Australians, British, New Zealanders and Greeks in the snow. The Greek units are drawn as British infantry.
 
@@ -174,6 +227,8 @@ The other side changes from battle to battle, so the campaign is played from the
 
 **Dubno.** Popel's group of the 8th Mechanized Corps against the supply road of the 11th Panzer Division. The great number of T-26 and BT tanks is there, and a few T-34 and KV.
 
+**Mogilev.** The field at Buinichi with its anti-tank ditch is the south of the map. The murder of the Jews of the city is told in the text.
+
 **Smolensk.** The 29th Motorized Division storms the city; the 16th Army tries to take it back.
 
 **Yelnya.** The 24th Army attacks both roots of the bulge. The German divisions relieved each other several times; here they are the ones of early September.
@@ -186,12 +241,18 @@ The other side changes from battle to battle, so the campaign is played from the
 
 **Rostov.** Only the attack on the city is played. The Soviet counter-attack that freed it a week later is told in the text.
 
+**Tikhvin.** The Red Army attacks from three sides over frozen ground. The ice road and the hunger in Leningrad are told in the text.
+
 **Istra.** One turn is a day. The Siberian division gets its Guards title on the 26th in truth; here it has it from the start.
+
+**Klin.** The Germans hold one road to the west. Both sides are far below full strength.
 
 
 ## North Africa
 
 **Desert places** have no villages to go by. The positions of ridges, boxes and points were laid out from published coordinates and battle maps read from memory, and can be a few kilometres off.
+
+**Halfaya Pass.** Three columns attack: at the pass, at Capuzzo and round the desert flank. The two German panzer regiments stand further back, as they did. Places in the desert are approximate.
 
 **Sidi Rezegh.** The game puts the week round the airfield on one map: the garrison of Tobruk, the armoured brigades, the South Africans and the New Zealanders from the east. Bir el Gubi and the drive to the Egyptian border are off the map.
 
@@ -199,11 +260,17 @@ The other side changes from battle to battle, so the campaign is played from the
 
 **Knightsbridge.** The three days in June in which the British armour was worn down. Tobruk itself is off the map.
 
+**The fall of Tobruk.** The attack comes from the south-east, through the old anti-tank ditch. South African and Indian infantry is drawn as British. Places outside the town are approximate.
+
+**Ruweisat Ridge.** New Zealanders and Indians are drawn as British infantry. The fighting of two weeks is drawn together. The ridge is lower on the map than the men remembered it.
+
 **Alam el Halfa.** The minefields are digging-in. The bombers that found the columns at night fly by day.
 
 **El Alamein.** One turn is a day. Only the northern half of the front is on the map, where the battle was decided. The minefields are digging-in, not separate places.
 
 **Kasserine and Thala.** Two passes and two roads on one map, so that both the attack and the American artillery that ended it fit.
+
+**Medenine.** The defenders know what is coming and are dug in with many anti-tank guns. The men of the Spezia Division are drawn as German infantry.
 
 **Tebaga Gap.** Four turns make a day. The air attacks that came every quarter of an hour are three squadrons here. Leclerc's Free French are drawn as British infantry.
 
@@ -218,13 +285,21 @@ The other side changes from battle to battle, so the campaign is played from the
 
 **Abganerovo.** Stations and sidings on the railway through the steppe. The move that went round them later is off the map.
 
+**From the Don to the Volga.** A long map from the Don to the Volga, 69 kilometres in all. The anti-aircraft guns that women served at Rynok stand there. The bombing of the city is told in the text.
+
 **Kotluban.** Four Soviet offensives became one, that of September. There are fewer rifle divisions than there were, because the board would be full.
 
 **Stalingrad.** One turn is a day, from the first assault to the end of September. The divisions that crossed the Volga land at the ferry and the works. The river is drawn where it runs today.
 
+**Uranus: Kletskaya.** The Romanian Third Army is drawn as German infantry with German and Czech guns.
+
 **Verkhne-Kumsky.** The relief attack from the Aksay to the Myshkova. No Tiger tanks: they came later.
 
 **Tatsinskaya.** The transports on the airfield are told in the text. The two panzer divisions that shut the raiders in come as reinforcements.
+
+**The ring.** A unit is a regiment. The army in the ring gets next to no supply, and its units are at a third to half of their strength.
+
+**Pavlohrad.** The German counter-attack comes from the south, and the Soviet spearheads have run out of fuel, so their supply is small.
 
 **Third Battle of Kharkiv.** The attack on the city only. The counter-offensive that led to it began three weeks before.
 
@@ -237,13 +312,19 @@ The other side changes from battle to battle, so the campaign is played from the
 
 **Prokhorovka.** The Germans took Hill 252.2 the day before and held Oktyabrsky and Komsomolets that morning. The Soviet attack began at about 08:30. A ditch at the foot of the hill broke up part of the tank attack, so it is on the map. Estimates of Soviet tank losses that day run from about 300 to over 400, against 60 to 80 German tanks damaged or destroyed.
 
+**Oryol.** The battle for the city alone, at the end of the long Soviet offensive against the salient.
+
 **Belgorod.** The Soviet offensive of 3 August breaks through west of the city and frees it on the 5th.
 
 **Kharkov.** The fight for the last railway and road west of the city, around Korotich and Lyubotin.
 
+**Okhtyrka.** The German attack from the west and south-west, which cut off two Soviet corps for a few days.
+
 **Bukryn.** The reservoir of Kaniv covers part of the old valley, so the river on the map is wider than it was in 1943. The airborne drop of September is told in the text.
 
 **Kyiv.** The break-out from the Lyutizh bridgehead. The reservoir above the city was made in the 1960s. Where the picture shows it, the hexes follow the old river.
+
+**Zhytomyr.** The cavalry corps holds the city while the panzers come round it. The murder of the Jews of the city is told in the text.
 
 **Brusyliv.** The panzer divisions close a ring round a corps. The game counts places, not prisoners.
 
@@ -254,11 +335,19 @@ The other side changes from battle to battle, so the campaign is played from the
 
 **Primosole Bridge.** The British paratroopers hold the bridge at the start and are few. German paratroopers jump in on the third turn.
 
+**Troina.** A mountain town, and a small map. The night retreat is left to the player.
+
 **Salerno.** The British corps is the campaign's army and the American corps in the south is lent for the day.
 
 **Termoli.** Commandos hold the town at the start. The bridge over the Biferno is ready when it was, so the tanks come late.
 
+**The Volturno.** British and American divisions cross side by side. The river can be crossed at bridges, by engineers, and at slow cost by infantry.
+
+**The Sangro.** Indians and New Zealanders are drawn as British. The river rose and washed the bridges away, which the text tells.
+
 **Ortona.** One turn is a day. The gully in front of the town is digging-in. Canadians are drawn as British infantry.
+
+**The Garigliano.** The river near its mouth and the hills behind Minturno. The panzergrenadiers from Rome come on the turns for the days when they came.
 
 **Anzio.** The German attack of February, with the Flyover as the last line.
 
@@ -275,9 +364,13 @@ The other side changes from battle to battle, so the campaign is played from the
 
 **La Fière.** The flooded valley is water with one causeway. The gliders and the drop itself come before the first turn.
 
+**Montebourg.** The coast batteries at Azeville and Crisbecq are guns that hold their ground. The bombing of the towns is told in the text.
+
 **Carentan.** The 101st Airborne crosses the causeway over flooded meadows. The 17th SS Division strikes back on the 13th, and the 2nd Armored Division arrives to stop it.
 
 **Cherbourg.** The forts are digging-in and gun units.
+
+**La Haye-du-Puits.** Three American divisions attack round the hills of Mont Castre and Montgardon. Hedgerows are woods with little sight.
 
 **Saint-Lô.** Hill 192, Hill 122 and the Martinville ridge come before the town.
 
@@ -285,12 +378,16 @@ The other side changes from battle to battle, so the campaign is played from the
 
 **Mortain.** The German attack towards Avranches. The morning fog hinders aircraft at first. The battalion on Hill 314 is there.
 
+**Saint-Malo.** The old town, the Citadel and the forts. The island of Cézembre is not fought for.
+
 **Chambois.** The closing of the pocket. Poles and Canadians are lent for the day and drawn as British units. The 2nd SS Panzer Corps attacks from outside, as it did.
 
 **Brest.** Nearly four weeks in twenty turns. The old forts are places of their own and dug in.
 
 
 ## Holland to the Rhine
+
+**Best.** The smallest map, 24 by 16 hexes. A unit is half a battalion.
 
 **Nijmegen.** From the drop zones at Groesbeek to the far bank of the Waal. The men who crossed in boats wade or wait for the bridge like everybody else here.
 
@@ -300,18 +397,30 @@ The other side changes from battle to battle, so the campaign is played from the
 
 **Overloon and Venray.** The brook behind the village is a river of one hex and costs as much time as it did.
 
+**The Breskens Pocket.** Canadians are drawn as British infantry. The wet polders in the north-east are swamp. The rest of the division and the tanks come on the days when they came.
+
+**’s-Hertogenbosch.** A town fight with canals. The camp at Vught is told in the text.
+
+**Walcheren.** Commandos land at Westkapelle and Vlissingen. The island is flooded, so most of the ground is swamp. The breaches in the dikes and the dead of Westkapelle are told in the text.
+
 **Reichswald.** Floods in the north, forest in the middle. The two weeks from 8 to 21 February are on one map.
 
 **Hochwald.** The gap between two woods. Canadians are drawn as British infantry.
 
 **Across the Rhine.** The crossing and the airborne landing are on one map, and the units that came by air count as infantry.
 
+**Groningen.** Canadians are drawn as British infantry. No bombs and few shells were used in the city, so there are few guns.
+
 
 ## The Ardennes
+
+**Schmidt.** The Kall gorge is steep forest, and hardly any tank gets over it. The pauses for the wounded are told in the text.
 
 **Clervaux.** One American regiment on a long ridge against a panzer corps. Holding out is the aim, not holding the line.
 
 **Echternach.** Companies cut off in villages are weak units that are dug in.
+
+**The Losheim Gap.** One thin line of outposts against the head of an army. The murder of prisoners is told in the text.
 
 **Krinkelt.** The twin villages and Elsenborn ridge. The 99th Division starts scattered in the forest, the 2nd Division stands in the villages, and the guns are on the ridge.
 
@@ -320,6 +429,8 @@ The other side changes from battle to battle, so the campaign is played from the
 **La Gleize.** The battle group is cut off and short of fuel, so its supply is small. The murder of prisoners and villagers is told in the text.
 
 **Bastogne.** The ring of villages is held by the 101st Airborne with a few tanks, tank destroyers and guns. The sky clears on the turns for 23 December, when supplies were dropped. The Christmas attack comes from the north-west and the 4th Armored Division from the Assenois road, as they did.
+
+**Hotton.** A handful of engineers holds the bridge until help comes. A small map.
 
 **Manhay.** Parker's crossroads and Manhay on one map, as two steps of the same attack.
 
@@ -330,7 +441,13 @@ The other side changes from battle to battle, so the campaign is played from the
 
 ## Hungary and Vienna
 
+**Torda.** Hungarian infantry is drawn as German. The deportation of the Jews of northern Transylvania is told in the text.
+
 **Debrecen.** The Hungarian plain with both sides trying to get behind each other. Hungarian units are drawn as German infantry.
+
+**Nyíregyháza.** The Soviet cavalry and tank corps are cut off in the plain. Hungarian infantry is drawn as German.
+
+**Kecskemét.** The race over the plain to Budapest. Hungarian infantry is drawn as German.
 
 **Bicske.** The first attempt to relieve Budapest, up to the edge of Bicske. The other two are off the map, or in the battle after it.
 
@@ -342,7 +459,11 @@ The other side changes from battle to battle, so the campaign is played from the
 
 **Lake Balaton.** Mud from the first turn to the last.
 
+**Bratislava.** The city between the Danube and the first hills of the Carpathians. The prisoners of Petržalka are told in the text.
+
 **Vienna.** The attack from the south and west. The resistance and those hanged for it are told in the text.
+
+**Ořechov.** The villages before Brno. The Romanians who fought near there are drawn as Soviet infantry. The expulsion of the Germans of Brno is told in the text.
 
 
 ## The road to Berlin
@@ -355,23 +476,312 @@ The other side changes from battle to battle, so the campaign is played from the
 
 **Poznań.** A siege of a month in eighteen turns. The ring of forts is digging-in; the Citadel is the last place.
 
+**Arnswalde.** The only German relief attack of the winter that got through. The clock covers its four days.
+
+**Breslau.** The siege of eleven weeks is drawn together. The attack comes from the south, as it did. Volkssturm units are green and weak.
+
+**Kolberg.** Poles attack and are drawn as Soviet infantry. The ships that took the people off are told in the text.
+
 **Königsberg.** Four days, with the ring of forts, heavy guns and many aircraft. The fate of the people who stayed is told in the text.
 
 **Seelow Heights.** The first trenches in the plain are weakly held, because the defenders had gone back in the night.
 
-**Halbe.** The break-out through the forest. The refugees among the troops are told in the text and are not on the map.
+**Bautzen.** The Polish 2nd Army is drawn as Soviet infantry. The murder of wounded men and of prisoners, by both sides, is told in the text.
+
+**Halbe.** Told from the side of the ring: the Red Army has to clear the forest before the columns get away. The refugees among the troops are told in the text and are not on the map.
 
 **Berlin.** The last week. The game treats it as what it was, a fight that could change nothing. The text names the dead and the violence against civilians.
 
+## The campaigns
+
+Each campaign follows one real army or army group through the battles it fought, in chapters by year and season. `lib/game/routes.js` lists them with the objective of every chapter. An army keeps its place in the list when its name changed on the way: Army Group Centre was Army Group North in Poland and B in Belgium, and the Western Front became the 3rd Belorussian.
+
+| Campaign | You lead | Battles | Chapters |
+| --- | --- | --- | --- |
+| Army Group North | German forces | 18 | Summer 1941: Raseiniai, Soltsy, The Luga Line<br>Autumn 1941: The Nevsky Bridgehead, Tikhvin<br>Winter 1942: Demyansk, Kholm<br>Autumn 1942: Sinyavino<br>Winter 1943: Operation Spark, Krasny Bor<br>Winter 1944: Ropsha, The Narva Bridgeheads<br>Summer 1944: The Blue Hills, Šiauliai<br>Autumn 1944: Tehumardi, Memel<br>Winter and spring 1945: Priekule, Königsberg |
+| Army Group Centre | German forces | 42 | Autumn 1939: The Tuchola Forest, Mława, Wizna, Kępa Oksywska, Modlin, Brześć<br>Spring 1940: Hannut, The Gembloux Gap, Lille<br>Summer 1940: Abbeville, Amiens<br>Summer 1941: Brest Fortress, Smolensk, Mogilev, Yartsevo, Yelnya<br>Autumn 1941: Mtsensk, Vyazma, Borodino, Volokolamsk, Tula, Istra<br>Winter 1941 to 1942: Kryukovo, Klin, Sukhinichi<br>Summer and autumn 1942: Rzhev, Pogoreloye Gorodishche, Bely, Velikiye Luki<br>Summer 1943: Ponyri, Oryol<br>Autumn 1943: Lenino, Loyev, The Orsha Highway<br>Winter 1944: Rogachev<br>Summer 1944: Vitebsk, Bobruisk, Borisov, Vilnius, Radzymin, Studzianki<br>Autumn 1944: Gumbinnen |
+| Army Group South | German forces | 66 | Autumn 1939: Mokra, Jordanów, Piotrków, Warsaw, The Bzura, Lwów, Tomaszów Lubelski, Kock<br>Spring 1940: Dinant, Monthermé, Sedan, Stonne, Arras, Calais<br>Summer 1940: Rethel<br>Summer 1941: Dubno, Uman<br>Autumn 1941: Lokhvytsia, Perekop, Rostov<br>Spring 1942: The Barvinkove Salient, Sevastopol<br>Summer 1942: Voronezh, Kalach, Abganerovo, From the Don to the Volga<br>Autumn 1942: Stalingrad, Kotluban, The Tractor Factory, Lyudnikov’s Island, Uranus: Kletskaya<br>Winter 1942 to 1943: Verkhne-Kumsky, Tatsinskaya, The ring, Pavlohrad, Third Battle of Kharkiv<br>Summer 1943: Cherkasskoye, Prokhorovka, Belgorod, Okhtyrka, Kharkov<br>Autumn 1943: Zaporizhzhia, Bukryn, Pyatykhatky, Kyiv, Zhytomyr, Brusyliv<br>Winter 1944: Kirovohrad, Nikopol, Korsun<br>Spring 1944: Kamianets-Podilskyi<br>Summer 1944: Brody, Staszów, Iași<br>Autumn 1944: Torda, Debrecen, Nyíregyháza, Kecskemét<br>Winter 1945: Bicske, Budapest, Székesfehérvár, The Hron<br>Spring 1945: Lake Balaton, Bratislava, Vienna, Ořechov |
+| Army Group B in the west | German forces | 35 | June 1944: Omaha Beach, La Fière, The Road to Caen, Montebourg, Carentan, Villers-Bocage, Cherbourg, Epsom<br>July 1944: La Haye-du-Puits, Saint-Lô, Goodwood, Roncey, Bluecoat<br>August 1944: Mortain, Totalize, Chambois<br>Autumn 1944: Best, Nijmegen, Arnhem, Woensdrecht, Aachen, Overloon and Venray, Schmidt<br>December 1944: The Losheim Gap, Echternach, Clervaux, Krinkelt, Saint-Vith, Bastogne, La Gleize, Hotton, Manhay, Celles<br>Winter 1945: Houffalize, Remagen |
+| Panzer Army Africa | German forces | 13 | Spring 1941: The Siege of Tobruk, Halfaya Pass<br>Autumn 1941: Sidi Rezegh<br>Summer 1942: Bir Hakeim, Knightsbridge, The fall of Tobruk, Ruweisat Ridge<br>Autumn 1942: Alam el Halfa, El Alamein<br>Winter and spring 1943: Kasserine and Thala, Medenine, Tebaga Gap, Longstop Hill |
+| The Western Front | Red Army | 22 | Summer 1941: Brest Fortress, Smolensk, Mogilev, Yartsevo, Yelnya<br>Autumn 1941: Vyazma, Borodino, Volokolamsk, Tula, Istra<br>Winter 1941 to 1942: Kryukovo, Klin, Sukhinichi<br>Summer 1942: Rzhev, Pogoreloye Gorodishche<br>Autumn 1943: Lenino, The Orsha Highway<br>Summer 1944: Vitebsk, Borisov, Vilnius<br>Autumn 1944: Gumbinnen<br>Spring 1945: Königsberg |
+| From the Don Front to the 1st Belorussian | Red Army | 17 | Autumn 1942: Kotluban, Uranus: Kletskaya<br>Winter 1943: The ring<br>Summer 1943: Ponyri<br>Autumn 1943 to winter 1944: Loyev, Rogachev<br>Summer 1944: Bobruisk, Radzymin, Studzianki<br>Winter 1945: Out of the Magnuszew bridgehead, Poznań, Arnswalde<br>Spring 1945: Kolberg, Küstrin, Seelow Heights, Halbe, Berlin |
+| From the Voronezh Front to the 1st Ukrainian | Red Army | 18 | Summer 1942: Voronezh<br>Winter 1943: Ostrogozhsk, Third Battle of Kharkiv<br>Summer 1943: Cherkasskoye, Prokhorovka, Belgorod, Okhtyrka<br>Autumn 1943: Bukryn, Kyiv, Zhytomyr, Brusyliv<br>Spring 1944: Kamianets-Podilskyi<br>Summer 1944: Brody, Staszów<br>Winter 1945: Breslau<br>Spring 1945: Bautzen, Halbe, Berlin |
+| From the Steppe Front to the 2nd Ukrainian | Red Army | 14 | Summer 1943: Belgorod, Kharkov<br>Autumn 1943: Pyatykhatky<br>Winter 1944: Kirovohrad, Korsun<br>Summer 1944: Iași<br>Autumn 1944: Torda, Debrecen, Nyíregyháza, Kecskemét<br>Winter 1945: Budapest, The Hron<br>Spring 1945: Bratislava, Ořechov |
+| From the Southwestern Front to the 3rd Ukrainian | Red Army | 12 | Autumn and winter 1942: Uranus: Kletskaya, Tatsinskaya<br>Winter 1943: Pavlohrad<br>Autumn 1943: Zaporizhzhia<br>Winter 1944: Nikopol<br>Spring 1944: Odesa<br>Summer and autumn 1944: Iași, Belgrade<br>Winter 1945: Bicske, Székesfehérvár<br>Spring 1945: Lake Balaton, Vienna |
+| The Leningrad and Volkhov Fronts | Red Army | 13 | Summer 1941: Soltsy, The Luga Line<br>Autumn 1941: The Nevsky Bridgehead, Tikhvin<br>Autumn 1942: Sinyavino<br>Winter 1943: Operation Spark, Krasny Bor<br>Winter 1944: Ropsha, The Narva Bridgeheads<br>Summer 1944: Tali and Ihantala, Vuosalmi, The Blue Hills<br>Autumn 1944: Tehumardi |
+| The 62nd Army, later 8th Guards | Red Army | 15 | Summer 1942: Kalach, From the Don to the Volga<br>Autumn 1942: Stalingrad, The Tractor Factory, Lyudnikov’s Island<br>Winter 1943: The ring<br>Autumn 1943: Zaporizhzhia<br>Winter and spring 1944: Nikopol, Odesa<br>Summer 1944: Studzianki<br>Winter 1945: Out of the Magnuszew bridgehead, Poznań<br>Spring 1945: Küstrin, Seelow Heights, Berlin |
+| The Eighth Army | British forces | 17 | Summer 1941: Halfaya Pass<br>Autumn 1941: Sidi Rezegh<br>Summer 1942: Bir Hakeim, Knightsbridge, The fall of Tobruk, Ruweisat Ridge<br>Autumn 1942: Alam el Halfa, El Alamein<br>Spring 1943: Medenine, Tebaga Gap<br>Summer 1943: Primosole Bridge<br>Autumn 1943: Termoli, The Sangro, Ortona<br>Spring 1944: Monte Cassino<br>Autumn 1944: Rimini<br>Spring 1945: The Argenta Gap |
+| The 15th Army Group in Italy | British forces | 12 | Summer 1943: Primosole Bridge, Troina<br>Autumn 1943: Salerno, Termoli, The Volturno, The Sangro, Ortona<br>Winter 1944: The Garigliano, Anzio<br>Spring 1944: Monte Cassino<br>Autumn 1944: Rimini<br>Spring 1945: The Argenta Gap |
+| The 21st Army Group | British forces | 19 | June 1944: The Road to Caen, Villers-Bocage, Epsom<br>July 1944: Goodwood, Bluecoat<br>August 1944: Totalize, Chambois<br>September 1944: Best, Nijmegen, Arnhem<br>Autumn 1944: Woensdrecht, The Breskens Pocket, Overloon and Venray, ’s-Hertogenbosch, Walcheren<br>Winter 1945: Reichswald, Hochwald<br>Spring 1945: Across the Rhine, Groningen |
+| The US First Army and the 12th Army Group | US Army | 25 | June 1944: Omaha Beach, La Fière, Montebourg, Carentan, Cherbourg<br>July 1944: La Haye-du-Puits, Saint-Lô, Roncey<br>August and September 1944: Saint-Malo, Mortain, Brest<br>Autumn 1944: Aachen, Schmidt<br>December 1944: The Losheim Gap, Echternach, Clervaux, Krinkelt, Saint-Vith, Bastogne, La Gleize, Hotton, Manhay, Celles<br>Winter 1945: Houffalize, Remagen |
+| The Polish Army | Polish Army | 14 | 1 to 7 September 1939: Mokra, The Tuchola Forest, Jordanów, Mława, Piotrków<br>7 to 20 September 1939: Wizna, Warsaw, The Bzura, Lwów, Kępa Oksywska<br>13 September to 5 October 1939: Modlin, Brześć, Tomaszów Lubelski, Kock |
+| The French Army | French Army | 12 | Spring 1940: Norway and Belgium: Hannut, Narvik, The Gembloux Gap<br>Spring 1940: the Meuse: Dinant, Monthermé, Sedan, Stonne<br>May to June 1940: the pocket: Abbeville, Lille<br>June 1940: Amiens, Rethel, The cadets of Saumur |
+| The Finnish Army | Finnish Army | 12 | December 1939: Taipale, Kollaa, Suomussalmi, Tolvajärvi<br>January to March 1940: The Raate Road, Kuhmo, Summa, Viipuri<br>Summer 1941: Porlampi<br>Summer 1944: Tali and Ihantala, Vuosalmi, Ilomantsi |
+
+Four battles belong to no campaign and are single battles only: Kvam, Vevi, Thermopylae and Maleme.
+
+## More battles of these armies
+
+| Battle | Date | A turn | A hex | Attacker |
+| --- | --- | --- | --- | --- |
+| Taipale | 6 to 27 December 1939 | half a day | 750 m | Red Army |
+| Suomussalmi | 11 to 30 December 1939 | half a day | 800 m | Finnish Army |
+| Tolvajärvi | 12 December 1939 | half an hour | 600 m | Finnish Army |
+| Summa | 11 to 15 February 1940 | part of a day | 900 m | Red Army |
+| Viipuri | 2 to 13 March 1940 | half a day | 1100 m | Red Army |
+| Soltsy | 14 to 18 July 1941 | part of a day | 1400 m | Red Army |
+| Yartsevo | 24 July to 5 August 1941 | half a day | 1000 m | Red Army |
+| Volokolamsk | 16 to 27 October 1941 | half a day | 1200 m | German forces |
+| Kryukovo | 3 to 8 December 1941 | part of a day | 800 m | Red Army |
+| Sukhinichi | 20 to 29 January 1942 | half a day | 1100 m | Red Army |
+| Rzhev | 30 July to 23 August 1942 | half a day | 900 m | Red Army |
+| Pogoreloye Gorodishche | 4 to 23 August 1942 | half a day | 1600 m | Red Army |
+| Sinyavino | 27 August to 1 October 1942 | half a day | 800 m | Red Army |
+| The Tractor Factory | 14 to 18 October 1942 | part of a day | 450 m | German forces |
+| Lyudnikov’s Island | 11 to 17 November 1942 | half a day | 250 m | German forces |
+| Bely | 25 November to 16 December 1942 | half a day | 1500 m | Red Army |
+| Velikiye Luki | 25 November 1942 to 17 January 1943 | half a day | 1200 m | Red Army |
+| Operation Spark | 12 to 18 January 1943 | part of a day | 700 m | Red Army |
+| Zaporizhzhia | 10 to 14 October 1943 | part of a day | 1000 m | Red Army |
+| Lenino | 12 to 13 October 1943 | part of a day | 500 m | Red Army |
+| Pyatykhatky | 15 to 29 October 1943 | half a day | 2000 m | Red Army |
+| Kirovohrad | 5 to 16 January 1944 | half a day | 1400 m | Red Army |
+| Ropsha | 14 to 20 January 1944 | part of a day | 1700 m | Red Army |
+| Kamianets-Podilskyi | 28 March to 6 April 1944 | half a day | 2000 m | German forces |
+| Vitebsk | 23 to 28 June 1944 | part of a day | 1500 m | Red Army |
+| Borisov | 27 to 30 June 1944 | part of a day | 1800 m | Red Army |
+| Vilnius | 7 to 13 July 1944 | part of a day | 800 m | Red Army |
+| Brody | 13 to 22 July 1944 | half a day | 2000 m | Red Army |
+| The Blue Hills | 26 July to 1 August 1944 | part of a day | 650 m | Red Army |
+| Staszów | 10 to 18 August 1944 | half a day | 1300 m | German forces |
+| Iași | 20 to 24 August 1944 | part of a day | 1700 m | Red Army |
+| Gumbinnen | 16 to 27 October 1944 | half a day | 1400 m | Red Army |
+| Out of the Magnuszew bridgehead | 14 to 16 January 1945 | part of a day | 1500 m | Red Army |
+| Küstrin | 22 to 29 March 1945 | half a day | 900 m | Red Army |
+| The Tuchola Forest | 1 to 5 September 1939 | part of a day | 2400 m | German forces |
+| Wizna | 7 to 10 September 1939 | part of a day | 1200 m | German forces |
+| Kollaa | 7 to 31 December 1939 | half a day | 800 m | Red Army |
+| The Raate Road | 1 to 7 January 1940 | half a day | 1200 m | Finnish Army |
+| Kuhmo | 29 January to 13 March 1940 | half a day | 1000 m | Finnish Army |
+| Dinant | 13 to 15 May 1940 | part of a day | 1200 m | German forces |
+| Monthermé | 13 to 15 May 1940 | part of a day | 1000 m | German forces |
+| The Gembloux Gap | 14 and 15 May 1940 | part of a day | 1000 m | German forces |
+| Lille | 28 to 31 May 1940 | part of a day | 1000 m | German forces |
+| Amiens | 5 to 8 June 1940 | part of a day | 1600 m | German forces |
+| Rethel | 9 to 11 June 1940 | part of a day | 1400 m | German forces |
+| The Siege of Tobruk | 13 April to 4 May 1941 | half a day | 1100 m | German forces |
+| Brest Fortress | 22 to 29 June 1941 | half a day | 300 m | German forces |
+| Uman | 1 to 8 August 1941 | half a day | 3200 m | German forces |
+| The Luga Line | 8 to 16 August 1941 | half a day | 3400 m | German forces |
+| Porlampi | 29 August to 1 September 1941 | part of a day | 1000 m | Finnish Army |
+| Lokhvytsia | 10 to 20 September 1941 | half a day | 5000 m | German forces |
+| The Nevsky Bridgehead | 20 September to 8 October 1941 | half a day | 500 m | Red Army |
+| Perekop | 24 September to 28 October 1941 | half a day | 2000 m | German forces |
+| Vyazma | 2 to 13 October 1941 | half a day | 3200 m | German forces |
+| Kholm | 21 January to 5 May 1942 | half a day | 400 m | Red Army |
+| Demyansk | 21 March to 21 April 1942 | half a day | 3000 m | German forces |
+| The Barvinkove Salient | 17 to 28 May 1942 | half a day | 4600 m | German forces |
+| Sevastopol | 7 June to 4 July 1942 | half a day | 1000 m | German forces |
+| Ostrogozhsk | 13 to 27 January 1943 | half a day | 4200 m | Red Army |
+| Krasny Bor | 10 to 13 February 1943 | part of a day | 900 m | Red Army |
+| Loyev | 15 to 20 October 1943 | part of a day | 1700 m | Red Army |
+| The Orsha Highway | 14 to 19 November 1943 | part of a day | 1400 m | Red Army |
+| Nikopol | 31 January to 8 February 1944 | half a day | 3000 m | Red Army |
+| The Narva Bridgeheads | 2 to 28 February 1944 | half a day | 1100 m | Red Army |
+| Rogachev | 21 to 26 February 1944 | part of a day | 1600 m | Red Army |
+| Odesa | 4 to 10 April 1944 | part of a day | 3000 m | Red Army |
+| The Road to Caen | 6 to 9 June 1944 | part of a day | 800 m | British forces |
+| Villers-Bocage | 11 to 15 June 1944 | part of a day | 900 m | British forces |
+| Tali and Ihantala | 25 June to 9 July 1944 | half a day | 700 m | Red Army |
+| Epsom | 26 to 30 June 1944 | part of a day | 600 m | British forces |
+| Vuosalmi | 4 to 17 July 1944 | half a day | 600 m | Red Army |
+| Goodwood | 18 to 20 July 1944 | part of a day | 800 m | British forces |
+| Bluecoat | 30 July to 6 August 1944 | half a day | 1500 m | British forces |
+| Ilomantsi | 31 July to 9 August 1944 | half a day | 1400 m | Finnish Army |
+| Totalize | 7 to 10 August 1944 | part of a day | 1000 m | British forces |
+| Šiauliai | 16 to 27 August 1944 | half a day | 2800 m | German forces |
+| Memel | 5 to 12 October 1944 | half a day | 1600 m | Red Army |
+| Tehumardi | 8 to 12 October 1944 | part of a day | 1200 m | Red Army |
+| Aachen | 8 to 21 October 1944 | half a day | 700 m | US Army |
+| Belgrade | 14 to 20 October 1944 | part of a day | 1200 m | Red Army |
+| Priekule | 20 to 28 February 1945 | half a day | 1600 m | Red Army |
+| Remagen | 7 to 17 March 1945 | half a day | 700 m | US Army |
+
+**Taipale.** The frozen river can be crossed anywhere. Kaarnajoki and the smaller places are approximate.
+
+**Suomussalmi.** The 163rd Division alone. The 44th Division on the Raate road stays off the map, as it never got through.
+
+**Tolvajärvi.** Only the fight for the hotel and the ridge on 12 December. The night before, when Soviet troops stopped at a Finnish field kitchen and were driven off, is left out.
+
+**Summa.** The bunkers are villages and heights with deep trenches. Bunker Ridge and the smaller points are approximate.
+
+**Viipuri.** The march over the ice of the bay and the attack on the city stand on one map. The flooded fields at Tali are not shown.
+
+**Soltsy.** The encirclement of the 8th Panzer Division. Units of the SS division Totenkopf came up only at the end.
+
+**Yartsevo.** Both sides were made up of what happened to be there, so the numbers are estimates.
+
+**Volokolamsk.** From the first attack on 16 October to the loss of the town. The fight at Dubosekovo came three weeks later and is not part of it.
+
+**Kryukovo.** The last days, when the attack on Moscow had stopped and the counter-attack began.
+
+**Sukhinichi.** Starts with the relief already on the way. The supply from the air is not shown.
+
+**Rzhev.** The attack of the 30th Army only. The rain that stopped it falls on many turns.
+
+**Pogoreloye Gorodishche.** The 31st and 20th Armies. Their tank corps come in later, as they did.
+
+**Sinyavino.** The first Tigers fought here and mostly broke down in the bog.
+
+**The Tractor Factory.** From the first attack to the arrival of the 138th Division.
+
+**Lyudnikov’s Island.** The scale is half a battalion to a unit, because the ground is only two kilometres wide.
+
+**Bely.** The southern half of Operation Mars.
+
+**Velikiye Luki.** Eight weeks in 24 turns, with the garrison and the relief on one map.
+
+**Operation Spark.** Two armies attack from two sides, and the game counts them as one. The Neva is frozen, as it was.
+
+**Zaporizhzhia.** The five days up to the night attack. The dam is a place to take, and it cannot be blown up.
+
+**Lenino.** Both days. The marsh of the Mereya is shown as it lies today.
+
+**Pyatykhatky.** The move out of the bridgehead at Myshuryn Rih, which lies north of the map.
+
+**Kirovohrad.** The ring round the town and the counter-attack from outside.
+
+**Ropsha.** Both attacks run at the same time here. The second really began a day later.
+
+**Kamianets-Podilskyi.** Only the eastern part of the pocket and the way west. The two crossing places of the Dniester are left out.
+
+**Vitebsk.** Both arms of the ring stand on one map.
+
+**Borisov.** The delaying fight of the 5th Panzer Division. The columns in retreat are not shown.
+
+**Vilnius.** The Polish Home Army attacks beside the Red Army, although neither was under the orders of the other.
+
+**Brody.** The pocket and the lane at Koltiv. Lviv lies west of the map.
+
+**The Blue Hills.** The first week. The attack of July and August failed, and it may fail in the game.
+
+**Staszów.** The counter-attack at Staszów and the first Tiger II on this front.
+
+**Iași.** The western arm of the attack. The Romanian divisions are drawn as German infantry.
+
+**Gumbinnen.** From the breakthrough to the counter-attack at Großwaltersdorf.
+
+**Out of the Magnuszew bridgehead.** The first three days.
+
+**Küstrin.** The closing of the gap between the two bridgeheads and the fall of the old town.
+
+**The Tuchola Forest.** Four mobile and infantry divisions against two Polish ones and a cavalry brigade. The XXI Corps, which came from East Prussia, is off the map.
+
+**Wizna.** A unit is a company. The bunkers are only a deep dug in garrison, and only the part of the XIX Corps that could reach them at one time is there.
+
+**Kollaa.** December 1939. Two Soviet divisions; in March there were four and more.
+
+**The Raate Road.** The road is the battlefield, so the map is long and low.
+
+**Kuhmo.** The division in the pockets is dug in and gets almost no supply.
+
+**Dinant.** The French 1st Armoured Division arrives on the second day. In truth it was caught while it was refuelling.
+
+**Monthermé.** The 41st Panzer Corps with the 6th Panzer Division in front, and the 8th behind it. The colonial machine gunners are drawn as French infantry.
+
+**The Gembloux Gap.** The French guns, which won the battle, are extra batteries in the front line.
+
+**Lille.** The remains of seven French divisions at half strength. The Germans are the four infantry divisions and parts of the armour that stood round the city.
+
+**Amiens.** The fighting south of the bridgehead, with the French guns in the villages.
+
+**Rethel.** Three German infantry divisions make the crossing. The tanks come over in the first night.
+
+**The Siege of Tobruk.** The Easter battle and the attack in May are one battle. The Australians are drawn as British infantry.
+
+**Brest Fortress.** A unit is half a battalion. The garrison was cut off from its commanders, so it has almost no supply.
+
+**Uman.** The ring closes from both sides at the same time. The Soviet armies are at 30 to 40 per cent, as they were.
+
+**The Luga Line.** The two Panzer groups of July and August fight on one map, with the militia of Leningrad between them.
+
+**Porlampi.** Three Soviet divisions at half strength try to get to the sea.
+
+**Lokhvytsia.** The two Panzer groups come from north and south. The armies in front of Kyiv are only there as columns on their way back.
+
+**The Nevsky Bridgehead.** The first landings of September and October 1941. The front here stood until 1943.
+
+**Perekop.** Both lines, at the Tatar Wall and at Ishun, are one battle. In truth three weeks lay between them.
+
+**Vyazma.** The two pincers meet behind the armies at Dorogobuzh. The pocket at Bryansk is off the map.
+
+**Kholm.** A unit is a battalion, and many of the garrison's battalions were put together from all kinds of men. The gliders are not in the game.
+
+**Demyansk.** Operation Brückenschlag. The attack out of the pocket begins late, as it did.
+
+**The Barvinkove Salient.** Only the southern pincer and the 6th Army's tanks. The Soviet attack on Kharkov is already over the edge of the map.
+
+**Sevastopol.** The final assault. The super-heavy guns are not there as units, and the Romanians are drawn as Germans.
+
+**Ostrogozhsk.** The Hungarians are drawn as Germans, with raw troops and little artillery. The Italian Alpine Corps is there with one part.
+
+**Krasny Bor.** The Spanish volunteers are drawn as Germans.
+
+**Loyev.** The crossing of the 65th Army. The 61st Army, further south, is left out.
+
+**The Orsha Highway.** The fourth of five attacks. The German guns under one command are extra batteries.
+
+**Nikopol.** The attack from the north and the one on the bridgehead are on one map.
+
+**The Narva Bridgeheads.** February 1944. The Estonian brigade and the reserves come in one after the other.
+
+**Rogachev.** The Dnieper is frozen, as it was, and the ski battalions have already got behind the line.
+
+**Odesa.** The cavalry and tanks of General Pliev come from the north, and the armies along the coast from the east.
+
+**The Road to Caen.** The first four days, from the beach to the edge of the city.
+
+**Villers-Bocage.** The ambush is only the first hour of it. The American 1st Division holds the right flank.
+
+**Tali and Ihantala.** The largest battle in the game by number of units. Finnish assault guns are German ones, as they were, and the German aircraft of Detachment Kuhlmey are there.
+
+**Epsom.** Two SS Panzer corps come in on the third day, as they did.
+
+**Vuosalmi.** From the ridge at Äyräpää to the bridgehead.
+
+**Goodwood.** The three armoured divisions arrive one behind the other.
+
+**Bluecoat.** The boundary between two German armies is open at the bridge over the Souleuvre.
+
+**Ilomantsi.** The Soviet marines come late, as they did.
+
+**Totalize.** Begins at night. The armoured carriers are left out.
+
+**Šiauliai.** Operation Doppelkopf in one battle, with the northern group left out.
+
+**Memel.** The breakthrough and the siege are one battle. The ships' guns are left out.
+
+**Tehumardi.** The night battle is the beginning, and the attack on the neck of the peninsula follows.
+
+**Aachen.** The ring and the fight in the city are one battle.
+
+**Belgrade.** The partisans are drawn as Soviet infantry of 1941.
+
+**Priekule.** The last week of February 1945. The Latvian soldiers on both sides are part of the divisions named.
+
+**Remagen.** The bridge is there from the first turn to the last. In truth it fell down on the day the battle ends.
+
 ## Bent for play
 
-- Infantry of one side often shares one look, also where Norwegians, Greeks, Australians, Canadians or Poles fought.
+- Infantry of one side often shares one look, also where Norwegians, Greeks, Australians, Canadians or Poles fought. On the German side Romanian and most Hungarian infantry looks German, and on the Soviet side Poles and Romanians look Soviet.
+- The Finnish army has its own uniform and guns, but its field guns and trucks are drawn as those of other armies. In the Winter War battles lakes and rivers are frozen: `ice: true` turns water into ice, which can be crossed and gives no cover.
 - What a unit stands for differs from battle to battle: a company in the small ones, a battalion in most, a regiment in the greatest. The game says which on the briefing. [forces.md](forces.md) compares every battle with the battalions that were there, with sources and what is only estimated.
 - Some places moved by up to a hex so that roads and villages fall in hex centres.
-- One army fights all battles of a campaign. In truth different divisions fought them.
+- A campaign follows an army or army group, but the units you keep fight in all of its battles. In truth different divisions of that army fought them.
 - A result decides which battles come next, but all of them are battles that were fought. The game does not invent a war that went another way.
+- Experience and strength are given to whole formations. The numbers of battalions come from sources or are marked as estimates. How seasoned and how strong a formation was is our judgement of its record, since hardly any source gives a figure.
 - The clock spreads the real days of a battle over its turns, so a turn is not always the same length.
-- Each battle carries a small correction in `lib/game/balance.js`, found by letting the computer play both sides: more or less supply and experience for the attacker, and up to a few turns.
+- Many battles were one-sided. The numbers, experience and strength of the units stay as the record has them (on Easy and Normal the player gets more units on top, see [design.md](design.md)), so `lib/game/balance.js` evens a battle out in other ways, found by letting the computer play both sides: more or less supply, more or fewer turns, and how well the defender is dug in. At Arras the attacker has to hold only four of the five marked places at once, and at Dubno two of the five, because neither attack ever had the strength to take them all.
 - Unit values are our own tuning, not measurements.
 - Officers' names are invented. The game shows no party symbols.
 
@@ -392,6 +802,7 @@ Battles are in `lib/game/battles/`. `compose()` in `lib/game/data.js` turns an e
 | `objectives`, `owned`, `rest` | The marked places, who holds what, and who holds everything else. |
 | `dug`, `supply`, `income`, `pool` | Extra digging in, supply points at the start and each turn, and which equipment can be bought. |
 | `units` | Groups: place, unit types, formation, experience. A group spreads over the free hexes round its place. |
+| `ice` | With `true`, every lake and river on the map is frozen and can be crossed. |
 | `waves` | Reinforcements by turn, with the message that announces them. |
 
 ## Read for this
