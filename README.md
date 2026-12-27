@@ -43,7 +43,7 @@ Visits are counted with Vercel Web Analytics (`app/layout.jsx`), one page view f
 | `lib/three/trees.js`, `water.js` | Trees, bushes and reeds by country and season; the water of rivers, lakes, floods and the sea. |
 | `lib/three/edge.js` | Where the map ends: the cut along the outermost hexes. |
 | `lib/three/sky.js`, `sea.js` | Sun, clouds, rain, snow and the sea. `atmosphere.js` is ryc-regatta's file, unchanged. |
-| `lib/three/tanks.js`, `cars.js`, `lorries.js`, `guns.js`, `planes.js`, `ships.js` | The vehicles, guns, aircraft and ships, shaped from dimensions and photographs (`docs/vehicle-photos.md`). |
+| `lib/three/tanks.js`, `cars.js`, `lorries.js`, `guns.js`, `airframe.js`, `planes.js`, `ships.js` | The vehicles, guns, aircraft and ships, shaped from dimensions and photographs (`docs/vehicle-photos.md`). |
 | `lib/three/build.js`, `parts.js`, `finish.js`, `models.js` | Modelling helpers, shared fittings, edges and baked shading, and the paint: wear, welds, panel joints, reflections, mud and snow. |
 | `lib/three/viewer.js`, `stand.js` | "Look closer": one model on its own, to turn and zoom, and the field or sea it stands in. |
 | `lib/three/soldiers.js`, `poses.js`, `arms.js` | Soldiers and vehicle crews: uniforms and kit, the postures and the run, and each army's own weapons. |
