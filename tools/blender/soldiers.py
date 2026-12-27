@@ -27,7 +27,7 @@ class Man:
         if o is self.j and self.long: # the skirt hangs free of the legs, in a few wide folds
             for v in bm.verts:
                 if v.co.z < .05 and armd(v.co)[1] > .1:
-                    a = math.atan2(v.co.y, v.co.x + .012); q = max(0, (.05 - v.co.z)) / .4; r = math.hypot(v.co.x + .012, v.co.y); e = 1 / math.hypot(math.cos(a) / (.140 + .075 * q), math.sin(a) / (.200 + .060 * q)) + .016 * q * math.sin(a * 7 + 1.3 * math.sin(a * 2)); t = ss(-v.co.z, -.05, .03); r = lerp(r, e, t); v.co.x = r * math.cos(a) - .012; v.co.y = r * math.sin(a)
+                    a = math.atan2(v.co.y, v.co.x + .012); q = max(0, (.05 - v.co.z)) / .4; r = math.hypot(v.co.x + .012, v.co.y); e = 1 / math.hypot(math.cos(a) / (.142 + .040 * q), math.sin(a) / (.200 + .034 * q)) + (.004 + .020 * q) * (math.sin(a * 6 + 1.3 * math.sin(a * 2) + .4) + .45 * math.sin(a * 13 + 2.0)); t = ss(-v.co.z, -.05, .03); r = lerp(r, e, t); v.co.x = r * math.cos(a) - .012; v.co.y = r * math.sin(a)
         bmesh.ops.delete(bm, geom=dead, context='VERTS')
         if o is self.j and self.long: bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, -.375 if min(v.co.z for v in bm.verts) < -.3 else -.145), plane_no=(0, 0, -1), clear_outer=True)
         if clean: bmesh.ops.holes_fill(bm, edges=[e for e in bm.edges if e.is_boundary], sides=0)
@@ -186,7 +186,7 @@ class Man:
                 a[side == 1, 4:7] = 0; a[side == 2, 7:10] = 0
                 if o.get('skirt'):
                     for v in me.vertices:
-                        t = ss(-v.co.y, -.09, .03); r = ss(v.co.z, -.12, .12); m = .8 + .2 * abs(2 * r - 1); a[v.index] *= 1 - t; a[v.index, 4] += t * (1 - r) * m; a[v.index, 7] += t * r * m; a[v.index, 0] += t * (1 - m)
+                        t = ss(-v.co.y, -.09, .19); r = ss(v.co.z, -.14, .14); m = .74 + .2 * abs(2 * r - 1); a[v.index] *= 1 - t; a[v.index, 4] += t * (1 - r) * m; a[v.index, 7] += t * r * m; a[v.index, 0] += t * (1 - m)
                 a[:] = a; a /= np.maximum(1e-6, a.sum(1))[:, None]
             elif b >= 0: a[:, b] = 1
             elif True: a[:] = of(V(o['mid']) if 'mid' in o else sum((v.co for v in me.vertices), V()) / len(me.vertices), 10)

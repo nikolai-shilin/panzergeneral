@@ -172,12 +172,7 @@ def destroyer(k):
         for x in (-35.6, -40.2, -43.4): cyl('y', .3, .5, x, 3.6, s * 3.3, seg=10); k.cyl('y', .14, 1.0, 0, 0, 0, 'line', seg=8, at=place(x, 4.15, s * 3.55, rx=s * .7)); k.cyl('x', .3, .68, 0, 0, 0, 'navyhull', seg=12, at=place(x, 4.7, s * 4.0)); [cyl('x', .3, .68, x + 1.2, 3.72 + .55 * j, s * 3.5, 'navyhull', seg=12) for j in (0, 1)]
         [cyl('y', .28, 1.3, -49 - i * .7, 4.0, s * .45, 'line', seg=10) for i in range(2)]
     line([(-52.4, 3.35, 0), (-53.5, 8.2, 0)], .06, 'line'); line([(52.3, fore(52.3), 0), (52.9, fore(52.3) + 3.2, 0)], .05, 'line')
-    # the 48-star flag, streaming aft: seven of its stripes show beside the blue field
-    def cloth(u0, u1, v0, v1, stuff, up=0):
-        P = lambda u, v, s: V((-53.55 - u * 3.0 + v * .25, 8.05 - v * 1.6 - u * u * .22, .22 * u * math.sin(u * 7 + v * 1.4) + s * (.012 + up))); n = 9
-        for s in (1, -1): k.add(k.mesh([P(lerp(u0, u1, i / n), v, s) for i in range(n + 1) for v in (v0, v1)], [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2)[::s] for i in range(n)]), stuff, angle=80)
-    for i in range(13): cloth(.4 if i < 7 else 0, 1, i / 13, (i + 1) / 13, 'linen' if i % 2 else 'stripe')
-    cloth(0, .4, 0, 7 / 13, 'field')
+    ensign(k, V((-53.55, 8.05, 0)), 3.0, 1.6)
 
     # ---- places for the lighter guns: round tubs on posts
     tubs = [(12.6, 5.8, 4.1, 1.45, .9), (12.6, 5.8, -4.1, 1.45, -.9), (26.0, 8.4, 2.25, 1.3, .5), (26.0, 8.4, -2.25, 1.3, -.5), (-10.6, 5.7, 3.7, 1.45, 1.8), (-10.6, 5.7, -3.7, 1.45, -1.8), (-46.6, 3.4, 0, 1.45, PI)]
@@ -240,6 +235,14 @@ def rails(k, pts, h, step_): # stanchions and three wires
 
 # ---- LCVP, the boat of plywood with a steel ramp that brought a platoon ashore; at its full size
 STUFF.update(plank=(0, '#8d8067'), manila=(8, '#8a7a58'))
+def ensign(k, at, w, h): # the 48-star flag, streaming aft: seven of its stripes show beside the blue field
+    def cloth(u0, u1, v0, v1, stuff):
+        P = lambda u, v, s: at + V((-u * w + v * h * .15, -v * h - u * u * h * .14, .073 * w * u * math.sin(u * 7 + v * 1.4) + s * .012 * w)); n = 9
+        for s in (1, -1): k.add(k.mesh([P(lerp(u0, u1, i / n), v, s) for i in range(n + 1) for v in (v0, v1)], [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2)[::s] for i in range(n)]), stuff, angle=80)
+    for i in range(13): cloth(.4 if i < 7 else 0, 1, i / 13, (i + 1) / 13, 'linen' if i % 2 else 'stripe')
+    cloth(0, .4, 0, 7 / 13, 'field')
+
+
 def lcvp(k):
     k.to('main'); hi = k.hi
     keel = lambda x: -.05 + (max(0, x - 1.5) / 3.5) ** 2 * 1.05; chine = lambda x: .28 + (max(0, x - 1.5) / 3.5) ** 2 * .95 + max(0, -3 - x) * .06
@@ -278,7 +281,7 @@ def lcvp(k):
     # behind: a hatch, coils of line, the bitt, a staff with its lamp; rudder and screw below
     k.box(.82, .06, .78, -4.95, 1.53, 0, bevel=.015); k.rod([(-4.6, 1.6, 0), (-4.6, 1.66, 0), (-4.75, 1.66, 0), (-4.75, 1.6, 0)], .012, 'steel', seg=5, curve=False); k.cyl('y', .055, .34, -3.5, 1.62, 0, 'steel', seg=12); k.cyl('z', .03, .4, -3.5, 1.72, 0, 'steel', seg=8)
     for x, z, r in ((-3.5, .02, .22), (-5.0, 1.02, .17), (-5.0, -1.02, .15)): [k.rod([(x + (r - i * .04) * math.cos(a), gun(x) + .1 + .014 * i, z + (r - i * .04) * math.sin(a)) for a in spread(14, 0, 5.83)], .021, 'manila', seg=5, closed=True) for i in range(3)]
-    k.rod([(-5.32, 1.45, 0), (-5.34, 3.1, 0)], .018, 'wood', seg=6, curve=False); k.cyl('y', .04, .1, -5.34, 3.12, 0, 'glass', seg=10); k.prism([(-5.5, -.05), (-5.2, -.05), (-5.22, .5), (-5.5, .5)], -.025, .025, 'dark'); [k.cyl('y', .05, .05, 4.7, top(4.7) + .06, s * 1.28, c, seg=10) for s, c in ((1, 'olive'), (-1, 'red'))]
+    ensign(k, V((-5.37, 3.02, 0)), .95, .5); k.rod([(-5.32, 1.45, 0), (-5.34, 3.1, 0)], .018, 'wood', seg=6, curve=False); k.cyl('y', .04, .1, -5.34, 3.12, 0, 'glass', seg=10); k.prism([(-5.5, -.05), (-5.2, -.05), (-5.22, .5), (-5.5, .5)], -.025, .025, 'dark'); [k.cyl('y', .05, .05, 4.7, top(4.7) + .06, s * 1.28, c, seg=10) for s, c in ((1, 'olive'), (-1, 'red'))]
     # what the men and the crew leave about: jerrycans, a bucket, life jackets
     [k.jerrycan(-2.6, .95, z) for z in (.72, .92)]; k.lathe([(.0, 0), (.1, 0), (.13, .24), (.12, .24), (.09, .02)], 'y', -2.2, .66, .85, 'steel', seg=14); k.roll(-3.35, 1.52, .55, .7, .11, seed=4)
     for s in (1, -1): k.decal(['PA33-21'], 3.62, 1.17, s * 1.63, (.03, -.12, s), (0, 1, 0), 'white', reach=.6, size=.3); k.decal(['PA33-21'], -4.3, 1.1, s * 1.6, (-.02, -.1, s), (0, 1, 0), 'white', reach=.6, size=.2)
