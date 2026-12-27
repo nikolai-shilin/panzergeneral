@@ -19,11 +19,11 @@ const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--ena
 const page = await browser.newPage({ viewport: { width: 640, height: 360 } });
 page.on('pageerror', (e) => console.error(e.message));
 const ready = async () => { await page.waitForFunction(() => window.hardground && !hardground.loading, null, { timeout: 60000 }); await page.evaluate(() => { const s = hardground.stage; s.auto = false; s.calm = true; s.step(0.05); }); };
-await page.goto(`http://localhost:${server.address().port}/`); await page.addStyleTag({ content: '.title, .labels { display: none !important }' }); await ready(); mkdirSync(art, { recursive: true });
+await page.goto(`http://localhost:${server.address().port}/`); await page.addStyleTag({ content: '.menu, .labels { display: none !important } canvas { visibility: visible !important }' }); await page.waitForFunction(() => window.hardground); mkdirSync(art, { recursive: true });
 
 for (const arg of process.argv.slice(2)) {
   const [scn, yaw = 0.6, n = 0] = arg.split(':');
-  await page.evaluate((k) => { if (hardground.pick !== k) { hardground.stage.auto = false; hardground.showTitle(k); } }, scn); await ready();
+  await page.evaluate((k) => { hardground.stage.auto = false; return hardground.showTitle(k, true); }, scn); await ready();
   const type = await page.evaluate(async ([yaw, n]) => {
     const s = hardground.stage, units = [...s.pieces.views.values()].map((v) => v.u), armour = (u) => ['tank', 'at', 'recon'].includes(u.cls) || /_(t34|t26|bt|kv|su|is|tiger|pz|panther|stug|m4|m5|m10|m18|m36|hetzer|char|s35|h39|b1|mat|mk6|38t|7tp|cav)/.test(u.type);
     const near = (u) => units.reduce((a, v) => a + (v !== u && Math.hypot(u.x - v.x, u.y - v.y) < 3.2 ? (armour(v) ? 2 : 0.7) * (v.side !== u.side ? 1.5 : 1) : 0), 0);

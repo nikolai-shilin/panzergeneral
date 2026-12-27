@@ -48,6 +48,10 @@ Needs Node 20 or later. There is no server side: the whole game runs in the brow
 | `lib/three/effects.js`, `stage.js` | Smoke, fire and tracers; the camera, picking, labels and played moves. |
 | `lib/play/` | A battle being played: orders, saving and the save file, the report on the enemy's turn, input, sound. |
 | `components/`, `app/` | The panels and the page. |
+| `lib/game/atlas.js`, `public/atlas/` | The maps of the main menu: one of Europe and one for each campaign, large and small, written by `tools/theatre/atlas.py`. |
+| `lib/game/strips.js`, `public/sheets/` | The staff map of each battle for the main menu, large and small, taken from the game by `tools/art/sheets.mjs`. |
+| `lib/play/atlas.js`, `components/Atlas.jsx` | What is drawn on the maps of the menu and where, for a window of any size. |
+| `app/menu.css` | The steel look of the main menu. |
 | `public/art/` | A picture of each battle, taken from the game by `tools/art/paint.mjs`. |
 | `public/terrain/`, `public/models/` | Built by `tools/terrain/build.py` and `tools/figures/bake.mjs`. |
 | `docs/` | [Design](docs/design.md), [the look](docs/style.md), [the battles](docs/battles.md), [data sources and licences](docs/data-sources.md). |
@@ -56,6 +60,6 @@ Needs Node 20 or later. There is no server side: the whole game runs in the brow
 
 1. Add an area to `tools/terrain/areas.json` and run `hexmap.py`, then `build.py`, in `tools/terrain`. The first draws the hex map from land cover, heights and rivers; the second makes the 3D ground. Corrections by hand go in `handmade.json`.
 2. Write the battle in one of the files in `lib/game/battles/`. [The battles](docs/battles.md) explains the format. The order in the file is the order in time; add the battle to a chapter in `routes.js` to put it in a campaign.
-3. Give its real forces in `tools/forces/forces.txt` and run `node tools/forces/table.mjs`. Run `tools/theatre/build.py` to put it on the campaign map, and `tools/art/paint.mjs` for its picture.
+3. Give its real forces in `tools/forces/forces.txt` and run `node tools/forces/table.mjs`. Run `tools/theatre/build.py` to put it on the campaign map, then `tools/theatre/atlas.py` for the maps of the menu. Build, then run `node tools/art/paint.mjs <battle id>` for its picture and `node tools/art/sheets.mjs <battle id>` for its staff map in the menu.
 4. Run `node tools/balance.mjs <battle>`. It lets the computer play the battle against itself and writes the correction to `balance.js`.
 5. Run `npm test`. It checks that places exist, nothing overlaps or starts in the water, and that the computer can play the battle from both sides.
