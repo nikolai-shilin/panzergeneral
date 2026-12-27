@@ -19,6 +19,7 @@ export const buttons = (play) => {
     { id: 'undo', i: 'undo', name: 'Undo move', key: 'U', tip: 'takes the last move back, if it revealed nothing', off: !mine || !play.undo, go: () => play.takeBack() },
     { id: 'layer', i: air ? 'plane' : 'armour', name: air ? 'Clicks take aircraft' : 'Clicks take ground units', label: 'Air or ground', key: 'A', tip: 'which one a click takes when an aircraft is over a ground unit', on: air, go: () => play.swapLayer() },
     { id: 'goals', i: 'flag', name: play.goals ? 'Hide objectives' : 'Show objectives', label: 'Objectives', key: 'O', tip: 'shows or hides the objectives', on: play.goals, go: () => play.showGoals() },
+    { id: 'north', i: 'compass', name: 'North up', key: 'H', tip: 'turns the view back to north and the usual angle; on the map it shows only while the view is turned', hide: !play.turned, go: () => play.north() },
     { id: 'map', i: 'map', name: 'Map', key: 'V', tip: 'the staff map of the whole battlefield', go: () => play.show('map') },
     { id: 'reserves', i: 'men', name: 'Reserves', key: 'B', tip: 'buy new units', off: !mine, go: () => play.show('reserves') },
     { id: 'keys', i: 'keys', name: 'Controls', key: 'K', tip: 'this screen', go: () => play.show('keys') },
@@ -49,7 +50,7 @@ export default function Hud({ play }) {
       </aside>}
       <nav className="tools" aria-label="Orders">
         {play.canLearn && <button className="on" data-tip="Choose a skill  L" aria-label="Choose a skill" onClick={() => play.show('skill')}><Icon n="star" /></button>}
-        {buttons(play).map((b) => <button key={b.id} className={b.id === 'end' ? 'end' : b.on ? 'on' : ''} disabled={b.off} data-tip={`${b.name}  ${b.key}`} aria-label={b.name} aria-pressed={b.id === 'goals' ? !!b.on : undefined} onClick={(e) => { if (e.detail) e.currentTarget.blur(); b.go(); }}><Icon n={b.i} /></button>)}
+        {buttons(play).filter((b) => !b.hide).map((b) => <button key={b.id} className={b.id === 'end' ? 'end' : b.on ? 'on' : ''} disabled={b.off} data-tip={`${b.name}  ${b.key}`} aria-label={b.name} aria-pressed={b.id === 'goals' ? !!b.on : undefined} onClick={(e) => { if (e.detail) e.currentTarget.blur(); b.go(); }}><Icon n={b.i} /></button>)}
       </nav>
     </>
   );

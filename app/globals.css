@@ -34,7 +34,7 @@ button.fire { --face: #96382a; --light: #a34132; }
 .tag.low::after { content: ""; position: absolute; right: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%; background: var(--brass); box-shadow: 0 0 0 1px #0f1113; }
 .tag .m { position: absolute; left: 50%; bottom: 100%; transform: translate(-50%, 0); font-size: 8px; line-height: .9; color: #d9c08a; text-shadow: 0 0 2px #000, 0 1px 1px #000; } .tag .m:empty { display: none; }
 .tag.small { font-size: 10px; padding: 0 2px 2px; gap: 2px; } .tag.small .mil { height: 10px; stroke-width: 3; } .tag.small .m { display: none; }
-.place { font: 600 14px/1 var(--head), sans-serif; letter-spacing: .03em; color: #e6e7e2; text-shadow: 0 0 3px #000, 0 0 2px #000, 0 1px 2px #000; z-index: 1; padding-top: 12px; } .place.goal { font-weight: 800; font-size: 17px; color: #ecd9a6; }
+.place { font: 600 14px/1 var(--head), sans-serif; letter-spacing: .03em; color: #e6e7e2; text-shadow: 0 0 3px #000, 0 0 2px #000, 0 1px 2px #000; z-index: 1; padding-top: 12px; } .place.under { padding-top: 3px; } .place.goal { font-weight: 800; font-size: 17px; color: #ecd9a6; }
 .say { font: 800 25px/1 var(--head), sans-serif; color: #ee8f70; text-shadow: 0 0 4px #000, 0 1px 2px #000; z-index: 5; } .say.dark { color: #f1f1ec; font-size: 19px; } .say.good { color: #c4d79a; font-size: 20px; }
 
 /* the title */

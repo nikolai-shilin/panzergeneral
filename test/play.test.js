@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Session } from '../lib/play/session.js';
+import { swipe, touchpad } from '../lib/play/input.js';
 import * as E from '../lib/game/engine.js';
 
 function setUp() {
@@ -31,3 +32,10 @@ test('on a touch screen a second tap opens the panel', () => {
   const { p, tank, to } = setUp(); to(tank.x, tank.y); p.click(0, 0, true); assert.ok(!p.panel); p.click(0, 0, true); assert.ok(p.panel);
 });
 test('objectives start hidden', () => { const { p } = setUp(); assert.equal(p.goals, false); p.showGoals(); assert.equal(p.goals, true); });
+
+test('a touchpad is told apart from a mouse wheel', () => {
+  const w = (deltaX, deltaY, wheelDeltaX, wheelDeltaY, deltaMode = 0) => ({ deltaX, deltaY, wheelDeltaX, wheelDeltaY, deltaMode });
+  assert.ok(!touchpad(w(0, 100, 0, -120)), 'a notch on Windows'); assert.ok(!touchpad(w(0, 3, 0, -120, 1)), 'lines in Firefox'); assert.ok(!touchpad(w(0, 4.000244140625, 0, -12)), 'a slow wheel on a Mac');
+  assert.ok(touchpad(w(0, 4, 0, -12))); assert.ok(touchpad(w(-7, 1, 21, -3)));
+  assert.deepEqual(swipe(-10, 3).map((n) => n + 0), [10, 0]); assert.deepEqual(swipe(2, 9).map((n) => n + 0), [0, -9]); assert.deepEqual(swipe(6, 6), [-6, -6]);
+});
