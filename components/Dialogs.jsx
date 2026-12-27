@@ -22,7 +22,7 @@ const HELP = [
   ['Placing your troops', 'Before the first turn you can move your units about on the light ground where they stand, or let two of them change places. Aircraft and ships stay where they are. When all is ready, begin the battle.', 'flag'],
   ['Groups', 'Select a unit and press Group: the units of its formation near it take orders together. Pick a place, and they all march there, on trucks if it is far and no enemy is near. Pick an enemy, and all who can reach it attack, guns first, until it is gone. Who would lose far more than it gains holds back. Click a unit to add it or leave it out.', 'group'],
   ['The enemy’s turn', 'You can skip it at any time. A report then tells you what happened, and each line takes you to the place. The menu can skip every enemy turn.', 'end'],
-  ['Before you attack', 'Point at a target, or tap it, to see the expected losses. Artillery first, then infantry or engineers, is the usual way into a town. Pinned strength does not shoot back.', 'target'],
+  ['Before you attack', 'Point at a target, or tap it, to see the expected losses. Artillery first, then infantry or engineers, is the usual way into a town. Pinned strength does not shoot back. “Two sides” helps you. “Covered” means that a neighbour will fire at you first, “No infantry” that your tanks go in alone, and “Rugged” is the chance that the defence holds unexpectedly well.', 'target'],
   ['Digging in', 'Units that stay put dig in deeper each turn, and every attack on them wears it down. Attacking a dug-in unit risks a rugged defence. Engineers ignore most of it.', 'spade'],
   ['Cover', 'Artillery next to an attacked unit fires on the attacker first. Anti-tank guns do the same against armour, and anti-air guns and fighters against aircraft.', 'shield'],
   ['Zones of control', 'Moving next to an enemy ends a ground move.', 'flag'],
@@ -37,12 +37,13 @@ const HELP = [
   ['Supply', 'Units that have not moved or attacked can resupply or take replacements. Enemies next door cut the amount. Aircraft refit at the airfields behind your own map edge, within two hexes of it: look for the blue plate with an aircraft. Select an aircraft and those hexes turn blue.', 'crate'],
   ['Weather', 'Low cloud halves air attacks. Rain and snow ground aircraft and slow everything on wheels and tracks. The weather follows what happened on the day, turn by turn.', 'cloud'],
   ['The beach', 'Coming ashore takes a whole turn, and troops in the surf are very exposed. Destroyers stay in the water and reach five hexes.', 'boot'],
-  ['Controls', 'Right click a unit, or keep a finger on it, for its panel. The buttons at the right edge give the orders. The Controls screen lists every key, mouse and touch action.', 'keys']];
+  ['Controls', 'Rest the pointer on a unit, or keep a finger on it, for its details. Aircraft can be picked by the aircraft itself, not only by the hex below. The buttons at the right edge give the orders. The Controls screen lists every key, mouse and touch action.', 'keys']];
 
 // [what it does, mouse or trackpad, touch screen]
 const MOVES = [
   ['Select a unit, move it, attack', 'Click', 'Tap. For an attack tap Attack, or the target again'],
-  ['Open the panel of a unit', 'Right click, or two-finger click on a touchpad', 'Keep a finger on it, or tap it again'],
+  ['See the details of a unit', 'Rest the pointer on it for a moment', 'Keep a finger on it, or tap it again'],
+  ['Keep them open, with the buttons', 'Right click, or two-finger click on a touchpad', 'The same'],
   ['Close the panel, drop the selection', 'Click empty ground, or Esc', 'Tap empty ground'],
   ['See the expected losses', 'Point at a target', 'Tap a target once'],
   ['Move the view', 'Drag, or the arrow keys', 'Drag with one finger'],
