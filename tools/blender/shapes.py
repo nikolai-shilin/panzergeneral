@@ -43,6 +43,8 @@ SHAPES = dict(
     g_35t=dict(hull=dict(x=[(-2.5, -2.55), (1.2, 1.2), (2.53, 2.28)]), turret=dict(x=[(-.80, -1.08), (-.2, -.2), (.8, .8), (1.94, 1.74)])),
 )
 
+SHAPES.update(r_val=SHAPES['b_val'], r_stu=SHAPES['b_stu'])  # the same tanks in the Red Army
+
 
 def place_of(k, q):
     """where a point goes: along each axis by its pairs, then in or out by its height"""

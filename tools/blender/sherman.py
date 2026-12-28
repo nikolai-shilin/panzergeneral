@@ -77,17 +77,24 @@ def lower(k):
 GX = lambda y: 2.52 - (y - 1.14) * 1.483  # the front plate, 56 degrees back
 
 
-def upper(k, us=True):
-    n = len(k.objs)
+def back(x): return -.05 + (x + .05) * 1.2 / .94 if x < .89 else 1.15 + (x - .89) * 1.75 / 1.79  # where a point must be drawn so that remap() below leaves it at x
+def LATE(y): return back(2.14 - (y - 1.17) * 1.02)  # the later front plate, steeper, in one piece without the hoods
+
+
+def upper(k, us=True, late=False):
+    n = len(k.objs); GX = LATE if late else globals()['GX']
     k.to('half'); top = 1.875
     # the sides stand upright; the roof falls away over the engine
     k.prism([(GX(1.1), 1.1), (GX(top), top), (-.95, top), (-2.78, 1.6), (-2.72, 1.1)], 0, 1.31, bevel=.007)
     k.weld([(GX(1.12) + .004, 1.12, 1.305), (GX(top) + .004, top, 1.305)]); k.weld([(GX(top), top + .003, 1.3), (-.95, top + .003, 1.3), (-2.77, 1.603, 1.3)]); k.weld([(-.95, top + .003, 0), (-.95, top + .003, 1.3)], .006)
     # a cast hood over the driver's head, its hatch and periscopes
-    k.sub(*hood(), at=place(0, 0, .56), crease=None); k.weld([(GX(1.36) + .003, 1.36, .3), (GX(1.36) + .003, 1.36, .82)], .008)
-    k.hatch(1.46, 1.93, .58, .215, hinge=PI / 2); k.periscope(1.72, 1.925, .5); k.periscope(1.5, 1.96, .58)
+    if late: # large oval lids in the roof instead
+        x = back(1.02); k.box(.66, .022, .60, x, top + .008, .60, bevel=.01); k.pod(.60, .07, .54, x, top + .025, .60, e=.55); k.lathe([(.12, 0), (.12, .02), (.10, .03), (0, .03)], 'y', x, top + .055, .60, seg=20); k.periscope(x, top + .10, .60); k.periscope(x + .36, top + .02, .40); [k.box(.06, .05, .05, x + d, top + .03, .92, bevel=.01) for d in (-.16, .16)]
+    else:
+        k.sub(*hood(), at=place(0, 0, .56), crease=None); k.weld([(GX(1.36) + .003, 1.36, .3), (GX(1.36) + .003, 1.36, .82)], .008)
+        k.hatch(1.46, 1.93, .58, .215, hinge=PI / 2); k.periscope(1.72, 1.925, .5); k.periscope(1.5, 1.96, .58)
     # plates welded on over the ammunition
-    for a, b in ((.72, 1.42), (-1.32, -.62)): k.prism([(a, 1.24), (b, 1.24), (b - .0, 1.7), (a, 1.7)], 1.305, 1.338, bevel=.006); k.weld([(a, 1.24, 1.312), (b, 1.24, 1.312), (b, 1.7, 1.312), (a, 1.7, 1.312)], .008, closed=True)
+    for a, b in () if late else ((.72, 1.42), (-1.32, -.62)): k.prism([(a, 1.24), (b, 1.24), (b - .0, 1.7), (a, 1.7)], 1.305, 1.338, bevel=.006); k.weld([(a, 1.24, 1.312), (b, 1.24, 1.312), (b, 1.7, 1.312), (a, 1.7, 1.312)], .008, closed=True)
     # the strip under the edge that carried the sand shields, mudguards, lamps, lifting rings
     k.box(4.95, .075, .012, -.2, 1.075, 1.302, bevel=.003); k.bolts((2.2, 1.075, 1.31), (-2.6, 1.075, 1.31), 13, (0, 0, 1), .011)
     k.prism([(2.2, 1.176), (2.46, 1.172), (2.7, 1.12), (2.86, 1.0), (2.9, .9), (2.876, .9), (2.838, .99), (2.685, 1.098), (2.455, 1.148), (2.2, 1.15)], .86, 1.335, bevel=.004); k.prism([(2.3, 1.16), (2.46, 1.16), (2.66, 1.12), (2.6, 1.05), (2.3, 1.05)], 1.312, 1.334, bevel=.004)
@@ -104,8 +111,8 @@ def upper(k, us=True):
     # the bow gun in its ball, the ventilator between the hoods, the foot of the aerial, a rail with spare track across the front
     b = V((GX(1.45), 1.45, .5))
     k.pod(.3, .3, .3, b.x - .03, b.y - .01, b.z, e=1, n=22); k.lathe([(.05, 0), (.05, .06), (.035, .08)], 'x', b.x + .1, b.y + .005, b.z, seg=12); k.mg(b.x + .14, b.y + .005, b.z, .3)
-    k.lathe([(.14, -.01), (.14, .02), (.125, .05), (.07, .068), (0, .07)], 'y', 1.12, top, 0, seg=18); k.lathe([(.07, -.05), (.07, .06), (.05, .09), (.02, .1), (.02, .16), (0, .16)], 'y', 1.52, 1.86, -1.02, seg=14); k.rod([(1.52, 2.0, -1.02), (1.51, 2.7, -1.03), (1.46, 3.3, -1.04)], .006, 'dark', seg=4)
-    a = math.radians(-34); t = place(GX(1.27) + .03, 1.29, -.1, rz=a)
+    k.lathe([(.14, -.01), (.14, .02), (.125, .05), (.07, .068), (0, .07)], 'y', back(1.10) if late else 1.12, top, 0, seg=18); k.lathe([(.07, -.05), (.07, .06), (.05, .09), (.02, .1), (.02, .16), (0, .16)], 'y', 1.52, 1.86, -1.02, seg=14); k.rod([(1.52, 2.0, -1.02), (1.51, 2.7, -1.03), (1.46, 3.3, -1.04)], .006, 'dark', seg=4)
+    a = math.radians(-44 if late else -34); t = place(GX(1.27) + .03, 1.29, -.1, rz=a)
     for i in range(5):
         m = t @ place(0, .035, (i - 2) * .158, ry=PI / 2)
         k.add(k.boxmesh(.128, .05, .345, 0, 0, 0), 'pad', .01, at=m)
@@ -113,6 +120,8 @@ def upper(k, us=True):
     k.rod([t @ V((.19, .07, -.42)), t @ V((.19, .07, .42))], .012, 'steel', curve=False); k.rod([t @ V((-.19, .07, -.42)), t @ V((-.19, .07, .42))], .012, 'steel', curve=False)
     # tools on the engine deck and the sides, the towing cable
     k.tool('shovel', -.3, 1.878, -1.2, 1.1); k.tool('axe', -.35, 1.878, 1.2, .95)
+    if late: # the travelling lock of the long gun, folded down on the front plate
+        c = LATE(1.62); [k.rod([(c + .03, 1.62, z), (c + .30, 1.45, z * .25)], .022, seg=8, curve=False) for z in (-.24, .24)]; k.rod([(c + .29, 1.45, -.08), (c + .36, 1.42, 0), (c + .29, 1.45, .08)], .024, seg=8)
     k.rod([(1.18, 1.895, -1.22), (.75, 1.893, -1.0), (-.2, 1.893, -1.06), (-1.1, 1.88, -.98), (-1.7, 1.79, -.98), (-2.3, 1.7, -.98), (-2.56, 1.66, -1.03)], .017, 'steel', seg=6)
     load(k); k.remap(n, x=[(-.05, -.05), (1.15, .89), (2.9, 2.68)])  # the front plate stands farther back than the pairs above say, as on side photographs
     if us:
@@ -165,6 +174,41 @@ def turret(k, us=True, long=False):
     if not long: k.pack(-1.53, .16, .26, yaw=PI - .1, seed=2); k.pack(-1.52, .18, -.12, yaw=PI + .08, w=.36, seed=5); k.pack(-1.42, .14, -.5, yaw=PI + .5, seed=8); k.roll(-1.5, .6, .05, 1.0, .1, 'z', seed=9)
     if us:
         for s in (-1, 1): k.decal([(star(.2), [])], -.25, .42, s * .93, (0, .05, s), (0, 1, 0), reach=.6)
+
+
+def turret76(k, us=True):
+    """the larger cast turret made for the 76 mm gun: a deep bustle, a wide square shield, a cupola with six blocks of glass"""
+    k.to('main', 'turret'); n = 72 if k.hi else 40
+    P = [(.80, 0), (.80, .42), (.70, .64), (.42, .82), (.02, .885), (-.45, .85), (-.88, .70), (-1.24, .52), (-1.40, .36), (-1.44, 0)]; full = P + [(x, -z) for x, z in P[-2:0:-1]]; o = spline(full, n)
+    b = spline([(.80, 0), (.78, .42), (.62, .66), (.30, .80), (0, .86), (-.40, .82), (-.74, .66), (-.95, .44), (-1.02, 0), (-.95, -.44), (-.74, -.66), (-.40, -.82), (0, -.86), (.30, -.80), (.62, -.66), (.78, -.42)], n)
+    roof = lambda x: -.17 * max(0, (x - .10) / .70) ** 1.0 - .06 * max(0, (-.75 - x) / .65)
+    ring = lambda y, f, r=0, dx=0: [V((dx + (x - dx) * f, y + r * roof(x), z * f)) for x, z in o]
+    k.loft([[V((x, 0, z)) for x, z in b], [V((x, .05, z)) for x, z in b], [V((lerp(p[0], q[0], .86), .10, lerp(p[1], q[1], .86))) for p, q in zip(b, o)], ring(.17, .99), ring(.26, 1), ring(.44, .975, .3, -.1), ring(.56, .935, .7, -.15), ring(.615, .88, .95, -.18), ring(.640, .80, 1, -.20), ring(.652, .60, 1, -.22), ring(.660, .30, 1, -.24), ring(.662, .08, 1, -.25)], angle=75); k.cyl('y', .93, .05, -.02, -.012, 0, seg=36)
+    # the shield, its bolts and lifting eyes, the holes for sight and machine gun
+    SQ = lambda q, x: [V((x, .29 + math.copysign(abs(math.sin(a)) ** .42, math.sin(a)) * q * .225, math.copysign(abs(math.cos(a)) ** .42, math.cos(a)) * q * .54)) for a in [i / 32 * 2 * PI for i in range(32)]]
+    k.loft([SQ(1, .60), SQ(1, .93), SQ(.95, 1.00), SQ(.78, 1.035)], angle=45); [k.cyl('x', .018, .02, 1.03, .29 + y, z, seg=6) for z in (-.38, -.13, .13, .38) for y in (-.13, .15) if k.hi]
+    k.lathe([(.055, 0), (.055, .05), (.035, .055), (.03, .02), (0, .02)], 'x', 1.02, .34, .32, seg=14); k.mg(1.04, .30, -.28, .16); [k.eye((.90, .51, z), (.98, .50, z), .018, (.02, .07, 0)) for z in (-.28, .28)]
+    k.to('main', 'turret', move=[-1, 0, 0, -1]); k.lathe([(.20, 0), (.19, .08), (.155, .16), (.13, .19), (.125, .30), (.115, .31)], 'x', 1.02, .29, 0, seg=24); k.lathe([(.098, 0), (.096, .30), (.086, .32), (.056, 2.60), (0, 2.60)], 'x', 1.30, .29, 0, seg=20); k.muzzle('pak', 3.90, .29, 0, .054, .036, .30); k.to('main', 'turret')
+    # the cupola, the loader's oval lid, ventilator, sight, spotlight
+    c = V((-.36, .64, .40)); k.lathe([(.40, -.08), (.40, .02), (.37, .07), (.34, .13), (.30, .15), (.24, .155)], 'y', *c, seg=30); [k.add(k.boxmesh(.045, .075, .19, .345, .075, 0), 'glass', .006, at=place(*c, ry=i * PI / 3 + .52)) for i in range(6)]; [k.add(k.boxmesh(.05, .02, .23, .335, .122, 0), 'paint', .006, at=place(*c, ry=i * PI / 3 + .52)) for i in range(6)]; k.lathe([(.25, .15), (.25, .175), (.22, .19), (0, .195)], 'y', *c, seg=26); k.periscope(c.x + .02, c.y + .20, c.z); k.box(.10, .04, .16, c.x - .27, c.y + .17, c.z, bevel=.01)
+    k.pod(.62, .07, .46, -.26, .655, -.42, e=.6); k.box(.06, .05, .30, -.26, .67, -.66, bevel=.01); k.eye((-.36, .69, -.36), (-.16, .69, -.36), .010, (0, .04, 0), 'steel'); k.lathe([(.16, -.02), (.16, .02), (.14, .05), (.08, .07), (0, .072)], 'y', -1.08, .60, 0, seg=18); k.periscope(.30, .60, .40); k.rod([(.50, .54, .12), (.50, .70, .12)], .007, 'steel', curve=False)
+    k.browning(-.82, 1.10, -.06, yaw=PI - .25, tilt=.05); k.cyl('y', .035, .48, -.82, .84, -.06, seg=10); k.box(.16, .04, .16, -.82, .635, -.06, bevel=.01)
+    for s in (-1, 1): k.eye((.44, .44, s * .78), (.30, .47, s * .80), .018, (0, .05, s * .06)); k.eye((-1.05, .48, s * .60), (-.92, .50, s * .66), .018, (-.03, .06, s * .05))
+    k.lathe([(.06, -.04), (.06, .06), (.04, .09), (.018, .1), (.018, .15), (0, .15)], 'y', -1.14, .60, .34, seg=12); k.rod([(-1.14, .74, .34), (-1.17, 1.5, .35), (-1.24, 2.15, .37)], .006, 'dark', seg=4)
+    k.roll(-1.52, .44, 0, 1.0, .12, 'z', seed=9); k.pack(-1.50, .16, .28, yaw=PI - .1, seed=2); k.pack(-1.50, .16, -.24, yaw=PI + .1, seed=5)
+    if us: [k.decal([(star(.17), [])], .05, .33, s * .90, (0, .05, s), (0, 1, 0), reach=.6) for s in (-1, 1)]
+    else:
+        from panzers import number
+        w = lambda r: [(math.cos(PI / 2 + i * 2 * PI / 3) * r, math.sin(PI / 2 + i * 2 * PI / 3) * r - r * .22) for i in range(3)]
+        [k.decal([(w(.25), [w(.215)])], .02, .30, s * .90, (0, .05, s), (0, 1, 0), reach=.6) for s in (-1, 1)]; number(k, '154', .02, .20, .90, (0, .05, 1), .085)
+
+
+def m4w(k, us=True):
+    gear(k); lower(k); upper(k, us, late=True); turret76(k, us)
+    return dict(pivot=[-.12, 1.9, 0], muzzle=[4.2, .29, 0], hatches=[[1.02, 1.93, .60, .22], [-.36, .84, .40, .25]], share=dict(link=1.5, road=1.3), near=dict(sprocket=.5, road=.62, bogie=.7, idler=.7, link=.8, half=.85, main=.85), far=dict(link=.12, road=.15, bogie=.15, half=.16))
+
+
+def emcha(k): return m4w(k, us=False)
 
 
 def m4(k, us=True, long=False): # the Firefly stands on the longer M4A4; its hull is drawn out in shapes.py

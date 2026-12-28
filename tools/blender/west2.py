@@ -18,7 +18,7 @@ def stars(k, *at, r=.2):
 
 
 # ---- M10 and, with the British 17-pounder, Achilles
-def m10(k, gb=False):
+def m10(k, gb=False, big=False):
     S.gear(k); S.lower(k); k.to('main'); guards(k)
     # thin plates, all of them sloping, with the bosses for armour that never came
     zf = lambda y: 1.52 - max(0, y - 1.24) * .62; k.prism([(2.49, 1.12), (2.46, 1.18), (1.42, 1.83), (1.2, 1.83), (1.2, 1.1)], -1.14, 1.14, bevel=.006)
@@ -33,6 +33,7 @@ def m10(k, gb=False):
     [k.eye((2.30, 1.29, s * .30), (2.14, 1.39, s * .30), .018, (.03, .08, 0)) for s in (-1, 1)]; k.roll(-2.38, 1.94, .1, 1.7, .12, seed=4)
     if gb: number(k, 'S15229', -.35, 1.44, 1.42, (0, .62, 1), .14)
     else: stars(k, (-.35, 1.53, 1.345, (0, .62, 1)), r=.22)
+    if big: return turret36(k)
     # five-sided turret, open above, its sides leaning in; the wedge of iron behind that balances the gun
     k.to('main', 'turret'); k.lathe([(.92, -.04), (.92, .04), (.86, .05)], 'y', 0, 0, 0, seg=36); W = tower(k, [(1.02, .44), (.62, .92), (-.84, .98), (-1.18, .74)], [(.04, 1), (.60, .82, .02)], open=.03); k.cyl('y', .88, .02, 0, .05, 0, 'dark', seg=30)
     Q = [(W[0][i], W[0][i + 1], W[1][i + 1], W[1][i]) for i in range(3)]; [seams(k, (q[0], q[3])) for q in Q]; [seams(k, (q[1], q[2])) for q in Q[2:]]; tn = out(list(Q[1]))
@@ -49,6 +50,24 @@ def m10(k, gb=False):
     k.to('main', 'body'); return info(pivot=[.05, 1.84, 0], muzzle=[4.32 if gb else 3.90, .33, 0], hatches=[[1.10, 1.87, .58, .22], [1.10, 1.87, -.58, .22]], stow=0, **ON_M4)
 
 
+def turret36(k):
+    """the M36: a cast shell, round in front, open above, with a deep box behind, for the 90 mm gun"""
+    k.to('main', 'turret'); k.lathe([(.94, -.04), (.94, .04), (.88, .05)], 'y', 0, 0, 0, seg=36); P = [(1.00, .50), (.86, .74), (.60, .90), (.20, .985), (-.30, .985), (-.72, .90), (-.98, .70)]
+    W = tower(k, P, [(.03, 1), (.10, 1.01), (.44, .955), (.64, .885)], open=.035); k.cyl('y', .90, .02, 0, .05, 0, 'dark', seg=30); [k.weld([(x * 1.008, .115, s * z * 1.012) for x, z in P], .008) for s in (-1, 1)]
+    if k.hi: [k.box(.09, .018, .012, x, y, s * (.985 - max(0, y - .10) * .17 - max(0, abs(x + .05) - .28) * .16), bevel=.003) for s in (-1, 1) for y in (.20, .42) for x in (-.55, -.20, .15, .45)]
+    # the box: ammunition low, the counterweight behind; its underside rises to the rear
+    k.loft([[V((x, y, z)) for x, y in ((-.74, .10), (-1.30, .20), (-1.72, .34), (-1.76, .40), (-1.74, .62), (-1.68, .66), (-.70, .65))] for z in (-.80, .80)], bevel=.025, angle=25); k.box(.60, .02, 1.3, -1.32, .675, 0, bevel=.006); [k.box(.05, .03, .12, -1.06, .69, z, 'steel', bevel=.006) for z in (-.4, .4)]
+    [k.eye((-1.60, .66, s * .62), (-1.44, .67, s * .62), .018, (0, .08, 0)) for s in (-1, 1)]
+    SQ = lambda x, q, y=.34: [V((x, y + math.copysign(abs(math.sin(a)) ** .5, math.sin(a)) * q * .275, math.copysign(abs(math.cos(a)) ** .5, math.cos(a)) * q * .70)) for a in [i / 32 * 2 * PI for i in range(32)]]
+    k.loft([SQ(.72, 1), SQ(1.00, 1), SQ(1.14, .93), SQ(1.22, .78), SQ(1.26, .52)], angle=60); [k.lathe([(.15, -.06), (.15, .02), (.13, .035), (0, .035)], 'z', .72, .35, s * .83, seg=22, flip=s) for s in (-1, 1)]
+    k.lathe([(.25, 0), (.24, .06), (.19, .15), (.16, .19)], 'x', 1.20, .34, 0, seg=26); k.box(.02, .06, .09, 1.215, .43, .34, 'black', bevel=0)
+    long_gun(k, [(.135, 0), (.13, .36), (.108, .40), (.076, 2.56), (.076, 2.58)], .34, 1.36, .045, .34, kind='pak')
+    k.box(1.0, .24, .26, .20, .36, 0, 'steel', bevel=.015); k.cyl('x', .05, .8, .15, .55, 0, 'steel', seg=12); k.box(.22, .34, .34, -.38, .36, 0, 'steel', bevel=.02); [k.cyl('y', .05, .50, -.40 - i * .12, .30, .66, 'brass', seg=10) for i in range(3)]
+    k.browning(-1.30, 1.12, 0, yaw=PI - .2, tilt=.05); k.cyl('y', .04, .44, -1.30, .88, 0, seg=10); k.pack(-.55, .20, 1.02, yaw=PI / 2 + .1, seed=3); k.roll(-1.84, .46, 0, 1.1, .11, seed=8); stars(k, (-.12, .32, .96, (0, .17, 1)), r=.15)
+    k.to('main', 'body'); return info(pivot=[.02, 1.84, 0], muzzle=[4.28, .34, 0], hatches=[[1.10, 1.87, .58, .22], [1.10, 1.87, -.58, .22]], stow=0, **ON_M4)
+
+
+def m36(k): return m10(k, big=True)
 def achilles(k): return m10(k, True)
 
 
