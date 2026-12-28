@@ -61,16 +61,21 @@ def link(k, p, w, kind='open', name='link', horn=.07, horns=1):
     """one link of pitch p, w wide; y towards the wheels. open: cast, with two windows (German); waffle: a flat plate with ribs (Soviet); slim: small links (British,
     Czech, Italian); block: rubber"""
     k.to(name, fine=.05); m = 'pad' if kind == 'block' else 'link'; B = lambda a, b, c, x, y, z, s=m, **q: k.box(a, b, c, x, y, z, s, bevel=.005, **q); t = .022 if kind != 'slim' else .016
-    if kind == 'open':
-        for s in (-1, 1): B(p * .92, t, w * .10, 0, 0, s * w * .45); B(p * .92, t, w * .16, 0, 0, s * w * .12); B(p * .30, t * 1.5, w * .30, p * .10, -.008, s * w * .29, rz=.05); B(p * .13, t * 1.6, w * .96 / 2, -p * .40, 0, s * w * .24)
-    elif kind == 'waffle':
-        B(p * .95, t, w * .98, 0, 0, 0)
-        for s in (-1, 1): B(p * .14, .022, w * .94, s * p * .27, -.016, 0); B(p * .82, .020, .024, 0, -.015, s * w * .24)
+    if kind == 'open': # a cast plate, knuckles that mesh with the next link, and the bar that bites into the ground, rubbed bright
+        B(p * .60, .030, w * .97, 0, -.004, 0); B(p * .20, .024, w * .95, -p * .04, -.029, 0, 'worn')
+        for z, q in ((0, .17), (.385, .20), (-.385, .20)): B(p * .34, .032, w * q, p * .42, -.003, z * w)
+        for z in (-1, 1): B(p * .34, .032, w * .16, -p * .42, -.003, z * w * .195)
+        if k.hi: [B(p * .10, .012, w * .10, p * .18, -.022, z * w) for z in (-.36, -.12, .12, .36)]
+    elif kind == 'waffle': # a flat plate with crossing ribs
+        B(p * .84, .030, w * .98, 0, -.002, 0)
+        for s in (-1, 1): B(p * .13, .024, w * .94, s * p * .27, -.026, 0, 'worn'); B(p * .30, .028, w * .22, s * p * .44, -.002, s * w * .22)
+        if k.hi: [B(p * .74, .018, .024, 0, -.022, z * w) for z in (-.42, -.21, 0, .21, .42)]
     elif kind == 'slim':
-        B(p * .72, t, w * .98, 0, 0, 0); B(p * .18, .022, w, p * .20, -.013, 0)
-        for s in (-1, 1): B(p * 1.0, t * 1.1, w * .13, 0, .003, s * w * .22)
-    else: B(p * .84, .042, w, 0, 0, 0); [B(p * .30, .03, w * .5, 0, -.026, s * w * .24, ry=s * .45) for s in (-1, 1)]; [B(p * 1.0, .05, .036, 0, 0, s * (w / 2 + .012), 'link') for s in (-1, 1)]
-    k.cyl('z', .011, w * 1.02, p * .5, 0, 0, 'worn' if k.hi else 'link', seg=6, bevel=0)
+        B(p * .66, .024, w * .98, 0, -.002, 0); B(p * .24, .022, w * .96, p * .06, -.022, 0, 'worn')
+        for s in (-1, 1): B(p * .36, .026, w * .20, s * p * .42, 0, s * w * .22)
+        if k.hi: [B(p * .5, .012, .014, 0, -.016, z * w) for z in (-.44, 0, .44)]
+    else: B(p * .86, .046, w, 0, 0, 0); [B(p * .32, .034, w * .5, 0, -.030, s * w * .24, ry=s * .45) for s in (-1, 1)]; [B(p * 1.0, .054, .040, 0, 0, s * (w / 2 + .012), 'worn') for s in (-1, 1)]
+    if k.hi or kind == 'block': k.cyl('z', .012, w * 1.03, p * .5, 0, 0, 'worn' if k.hi else 'link', seg=6, bevel=0)
     for z in ((0,) if horns == 1 else (-horns, horns)): k.prism([(-p * .26, t * .4), (-p * .10, horn), (p * .12, horn), (p * .26, t * .4)], z - .013, z + .013, 'link', bevel=.006)
 
 

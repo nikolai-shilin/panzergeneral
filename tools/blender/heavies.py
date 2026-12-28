@@ -14,16 +14,15 @@ def heavy(**q): return info(**{**dict(size=1536, views=BIG, far=dict(FAR, road2=
 def ring(L, y): return [V((x, y(x) if callable(y) else y, z)) for x, z in L] + [V((x, y(x) if callable(y) else y, -z)) for x, z in L[::-1] if z > .001]
 
 
-def brake(k, x, y, r, bore, l=.46, z=0, rooms=2):
-    """a two-room muzzle brake with its windows at the sides, moving with the barrel"""
-    k.lathe([(r * .9, -.04), (r * 1.25, 0), (r * 1.62, .05), (r * 1.62, l * .42), (r * 1.4, l * .47), (r * 1.62, l * .55), (r * 1.62, l * .9), (r * 1.4, l), (bore, l), (bore, l * .5), (0, l * .5)], 'x', x, y, z, seg=24)
-    for s in (-1, 1): [k.box(l * w, r * 1.5, .012, x + l * c, y, z + s * r * 1.60, 'black', bevel=0) for c, w in ((.24, .24), (.73, .24))]
+def brake(k, x, y, r, bore, l=.46, z=0, kind='long'):
+    """an open muzzle brake at the end of the barrel, moving with it"""
+    k.muzzle(kind, x, y, z, r, bore, l); k.cyl('x', bore, .004, x + .002, y, z, 'black', seg=16, bevel=0)
 
 
-def long_gun(k, prof, y, x, bore, br=None, z=0):
+def long_gun(k, prof, y, x, bore, br=None, z=0, kind='long'):
     """a long barrel that runs back; prof [(radius, x)...]"""
     m = k.move; k.to(k.group, move=[-1, 0, 0, -1]); e = prof[-1]
-    if br: k.lathe([(0, prof[0][1])] + prof, 'x', x, y, z, seg=24); brake(k, x + e[1], y, e[0], bore, br, z)
+    if br: k.lathe([(0, prof[0][1])] + prof + [(0, e[1])], 'x', x, y, z, seg=24); brake(k, x + e[1], y, e[0], bore, br, z, kind)
     else: tube(k, prof, y, z=z, x=x, bore=bore, move=False, seg=24)
     k.move = m
 
@@ -83,7 +82,7 @@ def tiger(k):
     k.box(.10, .24, .62, 2.17, 1.60, -.62, rz=.24, bevel=.02); k.box(.04, .06, .36, 2.225, 1.60, -.62, 'black', rz=.24, bevel=0); k.box(.08, .06, .50, 2.21, 1.67, -.62, rz=.24, bevel=.01); k.lathe([(.24, -.04), (.24, .03), (.20, .05)], 'x', 2.14, 1.58, .66, seg=26, at=None); k.pod(.26, .26, .26, 2.18, 1.58, .66, e=1); k.mg(2.28, 1.58, .66, .30); k.lamp(2.00, 1.98, -.10, .085)
     # broad front and side mudguards
     for s in (-1, 1):
-        slab(k, [(2.20, 1.32, s * .94), (2.20, 1.32, s * 1.80), (3.00, 1.24, s * 1.80), (3.00, 1.24, s * .94)], .014, both=False, n=V((.1, 1, 0))); slab(k, [(3.00, 1.24, s * .96), (3.00, 1.24, s * 1.80), (3.28, .98, s * 1.80), (3.28, .98, s * .96)], .014, both=False, n=V((.7, .7, 0))); k.cyl('z', .018, .84, 3.0, 1.255, s * 1.38, seg=8)
+        slab(k, [(2.20, 1.41, s * .94), (2.20, 1.41, s * 1.80), (3.03, 1.355, s * 1.80), (3.03, 1.355, s * .94)], .014, both=False, n=V((.1, 1, 0))); slab(k, [(3.03, 1.355, s * .96), (3.03, 1.355, s * 1.80), (3.31, 1.06, s * 1.80), (3.31, 1.06, s * .96)], .014, both=False, n=V((.7, .7, 0))); k.cyl('z', .018, .84, 3.03, 1.37, s * 1.38, seg=8)
         [slab(k, [(x, 1.40, s * 1.565), (x - .98, 1.40, s * 1.565), (x - .98, 1.24, s * 1.80), (x, 1.24, s * 1.80)], .010, both=False, n=V((0, .83, s * .56))) for x in (1.62, .60, -.42, -1.44)]; slab(k, [(-3.02, 1.32, s * .96), (-3.02, 1.32, s * 1.80), (-3.34, 1.02, s * 1.80), (-3.34, 1.02, s * .96)], .012, both=False, n=V((-.7, .7, 0)))
         k.rod([(1.7, 1.80, s * 1.60), (.4, 1.76, s * 1.60), (-1.2, 1.80, s * 1.60), (-2.6, 1.76, s * 1.60)], .020, 'steel', seg=8); [k.box(.06, .07, .04, x, 1.79, s * 1.585) for x in (1.6, .1, -1.4, -2.5)]
         k.hatch(1.56, 1.87, s * 1.05, .27, hinge=PI / 2 * s); glass_box(k, 1.56, 1.96, s * 1.05, .18); k.box(1.5, .04, .72, -1.95, 1.87, s * 1.10, bevel=.012); [k.grille(-1.95 + x, 1.885, s * 1.10, .62, .60, 9) for x in (-.36, .36)]
@@ -92,7 +91,7 @@ def tiger(k):
     k.to('main', 'turret'); k.lathe([(1.04, -.05), (1.04, .02), (.98, .04)], 'y', 0, 0, 0, seg=44)
     # walls bent round in a horseshoe, a flat front, a bin behind
     P = [(1.02, .80), (.60, .90), (.10, .94)] + [(-.22 + 1.00 * math.cos(a), .94 * math.sin(a)) for a in spread(12, PI * .56, PI * .93)] + [(-1.20, .12)]; k.loft([ring(P, .03), ring([(x * .985, z * .985) for x, z in P], lambda x: .82 - max(0, x - .1) * .11)], bevel=.012, angle=24, limit=18)
-    k.prism([(1.00, .02), (1.30, .02), (1.34, .10), (1.34, .64), (1.28, .72), (1.00, .72)], -.92, .92, bevel=.02); k.lathe([(.27, -.10), (.25, .06), (.20, .14), (.165, .16), (.16, .44), (.14, .46)], 'x', 1.34, .37, 0, seg=28); k.pod(.10, .30, .34, 1.34, .40, -.38, e=.8); [k.cyl('x', .03, .03, 1.395, .40, -.38 + q, 'black', seg=10) for q in (-.06, .06)]; k.mg(1.34, .37, .42, .14)
+    k.box(.12, .62, 1.66, 1.03, .38, 0, 'black', bevel=0); k.prism([(1.07, .05), (1.25, .05), (1.29, .12), (1.29, .62), (1.24, .70), (1.07, .70)], -.93, .93, bevel=.016); k.prism([(1.20, .09), (1.33, .09), (1.36, .14), (1.36, .60), (1.32, .66), (1.20, .66)], -.62, .40, bevel=.018); [k.cyl('z', .10, .07, 1.12, .37, z, seg=16, bevel=.015) for z in (-.955, .955)]; k.weld([(1.02, .80, -.78), (1.02, .80, .78)], .008); k.lathe([(.27, -.10), (.25, .06), (.20, .14), (.165, .16), (.16, .44), (.14, .46)], 'x', 1.34, .37, 0, seg=28); k.pod(.10, .30, .34, 1.34, .40, -.38, e=.8); [k.cyl('x', .03, .03, 1.395, .40, -.38 + q, 'black', seg=10) for q in (-.06, .06)]; k.mg(1.34, .37, .42, .14)
     long_gun(k, [(.125, 0), (.125, .9), (.105, .94), (.092, 2.0), (.076, 2.86)], .37, 1.78, .044, .48)
     cupola(k, -.50, .81, -.48, .38, .26, 6); k.box(.42, .035, .52, .10, .82, .48, bevel=.012); k.lathe([(.14, 0), (.14, .05), (.10, .09), (0, .095)], 'y', -.55, .81, .34, seg=18); glass_box(k, .46, .82, .48, .16)
     R = [ring([(-1.12, .62), (-1.62, .50), (-1.74, .30)], y) for y in (.10, .60)]; k.loft(R, bevel=.03, angle=20, limit=18); k.box(.52, .03, 1.10, -1.44, .615, 0, bevel=.01); [k.box(.05, .09, .06, -1.70, .52, s * .34, 'steel') for s in (-1, 1)]
@@ -192,7 +191,7 @@ def is2(k):
     # a cast pear, narrow in front and round behind
     P = [(1.12, .50), (.80, .74), (.30, .90), (-.40, .94), (-1.02, .82), (-1.46, .52), (-1.58, .20)]; k.loft([ring([(x * .93, z * .92) for x, z in P], .02), ring(P, .20), ring([(x * .98, z * .97) for x, z in P], .44), ring([(x * .88 - .03, z * .80) for x, z in P], .72), ring([(x * .74 - .06, z * .62) for x, z in P], .80)], bevel=.012, angle=24, limit=24)
     k.loft([[V((x, .42 + b * q * .31, a * q * .60)) for a, b in [(math.copysign(abs(a) ** .55, a), math.copysign(abs(b) ** .6, b)) for a, b in circle(1, 28)]] for x, q in ((.86, .98), (1.16, 1), (1.30, .94), (1.36, .82))], angle=60); k.lathe([(.23, -.06), (.22, .06), (.17, .16), (.15, .30), (.14, .32)], 'x', 1.36, .42, .02, seg=28); k.cyl('x', .035, .05, 1.35, .46, .42, 'black', seg=12); k.mg(1.34, .42, -.40, .12)
-    long_gun(k, [(.128, 0), (.126, 1.1), (.104, 1.16), (.085, 3.60)], .42, 1.64, .061, .52, z=.02)
+    long_gun(k, [(.128, 0), (.126, 1.1), (.104, 1.16), (.085, 3.60)], .42, 1.64, .061, .54, z=.02, kind='pak')
     k.lathe([(.34, -.06), (.34, .14), (.32, .17), (0, .175)], 'y', -.42, .80, -.42, seg=30); [k.box(.03, .035, .15, -.42 + .34 * math.cos(a), .89, -.42 + .34 * math.sin(a), 'black', ry=-a, bevel=0) for a in T.ring(6)]; k.periscope(-.24, .98, -.42); k.hatch(-.26, .795, .42, .25, hinge=PI); k.lathe([(.15, 0), (.15, .04), (.11, .09), (0, .10)], 'y', -.98, .77, .12, seg=22); k.periscope(.38, .78, -.32); k.pod(.24, .24, .24, -1.46, .46, -.34, e=1); k.cyl('x', .02, .30, -1.66, .46, -.36, 'steel', seg=10)
     k.browning(-.62, 1.20, -.42, yaw=0, tilt=.05); k.cyl('y', .025, .20, -.55, 1.07, -.42, 'dark')
     for s in (-1, 1): k.rod([(.2, .55, s * .88), (.2, .56, s * .96), (-.7, .56, s * .97), (-.7, .55, s * .88)], .014, seg=6, curve=False); [k.eye((x, .74, s * z), (x - .14, .74, s * z), .017, (0, .06, 0)) for x, z in ((.55, .52), (-1.0, .52))]

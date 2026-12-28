@@ -305,3 +305,37 @@ Where a photo shows a different version from the one in the battle, the model fo
 |  | [Ulani RB2](https://commons.wikimedia.org/wiki/File:Ulani_RB2.jpg) | Not named on its page | CC BY-SA 3.0 |
 | Explosions | [A detonation erupts as U.S. Marines with the 1st Explosive Ordnance Disposal Company, Combat Logistics Regiment 2 conduct a demolition operation in Helmand province, Afghanistan, March 17, 2013 130317-M-KS710-206](https://commons.wikimedia.org/wiki/File:A_detonation_erupts_as_U.S._Marines_with_the_1st_Explosive_Ordnance_Disposal_Company%2C_Combat_Logistics_Regiment_2_conduct_a_demolition_operation_in_Helmand_province%2C_Afghanistan%2C_March_17%2C_2013_130317-M-KS710-206.jpg) | Sgt Anthony Ortiz | Public domain |
 |  | [Defense.gov photo essay 090818-M-8752R-138](https://commons.wikimedia.org/wiki/File:Defense.gov_photo_essay_090818-M-8752R-138.jpg) | Cpl. Theodore W. Ritchie | Public domain |
+
+## Three-view drawings of the aircraft
+
+Looked at on 28 December 2026, from Wikimedia Commons. The bodies, hoods, wings and tails in `planes2.py`, `planes3.py`, `planes_us.py` and `tails.py` are measured from them (metres behind the tip of the spinner). No drawing is part of the game; authors and licences are on the pages. The G.50 had no drawing and follows photographs.
+
+| Aircraft | Drawing |
+| --- | --- |
+| Bf 109 E | [Messerschmitt Bf 109](https://commons.wikimedia.org/wiki/File:Messerschmitt_Bf_109.svg) |
+| Bf 109 E (a check) | [Bf109 E1 eingezogen](https://commons.wikimedia.org/wiki/File:Bf109_E1_eingezogen.jpg) |
+| Bf 109 G | [Bf109 G Farbe eingezogen](https://commons.wikimedia.org/wiki/File:Bf109_G_Farbe_eingezogen.jpg) |
+| Bf 110 | [Messerschmitt bf 110](https://commons.wikimedia.org/wiki/File:Messerschmitt_bf_110.svg) |
+| C.202 | [Macchi MC.202](https://commons.wikimedia.org/wiki/File:Macchi_MC.202.svg) |
+| D.520 | [Dewoitine D.520 3-view line drawing](https://commons.wikimedia.org/wiki/File:Dewoitine_D.520_3-view_line_drawing.svg) |
+| Fw 190 (from above) | [Focke-Wulf Fw 190 3-view](https://commons.wikimedia.org/wiki/File:Focke-Wulf_Fw_190_3-view.svg) |
+| Fw 190 (side) | [Focke-Wulf Fw 190 A-7 and A-8 comparison profile line drawing](https://commons.wikimedia.org/wiki/File:Focke-Wulf_Fw_190_A-7_and_A-8_comparison_profile_line_drawing.jpg) |
+| Fw 190 A (a check) | [FW190 A8 3Seiten](https://commons.wikimedia.org/wiki/File:FW190_A8_3Seiten.JPG) |
+| Hurricane | [Hawker Hurricane 3-view](https://commons.wikimedia.org/wiki/File:Hawker_Hurricane_3-view.svg) |
+| I-16 | [Polikarpov I-16](https://commons.wikimedia.org/wiki/File:Polikarpov_I-16.svg) |
+| Il-2 | [Ilyushin Il-2 3-view](https://commons.wikimedia.org/wiki/File:Ilyushin_Il-2_3-view.svg) |
+| Ju 87 | [Junkers Ju 87B-2 Stuka](https://commons.wikimedia.org/wiki/File:Junkers_Ju_87B-2_Stuka.svg) |
+| Karas | [PZL P.23B Karas](https://commons.wikimedia.org/wiki/File:PZL_P.23B_Karas.svg) |
+| Kittyhawk | [Curtiss P-40E 3-view](https://commons.wikimedia.org/wiki/File:Curtiss_P-40E_3-view.svg) |
+| La-5 | [Lavochkin La-5 3-view line drawing](https://commons.wikimedia.org/wiki/File:Lavochkin_La-5_3-view_line_drawing.svg) |
+| M.S.406 | [Morane-Saulnier M.S.406 C1 3-view](https://commons.wikimedia.org/wiki/File:Morane-Saulnier_M.S.406_C1_3-view.svg) |
+| P-47 (type with the high back; the hood from photographs) | [Republic P-47 Thunderbolt 3-view line drawing](https://commons.wikimedia.org/wiki/File:Republic_P-47_Thunderbolt_3-view_line_drawing.png) |
+| P-51 (a check) | [Mustang Mk. III 3-view drawing](https://commons.wikimedia.org/wiki/File:Mustang_Mk._III_3-view_drawing.svg) |
+| P-51 D | [North American P-51D Mustang 3-view line drawing](https://commons.wikimedia.org/wiki/File:North_American_P-51D_Mustang_3-view_line_drawing.png) |
+| P.11 | [PZL 11c](https://commons.wikimedia.org/wiki/File:PZL_11c.svg) |
+| P.24 | [PZL P24](https://commons.wikimedia.org/wiki/File:PZL_P24.svg) |
+| Pe-2 | [Petljakov Pe-2](https://commons.wikimedia.org/wiki/File:Petljakov_Pe-2.svg) |
+| Spitfire (Mk Vb; the Mk IX is .35 m longer ahead of the cockpit) | [Supermarine Spitfire Mk Vb 3-view](https://commons.wikimedia.org/wiki/File:Supermarine_Spitfire_Mk_Vb_3-view.svg) |
+| Typhoon | [Hawker Typhoon 3-view](https://commons.wikimedia.org/wiki/File:Hawker_Typhoon_3-view.svg) |
+| Yak-9 (from above) | [Yakovlev Yak-1 3-view line drawing](https://commons.wikimedia.org/wiki/File:Yakovlev_Yak-1_3-view_line_drawing.svg) |
+| Yak-9 (side) | [Yakovlev Yak-9P 3-view line drawing](https://commons.wikimedia.org/wiki/File:Yakovlev_Yak-9P_3-view_line_drawing.svg) |

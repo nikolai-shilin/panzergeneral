@@ -142,12 +142,16 @@ def soft(a): # the grain of few rays, smoothed over
     p = np.pad(a, 1, mode='edge'); return (p[1:-1, 1:-1] * 4 + (p[:-2, 1:-1] + p[2:, 1:-1] + p[1:-1, :-2] + p[1:-1, 2:]) * 2 + p[:-2, :-2] + p[2:, 2:] + p[:-2, 2:] + p[2:, :-2]) / 16
 n, a, w = px(IN), soft(px(IA)[..., 0]), soft(px(IW)[..., 0]); w = np.clip((w - .3) / .3, 0, 1); a = np.clip(a, 0, 1) ** .9; cr = soft(px(IC)[..., 0])
 p, g = px(IP)[..., :3].reshape(-1, 3), px(IG)[..., :3].reshape(-1, 3); on = np.abs(p).sum(1) > 1e-6
+def around(q, r=12): # the mean of the square about each point
+    for x in (0, 1): c = np.cumsum(np.pad(q, [(r + 1, r) if y == x else (0, 0) for y in (0, 1)], mode='edge'), axis=x); q = (np.take(c, range(2 * r + 1, c.shape[x]), x) - np.take(c, range(0, c.shape[x] - 2 * r - 1), x)) / (2 * r + 1)
+    return q
+if not info.get('tint'): thin = around((w > .5) * 1.) / np.maximum(.05, around(on.reshape(N, N) * 1.)); w = w * (1 - .9 * np.clip((thin - .5) / .25, 0, 1)) # a thin plate is near its back everywhere: that is not an edge
 if info.get('draw'):
     step = np.linalg.norm(np.diff(px(IP)[..., :3], axis=1), axis=2); step = float(np.median(step[(step > 1e-4) & (step < .1)])); log('a point of the sheet is', round(step * 1000, 1), 'mm')
-    f = np.ones(len(p)); f[on] = info['draw'](p[on].astype(float), g[on].astype(float) * 2 - 1, step); f = f.reshape(N, N); a *= f; w *= np.clip((f - .75) * 4, 0, 1)
+    f = np.ones(len(p)); f[on] = info['draw'](p[on].astype(float), g[on].astype(float) * 2 - 1, step); info['drawn'] = f; f = f.reshape(N, N); a *= f; w *= np.clip((f - .75) * 4, 0, 1)
 from PIL import Image as Pic
 if not info.get('tint'):
-    import weather; w, d = weather.sheet(p, g * 2 - 1, on, a, w, cr, N, info); os.makedirs(A.out, exist_ok=True); Pic.fromarray((np.clip(d, 0, 1) * 255 + .5).astype(np.uint8)[::-1]).save(os.path.join(A.out, A.id + '-d.webp'), quality=84, method=6)
+    import weather; w, d = weather.sheet(p, g * 2 - 1, on, a, w, cr, N, info); info.pop('drawn', 0); os.makedirs(A.out, exist_ok=True); Pic.fromarray((np.clip(d, 0, 1) * 255 + .5).astype(np.uint8)[::-1]).save(os.path.join(A.out, A.id + '-d.webp'), quality=84, method=6)
 rgb = np.stack([n[..., 0], n[..., 1], np.where(w > .04, .5 + .5 * w, .5 * a)], -1); pic = Pic.fromarray((np.clip(rgb, 0, 1) * 255 + .5).astype(np.uint8)[::-1]); os.makedirs(A.out, exist_ok=True); pic.save(os.path.join(A.out, A.id + '.webp'), quality=88, method=6)
 
 if IT: q = px(IT)[..., :3]; q = np.where(q <= .0031308, q * 12.92, 1.055 * np.maximum(q, 1e-6) ** (1 / 2.4) - .055); Pic.fromarray((np.clip(q, 0, 1) * 255 + .5).astype(np.uint8)[::-1]).save(os.path.join(A.out, A.id + '-c.webp'), quality=86, method=6)

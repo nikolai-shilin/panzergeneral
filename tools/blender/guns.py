@@ -86,13 +86,12 @@ def back(tilt): return [-math.cos(tilt), -math.sin(tilt), 0, -1]
 def barrel(k, G, tilt, prof, bore, breech=(.34, .24, .20), brake=None, block=True):
     """prof [(radius, x)...]; breech (length, height, width) ends at x = 0"""
     k.to(k.group, move=back(tilt)); e, r = prof[-1][1], prof[-1][0]
-    if brake == 'baffles': # two rooms with their windows at the sides
-        q = r * 1.5; L = r * 6.4; prof = prof + [(q, e + .015), (q, e + L * .40), (r * 1.15, e + L * .44), (r * 1.15, e + L * .50), (q, e + L * .54), (q, e + L * .90), (r * 1.3, e + L)]; [k.box(L * .22, r * 1.9, .010, e + c * L, 0, s * q * .985, 'black', at=G, bevel=0) for c in (.24, .72) for s in (-1, 1)]; e += L
-    if brake == 'bulb': q = r * 1.65; prof = prof + [(q, e + .03), (q * 1.04, e + .08), (q, e + .16), (q * .84, e + .19)]; [k.box(.07, .05, .010, e + .095, 0, s * q * 1.03, 'black', at=G, bevel=0) for s in (-1, 1)]; e += .19
+    kind = {'baffles': 'pak', 'bulb': 'one'}.get(brake)
+    if kind: k.muzzle(kind, e, 0, 0, r, bore, r * 6.4 if kind == 'pak' else .20, at=G)
     if brake == 'cone': prof = prof + [(r * 1.05, e + .01), (r * 1.9, e + .14), (r * 1.9, e + .155)]; e += .155; bore = r * 1.6
     if brake == 'pots': q = r * 1.35; prof = prof + [(q, e + .01), (q, e + .20), (q * .9, e + .21)]; [k.cyl('z', .010, q * 2.02, e + .04 + i * .045, 0, 0, 'black', seg=6, at=G @ Matrix.Rotation(a, 4, 'X')) for i in range(4) for a in (0, PI / 2)] if k.hi else None; e += .21
     if brake == 'ring': prof = prof + [(r * 1.28, e + .012), (r * 1.28, e + .10), (r * 1.1, e + .115)]; e += .115
-    k.lathe([(0, prof[0][1])] + prof + [(bore, e), (bore * .96, e - .16), (0, e - .16)], 'x', 0, 0, 0, seg=24, at=G); k.cyl('x', bore * .92, .004, e - .05, 0, 0, 'black', seg=12, bevel=0, at=G)
+    k.lathe([(0, prof[0][1])] + prof + ([(0, e)] if kind else [(bore, e), (bore * .96, e - .16), (0, e - .16)]), 'x', 0, 0, 0, seg=24, at=G); k.cyl('x', bore * .92, .004, e + (.002 if kind else -.05), 0, 0, 'black', seg=12, bevel=0, at=G)
     l, h, w = breech; k.box(l, h, w, -l / 2 + .02, 0, 0, at=G, bevel=.02)
     if block: k.box(l * .44, h * 1.04, w * .58, -l * .62, 0, 0, 'steel', at=G, bevel=.01); k.rod([G @ V((-l * .55, h * .4, w * .5)), G @ V((-l * .60, h * .75, w * .62)), G @ V((-l * .95, h * .85, w * .64))], .012, 'steel', seg=6); k.cyl('x', bore * 1.3, .006, -l + .018, 0, 0, 'black', seg=14, at=G, bevel=0)
     k.to(k.group, move=None); k.move = None

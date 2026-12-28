@@ -19,9 +19,10 @@ def out(pts, mid=.9): # the way out of a plate
 def slab(k, pts, t=.012, stuff='paint', bevel=.004, sink=.012, both=True, n=None, mid=.9):
     """a plate lying on another: its outline in space, how far it stands out"""
     P = [V(p) for p in pts]; n = n or out(P, mid); m = len(P)
+    bent = m == 4 and abs((P[3] - P[0]).dot((P[1] - P[0]).cross(P[2] - P[0]).normalized())) > .002 # both faces of a twisted plate fold along the same line, or one would show through the other
     for s in (1, -1) if both else (1,):
         v = [V((q.x, q.y, q.z * s)) for q in [p - n * sink for p in P] + [p + n * t for p in P]]
-        k.add(k.mesh(v, [tuple(range(m)), tuple(range(2 * m - 1, m - 1, -1))] + [(i, (i + 1) % m, m + (i + 1) % m, m + i) for i in range(m)]), stuff, bevel)
+        k.add(k.mesh(v, ([(0, 1, 2), (0, 2, 3), (6, 5, 4), (7, 6, 4)] if bent else [tuple(range(m)), tuple(range(2 * m - 1, m - 1, -1))]) + [(i, (i + 1) % m, m + (i + 1) % m, m + i) for i in range(m)]), stuff, bevel)
 
 
 def patch(k, q, u0, u1, v0, v1, t=.012, **a): slab(k, [on(q, u, v) for u, v in ((u0, v0), (u1, v0), (u1, v1), (u0, v1))], t, **a)

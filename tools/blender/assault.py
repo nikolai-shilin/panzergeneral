@@ -23,7 +23,7 @@ def pig(k, x, y, z, l, r, r1, sq=1):
 
 
 def muzzle_brake(k, x, y, z, r=.055, bore=.038):
-    m = k.move; k.to(k.group, move=[-1, 0, 0, -1]); k.lathe([(r, 0), (r * 1.55, .02), (r * 1.72, .05), (r * 1.72, .11), (r * 1.1, .13), (r * 1.1, .18), (r * 1.62, .20), (r * 1.62, .27), (r * 1.3, .29), (bore, .29), (bore, 0), (0, 0)], 'x', x, y, z, seg=20); k.move = m
+    m = k.move; k.to(k.group, move=[-1, 0, 0, -1]); k.muzzle('pak', x, y, z, r, bore, .33); k.cyl('x', bore, .004, x + .002, y, z, 'black', seg=16, bevel=0); k.move = m
 
 
 def stug_b(k):
