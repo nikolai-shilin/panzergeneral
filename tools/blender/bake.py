@@ -10,11 +10,12 @@ ap = argparse.ArgumentParser(); ap.add_argument('id'); ap.add_argument('--size',
 T0 = time.time(); log = lambda *a: print(f'{time.time() - T0:6.1f}', *a, flush=True)
 bpy.ops.wm.read_factory_settings(use_empty=True); S = bpy.context.scene
 from models import MODELS
+from shapes import shape
 mod, fn = MODELS.get(A.id, ('imported', 'build')); build = getattr(importlib.import_module(mod), fn)
 if mod == 'imported': made = build; build = lambda k: made(k, A.id)
 
 def run(hi):
-    k = Kit(hi); info = build(k); return k.back(), info
+    k = Kit(hi); info = shape(k, build(k), A.id); return k.back(), info
 low, info = run(False); log('plain', len(low.objs), 'parts', sum(len(p.vertices) - 2 for o in low.objs for p in o.data.polygons), 'triangles')
 raw = info.pop('raw', {}); soft_edge = info.pop('bevel', 0) # shapes from the game: one mesh, its edges rounded while baking
 high = Kit(True) if soft_edge else run(True)[0]; log('fine', len(high.objs), 'parts', sum(len(p.vertices) - 2 for o in high.objs for p in o.data.polygons), 'triangles')

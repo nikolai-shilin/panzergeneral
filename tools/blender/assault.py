@@ -58,7 +58,7 @@ def stug_g(k):
 # ---- Hetzer
 def hetzer(k):
     Z = 1.05; T.road(k, .4125, .13, 'disc', tyre=.05, hubr=.08, dish=.05, bolts=16); T.sprocket(k, .33, .24, 19, 'holes', 8, h=.03); T.idler(k, .27, .24, 'holes', 6, tyre=.02); T.roller(k, .11, .16); T.link(k, .104, .35, 'slim', horn=.08)
-    X = [1.28, .42, -.52, -1.38]; T.run(k, Z, [(x, .435, .4125) for x in X], (2.02, .67, .33), (-2.10, .58, .27), [(-.05, .82, .11)], pitch=.104, sag=.035, spans=3, gap=.02); drive_box(k, 2.02, .67, .93, .24, .84)
+    X = [1.28, .42, -.52, -1.38]; T.run(k, Z, [(x, .435, .4125) for x in X], (1.86, .70, .33), (-2.08, .61, .27), [(-.05, .82, .11)], pitch=.104, sag=.035, spans=3, gap=.02); drive_box(k, 2.02, .67, .93, .24, .84)
     for s in (-1, 1):
         for c in (.85, -.95):
             k.lathe([(.12, 0), (.12, .06), (.08, .08), (0, .08)], 'z', c, .62, s * .84, flip=s, seg=16)

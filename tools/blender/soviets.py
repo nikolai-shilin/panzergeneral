@@ -28,7 +28,7 @@ def rail(k, pts, r=.012):
 def six_ton(k, Z=1.06):
     """Vickers running gear: two trucks of four pairs of small wheels each side on leaf springs"""
     T.road(k, .15, .11, 'disc', tyre=.045, double=.05, hubr=.045, dish=.01, bolts=0); T.sprocket(k, .33, .22, 24, 'spokes', 6, h=.02); T.idler(k, .29, .18, 'spokes', 8); T.roller(k, .115, .20); T.link(k, .09, .26, 'slim', horn=.06)
-    X = [1.24, .90, .42, .08, -.42, -.76, -1.24, -1.58]; T.run(k, Z, [(x, .175, .15) for x in X], (1.92, .66, .33), (-2.00, .60, .29), [(1.05, .87, .115), (.32, .87, .115), (-.40, .87, .115), (-1.18, .87, .115)], pitch=.09, sag=.02, spans=5, gap=.022)
+    X = [1.24, .90, .42, .08, -.42, -.76, -1.24, -1.58]; T.run(k, Z, [(x, .175, .15) for x in X], (1.72, .73, .33), (-2.08, .50, .33), [(1.05, .87, .115), (.32, .87, .115), (-.40, .87, .115), (-1.18, .87, .115)], pitch=.09, sag=.02, spans=5, gap=.022)
     k.to('bogie', fine=.01)
     for d in (-1, 1): # a truck seen from its middle: a crank on each side with a rocking arm of two pairs, the quarter springs above
         c = d * .41; k.prism(rounded([(c - .24, .20), (c - .20, .28), (c - .04, .34), (c + .04, .34), (c + .20, .28), (c + .24, .20), (c + .20, .14), (c - .20, .14)], .025), .13, .18, bevel=.012); k.cyl('z', .05, .10, c, .27, .16, seg=14); k.prism(rounded([(c - d * .02, .20), (c + d * .06, .30), (d * .08, .56), (-d * .04, .56), (-d * .04, .42)][::d], .03), .05, .13, bevel=.014)
@@ -58,7 +58,7 @@ def t26(k):
 # ---- BT-7
 def bt7(k):
     Z = .98; T.road(k, .415, .15, 'disc', tyre=.06, double=0, hubr=.095, dish=.05, bolts=10); T.sprocket(k, .31, .22, 12, 'spokes', 6, h=.01); T.idler(k, .27, .20, 'spokes', 6); T.link(k, .150, .26, 'waffle', horn=.08)
-    X = [1.62, .62, -.42, -1.38]; T.run(k, Z, [(x, .44, .415) for x in X], (-2.12, .66, .31), (2.36, .68, .27), [], pitch=.15, sag=.02, spans=4, gap=.022)
+    X = [1.72, .45, -.83, -1.71]; T.run(k, Z, [(x, .44, .415) for x in X], (-2.44, .74, .31), (2.55, .69, .27), [], pitch=.15, sag=.02, spans=4, gap=.022)
     w = .80; k.prism([(1.60, .38), (1.60, 1.04), (-2.30, 1.04), (-2.52, .74), (-2.20, .38)], -w, w, bevel=.012); drive_box(k, -2.12, .66, .90, .26, .78)
     for s in (-1, 1): [k.lathe([(.11, 0), (.11, .05), (.07, .07), (0, .07)], 'z', x, .44, s * .80, flip=s, seg=16) for x in X]; k.box(3.6, .52, .02, -.20, .74, s * .86, bevel=.004); rivets(k, (1.5, .96, s * .87), (-1.9, .96, s * .87), .16, n=(0, 0, s), both=False); rivets(k, (1.5, .52, s * .87), (-1.9, .52, s * .87), .16, n=(0, 0, s), both=False); k.prism([(2.48, .60), (2.30, .56), (2.10, .60), (1.6, .74), (1.6, .56), (2.2, .44), (2.44, .50)], s * .60 - .04, s * .60 + .04, bevel=.01); k.cyl('z', .05, .5, 2.36, .68, s * .70, 'steel', seg=12)
     # the pointed bow: narrow and rounded in front, widening to the driver's place

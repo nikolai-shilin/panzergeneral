@@ -104,13 +104,21 @@ class Kit:
     # ---- parts made once at the origin (group) and placed many times
     def put(self, group, m, layer='body', move=None, spin=False): self.inst.append(dict(group=group, m=m, layer=layer, move=move, spin=spin))
 
-    def remap(self, n, x=(), y=(), z=()):
-        """stretches the parts made since the n-th along an axis, by pairs (from, to) in between which it goes evenly: how a hull is brought onto the lines of its drawing"""
+    @staticmethod
+    def pairs(P):
+        """a function that goes evenly from pair to pair (from, to) and on at the same distance beyond the ends"""
+        P = sorted(P)
+        return lambda v: next((lerp(b, d, (v - a) / (c - a)) for (a, b), (c, d) in zip(P, P[1:]) if a <= v <= c), v + (P[0][1] - P[0][0] if v < P[0][0] else P[-1][1] - P[-1][0])) if P else v
+
+    def warp(self, objs, x=(), y=(), z=()):
+        """stretches parts along an axis by such pairs: how a hull is brought onto the lines of its drawing"""
         for i, P in enumerate((x, y, z)):
             if not P: continue
-            P = sorted(P); f = lambda v: next((lerp(b, d, (v - a) / (c - a)) for (a, b), (c, d) in zip(P, P[1:]) if a <= v <= c), v + (P[0][1] - P[0][0] if v < P[0][0] else P[-1][1] - P[-1][0]))
-            for o in self.objs[n:]:
+            f = self.pairs(P)
+            for o in objs:
                 for v in o.data.vertices: v.co[i] = math.copysign(f(abs(v.co[i])), v.co[i]) if i == 2 else f(v.co[i])
+
+    def remap(self, n, **q): self.warp(self.objs[n:], **q) # the parts made since the n-th
 
     def wheel(self, group, x, y, z, r, steer=0): self.put(group, place(x, y, z, ry=PI if z < 0 else 0), move=[x, y, r, 1 + steer], spin=True)
 
