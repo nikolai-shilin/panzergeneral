@@ -1,5 +1,5 @@
 # Hulls and turrets brought onto their drawings and side photographs, by type: pairs (from, to) in metres, even in between (Kit.warp). Measured with photographs scaled by the vehicle's published length,
-# see "Drawings and side photographs of the vehicles" in docs/vehicle-photos.md. The running gear is not touched: its wheels stand in the model's own list. hull: x, y, z of all fixed parts; turret: in the turret's own coordinates; pivot: where the turret stands.
+# see "Drawings and side photographs of the vehicles" in docs/vehicle-photos.md. The running gear is not touched: its wheels stand in the model's own list. hull: x, y, z of all fixed parts; turret: in the turret's own coordinates; wide: (height, factor) for the width, measured on front and rear views; pivot: where the turret stands.
 SHAPES = dict(
     r_bt7=dict(hull=dict(x=[(-2.6, -2.75), (-1.0, -1.0), (1.0, 1.15), (2.7, 2.85)], y=[(1.05, 1.05), (1.36, 1.62)]), turret=dict(x=[(-.90, -.80), (-.3, -.3), (.6, .6), (2.36, 2.30)])),
     u_m24=dict(hull=dict(x=[(-2.51, -2.25), (-1.2, -1.1), (0, 0)]), turret=dict(x=[(-1.2, -1.10), (-.6, -.6)], y=[(.03, .03), (.37, .33), (.70, .66)])),
@@ -15,7 +15,12 @@ SHAPES = dict(
     f_p178=dict(turret=dict(x=[(-.90, -.70), (-.50, -.36), (0, 0)])),
     p_7tp=dict(hull=dict(x=[(-2.4, -2.38), (-1.72, -1.98), (-.72, -.72), (0, 0), (1.16, .72), (1.95, 1.92), (2.4, 2.25)], y=[(1.04, 1.04), (1.46, 1.56), (1.52, 1.59)]), turret=dict(x=[(-1.18, -1.28), (-.4, -.4), (.80, .75), (2.27, 1.55)]), pivot=[.12, 1.59, .10]),
     b_a13=dict(hull=dict(x=[(-2.0, -2.0), (1.2, 1.2), (1.8, 1.9), (2.4, 2.48), (2.82, 2.98)], y=[(1.14, 1.14), (1.44, 1.50)]), turret=dict(x=[(-1.36, -1.52), (.92, 1.04), (2.6, 2.6)], y=[(.03, .03), (.74, .78)]), pivot=[.84, 1.50, 0]),
-    r_t60=dict(turret=dict(x=[(.80, .80), (2.02, 1.80)])),
+    r_t60=dict(turret=dict(x=[(.80, .80), (2.02, 1.80)], wide=[(0, .78)])),
+    r_t34=dict(turret=dict(wide=[(.02, 1.18), (.66, 1.02)])), n_t34=dict(turret=dict(wide=[(.02, 1.18), (.66, 1.02)])),
+    **{i: dict(hull=dict(wide=[(1.2, 1), (1.65, 1.06)]), turret=dict(wide=[(.02, 1.20), (.75, 1.22)])) for i in ('r_is2',)},
+    f_b1=dict(turret=dict(wide=[(.05, 1.18), (.55, 1.06)])),
+    f_s35=dict(hull=dict(wide=[(1.1, 1), (1.4, 1.10), (1.75, 1.18)])),
+    f_h39=dict(turret=dict(wide=[(.02, 1.12), (.6, 1.02)])),
     b_ff=dict(low=-1, hull=dict(x=[(-2.58, -2.72), (-1.0, -1.05), (1.0, 1.06), (2.34, 2.53)]), turret=dict(x=[(-1.85, -1.62), (-1.2, -1.1), (-.6, -.6)]), pivot=[-.12, 1.9, 0]),
     i_sem=dict(hull=dict(x=[(-2.7, -2.86), (-2.0, -2.0), (1.6, 1.6), (2.4, 2.46)])),
     b_hum=dict(hull=dict(y=[(1.14, 1.14), (1.72, 1.62)]), turret=dict(x=[(-1.05, -.92), (-.80, -.80)], y=[(.02, .02), (.50, .44)]), pivot=[.05, 1.62, 0]),
@@ -24,6 +29,14 @@ SHAPES = dict(
     b_chu=dict(hull=dict(x=[(-3.4, -3.6), (2.0, 2.05), (3.6, 3.74)], y=[(.34, .52), (1.12, 1.40), (1.30, 1.60), (1.455, 1.66)]), turret=dict(x=[(-.6, -.6), (.6, .5), (1.0, .85), (3.0, 2.9)]), pivot=[.36, 1.67, 0]),
     g_35t=dict(hull=dict(x=[(-2.5, -2.55), (1.2, 1.2), (2.53, 2.28)]), turret=dict(x=[(-.80, -1.08), (-.2, -.2), (.8, .8), (1.94, 1.74)])),
 )
+
+
+def place_of(k, q):
+    """where a point goes: along each axis by its pairs, then in or out by its height"""
+    from kit import V
+    F = [k.pairs(q.get(a, ())) for a in 'xyz']; w = k.factor(q['wide']) if 'wide' in q else lambda y: 1
+    def to(p): x, y = F[0](p[0]), F[1](p[1]); z = p[2]; return V((x, y, (F[2](abs(z)) * (1 if z >= 0 else -1)) * w(y)))
+    return to
 
 
 def shape(k, info, id):
@@ -35,10 +48,17 @@ def shape(k, info, id):
     low = s.get('low', .9); W = [i['m'].translation.x for i in k.inst if i['spin']] or [0]
     def high(o): # axles, springs and hubs stay with their wheels; hooks beyond the wheels go along
         X = [v.co.x for v in o.data.vertices]; return max(v.co.y for v in o.data.vertices) > low or min(X) > max(W) or max(X) < min(W)
-    k.warp([o for o in k.objs[done:] if fixed(o) and o['layer'] == 'body' and high(o)], **body); k.warp([o for o in k.objs if fixed(o) and o['layer'] != 'body'], **tur)
+    for q, L in ((body, [o for o in k.objs[done:] if fixed(o) and o['layer'] == 'body' and high(o)]), (tur, [o for o in k.objs if fixed(o) and o['layer'] != 'body'])):
+        paint = [o for o in L if 'decal' in o]; L = [o for o in L if 'decal' not in o]; to = place_of(k, q)
+        k.warp(L, **{a: q[a] for a in 'xyz' if a in q})
+        if 'wide' in q: k.widen(L, q['wide'])
+        if paint and q: tree = k.tree([o for o in L if o['group'] in ('main', 'half')])
+        for o in paint if q else []: # numbers and signs keep their form: moved as a whole, then laid on the plates again
+            n = sum((p.normal * p.area for p in o.data.polygons), V()).normalized(); c = sum((v.co for v in o.data.vertices), V()) / len(o.data.vertices); d = to(c) - c
+            for v in o.data.vertices: h = tree.ray_cast(v.co + d + n * .25, -n, .5); v.co = h[0] + n * .004 if h[0] else v.co + d
     for i in k.inst: # what lies loose on the hull goes along
-        if not i['move'] and i['group'] in ('link', 'jerry', 'box'): i['m'].translation = V([f(body if i['layer'] == 'body' else tur, a)(v) for a, v in enumerate(i['m'].translation)])
-    at = lambda q, p: [round(f(q, a)(v) if a < 2 else v, 3) for a, v in enumerate(p)]; has = 'pivot' in info; q = tur if has else body
+        if not i['move'] and i['group'] in ('link', 'jerry', 'box'): i['m'].translation = place_of(k, body if i['layer'] == 'body' else tur)(i['m'].translation)
+    at = lambda q, p: [round(v, 3) for v in place_of(k, q)(p)]; has = 'pivot' in info; q = tur if has else body
     if 'muzzle' in info: info['muzzle'] = at(q, info['muzzle'])
     if 'hatches' in info: info['hatches'] = [at(q, h[:3]) + list(h[3:]) for h in info['hatches']]
     if has: info['pivot'] = s.get('pivot') or at(body, info['pivot'])

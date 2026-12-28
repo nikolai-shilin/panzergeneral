@@ -118,6 +118,17 @@ class Kit:
             for o in objs:
                 for v in o.data.vertices: v.co[i] = math.copysign(f(abs(v.co[i])), v.co[i]) if i == 2 else f(v.co[i])
 
+    def widen(self, objs, P):
+        """makes parts wider or narrower by their height: P = pairs (height, factor), even in between and constant beyond"""
+        f = self.factor(P)
+        for o in objs:
+            for v in o.data.vertices: v.co.z *= f(v.co.y)
+
+    @staticmethod
+    def factor(P):
+        P = sorted(P)
+        return lambda y: P[0][1] if y <= P[0][0] else next((lerp(b, d, (y - a) / (c - a)) for (a, b), (c, d) in zip(P, P[1:]) if a <= y <= c), P[-1][1])
+
     def remap(self, n, **q): self.warp(self.objs[n:], **q) # the parts made since the n-th
 
     def wheel(self, group, x, y, z, r, steer=0): self.put(group, place(x, y, z, ry=PI if z < 0 else 0), move=[x, y, r, 1 + steer], spin=True)
