@@ -134,14 +134,14 @@ def tp7(k):
 # ---- the Fiat-Ansaldo medium hull
 def m_low(k):
     Z = .96; T.road(k, .20, .085, 'disc', tyre=.045, double=.06, hubr=.06, bolts=0); T.sprocket(k, .33, .20, 26, 'holes', 6, h=.02); T.idler(k, .30, .18, 'spokes', 6); T.roller(k, .11, .20); T.link(k, .084, .26, 'slim', horn=.06)
-    X = [1.30, .87, .43, 0, -.50, -.93, -1.37, -1.80]; X = [x + .12 for x in X]; T.run(k, Z, [(x, .215, .20) for x in X], (2.02, .70, .33), (-2.10, .60, .30), [(1.05, .92, .11), (-.05, .92, .11), (-1.15, .92, .11)], pitch=.084, sag=.025, spans=4, gap=.018); drive_box(k, 2.02, .70, .84, .24, .74)
+    X = [1.47, 1.04, .60, .17, -.21, -.64, -1.08, -1.51]; T.run(k, Z, [(x, .215, .20) for x in X], (2.04, .72, .33), (-2.32, .66, .30), [(1.32, .92, .11), (-.06, .92, .11), (-1.50, .92, .11)], pitch=.084, sag=.025, spans=4, gap=.018); drive_box(k, 2.04, .72, .84, .24, .74)
     k.to('bogie', fine=.01) # two bogies of four wheels: a yoke over each pair, a rocking beam and the leaf springs over both
     for d in (-1, 1):
         c = d * .435; k.prism(rounded([(c - .27, .16), (c - .20, .16), (c - .10, .33), (c + .10, .33), (c + .20, .16), (c + .27, .16), (c + .16, .44), (c - .16, .44)][::-1], .03), .10, .16, bevel=.012); k.prism(rounded([(c - .10, .38), (c + .10, .38), (c + .06, .58), (c - .06, .58)], .03), -.02, .14, bevel=.014); k.cyl('z', .05, .20, c, .42, .08, seg=14); [k.cyl('z', .045, .24, c + q * .218, .215, .02, seg=14) for q in (-1, 1)]
     k.prism(rounded([(-.50, .54), (-.46, .62), (-.08, .76), (.08, .76), (.46, .62), (.50, .54), (0, .60)], .03), -.03, .03, bevel=.01)
     for i in range(5): k.box(.92 - i * .14, .018, .09, 0, .64 + i * .021, .06, 'steel', bevel=.002)
     k.cyl('z', .07, .22, 0, .66, .02, seg=18); k.box(.16, .16, .06, 0, .76, -.06, bevel=.015); k.to('main')
-    for c in (.77, -1.03): k.put('bogie', place(c, 0, Z)); k.put('bogie', place(c, 0, -Z) @ Matrix.Diagonal((1, 1, -1, 1)))
+    for c in (.82, -.86): k.put('bogie', place(c, 0, Z)); k.put('bogie', place(c, 0, -Z) @ Matrix.Diagonal((1, 1, -1, 1)))
     # the round nose with the lugs along its top, the glacis with two brake hatches
     w = .80; k.prism([(1.90, .40), (2.14, .48), (2.32, .64), (2.36, .80), (2.28, .94), (2.10, 1.03), (1.26, 1.10), (-2.0, 1.06), (-2.36, .86), (-2.30, .56), (-2.05, .40)], -w, w, bevel=.02, angle=50); g = [V(p) for p in ((1.28, 1.10, w), (1.28, 1.10, -w), (2.08, 1.034, -w), (2.08, 1.034, w))]
     rivets(k, (2.34, .86, -w + .06), (2.34, .86, w - .06), .13, .014, (1, .3, 0), both=False); [slab(k, [(1.42, 1.092, s * .20), (1.42, 1.092, s * .62), (1.92, 1.05, s * .62), (1.92, 1.05, s * .20)], .02, both=False, n=V((.08, 1, 0)), bevel=.008) for s in (-1, 1)]
@@ -165,7 +165,7 @@ def m13(k):
 
 
 def semovente(k):
-    m_low(k); y = 1.74 # a low casemate of bolted plates in place of the turret
+    m_low(k); y = 1.82 # a low casemate of bolted plates in place of the turret
     S = hull(k, [[(1.32, 1.06, 1.05), (1.20, y - .04, .92)], [(-.70, 1.06, 1.08), (-.70, y, .94)], [(-1.02, 1.06, 1.05), (-.92, y - .08, .92)]]); f = (S[0][0], M(S[0][0]), M(S[0][1]), S[0][1]); sd = quad(S, 0, 0); edges(k, f, .12, .04, .015); edges(k, sd, .13, .04, .015); edges(k, across(S, 0), .16, .04, .013); [rivets(k, on(sd, u, .1), on(sd, u, .92), .11, n=(0, .15, 1)) for u in (.32, .66)]
     visor(k, f, .78, .68, .36, .15, .04, both=False); visor(k, sd, .16, .64, .24, .11, .03); visor(k, sd, .80, .62, .20, .10, .03)
     # the 75/18 howitzer: a square frame, a round shield and the short barrel with its pepper-pot brake
