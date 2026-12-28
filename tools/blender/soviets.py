@@ -153,7 +153,7 @@ def t34(k):
 def t3485(k):
     t34_hull(k); k.to('main', 'turret'); n = len(k.objs); k.lathe([(.88, -.04), (.88, .03), (.82, .04)], 'y', 0, 0, 0, seg=36)
     # the big cast turret: widest at its middle seam
-    lo, mi, hi = [(1.10, .46), (.58, .84), (-.62, .86), (-1.12, .52)], [(1.14, .48), (.58, .92), (-.68, .92), (-1.24, .56)], [(.86, .36), (.44, .64), (-.62, .66), (-1.04, .40)]
+    lo, mi, hi = [(1.10, .46), (.58, .85), (-.62, .92), (-1.12, .66)], [(1.14, .48), (.58, .93), (-.68, .98), (-1.24, .70)], [(.86, .36), (.44, .64), (-.62, .70), (-1.04, .50)]
     ring = lambda L, y: [V((x, y(x) if callable(y) else y, z)) for x, z in L] + [V((x, y(x) if callable(y) else y, -z)) for x, z in L[::-1]]
     k.loft([ring(lo, .03), ring(mi, .22), ring(hi, lambda x: .80 - max(0, x - .2) * .12)], bevel=.05, angle=7, limit=8); k.weld([V((p.x * 1.004, .22, p.z * 1.004)) for p in ring(mi, .22)][1:-1], .010)
     k.loft([[V((x, .40 + b * q * .30, a * q * .42)) for a, b in [(math.copysign(abs(a) ** .7, a), math.copysign(abs(b) ** .7, b)) for a, b in circle(1, 28)]] for x, q in ((.70, 1), (1.06, 1), (1.20, .90), (1.30, .68), (1.36, .44))], angle=60); k.lathe([(.16, 0), (.15, .20), (.12, .24)], 'x', 1.32, .40, 0, seg=22); tube(k, [(.105, 0), (.105, .30), (.082, .34), (.062, 2.86), (.062, 2.92)], .40, x=1.52, bore=.0425); k.cyl('x', .03, .04, 1.27, .42, .22, 'black', seg=10); k.cyl('x', .03, .04, 1.25, .48, -.22, 'black', seg=10)
