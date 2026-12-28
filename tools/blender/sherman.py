@@ -2,7 +2,7 @@
 # (docs/vehicle-photos.md). Its running gear also carries the Priest and the Firefly.
 from kit import *
 
-ROAD = [1.92, 1.28, .32, -.32, -1.28, -1.92]
+ROAD = [1.85, 1.01, .42, -.42, -1.01, -1.85]; SP = (2.34, .74); ID = (-2.58, .69)  # measured on side photographs, the ground contact 3.73 m
 Z, W = 1.08, .42  # the middle of a track and its width
 
 
@@ -32,11 +32,11 @@ def gear(k):
     for s in (-1, 1):
         k.box(.034, .03, .2, 0, -.034, s * .082, 'pad', bevel=.006, ry=s * .5); k.prism([(.03, -.03), (.03, .022), (.05, .034), (.1, .034), (.122, .022), (.122, -.03)], s * .195 - .024, s * .195 + .024, 'link', bevel=.007); k.prism([(.046, .03), (.062, .1), (.09, .1), (.106, .03)], s * .178 - .008, s * .178 + .008, 'link', bevel=.004)
         k.bolts((.076, -.005, s * .218), (.076, -.005, s * .218), 1, (0, 0, s), .012, stuff='worn')
-    circles = [(2.42, .8, .3)] + [(x, .325, .254) for x in ROAD] + [(-2.52, .58, .28), (-1.97, .9, .086)]
+    circles = [(*SP, .3)] + [(x, .325, .254) for x in ROAD] + [(*ID, .28), (-1.80, .895, .086)]
     for s in (-1, 1):
         for x in ROAD: k.wheel('road', x, .325, s * Z, .254)
-        k.wheel('sprocket', 2.42, .8, s * Z, .3); k.wheel('idler', -2.52, .58, s * Z, .28)
-        for c in (1.6, 0, -1.6): k.wheel('roller', c - .37, .895, s * Z, .086); k.put('bogie', place(c, 0, s * Z, ry=0 if s > 0 else PI) if s > 0 else place(c, 0, -Z) @ Matrix.Diagonal((1, 1, -1, 1)))
+        k.wheel('sprocket', *SP, s * Z, .3); k.wheel('idler', *ID, s * Z, .28)
+        for c in (1.43, 0, -1.43): k.wheel('roller', c - .37, .895, s * Z, .086); k.put('bogie', place(c, 0, s * Z, ry=0 if s > 0 else PI) if s > 0 else place(c, 0, -Z) @ Matrix.Diagonal((1, 1, -1, 1)))
         k.track('link', circles, s * Z, .1524, sag=.022, spans=3)
     # one bogie, its middle at x = 0 and z = 0 in the middle of the track: a cast bracket with the volute springs inside, arms to both axles
     k.to('bogie', fine=.012)
@@ -45,8 +45,8 @@ def gear(k):
     for x in (-.155, -.052, .052, .155): k.prism([(x - .016, .56), (x - .02, .84), (x + .02, .84), (x + .016, .56)], .1, .142, bevel=.008)
     k.prism([(-.2, .5), (-.2, .535), (.2, .535), (.2, .5)], .09, .145, bevel=.008); k.bolts((-.24, .884, .12), (.24, .884, .12), 4, (0, 1, 0), .014); k.bolts((-.09, .45, .118), (.09, .45, .118), 2, (0, 0, 1), .016)
     for d in (-1, 1):
-        for q in (.128, -.128): k.prism(rounded([(d * .03, .4), (d * .03, .55), (d * .13, .575), (d * .3, .4), (d * .375, .37), (d * .375, .285), (d * .28, .275)][::d], .02), q - .017, q + .017, bevel=.01)
-        k.cyl('z', .046, .032, d * .32, .325, .158, bevel=.01, seg=14); k.cyl('z', .03, .29, d * .32, .325, 0, seg=10); k.cyl('z', .038, .05, d * .12, .52, .13, seg=12)
+        for q in (.128, -.128): k.prism(rounded([(d * .03, .4), (d * .03, .55), (d * .13, .575), (d * .38, .4), (d * .47, .37), (d * .47, .285), (d * .37, .275)][::d], .02), q - .017, q + .017, bevel=.01)
+        k.cyl('z', .046, .032, d * .42, .325, .158, bevel=.01, seg=14); k.cyl('z', .03, .29, d * .42, .325, 0, seg=10); k.cyl('z', .038, .05, d * .12, .52, .13, seg=12)
     # the arm of the return roller behind, the skid on top
     k.prism([(-.18, .8), (-.2, .87), (-.36, .94), (-.42, .9), (-.38, .85)], -.13, -.095, bevel=.01); k.cyl('z', .03, .25, -.37, .895, 0, seg=10)
     k.prism(rounded([(-.04, .875), (-.04, .935), (.02, .958), (.24, .958), (.31, .935), (.33, .9), (.31, .875)], .015), -.075, .075, bevel=.012)
@@ -57,18 +57,18 @@ def lower(k):
     k.to('half'); k.prism([(1.95, .43), (2.0, 1.1), (-2.62, 1.1), (-2.62, .86), (-2.3, .43)], 0, .845, bevel=.01)
     # the nose: one casting, round in front, that swells to the final drives at its ends
     out = lambda t: [(1.93, 1.17), (2.2, 1.2), (2.42, 1.2 - .01 * t), (2.6, 1.11), (2.71, .96), (2.735, .8), (2.68, .62), (2.54, .48), (2.33, .425), (1.93, .42)]
-    k.loft([[V((x, y, z)) for x, y in out(z)] for z in (0, .3, .6, .74)] + [[V((lerp(2.32, x, 1.05), lerp(.81, y, 1.04), z)) for x, y in out(1)] for z in (.79, .84)] + [[V((lerp(2.4, x, .82), lerp(.8, y, .84), z)) for x, y in out(1)] for z in (.88, .885)], caps=(False, True), angle=42)
-    k.lathe([(.29, 0), (.29, .03), (.27, .05), (.15, .06), (.14, .09), (0, .09)], 'z', 2.42, .8, .86, seg=24); k.bolts((2.42, 1.03, .895), (2.42, 1.03, .895), 1, (0, 0, 1))
+    k.loft([[V((x, y, z)) for x, y in out(z)] for z in (0, .3, .6, .74)] + [[V((lerp(2.32, x, 1.05) - .05, lerp(.81, y, 1.04) - .03, z)) for x, y in out(1)] for z in (.79, .84)] + [[V((lerp(2.4, x, .82) - .08, lerp(.8, y, .84) - .06, z)) for x, y in out(1)] for z in (.88, .885)], caps=(False, True), angle=42)
+    k.lathe([(.29, 0), (.29, .03), (.27, .05), (.15, .06), (.14, .09), (0, .09)], 'z', *SP, .86, seg=24); k.bolts((SP[0], SP[1] + .23, .895), (SP[0], SP[1] + .23, .895), 1, (0, 0, 1))
     if k.hi:
-        for i in range(16): k.cyl('z', .013, .02, 2.42 + .22 * math.cos(i / 16 * 2 * PI), .8 + .22 * math.sin(i / 16 * 2 * PI), .917, seg=6)
-        for i in range(9): k.cyl('z', .013, .02, 2.36 + .4 * math.cos(-1.2 + i / 8 * 2.6), .8 + .4 * math.sin(-1.2 + i / 8 * 2.6), .848, seg=6)
+        for i in range(16): k.cyl('z', .013, .02, SP[0] + .22 * math.cos(i / 16 * 2 * PI), SP[1] + .22 * math.sin(i / 16 * 2 * PI), .917, seg=6)
+        for i in range(9): k.cyl('z', .013, .02, SP[0] - .06 + .4 * math.cos(-1.2 + i / 8 * 2.6), SP[1] + .4 * math.sin(-1.2 + i / 8 * 2.6), .848, seg=6)
     # the flange along its top, with its row of bolts
     k.prism([(2.33, 1.165), (2.3, 1.235), (2.36, 1.25), (2.56, 1.165), (2.53, 1.13)], 0, .82, bevel=.006); k.bolts((2.455, 1.215, .04), (2.455, 1.215, .78), 11, (.42, .9, 0), .017, low=False)
     # towing lugs with their shackles
     for q in (.4, .47): k.prism(rounded([(2.55, .5), (2.66, .47), (2.8, .5), (2.83, .57), (2.78, .63), (2.64, .66)], .03), q - .012, q + .012, bevel=.006)
     k.rod([(2.76, .57, .345), (2.72, .6, .345), (2.8, .62, .35), (2.9, .6, .4), (2.93, .58, .435), (2.9, .6, .47), (2.8, .62, .52), (2.72, .6, .525), (2.76, .57, .525)], .017, 'steel', seg=8); k.cyl('z', .02, .2, 2.77, .56, .435, 'steel', seg=8)
     # tail: the plate, tow lugs, the idler's bracket
-    k.prism([(-2.58, .82), (-2.58, .92), (-2.5, .95), (-2.42, .9), (-2.42, .8)], .8, .96, bevel=.01); k.cyl('z', .1, .1, -2.52, .58, .9, seg=16); k.prism(rounded([(-2.3, .5), (-2.3, .72), (-2.52, .7), (-2.62, .62), (-2.62, .54), (-2.5, .47)], .03), .84, .9, bevel=.01)
+    k.prism([(-2.58, .82), (-2.58, .92), (-2.5, .95), (-2.42, .9), (-2.42, .8)], .8, .96, bevel=.01); k.cyl('z', .1, .1, *ID, .9, seg=16); k.prism(rounded([(-2.3, .5), (-2.3, .82), (-2.58, .81), (-2.68, .73), (-2.68, .65), (-2.54, .57)], .03), .84, .9, bevel=.01)
     k.prism(rounded([(-2.3, .66), (-2.6, .62), (-2.74, .66), (-2.74, .74), (-2.6, .78)], .02), .46, .5, bevel=.008)
     k.to('main'); k.prism([(-2.6, .82), (-2.72, .84), (-2.76, .9), (-2.72, .96), (-2.6, .98)], -.1, .1, 'steel', bevel=.012); k.cyl('x', .03, .1, 2.74, .74, 0, seg=10)
     if k.hi: k.weld([(-2.625, .87, z) for z in (-.8, .8)])
@@ -78,6 +78,7 @@ GX = lambda y: 2.52 - (y - 1.14) * 1.483  # the front plate, 56 degrees back
 
 
 def upper(k, us=True):
+    n = len(k.objs)
     k.to('half'); top = 1.875
     # the sides stand upright; the roof falls away over the engine
     k.prism([(GX(1.1), 1.1), (GX(top), top), (-.95, top), (-2.78, 1.6), (-2.72, 1.1)], 0, 1.31, bevel=.007)
@@ -113,7 +114,7 @@ def upper(k, us=True):
     # tools on the engine deck and the sides, the towing cable
     k.tool('shovel', -.3, 1.878, -1.2, 1.1); k.tool('axe', -.35, 1.878, 1.2, .95)
     k.rod([(1.18, 1.895, -1.22), (.75, 1.893, -1.0), (-.2, 1.893, -1.06), (-1.1, 1.88, -.98), (-1.7, 1.79, -.98), (-2.3, 1.7, -.98), (-2.56, 1.66, -1.03)], .017, 'steel', seg=6)
-    load(k)
+    load(k); k.remap(n, x=[(-.05, -.05), (1.15, .89), (2.9, 2.68)])  # the front plate stands farther back than the pairs above say, as on side photographs
     if us:
         k.decal([(star(.25), [])], -.3, 1.47, 1.31, (0, 0, 1), (0, 1, 0)); k.decal([(star(.25), [])], -.3, 1.47, -1.31, (0, 0, -1), (0, 1, 0))
 
@@ -147,7 +148,7 @@ def turret(k, us=True, long=False):
     if long: # the 17-pounder with its brake; behind the turret a box for the wireless
         k.lathe([(.1, 0), (.098, .5), (.088, .52), (.062, 2.84), (.062, 2.86), (0, 2.86)], 'x', 1.42, .36, 0, seg=20); k.muzzle('pak', 4.28, .36, 0, .058, .038, .36); k.cyl('x', .038, .004, 4.282, .36, 0, 'black', seg=16, bevel=0)
     else:
-        k.lathe([(.09, 0), (.088, .1), (.079, .11), (.064, 1.66), (.064, 1.83), (.06, 1.838), (.04, 1.838), (.038, 1.7), (0, 1.7)], 'x', 1.42, .36, 0, seg=20); k.cyl('x', .037, .005, 3.13, .36, 0, 'black', seg=14, bevel=0)
+        k.lathe([(.09, 0), (.088, .1), (.079, .11), (.064, 1.51), (.064, 1.68), (.06, 1.688), (.04, 1.688), (.038, 1.55), (0, 1.55)], 'x', 1.42, .36, 0, seg=20); k.cyl('x', .037, .005, 2.98, .36, 0, 'black', seg=14, bevel=0)
     k.to('main', 'turret')
     if long: k.box(.42, .42, .98, -1.62, .36, 0, bevel=.02); k.box(.02, .3, .8, -1.835, .36, 0, bevel=.008)
     k.eye((.98, .74, -.24), (1.06, .68, -.24), .018, (.04, .07, 0)); k.eye((.98, .74, .24), (1.06, .68, .24), .018, (.04, .07, 0)); k.lathe([(.05, 0), (.05, .07), (.03, .075), (.028, .02), (0, .02)], 'x', 1.09, .42, .4, seg=14); k.mg(1.1, .37, -.36, .16)
@@ -168,7 +169,7 @@ def turret(k, us=True, long=False):
 
 def m4(k, us=True, long=False):
     gear(k); lower(k); upper(k, us); turret(k, us, long)
-    return dict(pivot=[.28, 1.9, 0], muzzle=[4.64 if long else 3.12, .36, 0], hatches=[[1.46, 1.96, .58, .19], [-.28, .82, .36, .29]], share=dict(link=1.5, road=1.3), near=dict(sprocket=.5, road=.62, bogie=.7, idler=.7, link=.8, half=.85, main=.85), far=dict(link=.12, road=.15, bogie=.15, half=.16))
+    return dict(pivot=[-.12, 1.9, 0], muzzle=[4.64 if long else 2.97, .36, 0], hatches=[[1.20, 1.96, .58, .19], [-.28, .82, .36, .29]], share=dict(link=1.5, road=1.3), near=dict(sprocket=.5, road=.62, bogie=.7, idler=.7, link=.8, half=.85, main=.85), far=dict(link=.12, road=.15, bogie=.15, half=.16))
 
 
 def british(k): return m4(k, us=False)
