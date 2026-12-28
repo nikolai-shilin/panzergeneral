@@ -168,80 +168,80 @@ Where a photo shows a different version from the one in the battle, the model fo
 | Universal Carrier (fourth round) | [Universal Carrier Mk II KID1033](https://commons.wikimedia.org/wiki/File:Universal_Carrier_Mk_II_KID1033.jpg) | Unknown author | Public domain |
 |  | [Universal Carrier Mk II pic-10](https://commons.wikimedia.org/wiki/File:Universal_Carrier_Mk_II_pic-10.JPG) | Alf van Beem | CC0 |
 |  | [Bren-carrier-latrun-1](https://commons.wikimedia.org/wiki/File:Bren-carrier-latrun-1.jpg) | No machine-readable author provided. Bukvoed assumed (based on copyright claims) | GFDL |
-| TKS (fourth round) | [TKS P1010141 2](https://commons.wikimedia.org/wiki/File:TKS_P1010141_2.jpg) | See its page | See its page |
-|  | [TK-S Tankette (37784463982)](https://commons.wikimedia.org/wiki/File:TK-S_Tankette_%2837784463982%29.jpg) | See its page | See its page |
-|  | [EST-TKS-2](https://commons.wikimedia.org/wiki/File:EST-TKS-2.jpg) | See its page | See its page |
-| M3 half-track, M16 (fourth round) | [US Army M16 MGMC AA Half-track](https://commons.wikimedia.org/wiki/File:US_Army_M16_MGMC_AA_Half-track.jpg) | See its page | See its page |
-| Panzer II (fourth round) | [Panzer II Saumur](https://commons.wikimedia.org/wiki/File:Panzer_II_Saumur.JPG) | See its page | See its page |
-|  | [PanzerIISaumur](https://commons.wikimedia.org/wiki/File:PanzerIISaumur.jpg) | See its page | See its page |
-| Panzer III (fourth round) | [Panzer III Ausf. F U.S. Army Armor & Cavalry Collection](https://commons.wikimedia.org/wiki/File:Panzer_III_Ausf._F_U.S._Army_Armor_%26_Cavalry_Collection.jpg) | See its page | See its page |
-|  | [PzKpfwIIIF.Saumur.000a1y8q](https://commons.wikimedia.org/wiki/File:PzKpfwIIIF.Saumur.000a1y8q.jpg) | See its page | See its page |
-|  | [Panzer III tankfest 2023B](https://commons.wikimedia.org/wiki/File:Panzer_III_tankfest_2023B.JPG) | See its page | See its page |
-|  | [SdKz141-1-1](https://commons.wikimedia.org/wiki/File:SdKz141-1-1.jpg) | See its page | See its page |
-| Panzer 38(t) (fourth round) | [Panzer 38(t) Ausf. S](https://commons.wikimedia.org/wiki/File:Panzer_38%28t%29_Ausf._S.jpg) | See its page | See its page |
-|  | [BAHNA 2018 - 024 crop](https://commons.wikimedia.org/wiki/File:BAHNA_2018_-_024_crop.jpg) | See its page | See its page |
-|  | [Panzerkampfwagen 38 3](https://commons.wikimedia.org/wiki/File:Panzerkampfwagen_38_3.jpg) | See its page | See its page |
-| StuG III (fourth round) | [StuG III Ausf A](https://commons.wikimedia.org/wiki/File:StuG_III_Ausf_A.jpg) | See its page | See its page |
-|  | [Stugbb](https://commons.wikimedia.org/wiki/File:Stugbb.jpg) | See its page | See its page |
-| T-26 (fourth round) | [T26 parola 7](https://commons.wikimedia.org/wiki/File:T26_parola_7.jpg) | See its page | See its page |
-|  | [T26 parola 1](https://commons.wikimedia.org/wiki/File:T26_parola_1.jpg) | See its page | See its page |
-|  | [T26 right side](https://commons.wikimedia.org/wiki/File:T26_right_side.jpg) | See its page | See its page |
-| BT-7 (fourth round) | [BT-7 model 1935 ‘Б-3‘ - Central Armed Forces Museum, Moscow (37954387135)](https://commons.wikimedia.org/wiki/File:BT-7_model_1935_%E2%80%98%D0%91-3%E2%80%98_-_Central_Armed_Forces_Museum%2C_Moscow_%2837954387135%29.jpg) | See its page | See its page |
-|  | [BT-7 in the Togliatti Technical Museum 05](https://commons.wikimedia.org/wiki/File:BT-7_in_the_Togliatti_Technical_Museum_05.jpg) | See its page | See its page |
+| TKS (fourth round) | [TKS P1010141 2](https://commons.wikimedia.org/wiki/File:TKS_P1010141_2.jpg) | Not named on its page | Attribution |
+|  | [TK-S Tankette (37784463982)](https://commons.wikimedia.org/wiki/File:TK-S_Tankette_%2837784463982%29.jpg) | Alan Wilson from Stilton, Peterborough, Cambs, UK | CC BY-SA 2.0 |
+|  | [EST-TKS-2](https://commons.wikimedia.org/wiki/File:EST-TKS-2.jpg) | Original uploader was Karabinier at en.wikipedia | Public domain |
+| M3 half-track, M16 (fourth round) | [US Army M16 MGMC AA Half-track](https://commons.wikimedia.org/wiki/File:US_Army_M16_MGMC_AA_Half-track.jpg) | United States Army Heritage and Education Center | Public domain |
+| Panzer II (fourth round) | [Panzer II Saumur](https://commons.wikimedia.org/wiki/File:Panzer_II_Saumur.JPG) | Matthias Holländer | CC0 |
+|  | [PanzerIISaumur](https://commons.wikimedia.org/wiki/File:PanzerIISaumur.jpg) | MWAK | Public domain |
+| Panzer III (fourth round) | [Panzer III Ausf. F U.S. Army Armor & Cavalry Collection](https://commons.wikimedia.org/wiki/File:Panzer_III_Ausf._F_U.S._Army_Armor_%26_Cavalry_Collection.jpg) | Schierbecker | CC BY-SA 4.0 |
+|  | [PzKpfwIIIF.Saumur.000a1y8q](https://commons.wikimedia.org/wiki/File:PzKpfwIIIF.Saumur.000a1y8q.jpg) | User:Fat yankey | CC BY-SA 2.5 |
+|  | [Panzer III tankfest 2023B](https://commons.wikimedia.org/wiki/File:Panzer_III_tankfest_2023B.JPG) | Geni | CC BY-SA 4.0 |
+|  | [SdKz141-1-1](https://commons.wikimedia.org/wiki/File:SdKz141-1-1.jpg) | baku13 | CC BY-SA 3.0 |
+| Panzer 38(t) (fourth round) | [Panzer 38(t) Ausf. S](https://commons.wikimedia.org/wiki/File:Panzer_38%28t%29_Ausf._S.jpg) | Werner Willmann | CC BY-SA 3.0 |
+|  | [BAHNA 2018 - 024 crop](https://commons.wikimedia.org/wiki/File:BAHNA_2018_-_024_crop.jpg) | Adam Hauner | CC BY-SA 4.0 |
+|  | [Panzerkampfwagen 38 3](https://commons.wikimedia.org/wiki/File:Panzerkampfwagen_38_3.jpg) | Not named on its page | CC BY-SA 3.0 |
+| StuG III (fourth round) | [StuG III Ausf A](https://commons.wikimedia.org/wiki/File:StuG_III_Ausf_A.jpg) | Peter Müller | CC BY-SA 2.0 de |
+|  | [Stugbb](https://commons.wikimedia.org/wiki/File:Stugbb.jpg) | Lukáč Peter | CC BY-SA 4.0 |
+| T-26 (fourth round) | [T26 parola 7](https://commons.wikimedia.org/wiki/File:T26_parola_7.jpg) | Balcer~commonswiki | CC BY-SA 3.0 |
+|  | [T26 parola 1](https://commons.wikimedia.org/wiki/File:T26_parola_1.jpg) | Balcer~commonswiki | CC BY-SA 3.0 |
+|  | [T26 right side](https://commons.wikimedia.org/wiki/File:T26_right_side.jpg) | JonCatalan ( | CC BY 3.0 |
+| BT-7 (fourth round) | [BT-7 model 1935 ‘Б-3‘ - Central Armed Forces Museum, Moscow (37954387135)](https://commons.wikimedia.org/wiki/File:BT-7_model_1935_%E2%80%98%D0%91-3%E2%80%98_-_Central_Armed_Forces_Museum%2C_Moscow_%2837954387135%29.jpg) | Alan Wilson from Stilton, Peterborough, Cambs, UK | CC BY-SA 2.0 |
+|  | [BT-7 in the Togliatti Technical Museum 05](https://commons.wikimedia.org/wiki/File:BT-7_in_the_Togliatti_Technical_Museum_05.jpg) | ShinePhantom | CC BY-SA 4.0 |
 |  | [Soviet cavalry tank BT-7m](https://commons.wikimedia.org/wiki/File:Soviet_cavalry_tank_BT-7m.jpg) | See its page | See its page |
-| Hetzer (fourth round) | [Jagdpanzer 38(t) Hetzer in the Texas Military Forces Museum](https://commons.wikimedia.org/wiki/File:Jagdpanzer_38%28t%29_Hetzer_in_the_Texas_Military_Forces_Museum.jpg) | See its page | See its page |
-|  | [Jagdpanzer38](https://commons.wikimedia.org/wiki/File:Jagdpanzer38.jpg) | See its page | See its page |
-| T-34 (fourth round) | [T34-85 Heckansicht](https://commons.wikimedia.org/wiki/File:T34-85_Heckansicht.jpg) | See its page | See its page |
-| 7TP (fourth round) | [7TP-2](https://commons.wikimedia.org/wiki/File:7TP-2.jpg) | See its page | See its page |
-|  | [POL 7TP Tank](https://commons.wikimedia.org/wiki/File:POL_7TP_Tank.jpg) | See its page | See its page |
-| Matilda (fourth round) | [Matilda Compass](https://commons.wikimedia.org/wiki/File:Matilda_Compass.jpg) | See its page | See its page |
-| Crusader (fourth round) | [Crusader tank III](https://commons.wikimedia.org/wiki/File:Crusader_tank_III.jpg) | See its page | See its page |
-|  | [Crusader MkIII ‘T126272’ (36590905746)](https://commons.wikimedia.org/wiki/File:Crusader_MkIII_%E2%80%98T126272%E2%80%99_%2836590905746%29.jpg) | See its page | See its page |
-|  | [IWM-MH-9292-Crusader](https://commons.wikimedia.org/wiki/File:IWM-MH-9292-Crusader.jpg) | See its page | See its page |
-| Hotchkiss H39 (fourth round) | [Hotchkiss-H-39-latrun-2](https://commons.wikimedia.org/wiki/File:Hotchkiss-H-39-latrun-2.jpg) | See its page | See its page |
-|  | [H-39-Saumur.0004cd95](https://commons.wikimedia.org/wiki/File:H-39-Saumur.0004cd95.jpg) | See its page | See its page |
-| Somua S35 (fourth round) | [Char 1935 S Somua 1](https://commons.wikimedia.org/wiki/File:Char_1935_S_Somua_1.jpg) | See its page | See its page |
-|  | [Somua S 35 (musée des blindés de Saumur)](https://commons.wikimedia.org/wiki/File:Somua_S_35_%28mus%C3%A9e_des_blind%C3%A9s_de_Saumur%29.jpg) | See its page | See its page |
-| Char B1 bis (fourth round) | [Bovington Char B2](https://commons.wikimedia.org/wiki/File:Bovington_Char_B2.JPG) | See its page | See its page |
-|  | [Renault B1 bis,Tanks in the Musée des Blindés, France, pic-9](https://commons.wikimedia.org/wiki/File:Renault_B1_bis%2CTanks_in_the_Mus%C3%A9e_des_Blind%C3%A9s%2C_France%2C_pic-9.jpg) | See its page | See its page |
-| M13/40 (fourth round) | [Museum at El Alamein - Flickr - heatheronhertravels (9) (cropped)](https://commons.wikimedia.org/wiki/File:Museum_at_El_Alamein_-_Flickr_-_heatheronhertravels_%289%29_%28cropped%29.jpg) | See its page | See its page |
-| Semovente (fourth round) | [Semovente M42.Saumur.0008fefh](https://commons.wikimedia.org/wiki/File:Semovente_M42.Saumur.0008fefh.jpg) | See its page | See its page |
-| Churchill, Mk VI light tank (fourth round) | [Tanks and Afvs of the British Army 1939-45 KID1265](https://commons.wikimedia.org/wiki/File:Tanks_and_Afvs_of_the_British_Army_1939-45_KID1265.jpg) | See its page | See its page |
-|  | [British Tanks and Armoured Fighting Vehicles 1939-45 KID811](https://commons.wikimedia.org/wiki/File:British_Tanks_and_Armoured_Fighting_Vehicles_1939-45_KID811.jpg) | See its page | See its page |
-|  | [British Tanks and Armoured Fighting Vehicles 1939-45 KID716](https://commons.wikimedia.org/wiki/File:British_Tanks_and_Armoured_Fighting_Vehicles_1939-45_KID716.jpg) | See its page | See its page |
-| Grant (fourth round) | [M3-lee-camp-polk](https://commons.wikimedia.org/wiki/File:M3-lee-camp-polk.jpg) | See its page | See its page |
-|  | [Grant II Command tank “Monty” – IWM Duxford (51295549779)](https://commons.wikimedia.org/wiki/File:Grant_II_Command_tank_%E2%80%9CMonty%E2%80%9D_%E2%80%93_IWM_Duxford_%2851295549779%29.jpg) | See its page | See its page |
-| IS-2 (fourth round) | [IS-2 in the CPLA Tank Museum 20131004](https://commons.wikimedia.org/wiki/File:IS-2_in_the_CPLA_Tank_Museum_20131004.JPG) | See its page | See its page |
-|  | [Восстановленный танк ИС-2](https://commons.wikimedia.org/wiki/File:%D0%92%D0%BE%D1%81%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D1%82%D0%B0%D0%BD%D0%BA_%D0%98%D0%A1-2.jpg) | See its page | See its page |
-| ISU-152 (fourth round) | [ISU-152 at Victory Park in Moscow](https://commons.wikimedia.org/wiki/File:ISU-152_at_Victory_Park_in_Moscow.jpg) | See its page | See its page |
-|  | [ISU-152-latrun-2](https://commons.wikimedia.org/wiki/File:ISU-152-latrun-2.jpg) | See its page | See its page |
-| Tiger II (fourth round) | [Tiger II 332 U.S. Army Armor and Cavalry Collection](https://commons.wikimedia.org/wiki/File:Tiger_II_332_U.S._Army_Armor_and_Cavalry_Collection.jpg) | See its page | See its page |
-|  | [Bovington Tiger II grey bg b](https://commons.wikimedia.org/wiki/File:Bovington_Tiger_II_grey_bg_b.jpg) | See its page | See its page |
+| Hetzer (fourth round) | [Jagdpanzer 38(t) Hetzer in the Texas Military Forces Museum](https://commons.wikimedia.org/wiki/File:Jagdpanzer_38%28t%29_Hetzer_in_the_Texas_Military_Forces_Museum.jpg) | Articseahorse | CC BY-SA 4.0 |
+|  | [Jagdpanzer38](https://commons.wikimedia.org/wiki/File:Jagdpanzer38.jpg) | baku13 | CC BY-SA 3.0 |
+| T-34 (fourth round) | [T34-85 Heckansicht](https://commons.wikimedia.org/wiki/File:T34-85_Heckansicht.jpg) | Darkone | CC BY-SA 2.0 |
+| 7TP (fourth round) | [7TP-2](https://commons.wikimedia.org/wiki/File:7TP-2.jpg) | Unknown author Unknown author | Public domain |
+|  | [POL 7TP Tank](https://commons.wikimedia.org/wiki/File:POL_7TP_Tank.jpg) | Hiuppo | CC BY-SA 3.0 |
+| Matilda (fourth round) | [Matilda Compass](https://commons.wikimedia.org/wiki/File:Matilda_Compass.jpg) | Keating G (Capt) No 1 Army Film & Photographic Unit | Public domain |
+| Crusader (fourth round) | [Crusader tank III](https://commons.wikimedia.org/wiki/File:Crusader_tank_III.jpg) | Lambert (Sgt), No 1 Army Film & Photographic Unit | Public domain |
+|  | [Crusader MkIII ‘T126272’ (36590905746)](https://commons.wikimedia.org/wiki/File:Crusader_MkIII_%E2%80%98T126272%E2%80%99_%2836590905746%29.jpg) | Alan Wilson from Stilton, Peterborough, Cambs, UK | CC BY-SA 2.0 |
+|  | [IWM-MH-9292-Crusader](https://commons.wikimedia.org/wiki/File:IWM-MH-9292-Crusader.jpg) | Not named on its page | Public domain |
+| Hotchkiss H39 (fourth round) | [Hotchkiss-H-39-latrun-2](https://commons.wikimedia.org/wiki/File:Hotchkiss-H-39-latrun-2.jpg) | No machine-readable author provided. Bukvoed assumed (based on… | CC BY-SA 3.0 |
+|  | [H-39-Saumur.0004cd95](https://commons.wikimedia.org/wiki/File:H-39-Saumur.0004cd95.jpg) | User:Fat yankey | CC BY-SA 2.5 |
+| Somua S35 (fourth round) | [Char 1935 S Somua 1](https://commons.wikimedia.org/wiki/File:Char_1935_S_Somua_1.jpg) | Mark Pellegrini | CC BY-SA 2.5 |
+|  | [Somua S 35 (musée des blindés de Saumur)](https://commons.wikimedia.org/wiki/File:Somua_S_35_%28mus%C3%A9e_des_blind%C3%A9s_de_Saumur%29.jpg) | Antonov14 | CC BY-SA 3.0 |
+| Char B1 bis (fourth round) | [Bovington Char B2](https://commons.wikimedia.org/wiki/File:Bovington_Char_B2.JPG) | Anglo-Norman | Public domain |
+|  | [Renault B1 bis,Tanks in the Musée des Blindés, France, pic-9](https://commons.wikimedia.org/wiki/File:Renault_B1_bis%2CTanks_in_the_Mus%C3%A9e_des_Blind%C3%A9s%2C_France%2C_pic-9.jpg) | Alf van Beem | Public domain |
+| M13/40 (fourth round) | [Museum at El Alamein - Flickr - heatheronhertravels (9) (cropped)](https://commons.wikimedia.org/wiki/File:Museum_at_El_Alamein_-_Flickr_-_heatheronhertravels_%289%29_%28cropped%29.jpg) | Heather Cowper from Bristol, UK | CC BY 2.0 |
+| Semovente (fourth round) | [Semovente M42.Saumur.0008fefh](https://commons.wikimedia.org/wiki/File:Semovente_M42.Saumur.0008fefh.jpg) | User:Fat yankey | CC BY-SA 2.5 |
+| Churchill, Mk VI light tank (fourth round) | [Tanks and Afvs of the British Army 1939-45 KID1265](https://commons.wikimedia.org/wiki/File:Tanks_and_Afvs_of_the_British_Army_1939-45_KID1265.jpg) | Unknown author Unknown author | Public domain |
+|  | [British Tanks and Armoured Fighting Vehicles 1939-45 KID811](https://commons.wikimedia.org/wiki/File:British_Tanks_and_Armoured_Fighting_Vehicles_1939-45_KID811.jpg) | Unknown author Unknown author | Public domain |
+|  | [British Tanks and Armoured Fighting Vehicles 1939-45 KID716](https://commons.wikimedia.org/wiki/File:British_Tanks_and_Armoured_Fighting_Vehicles_1939-45_KID716.jpg) | Unknown author Unknown author | Public domain |
+| Grant (fourth round) | [M3-lee-camp-polk](https://commons.wikimedia.org/wiki/File:M3-lee-camp-polk.jpg) | Not named on its page | Public domain |
+|  | [Grant II Command tank “Monty” – IWM Duxford (51295549779)](https://commons.wikimedia.org/wiki/File:Grant_II_Command_tank_%E2%80%9CMonty%E2%80%9D_%E2%80%93_IWM_Duxford_%2851295549779%29.jpg) | Alan Wilson from Peterborough, Cambs, UK | CC BY-SA 2.0 |
+| IS-2 (fourth round) | [IS-2 in the CPLA Tank Museum 20131004](https://commons.wikimedia.org/wiki/File:IS-2_in_the_CPLA_Tank_Museum_20131004.JPG) | 颐园新居 | CC BY-SA 3.0 |
+|  | [Восстановленный танк ИС-2](https://commons.wikimedia.org/wiki/File:%D0%92%D0%BE%D1%81%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D1%82%D0%B0%D0%BD%D0%BA_%D0%98%D0%A1-2.jpg) | Министерство обороны РФ | CC BY 4.0 |
+| ISU-152 (fourth round) | [ISU-152 at Victory Park in Moscow](https://commons.wikimedia.org/wiki/File:ISU-152_at_Victory_Park_in_Moscow.jpg) | Tacintop | Public domain |
+|  | [ISU-152-latrun-2](https://commons.wikimedia.org/wiki/File:ISU-152-latrun-2.jpg) | No machine-readable author provided. Bukvoed assumed (based on… | CC BY-SA 3.0 |
+| Tiger II (fourth round) | [Tiger II 332 U.S. Army Armor and Cavalry Collection](https://commons.wikimedia.org/wiki/File:Tiger_II_332_U.S._Army_Armor_and_Cavalry_Collection.jpg) | U.S. Army | Public domain |
+|  | [Bovington Tiger II grey bg b](https://commons.wikimedia.org/wiki/File:Bovington_Tiger_II_grey_bg_b.jpg) | File:Bovington Tiger II grey bg.jpg : Hohum derivative work:… | CC BY 3.0 |
 | KV-1 (fourth round) | [KV-1 in the Museum of the Great Patriotic War, Kiev](https://commons.wikimedia.org/wiki/File:KV-1_in_the_Museum_of_the_Great_Patriotic_War%2C_Kiev.jpg) | See its page | See its page |
-| Renault R35 (fourth round) | [Renault-R-35-latrun-2](https://commons.wikimedia.org/wiki/File:Renault-R-35-latrun-2.jpg) | See its page | See its page |
-| Wespe (fourth round) | [SdKfz101](https://commons.wikimedia.org/wiki/File:SdKfz101.jpg) | See its page | See its page |
-|  | [SdKfz124](https://commons.wikimedia.org/wiki/File:SdKfz124.jpg) | See its page | See its page |
-|  | [SdKfz 165 Hummel, Musée des Blindés, France, pic-2](https://commons.wikimedia.org/wiki/File:SdKfz_165_Hummel%2C_Mus%C3%A9e_des_Blind%C3%A9s%2C_France%2C_pic-2.JPG) | See its page | See its page |
-| Panzer 35(t) (fourth round) | [Panzer-35](https://commons.wikimedia.org/wiki/File:Panzer-35.jpg) | See its page | See its page |
-| SU-85 (fourth round) | [Su-85 TBiU 8 2](https://commons.wikimedia.org/wiki/File:Su-85_TBiU_8_2.jpg) | See its page | See its page |
-|  | [SU-85 tank destroyer at the Muzeum Polskiej Techniki Wojskowej in Warsaw](https://commons.wikimedia.org/wiki/File:SU-85_tank_destroyer_at_the_Muzeum_Polskiej_Techniki_Wojskowej_in_Warsaw.jpg) | See its page | See its page |
-| SU-76 (fourth round) | [Su76MBovington](https://commons.wikimedia.org/wiki/File:Su76MBovington.jpg) | See its page | See its page |
-| SU-152 (fourth round) | [11-Heavy self propelled gun su 152-LMW](https://commons.wikimedia.org/wiki/File:11-Heavy_self_propelled_gun_su_152-LMW.jpg) | See its page | See its page |
-| T-60 (fourth round) | [T-60 ‘A - 2317’ - Patriot Museum, Kubinka (24524755458)](https://commons.wikimedia.org/wiki/File:T-60_%E2%80%98A_-_2317%E2%80%99_-_Patriot_Museum%2C_Kubinka_%2824524755458%29.jpg) | See its page | See its page |
-| Marder III (fourth round) | [Marder-III-Saumur.0004wc3g](https://commons.wikimedia.org/wiki/File:Marder-III-Saumur.0004wc3g.jpg) | See its page | See its page |
-|  | [Marder III tank destroyer](https://commons.wikimedia.org/wiki/File:Marder_III_tank_destroyer.jpg) | See its page | See its page |
-| Jagdpanther (fourth round) | [Jagdpanther IWM Duxford](https://commons.wikimedia.org/wiki/File:Jagdpanther_IWM_Duxford.JPG) | See its page | See its page |
-|  | [Jagdpanzer V Jagdpanther 1](https://commons.wikimedia.org/wiki/File:Jagdpanzer_V_Jagdpanther_1.jpg) | See its page | See its page |
+| Renault R35 (fourth round) | [Renault-R-35-latrun-2](https://commons.wikimedia.org/wiki/File:Renault-R-35-latrun-2.jpg) | No machine-readable author provided. Bukvoed assumed (based on… | CC BY-SA 3.0 |
+| Wespe (fourth round) | [SdKfz101](https://commons.wikimedia.org/wiki/File:SdKfz101.jpg) | baku13 | CC BY-SA 3.0 |
+|  | [SdKfz124](https://commons.wikimedia.org/wiki/File:SdKfz124.jpg) | baku13 | CC BY-SA 3.0 |
+|  | [SdKfz 165 Hummel, Musée des Blindés, France, pic-2](https://commons.wikimedia.org/wiki/File:SdKfz_165_Hummel%2C_Mus%C3%A9e_des_Blind%C3%A9s%2C_France%2C_pic-2.JPG) | Alf van Beem | CC0 |
+| Panzer 35(t) (fourth round) | [Panzer-35](https://commons.wikimedia.org/wiki/File:Panzer-35.jpg) | No machine-readable author provided. MoRsE assumed (based on… | CC BY-SA 3.0 |
+| SU-85 (fourth round) | [Su-85 TBiU 8 2](https://commons.wikimedia.org/wiki/File:Su-85_TBiU_8_2.jpg) | Not named on its page | Public domain |
+|  | [SU-85 tank destroyer at the Muzeum Polskiej Techniki Wojskowej in Warsaw](https://commons.wikimedia.org/wiki/File:SU-85_tank_destroyer_at_the_Muzeum_Polskiej_Techniki_Wojskowej_in_Warsaw.jpg) | SuperTank17 | CC BY-SA 3.0 |
+| SU-76 (fourth round) | [Su76MBovington](https://commons.wikimedia.org/wiki/File:Su76MBovington.jpg) | LordHarris | CC BY-SA 3.0 |
+| SU-152 (fourth round) | [11-Heavy self propelled gun su 152-LMW](https://commons.wikimedia.org/wiki/File:11-Heavy_self_propelled_gun_su_152-LMW.jpg) | Maciek Godlewski | CC BY-SA 3.0 |
+| T-60 (fourth round) | [T-60 ‘A - 2317’ - Patriot Museum, Kubinka (24524755458)](https://commons.wikimedia.org/wiki/File:T-60_%E2%80%98A_-_2317%E2%80%99_-_Patriot_Museum%2C_Kubinka_%2824524755458%29.jpg) | Alan Wilson from Stilton, Peterborough, Cambs, UK | CC BY-SA 2.0 |
+| Marder III (fourth round) | [Marder-III-Saumur.0004wc3g](https://commons.wikimedia.org/wiki/File:Marder-III-Saumur.0004wc3g.jpg) | User:Fat yankey | CC BY-SA 2.5 |
+|  | [Marder III tank destroyer](https://commons.wikimedia.org/wiki/File:Marder_III_tank_destroyer.jpg) | Kurth | CC BY-SA 3.0 de |
+| Jagdpanther (fourth round) | [Jagdpanther IWM Duxford](https://commons.wikimedia.org/wiki/File:Jagdpanther_IWM_Duxford.JPG) | Geni | CC BY-SA 4.0 |
+|  | [Jagdpanzer V Jagdpanther 1](https://commons.wikimedia.org/wiki/File:Jagdpanzer_V_Jagdpanther_1.jpg) | Darkone ( | CC BY-SA 2.5 |
 | M10, Achilles (fourth round) | [M10-Achilles-latrun-1](https://commons.wikimedia.org/wiki/File:M10-Achilles-latrun-1.jpg) | See its page | See its page |
-|  | [Aberdean proving grounds 036](https://commons.wikimedia.org/wiki/File:Aberdean_proving_grounds_036.JPG) | See its page | See its page |
-| M24 Chaffee (fourth round) | [M24 Chaffee tankfest 2023](https://commons.wikimedia.org/wiki/File:M24_Chaffee_tankfest_2023.JPG) | See its page | See its page |
-| Cromwell (fourth round) | [Cromwell (A27M) front-right 2017 Bovington](https://commons.wikimedia.org/wiki/File:Cromwell_%28A27M%29_front-right_2017_Bovington.jpg) | See its page | See its page |
-| Valentine (fourth round) | [Valentine II ‘5-40’ - Patriot Museum, Kubinka (38390149682)](https://commons.wikimedia.org/wiki/File:Valentine_II_%E2%80%985-40%E2%80%99_-_Patriot_Museum%2C_Kubinka_%2838390149682%29.jpg) | See its page | See its page |
-|  | [Valentine VI Base Borden Military Museum 2](https://commons.wikimedia.org/wiki/File:Valentine_VI_Base_Borden_Military_Museum_2.jpg) | See its page | See its page |
-| Sexton (fourth round) | [Sexton 25pdr S223813 pic07](https://commons.wikimedia.org/wiki/File:Sexton_25pdr_S223813_pic07.JPG) | See its page | See its page |
-| L6/40 (fourth round) | [Fiat L6 40 05](https://commons.wikimedia.org/wiki/File:Fiat_L6_40_05.jpg) | See its page | See its page |
-| 45 mm gun (fourth round) | [Anti-tank gun 45mm m1937 parola 1](https://commons.wikimedia.org/wiki/File:Anti-tank_gun_45mm_m1937_parola_1.jpg) | See its page | See its page |
-|  | [Anti-tank gun 45mm m1937 parola 5](https://commons.wikimedia.org/wiki/File:Anti-tank_gun_45mm_m1937_parola_5.jpg) | See its page | See its page |
+|  | [Aberdean proving grounds 036](https://commons.wikimedia.org/wiki/File:Aberdean_proving_grounds_036.JPG) | BonesBrigade at en.wikipedia | CC BY-SA 3.0 |
+| M24 Chaffee (fourth round) | [M24 Chaffee tankfest 2023](https://commons.wikimedia.org/wiki/File:M24_Chaffee_tankfest_2023.JPG) | Geni | CC BY-SA 4.0 |
+| Cromwell (fourth round) | [Cromwell (A27M) front-right 2017 Bovington](https://commons.wikimedia.org/wiki/File:Cromwell_%28A27M%29_front-right_2017_Bovington.jpg) | Morio | CC BY-SA 4.0 |
+| Valentine (fourth round) | [Valentine II ‘5-40’ - Patriot Museum, Kubinka (38390149682)](https://commons.wikimedia.org/wiki/File:Valentine_II_%E2%80%985-40%E2%80%99_-_Patriot_Museum%2C_Kubinka_%2838390149682%29.jpg) | Alan Wilson from Stilton, Peterborough, Cambs, UK | CC BY-SA 2.0 |
+|  | [Valentine VI Base Borden Military Museum 2](https://commons.wikimedia.org/wiki/File:Valentine_VI_Base_Borden_Military_Museum_2.jpg) | JustSomePics | CC BY-SA 4.0 |
+| Sexton (fourth round) | [Sexton 25pdr S223813 pic07](https://commons.wikimedia.org/wiki/File:Sexton_25pdr_S223813_pic07.JPG) | Alf van Beem | CC0 |
+| L6/40 (fourth round) | [Fiat L6 40 05](https://commons.wikimedia.org/wiki/File:Fiat_L6_40_05.jpg) | Ministry of Defence of the Russian Federation | CC BY 4.0 |
+| 45 mm gun (fourth round) | [Anti-tank gun 45mm m1937 parola 1](https://commons.wikimedia.org/wiki/File:Anti-tank_gun_45mm_m1937_parola_1.jpg) | Source: Photo by me, User:Balcer | CC BY-SA 3.0 |
+|  | [Anti-tank gun 45mm m1937 parola 5](https://commons.wikimedia.org/wiki/File:Anti-tank_gun_45mm_m1937_parola_5.jpg) | Source: Photo by me, User:Balcer | CC BY-SA 3.0 |
 | Pak 36 (fourth round) | [PaK 36 with Stielgranate 41 displayed Military Vehicle Technology Foundation](https://commons.wikimedia.org/wiki/File:PaK_36_with_Stielgranate_41_displayed_Military_Vehicle_Technology_Foundation.jpg) | See its page | See its page |
 |  | [NRA 37mm PaK](https://commons.wikimedia.org/wiki/File:NRA_37mm_PaK.jpg) | See its page | See its page |
 | Pak 38 (fourth round) | [50mm PAK 38 Panzerabwehrkanone 5 cm Pak 38 Slag om Nijmegen Hunnerpark Tweede Wereldoorlog](https://commons.wikimedia.org/wiki/File:50mm_PAK_38_Panzerabwehrkanone_5_cm_Pak_38_Slag_om_Nijmegen_Hunnerpark_Tweede_Wereldoorlog.jpg) | See its page | See its page |
@@ -339,3 +339,138 @@ Looked at on 28 December 2026, from Wikimedia Commons. The bodies, hoods, wings 
 | Typhoon | [Hawker Typhoon 3-view](https://commons.wikimedia.org/wiki/File:Hawker_Typhoon_3-view.svg) |
 | Yak-9 (from above) | [Yakovlev Yak-1 3-view line drawing](https://commons.wikimedia.org/wiki/File:Yakovlev_Yak-1_3-view_line_drawing.svg) |
 | Yak-9 (side) | [Yakovlev Yak-9P 3-view line drawing](https://commons.wikimedia.org/wiki/File:Yakovlev_Yak-9P_3-view_line_drawing.svg) |
+
+## Drawings and side photographs of the vehicles
+
+Looked at on 28 December 2026, from Wikimedia Commons, to measure outlines: from the side, from the front and from behind. What came of it is in `tools/blender/shapes.py` and in the shapes themselves. None of them is part of the game; authors and licences are on the pages. Most photographs in the first table served for the same work.
+
+- [- Flickr - Joost J. Bakker IJmuiden (9)](https://commons.wikimedia.org/wiki/File:-_Flickr_-_Joost_J._Bakker_IJmuiden_%289%29.jpg)
+- [1303202524 tank-kv-1k-s-karst-1](https://commons.wikimedia.org/wiki/File:1303202524_tank-kv-1k-s-karst-1.jpg)
+- [7TP](https://commons.wikimedia.org/wiki/File:7TP.jpg)
+- [9TP](https://commons.wikimedia.org/wiki/File:9TP.jpg)
+- [AMD Panhard 1935 - front](https://commons.wikimedia.org/wiki/File:AMD_Panhard_1935_-_front.jpg)
+- [AMD Panhard 1935 - side](https://commons.wikimedia.org/wiki/File:AMD_Panhard_1935_-_side.jpg)
+- [AMD Panhard 1935 in US Army Field Manual 30-42](https://commons.wikimedia.org/wiki/File:AMD_Panhard_1935_in_US_Army_Field_Manual_30-42.jpg)
+- [APX35-4](https://commons.wikimedia.org/wiki/File:APX35-4.jpg)
+- [Ansaldo 75-18 laterale](https://commons.wikimedia.org/wiki/File:Ansaldo_75-18_laterale.jpg)
+- [Autoblinda-AB-41-haugh-2](https://commons.wikimedia.org/wiki/File:Autoblinda-AB-41-haugh-2.jpg)
+- [Autoblinda-AB-41-haugh-4](https://commons.wikimedia.org/wiki/File:Autoblinda-AB-41-haugh-4.jpg)
+- [BA-10 Lublin 1939](https://commons.wikimedia.org/wiki/File:BA-10_Lublin_1939.jpg)
+- [BA-64 - Operacja Południe 2011 (2)](https://commons.wikimedia.org/wiki/File:BA-64_-_Operacja_Po%C5%82udnie_2011_%282%29.jpg)
+- [BA-9 soviet armoured car](https://commons.wikimedia.org/wiki/File:BA-9_soviet_armoured_car.jpg)
+- [BT-7 Verkhnyaya Pyshma](https://commons.wikimedia.org/wiki/File:BT-7_Verkhnyaya_Pyshma.jpeg)
+- [Bedford QLD](https://commons.wikimedia.org/wiki/File:Bedford_QLD.jpg)
+- [Belgrade Military Museum - PzKpfw 35(t)](https://commons.wikimedia.org/wiki/File:Belgrade_Military_Museum_-_PzKpfw_35%28t%29.JPG)
+- [Beschädigter Lastwagen mit offener Ladefläche - LABW - Staatsarchiv Wertheim S-N 70 G 1078](https://commons.wikimedia.org/wiki/File:Besch%C3%A4digter_Lastwagen_mit_offener_Ladefl%C3%A4che_-_LABW_-_Staatsarchiv_Wertheim_S-N_70_G_1078.jpg)
+- [British Tanks and Armoured Fighting Vehicles 1939-45 KID883](https://commons.wikimedia.org/wiki/File:British_Tanks_and_Armoured_Fighting_Vehicles_1939-45_KID883.jpg)
+- [Bundesarchiv B 145 Bild-F016217-0015A, Krim, Panzerjäger Marder III](https://commons.wikimedia.org/wiki/File:Bundesarchiv_B_145_Bild-F016217-0015A%2C_Krim%2C_Panzerj%C3%A4ger_Marder_III.jpg)
+- [Bundesarchiv Bild 101I-013-0068-08, Polen, Treffen deutscher und sowjetischer Soldaten](https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-013-0068-08%2C_Polen%2C_Treffen_deutscher_und_sowjetischer_Soldaten.jpg)
+- [Carro M 13 40](https://commons.wikimedia.org/wiki/File:Carro_M_13_40.JPG)
+- [Carro pioniere1](https://commons.wikimedia.org/wiki/File:Carro_pioniere1.jpg)
+- [Centaur side](https://commons.wikimedia.org/wiki/File:Centaur_side.jpg)
+- [Chaffee light tank cfb borden 3](https://commons.wikimedia.org/wiki/File:Chaffee_light_tank_cfb_borden_3.jpg)
+- [Char B1 - front-rear-side](https://commons.wikimedia.org/wiki/File:Char_B1_-_front-rear-side.png)
+- [Char T34 - Cal 85 - JPG1](https://commons.wikimedia.org/wiki/File:Char_T34_-_Cal_85_-_JPG1.jpg)
+- [Churchill-latrun-1](https://commons.wikimedia.org/wiki/File:Churchill-latrun-1.jpg)
+- [Churchill Mk V pic2](https://commons.wikimedia.org/wiki/File:Churchill_Mk_V_pic2.JPG)
+- [Crusader tanks in Yorkshire 1942](https://commons.wikimedia.org/wiki/File:Crusader_tanks_in_Yorkshire_1942.jpg)
+- [Czechoslovak-produced SU-100 tank destroyer Muzeul Militar Naţional](https://commons.wikimedia.org/wiki/File:Czechoslovak-produced_SU-100_tank_destroyer_Muzeul_Militar_Na%C5%A3ional.jpg)
+- [D. 653-39, Jagdpanzer IV Ausf. F](https://commons.wikimedia.org/wiki/File:D._653-39%2C_Jagdpanzer_IV_Ausf._F.png)
+- [Entwicklung panzer](https://commons.wikimedia.org/wiki/File:Entwicklung_panzer.png)
+- [Front right, Daimler II, AHM, 2024-04-28](https://commons.wikimedia.org/wiki/File:Front_right%2C_Daimler_II%2C_AHM%2C_2024-04-28.jpg)
+- [German SdKfz, Thunder Over Michigan](https://commons.wikimedia.org/wiki/File:German_SdKfz%2C_Thunder_Over_Michigan.jpg)
+- [H 1939 - front](https://commons.wikimedia.org/wiki/File:H_1939_-_front.png)
+- [Hetzer 1](https://commons.wikimedia.org/wiki/File:Hetzer_1.jpg)
+- [Hotchkiss H 1935 - side](https://commons.wikimedia.org/wiki/File:Hotchkiss_H_1935_-_side.png)
+- [Humber Armoured Car](https://commons.wikimedia.org/wiki/File:Humber_Armoured_Car.JPG)
+- [Humber Mk 4 Armoured Car](https://commons.wikimedia.org/wiki/File:Humber_Mk_4_Armoured_Car.jpg)
+- [IS-2 scheme](https://commons.wikimedia.org/wiki/File:IS-2_scheme.jpg)
+- [IS-2 scheme of armour](https://commons.wikimedia.org/wiki/File:IS-2_scheme_of_armour.jpg)
+- [Inwoners van Aalst poserend met een militair van de Irish Guards in hun hand Br, Bestanddeelnr 255-9196](https://commons.wikimedia.org/wiki/File:Inwoners_van_Aalst_poserend_met_een_militair_van_de_Irish_Guards_in_hun_hand_Br%2C_Bestanddeelnr_255-9196.jpg)
+- [Jagdpanther-armour-scheme](https://commons.wikimedia.org/wiki/File:Jagdpanther-armour-scheme.png)
+- [Jagdpanther ‘23 red’ – Patriot Museum, Kubinka (37583220904)aa](https://commons.wikimedia.org/wiki/File:Jagdpanther_%E2%80%9823_red%E2%80%99_%E2%80%93_Patriot_Museum%2C_Kubinka_%2837583220904%29aa.png)
+- [KV 2 tank](https://commons.wikimedia.org/wiki/File:KV_2_tank.jpg)
+- [Kołobrzeg Muzeum Oręża Polskiego 136](https://commons.wikimedia.org/wiki/File:Ko%C5%82obrzeg_Muzeum_Or%C4%99%C5%BCa_Polskiego_136.jpg)
+- [Königstiger Thun 2](https://commons.wikimedia.org/wiki/File:K%C3%B6nigstiger_Thun_2.jpg)
+- [Lešany - vojenské muzeum, Tankový den 2024, ukázky, M8 Greyhound, obr02](https://commons.wikimedia.org/wiki/File:Le%C5%A1any_-_vojensk%C3%A9_muzeum%2C_Tankov%C3%BD_den_2024%2C_uk%C3%A1zky%2C_M8_Greyhound%2C_obr02.jpg)
+- [Lida, Čyhunačnaja. Ліда, Чыгуначная (06.1941)](https://commons.wikimedia.org/wiki/File:Lida%2C_%C4%8Cyhuna%C4%8Dnaja._%D0%9B%D1%96%D0%B4%D0%B0%2C_%D0%A7%D1%8B%D0%B3%D1%83%D0%BD%D0%B0%D1%87%D0%BD%D0%B0%D1%8F_%2806.1941%29.jpg)
+- [Light Tank Mk VI NNM (zijaanzicht) 01](https://commons.wikimedia.org/wiki/File:Light_Tank_Mk_VI_NNM_%28zijaanzicht%29_01.jpg)
+- [M10 Wolverine](https://commons.wikimedia.org/wiki/File:M10_Wolverine.jpg)
+- [M10 Wolverine TD war memorial at Veckring, France pic1](https://commons.wikimedia.org/wiki/File:M10_Wolverine_TD_war_memorial_at_Veckring%2C_France_pic1.JPG)
+- [M18 hellcat profile](https://commons.wikimedia.org/wiki/File:M18_hellcat_profile.jpg)
+- [M3A1 BP Halftrack](https://commons.wikimedia.org/wiki/File:M3A1_BP_Halftrack.jpg)
+- [M3 Lee Medium Tank. (31793385511)](https://commons.wikimedia.org/wiki/File:M3_Lee_Medium_Tank._%2831793385511%29.jpg)
+- [M4A4-Sherman-latrun-2](https://commons.wikimedia.org/wiki/File:M4A4-Sherman-latrun-2.jpg)
+- [M7 Priest - Musée des Epaves - Port en Bessin](https://commons.wikimedia.org/wiki/File:M7_Priest_-_Mus%C3%A9e_des_Epaves_-_Port_en_Bessin.jpg)
+- [M7 priest self propelled 105 millimeter howitzer tank](https://commons.wikimedia.org/wiki/File:M7_priest_self_propelled_105_millimeter_howitzer_tank.jpg)
+- [M8 Greyhound mexico](https://commons.wikimedia.org/wiki/File:M8_Greyhound_mexico.jpg)
+- [M8 armored car side view](https://commons.wikimedia.org/wiki/File:M8_armored_car_side_view.jpg)
+- [Marder-III-Aberdeen.0004sryz.1](https://commons.wikimedia.org/wiki/File:Marder-III-Aberdeen.0004sryz.1.jpg)
+- [Opublikowane w Czołg rozpoznawczyTK (TKS) z 1975 (seria Typy Broni i Uzbrojenia)](https://commons.wikimedia.org/wiki/File:Opublikowane_w_Czo%C5%82g_rozpoznawczyTK_%28TKS%29_z_1975_%28seria_Typy_Broni_i_Uzbrojenia%29.jpg)
+- [Ordnance QF 2-pounder Gun, Marks IX & X, on Carriage QF 2-pounder, Mark II](https://commons.wikimedia.org/wiki/File:Ordnance_QF_2-pounder_Gun%2C_Marks_IX_%26_X%2C_on_Carriage_QF_2-pounder%2C_Mark_II.png)
+- [Panzer38t 44 yellow – Vadim Zadorozhny Tecnical Museum noBG](https://commons.wikimedia.org/wiki/File:Panzer38t_44_yellow_%E2%80%93_Vadim_Zadorozhny_Tecnical_Museum_noBG.jpg)
+- [Panzer III LW](https://commons.wikimedia.org/wiki/File:Panzer_III_LW.svg)
+- [Panzer III l](https://commons.wikimedia.org/wiki/File:Panzer_III_l.svg)
+- [Panzer II c](https://commons.wikimedia.org/wiki/File:Panzer_II_c.svg)
+- [Panzer IV G](https://commons.wikimedia.org/wiki/File:Panzer_IV_G.svg)
+- [Panzer I b](https://commons.wikimedia.org/wiki/File:Panzer_I_b.svg)
+- [Panzer VI B](https://commons.wikimedia.org/wiki/File:Panzer_VI_B.svg)
+- [Panzer VI tiger](https://commons.wikimedia.org/wiki/File:Panzer_VI_tiger.svg)
+- [Panzer V panther](https://commons.wikimedia.org/wiki/File:Panzer_V_panther.svg)
+- [Panzerkampfwagen T-34 747(r)](https://commons.wikimedia.org/wiki/File:Panzerkampfwagen_T-34_747%28r%29.png)
+- [Polisharmymuseum10 DSC1363](https://commons.wikimedia.org/wiki/File:Polisharmymuseum10_DSC1363.JPG)
+- [PzH GW IVb](https://commons.wikimedia.org/wiki/File:PzH_GW_IVb.svg)
+- [PzIV-011-BCD](https://commons.wikimedia.org/wiki/File:PzIV-011-BCD.jpg)
+- [PzIV-011-EFG](https://commons.wikimedia.org/wiki/File:PzIV-011-EFG.jpg)
+- [PzIV-011-HJ](https://commons.wikimedia.org/wiki/File:PzIV-011-HJ.jpg)
+- [PzIV-012-H-Variantes](https://commons.wikimedia.org/wiki/File:PzIV-012-H-Variantes.jpg)
+- [Rear View of T-34-85 in Gomel 7 May 2014](https://commons.wikimedia.org/wiki/File:Rear_View_of_T-34-85_in_Gomel_7_May_2014.jpg)
+- [Renault R 1935 - front](https://commons.wikimedia.org/wiki/File:Renault_R_1935_-_front.png)
+- [Renault R 1935 - side](https://commons.wikimedia.org/wiki/File:Renault_R_1935_-_side.png)
+- [SOMUA S 1935 - front](https://commons.wikimedia.org/wiki/File:SOMUA_S_1935_-_front.png)
+- [SOMUA S 1935 - side](https://commons.wikimedia.org/wiki/File:SOMUA_S_1935_-_side.png)
+- [SdKfz251-ZA](https://commons.wikimedia.org/wiki/File:SdKfz251-ZA.JPG)
+- [Sdkfz222-plan](https://commons.wikimedia.org/wiki/File:Sdkfz222-plan.gif)
+- [Sdkfz231(8-Rad)-plan](https://commons.wikimedia.org/wiki/File:Sdkfz231%288-Rad%29-plan.gif)
+- [Seitenansicht StuG III Ausf A](https://commons.wikimedia.org/wiki/File:Seitenansicht_StuG_III_Ausf_A.jpg)
+- [Sexton 25pdr S223813 pic05](https://commons.wikimedia.org/wiki/File:Sexton_25pdr_S223813_pic05.JPG)
+- [Sexton 25pdr S223813 pic2](https://commons.wikimedia.org/wiki/File:Sexton_25pdr_S223813_pic2.JPG)
+- [Sherman-g](https://commons.wikimedia.org/wiki/File:Sherman-g.jpg)
+- [ShermanFireflyAmersfoort](https://commons.wikimedia.org/wiki/File:ShermanFireflyAmersfoort.jpg)
+- [Sherman M4 (Airborne Museum) 03](https://commons.wikimedia.org/wiki/File:Sherman_M4_%28Airborne_Museum%29_03.JPG)
+- [Sherman a Bastogne 2](https://commons.wikimedia.org/wiki/File:Sherman_a_Bastogne_2.JPG)
+- [Sherman and cromwell silhouette](https://commons.wikimedia.org/wiki/File:Sherman_and_cromwell_silhouette.png)
+- [Spa43](https://commons.wikimedia.org/wiki/File:Spa43.jpg)
+- [Sturmhaubitze 42, September 1944](https://commons.wikimedia.org/wiki/File:Sturmhaubitze_42%2C_September_1944.jpg)
+- [T-26 from the Kubinka Museum 01](https://commons.wikimedia.org/wiki/File:T-26_from_the_Kubinka_Museum_01.jpg)
+- [T-26 from the Kubinka Museum 03](https://commons.wikimedia.org/wiki/File:T-26_from_the_Kubinka_Museum_03.jpg)
+- [T-34-57 tank](https://commons.wikimedia.org/wiki/File:T-34-57_tank.jpg)
+- [T-34-85 nva](https://commons.wikimedia.org/wiki/File:T-34-85_nva.svg)
+- [T-34 top view vector](https://commons.wikimedia.org/wiki/File:T-34_top_view_vector.svg)
+- [T-60 2](https://commons.wikimedia.org/wiki/File:T-60_2.jpg)
+- [T-70](https://commons.wikimedia.org/wiki/File:T-70.png)
+- [T34 armor sheme](https://commons.wikimedia.org/wiki/File:T34_armor_sheme.jpg)
+- [T70](https://commons.wikimedia.org/wiki/File:T70.svg)
+- [TKS Mechelinki 2631](https://commons.wikimedia.org/wiki/File:TKS_Mechelinki_2631.JPG)
+- [Tank, edit](https://commons.wikimedia.org/wiki/File:Tank%2C_edit.jpg)
+- [Tank in Gjirokastër](https://commons.wikimedia.org/wiki/File:Tank_in_Gjirokast%C3%ABr.jpg)
+- [Tanque M7](https://commons.wikimedia.org/wiki/File:Tanque_M7.jpg)
+- [The British Army in France 1940 F4590](https://commons.wikimedia.org/wiki/File:The_British_Army_in_France_1940_F4590.jpg)
+- [The British Army in North Africa 1940 E396](https://commons.wikimedia.org/wiki/File:The_British_Army_in_North_Africa_1940_E396.jpg)
+- [The British Army in North Africa 1942 E15488](https://commons.wikimedia.org/wiki/File:The_British_Army_in_North_Africa_1942_E15488.jpg)
+- [The British Army on Malta 1942 GM468](https://commons.wikimedia.org/wiki/File:The_British_Army_on_Malta_1942_GM468.jpg)
+- [Tiger Evolution](https://commons.wikimedia.org/wiki/File:Tiger_Evolution.jpg)
+- [Tiger Längsschnitt](https://commons.wikimedia.org/wiki/File:Tiger_L%C3%A4ngsschnitt.svg)
+- [UMMC Museum of Military Vehicles 13](https://commons.wikimedia.org/wiki/File:UMMC_Museum_of_Military_Vehicles_13.jpg)
+- [US War Dep Pamphlet -21-20 OUR RED ARMY ALLY April 1945 - TANKS GUNS p38 T-34 Joseph Stalin, p43 122mm Howitzer 152mm , p40 SU122 SU152, p41 SU76 SU85 - April 1945 WW2 USSR Soviet Russian PAM21-30 Public domain oGg0HSH1BMw](https://commons.wikimedia.org/wiki/File:US_War_Dep_Pamphlet_-21-20_OUR_RED_ARMY_ALLY_April_1945_-_TANKS_GUNS_p38_T-34_Joseph_Stalin%2C_p43_122mm_Howitzer_152mm_%2C_p40_SU122_SU152%2C_p41_SU76_SU85_-_April_1945_WW2_USSR_Soviet_Russian_PAM21-30_Public_domain_oGg0HSH1BMw.jpg)
+- [Universal carrier 'Puddle Jumper' T249393 pic1](https://commons.wikimedia.org/wiki/File:Universal_carrier_%27Puddle_Jumper%27_T249393_pic1.JPG)
+- [VTP1944-10-4](https://commons.wikimedia.org/wiki/File:VTP1944-10-4.jpg)
+- [Valentine XI](https://commons.wikimedia.org/wiki/File:Valentine_XI.JPG)
+- [Valentine armour](https://commons.wikimedia.org/wiki/File:Valentine_armour.jpg)
+- [Vehiculos](https://commons.wikimedia.org/wiki/File:Vehiculos.png)
+- [Vickers Mark VIA light tank – IWM Duxford (51293100174)](https://commons.wikimedia.org/wiki/File:Vickers_Mark_VIA_light_tank_%E2%80%93_IWM_Duxford_%2851293100174%29.jpg)
+- [Wojska niemieckie w Górach Dynarskich (2-526)](https://commons.wikimedia.org/wiki/File:Wojska_niemieckie_w_G%C3%B3rach_Dynarskich_%282-526%29.jpg)
+- [КВ-1 Гвардейский](https://commons.wikimedia.org/wiki/File:%D0%9A%D0%92-1_%D0%93%D0%B2%D0%B0%D1%80%D0%B4%D0%B5%D0%B9%D1%81%D0%BA%D0%B8%D0%B9.jpg)
+- [Кв-2 3](https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B2-2_3.jpg)
+- [Прверено. Мин нет](https://commons.wikimedia.org/wiki/File:%D0%9F%D1%80%D0%B2%D0%B5%D1%80%D0%B5%D0%BD%D0%BE._%D0%9C%D0%B8%D0%BD_%D0%BD%D0%B5%D1%82.jpg)
+- [Советский танковый десант на танке Т-60 в наступлении на Брянском фронте](https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BE%D0%B2%D0%B5%D1%82%D1%81%D0%BA%D0%B8%D0%B9_%D1%82%D0%B0%D0%BD%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D0%B4%D0%B5%D1%81%D0%B0%D0%BD%D1%82_%D0%BD%D0%B0_%D1%82%D0%B0%D0%BD%D0%BA%D0%B5_%D0%A2-60_%D0%B2_%D0%BD%D0%B0%D1%81%D1%82%D1%83%D0%BF%D0%BB%D0%B5%D0%BD%D0%B8%D0%B8_%D0%BD%D0%B0_%D0%91%D1%80%D1%8F%D0%BD%D1%81%D0%BA%D0%BE%D0%BC_%D1%84%D1%80%D0%BE%D0%BD%D1%82%D0%B5.jpg)
