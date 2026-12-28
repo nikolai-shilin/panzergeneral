@@ -1003,6 +1003,15 @@ The units of a battle are written with a small set of types. `lib/game/real.js` 
 | SU-76, SU-85, SU-100 | SU-122, T-34-85 | From 1944 the SU-76 went with the infantry, and the SU-85 and from January 1945 the SU-100 with the tanks. |
 | Yak-9, Pe-2 | La-5, Il-2 | The most numerous late Soviet fighter and the standard dive bomber. |
 | M10 | M18 | Most American tank destroyer battalions had the M10 in 1944, also those at Montélimar and Colmar. The 704th at Arracourt and the 827th at Hatten had the M18. |
+| Sd.Kfz. 231, Puma | Sd.Kfz. 222 | The eight-wheelers of the armoured reconnaissance battalions, about one car in four to 1943; the Puma from 1944 only with a few divisions, such as the 2nd Panzer and Panzer Lehr. |
+| T-34 of 1941, T-28 | T-34, T-26 | The first T-34 with the small turret and one big hatch, all of them to June 1942 and some into that autumn; the three-turreted T-28 of the 20th Tank Brigade at Summa and of the 10th Tank Division at Dubno. |
+| Valentine, Stuart, Sherman M4A2 (76) with Soviet crews | T-70, T-34-85 | Sent by sea and through Persia: light tanks in the Caucasus and the Kuban, Shermans with the guards mechanised corps from Iași to Vienna and at Memel. |
+| Sherman (76), M36 | Sherman, M18 | The long 76 mm gun from Operation Cobra on; the M36 of the 814th, 703rd and 702nd Tank Destroyer Battalions in the Ardennes. |
+| Daimler, Marmon-Herrington | Humber | Armoured car regiments: South African built cars in the desert to 1942, Daimlers from Alamein on. |
+| Cruiser Mk II, Matilda I | Crusader, Matilda | The 1st Armoured Division in France and at Calais, Libya in the first winter; most tanks of the counterattack at Arras were the small Matilda I. |
+| FCM 36, M11/39 | Hotchkiss H39, M13/40 | The 7th tank battalion at Bulson near Sedan; Egypt and Bardia in the first winter. |
+| Ferdinand, Brummbär | Tiger, StuG | Panzerjäger-Regiment 656 at Ponyri and Zaporizhzhia, Sturmpanzer-Abteilung 216 at Ponyri and Anzio. |
+| Turán | Panzer IV | The Hungarian 2nd Armoured Division at Torda. |
 
 ## Bent for play
 

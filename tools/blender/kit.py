@@ -16,7 +16,7 @@ D, O = bpy.data, bpy.context
 # what a surface is made of: the paint code of lib/three/models.js and a colour (None: the vehicle's own paint)
 STUFF = {
     'paint': (1, None), 'steel': (0, '#4a4844'), 'worn': (0, '#77706a'), 'rubber': (0, '#2b2a28'), 'wood': (0, '#6a5239'), 'dark': (0, '#1f1e1c'), 'black': (0, '#0f0e0d'),
-    'link': (0, '#443e36'), 'pad': (0, '#2a2724'), 'rust': (0, '#54423a'), 'glass': (4, '#1b2529'), 'lens': (4, '#5f6766'), 'canvas': (8, '#6f694e'), 'strap': (8, '#54503a'), 'leather': (8, '#4a3524'),
+    'link': (0, '#443e36'), 'pad': (0, '#2a2724'), 'rust': (0, '#4a3b34'), 'glass': (4, '#1b2529'), 'lens': (4, '#5f6766'), 'canvas': (8, '#6f694e'), 'strap': (8, '#54503a'), 'leather': (8, '#4a3524'),
     'white': (0.5, '#dfddd0'), 'red': (0.5, '#a5382c'), 'mark': (0.5, '#1b1b1a'), 'brass': (0, '#8f7a42'), 'yellow': (0.5, '#c79b2c'), 'navy': (0.5, '#26304a'), 'blue': (0.5, '#2f4a80'), 'sky': (0.5, '#a9b5a4'), 'olive': (0.5, '#454a34'), 'skin': (12, '#b58a6c'), 'jacket': (8, '#5d442e'), 'wool': (8, '#8a8068'), 'mask': (0, '#3a3a34'),
     'fins': (0, '#5a5650'), 'case': (0, '#6b6d6c'), 'bomb': (0, '#4d5238'),
 }
@@ -69,7 +69,32 @@ class Kit:
         if o.name not in O.scene.collection.objects: O.scene.collection.objects.link(o)
         me = D.meshes.new_from_object(o.evaluated_get(O.evaluated_depsgraph_get()), preserve_all_data_layers=True, depsgraph=O.evaluated_depsgraph_get()); o.modifiers.clear(); o.data = me; return o
 
-    def back(self): [O.scene.collection.objects.link(o) for o in self.objs if o.name not in O.scene.collection.objects]; return self
+    def tuck(self):
+        """links of a track that would show through the mudguard above them are pressed down under it; a run that lies in the open stays"""
+        L = [i for i in self.inst if i['move'] and i['move'][0] == 'next']; parts = {}
+        if not L: return
+        moved = {i['group'] for i in self.inst}; v, f = [], []
+        for o in self.objs:
+            if o['group'] in moved: continue
+            for m in (Matrix(), Matrix.Diagonal((1, 1, -1, 1))) if o['group'] == 'half' else (Matrix(),):
+                n = len(v); v += [m @ o.matrix_world @ p.co for p in o.data.vertices]; f += [[n + q for q in p.vertices] for p in o.data.polygons]
+        tree = BVHTree.FromPolygons(v, f); up = V((0, 1, 0))
+        for o in self.objs: parts.setdefault(o['group'], []).extend(o.matrix_world @ p.co for p in o.data.vertices)
+        def over(i):  # how far the link stands above the plate it should run under
+            if abs((i['m'].to_3x3() @ up).y) < .8: return 0
+            c, P = i['m'].translation, [i['m'] @ p for p in parts[i['group']]]; H = [(p, tree.ray_cast(p + up * .0005, -up, .16)[0]) for p in P]; H = [p.y - h.y for p, h in H if h and c.y < h.y]
+            under = sum(bool(tree.ray_cast(p + up * .0005, up, .30)[0]) for p in P)
+            return min(max(H) + .005, .05) if H and max(H) > .002 and under > len(P) * .45 else 0
+        # each side is one closed run in the order of its links
+        a = 0
+        while a < len(L):
+            b = a + 1
+            while L[b - 1]['move'][1] == 1: b += 1
+            D = [over(i) for i in L[a:b]]; n = len(D); E = [max(D[(j + d) % n] * (1 - abs(d) * .22) for d in range(-4, 5)) for j in range(n)]
+            for i, e in zip(L[a:b], E): i['m'] = Matrix.Translation((0, -e, 0)) @ i['m']
+            a = b
+
+    def back(self): self.tuck(); [O.scene.collection.objects.link(o) for o in self.objs if o.name not in O.scene.collection.objects]; return self
 
     def mesh(self, verts, faces):
         me = D.meshes.new('m'); me.from_pydata([tuple(v) for v in verts], [], faces); bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5); bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
@@ -78,6 +103,33 @@ class Kit:
 
     # ---- parts made once at the origin (group) and placed many times
     def put(self, group, m, layer='body', move=None, spin=False): self.inst.append(dict(group=group, m=m, layer=layer, move=move, spin=spin))
+
+    @staticmethod
+    def pairs(P):
+        """a function that goes evenly from pair to pair (from, to) and on at the same distance beyond the ends"""
+        P = sorted(P)
+        return lambda v: next((lerp(b, d, (v - a) / (c - a)) for (a, b), (c, d) in zip(P, P[1:]) if a <= v <= c), v + (P[0][1] - P[0][0] if v < P[0][0] else P[-1][1] - P[-1][0])) if P else v
+
+    def warp(self, objs, x=(), y=(), z=()):
+        """stretches parts along an axis by such pairs: how a hull is brought onto the lines of its drawing"""
+        for i, P in enumerate((x, y, z)):
+            if not P: continue
+            f = self.pairs(P)
+            for o in objs:
+                for v in o.data.vertices: v.co[i] = math.copysign(f(abs(v.co[i])), v.co[i]) if i == 2 else f(v.co[i])
+
+    def widen(self, objs, P):
+        """makes parts wider or narrower by their height: P = pairs (height, factor), even in between and constant beyond"""
+        f = self.factor(P)
+        for o in objs:
+            for v in o.data.vertices: v.co.z *= f(v.co.y)
+
+    @staticmethod
+    def factor(P):
+        P = sorted(P)
+        return lambda y: P[0][1] if y <= P[0][0] else next((lerp(b, d, (y - a) / (c - a)) for (a, b), (c, d) in zip(P, P[1:]) if a <= y <= c), P[-1][1])
+
+    def remap(self, n, **q): self.warp(self.objs[n:], **q) # the parts made since the n-th
 
     def wheel(self, group, x, y, z, r, steer=0): self.put(group, place(x, y, z, ry=PI if z < 0 else 0), move=[x, y, r, 1 + steer], spin=True)
 
@@ -162,11 +214,36 @@ class Kit:
             rings.append(r)
         return self.loft(rings, stuff, angle=80, at=at)
 
-    def cut(self, o, *tools):
-        """take other parts out of a part"""
+    def cut(self, o, *tools, stuff=False):
+        """take other parts out of a part; stuff: the new faces keep the material of the tool"""
         for t in tools:
-            m = o.modifiers.new('x', 'BOOLEAN'); m.object = t; m.operation = 'DIFFERENCE'; m.solver = 'EXACT'; self.apply(o); self.objs.remove(t); D.objects.remove(t); O.scene.collection.objects.unlink(o)
+            m = o.modifiers.new('x', 'BOOLEAN'); m.object = t; m.operation = 'DIFFERENCE'; m.solver = 'EXACT'; m.material_mode = 'TRANSFER' if stuff else 'INDEX'; self.apply(o); self.objs.remove(t); D.objects.remove(t); O.scene.collection.objects.unlink(o)
         o.data.shade_smooth(); o.data.set_sharp_from_angle(angle=math.radians(35)); return o
+
+    # ---- muzzle brakes: a hollow body turned about the barrel, with openings from side to side, so that one looks through it
+    BRAKES = {
+        # the long 88 and the Panther's 75: a collar, a flare with a narrowing window, a baffle and a round front room
+        'long': ([(1.0, 0), (1.22, .004), (1.22, .10), (1.10, .115), (1.12, .19), (1.52, .42), (1.62, .49), (1.60, .54), (1.52, .575), (1.60, .63), (1.72, .70), (1.74, .78), (1.74, .90), (1.66, .96), (1.46, 1.0)], [(.20, .92), (.44, 1.30), (.60, 1.42), (.93, 1.42)], (.485, .575), [[(.215, .36), (.455, .92)], [(.605, .98), (.915, .98)]]),
+        # Pak 40, StuG and Panzer IV: two flanged discs, short rooms
+        'pak': ([(1.0, 0), (1.20, .006), (1.20, .12), (1.30, .16), (1.42, .25), (1.90, .385), (1.98, .42), (1.98, .485), (1.88, .515), (1.60, .545), (1.62, .60), (1.90, .665), (1.98, .71), (1.98, .90), (1.90, .96), (1.66, 1.0)], [(.13, 1.02), (.30, 1.26), (.50, 1.30), (.93, 1.62)], (.40, .50), [[(.165, .66), (.375, .86)], [(.565, .98), (.84, .98)]]),
+        # the round bulb of the Panzer IV F2
+        'bulb': ([(1.0, 0), (1.2, .02), (1.62, .16), (1.98, .34), (2.12, .52), (2.0, .72), (1.72, .88), (1.36, 1.0)], [(.14, .9), (.34, 1.55), (.56, 1.7), (.86, 1.35)], None, [[(.30, .92), (.76, 1.05)]]),
+        # one room only
+        'one': ([(1.0, 0), (1.25, .02), (1.62, .20), (1.72, .32), (1.72, .84), (1.60, .96), (1.40, 1.0)], [(.16, .9), (.32, 1.36), (.90, 1.36)], None, [[(.28, .98), (.80, .98)]]),
+    }
+    def muzzle(self, kind, x, y, z, r, bore, l, at=None):
+        """r: the barrel's radius where the brake starts; bore: its calibre halved; l: length"""
+        out, room, wall, wins = self.BRAKES[kind]; b = bore * 1.22; n = 24 * (3 if self.hi else 1)
+        inn = [(l, b), (l * room[-1][0], b)]; P = [(u * l, q * r) for u, q in room]; rad = lambda u: next((lerp(a[1], c[1], (u - a[0]) / (c[0] - a[0])) for a, c in zip(P, P[1:]) if a[0] <= u <= c[0]), P[-1][1])
+        if wall: w0, w1 = wall[0] * l, wall[1] * l; inn += [P[-1]] + [q for q in P[::-1][1:] if q[0] > w1] + [(w1, rad(w1)), (w1, b), (w0, b), (w0, rad(w0))] + [q for q in P[::-1] if q[0] < w0]
+        else: inn += P[::-1]
+        inn += [(P[0][0], b), (0, b)]; ring = [(q * r, u * l) for q, u in out] + [(q, u) for u, q in inn]; ring.append(ring[0])
+        me = self.mesh([(u, q * math.cos(t / n * 2 * PI), q * math.sin(t / n * 2 * PI)) for q, u in ring[:-1] for t in range(n)], [(a * n + i, a * n + (i + 1) % n, c * n + (i + 1) % n, c * n + i) for a in range(len(ring) - 1) for c in [(a + 1) % (len(ring) - 1)] for i in range(n)])
+        M4 = Matrix.Translation((x, y, z)) if at is None else at @ Matrix.Translation((x, y, z)); o = self.add(me, 'paint', angle=38, at=M4); T = []
+        for (u0, h0), (u1, h1) in wins:
+            q = rounded([(u0 * l, -h0 * r), (u1 * l, -h1 * r), (u1 * l, h1 * r), (u0 * l, h0 * r)], min(h0, h1) * r * .5, 6 if self.hi else 3); m = len(q); v = [(a, c, s * r * 3) for s in (-1, 1) for a, c in q]
+            T.append(self.add(self.mesh(v, [tuple(range(m)), tuple(range(m, 2 * m))] + [(i, (i + 1) % m, m + (i + 1) % m, m + i) for i in range(m)]), 'paint', at=M4))
+        self.cut(o, *T); return o
 
     # ---- small things, seen only in the fine pass unless they are big
     def bolts(self, a, b, n, d, r=.016, h=None, stuff='paint', low=False, sides=6):

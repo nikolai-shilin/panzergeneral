@@ -86,8 +86,8 @@ def mod(o, t, **k):
 
 # how a garment is cut: how far it goes down (z), how wide it is let out over the body, how much longer its cloth is than the body
 CUTS = {
-    'jacket-us': dict(low=-.035, ease=.016, more=.16, sleeve=.475), 'jacket-tunic': dict(low=-.17, ease=.016, more=.15, sleeve=.475), 'jacket-coat': dict(low=-.40, ease=.024, more=.11, sleeve=.48),
-    'trousers-us': dict(low=-.62, ease=.026, more=.18), 'trousers-boots': dict(low=-.50, ease=.019, more=.18), 'trousers-breeches': dict(low=-.47, ease=.017, more=.18, wide=.035),
+    'jacket-us': dict(low=-.035, ease=.027, more=.20, sleeve=.475), 'jacket-tunic': dict(low=-.17, ease=.025, more=.19, sleeve=.475), 'jacket-coat': dict(low=-.40, ease=.031, more=.14, sleeve=.48),
+    'trousers-us': dict(low=-.62, ease=.026, more=.18), 'trousers-boots': dict(low=-.50, ease=.024, more=.21), 'trousers-breeches': dict(low=-.47, ease=.017, more=.18, wide=.035),
 }
 def garment(name):
     C = CUTS[name]; top = name.startswith('jacket'); sc = bpy.context.scene; b = load('body'); g = b.copy(); g.data = b.data.copy(); g.name = name; sc.collection.objects.link(g); g.vertex_groups.clear()
@@ -147,5 +147,5 @@ PI_ = math.pi
 
 if __name__ == '__main__':
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    if sys.argv[1] == 'body': a = 'macrodetails/'; body({a + 'caucasian-male-young': .75, a + 'caucasian-male-old': .25, a + 'universal-male-young-averagemuscle-averageweight': .45, a + 'universal-male-young-maxmuscle-averageweight': .4, a + 'universal-male-old-averagemuscle-averageweight': .15, a + 'proportions/male-young-averagemuscle-averageweight-idealproportions': .4})
+    if sys.argv[1] == 'body': a = 'macrodetails/'; body({a + 'caucasian-male-young': .75, a + 'caucasian-male-old': .25, a + 'universal-male-young-averagemuscle-averageweight': .80, a + 'universal-male-young-maxmuscle-averageweight': .05, a + 'universal-male-old-averagemuscle-averageweight': .15, a + 'proportions/male-young-averagemuscle-averageweight-idealproportions': .4})
     else: garment(sys.argv[1])

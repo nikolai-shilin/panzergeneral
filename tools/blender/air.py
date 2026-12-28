@@ -1,6 +1,7 @@
 # The parts every aircraft is made of, in the measures of lib/three/planes.js: s metres behind the tip of the nose, y above the line
 # of the propeller, z to the side. Sheets of the skin, rivets, soot and dirt are drawn into the baked sheet by Air.draw.
 from kit import *
+from tails import TAILS
 
 NACA = lambda u: 10 * (.2969 * math.sqrt(max(u, 0)) - .126 * u - .3516 * u * u + .2843 * u ** 3 - .1036 * u ** 4)
 def foil(u, up): return (.5 * NACA(u) if up else -.5 * NACA(u)) + .72 * u * (1 - u) ** 1.2  # share of the thickness
@@ -24,7 +25,7 @@ def through(pts):
 
 
 class Air:
-    def __init__(self, k, N): self.k, self.N, self.lines, self.soot, self.seed = k, N, [], [], 1; self.X = lambda s: N - s; self.glazed = False; self.fz = 0
+    def __init__(self, k, N, land='g'): self.k, self.N, self.lines, self.soot, self.seed = k, N, [], [], 1; self.land = land; self.X = lambda s: N - s; self.glazed = False; self.fz = 0
 
     def ring(self, x, t, l, w, q=1, n=28, g=0):
         m, h = (t + l) / 2, (t - l) / 2 + g; out = []
@@ -32,7 +33,8 @@ class Air:
         return out
 
     # ---- body: sections (s, top, bottom, half width, squareness)
-    def body(self, sec, n=30, m=28, stuff='paint'):
+    def body(self, sec, n=30, m=28, stuff='paint', tail=None):
+        self.shape = q = TAILS.get(tail); sec = [e for e in sec if e[0] < q['body'][0][0]] + q['body'] if q and 'body' in q else sec
         sec = [tuple(q) + (1,) * (5 - len(q)) for q in sec]; self.fus = through(sec); a, b = sec[0][0], sec[-1][0]; self.ends = (a, b); n, m = (n * 3, m * 3) if self.k.hi else (n, m)
         o = self.k.loft([self.ring(self.X(s), *self.fus(s)[1:], n=m) for s in spread(n, a, b)], stuff, angle=70); self.o = [o]; return o
     def side(self, s, y): _, t, l, w, q = self.fus(s); d = min(.995, abs(y - (t + l) / 2) / ((t - l) / 2)); return w * (1 - d ** (2 / q)) ** (q / 2)
@@ -55,31 +57,57 @@ class Air:
     def skin(self, S, fin=False, n=13, root=0, flare=0, stuff='paint'):
         """the skin of one side; flare: how far it swells where it meets the body at z = root"""
         n = n * 2 if self.k.hi else n; U = [(1 - math.cos(i / n * PI)) / 2 for i in range(n + 1)]; Z = list(S['Z'])
-        if flare: Z = sorted(set([z for z in Z if not root - .02 < z < root + flare] + [root + flare * q for q in (0, .12, .3, .55, 1)]))
+        if flare: Z = sorted(set([z for z in Z if not root - .02 < z < root + flare] + [root + flare * q for q in (0, .07, .15, .24, .35, .48, .64, .82, 1)]))
         if self.k.hi: Z = sorted(set(Z + [lerp(a, b, t) for a, b in zip(Z, Z[1:]) for t in (.25, .5, .75)]))
         R = []
         for z in Z:
             _, s, c, y, t = S['at'](z); f = max(0, 1 - max(0, z - root) / flare) ** 2 if flare else 0; r = []
             for u, up in [(u, True) for u in U] + [(u, False) for u in U[-2:0:-1]]:
-                v = y + foil(u, up) * t if not fin else (.5 if up else -.5) * NACA(u) * t; v += (f * .13 * math.sin(PI * min(1, u * 1.05)) ** .7 if up else -f * .05 * math.sin(PI * u)); w = s + u * c * (1 + .16 * f); r.append(V((self.X(w), z, v) if fin else (self.X(w), v, z)))
+                v = y + foil(u, up) * t if not fin else (.5 if up else -.5) * NACA(u) * t; v += (f * .13 * math.sin(PI * min(1, u * 1.05)) ** .7 if up else -f * .05 * math.sin(PI * u)); w = s + u * c * (1 + .07 * f); r.append(V((self.X(w), z, v) if fin else (self.X(w), v, z)))
             R.append(r)
         o = self.k.loft(R, stuff, caps=(False, True), angle=55); self.o.append(o); return o
     def wing(self, st, round=.5, blunt=.45, cuts=(), flare=.35, stuff='paint', **k):
         S = self.w = self.surface(st, round, blunt); z = .3
         while z < 1.2 and self.side(st[0][1] + st[0][2] * .4, S['at'](z)[3]) > z: z += .02
         self.root = z; self.k.to('half'); o = self.skin(S, root=z - .03, flare=flare, stuff=stuff, **k); self.k.to(); self.cuts(S, 'w', cuts); return o
-    def tail(self, st, round=.35, blunt=.45, hinge=.6, stuff='paint'):
-        S = self.t = self.surface(st, round, blunt); self.k.to('half'); o = self.skin(S, n=9, stuff=stuff); self.k.to(); self.cuts(S, 't', [(st[0][0] + .12, S['b'] - round * .55, hinge)]); return o
     def cuts(self, S, name, cuts):
         for z0, z1, u, *e in cuts: self.lines += [(name, 'u', u, z0, z1, 0, 1), (name, 'z', z0, u, 1, 0, 1), (name, 'z', z1, u, 1, 0, 1)]
-    def fin(self, st, t=.09, hinge=None, stuff='paint', round=.5, blunt=.55, z=0):
-        """outline from the side: (y, s of the front, s of the back)"""
-        f = through(st); a, b = st[0][0], st[-1][0]
-        def at(y): _, s0, s1 = f(y); u = max(0, (y - b + round) / round); c = max(.05, math.sqrt(max(0, 1 - u * u))); w = s1 - s0; return [y, s0 + w * blunt * (1 - c), w * c, 0, t * (1 - .6 * (y - a) / (b - a)) * (.3 + .7 * c)]
-        self.f = S = dict(at=at, Z=spread(10, a, b - round) + [b - round + round * math.sin(i / 8 * PI / 2) for i in range(1, 9)], a=a, b=b, T=np.array([at(y) for y in np.linspace(a, b, 200)])); self.k.to('half' if z else 'main'); o = self.skin(S, fin=True, n=10, stuff=stuff); self.hinge = hinge; self.fz = z
-        if z: # a pair, at the ends of the tail
+    def halves(self, at, Z, part, n, fin=False, stuff='paint'):
+        """a surface with its flap: part(z) gives the shares of the chord it covers there, front and back"""
+        n = n * 2 if self.k.hi else n; R = []
+        for z in Z:
+            _, s, c, y, t = at(z); a, b = part(z); U = [a + (b - a) * (1 - math.cos(i / n * PI)) / 2 for i in range(n + 1)]; r = []
+            for u, up in [(u, True) for u in U] + [(u, False) for u in U[::-1]]:
+                e = min(1, (u - a) * c / .03) if a > .001 else 1; e = math.sqrt(max(.05, 1 - (1 - e) ** 2)) # the flap's own nose is round
+                v = (y + foil(u, up) * t * e) if not fin else (.5 if up else -.5) * NACA(u) * t * e; r.append(V((self.X(s + u * c), z, v) if fin else (self.X(s + u * c), v, z)))
+            R.append(r)
+        o = self.k.loft(R, stuff, angle=42); self.o.append(o); return o
+    def tail(self, st, round=.35, blunt=.45, hinge=.6, stuff='paint'):
+        """tailplane and elevator, a slit between them; the elevator's tip reaches forward, its root is cut away for the rudder"""
+        d, y = (self.shape or {}).get('at', (0, None)); st = [(q[0], q[1] + d, q[2], q[3] if y is None else y + q[3] - st[0][3], *q[4:]) for q in st]
+        S = self.t = self.surface(st, round, blunt); b = S['b']; k = self.k; k.to('half'); g = .003; sh = lambda z: st[0][1] + st[0][2] * hinge + ((st[-1][1] + st[-1][2] * hinge) - (st[0][1] + st[0][2] * hinge)) * z / b
+        zh = b - max(.16, round * .55); u = lambda z, e: (lambda r: min(.97, max(.03, (sh(z) + e - r[1]) / r[2])))(S['at'](z)); fine = lambda Z: sorted(set(Z + [lerp(p, q, t) for p, q in zip(Z, Z[1:]) for t in (.25, .5, .75)])) if k.hi else Z
+        self.halves(S['at'], fine(sorted({q for q in S['Z'] if q < zh - .02} | {zh - g})), lambda z: (0, u(z, -g)), 8, stuff=stuff)
+        z0 = .05; back = lambda z: 1 - max(0, .30 - z) * .8 / S['at'](z)[2]
+        self.halves(S['at'], fine(sorted({q for q in S['Z'] if z0 < q < zh - .02} | {z0, .16, .30, zh - g})), lambda z: (u(z, g), back(z)), 7, stuff=stuff)
+        o = self.halves(S['at'], fine(sorted({q for q in S['Z'] if q > zh + .01} | {zh, zh + .01})), lambda z: (0, 1), 9, stuff=stuff); k.to(); return o
+    def fin(self, st=None, t=.09, hinge=None, stuff='paint', round=.5, blunt=.55, z=0):
+        """fin and rudder after the outline in tails.py, the rudder down to the keel"""
+        q = self.shape; L, B = through(q['le']), through(q['te']); round = q['round']; h0, h1 = q['hinge']; a, b = q['te'][0][0], q['te'][-1][0]; l0 = q['le'][0][0]; H = lambda y: h0 + (h1 - h0) * (y - a) / (b - a); k = self.k
+        def at(y):
+            s0 = L(y)[1] if y >= l0 else min(q['le'][0][1] + (l0 - y) * 3, H(y) - .12) if not z else L(y)[1]; s1 = B(y)[1]; u = max(0, (y - b + round) / round); c = max(.05, math.sqrt(max(0, 1 - u * u))); w = s1 - s0
+            return [y, s0 + w * blunt * (1 - c), w * c, 0, t * (1 - .55 * max(0, y - l0) / (b - l0)) * (.35 + .65 * c)]
+        Z = sorted({*(p[0] for p in q['te'][:-1]), *(p[0] for p in q['le'] if p[0] < b - round), *spread(7, a, b - round), *spread(7, a, a + .3), *(b - round + round * math.sin(i / 9 * PI / 2) for i in range(1, 10))}); Z = [y for i, y in enumerate(Z) if not i or y - Z[i - 1] > .004]
+        if k.hi: Z = sorted(set(Z + [lerp(p, r, .5) for p, r in zip(Z, Z[1:])]))
+        self.f = S = dict(at=at, Z=Z, a=a, b=b, T=np.array([at(y) for y in np.linspace(a, b, 240)])); self.hinge, self.fz, self.hs = None, z, h0; self.tip = (at(b - .02)[1] + at(b - .02)[2] * .4, b - .01); yh = q['horn'] or b + 1; g = .003
+        share = lambda y, e: (lambda r: min(.98, max(.02, (H(y) + e - r[1]) / r[2])))(at(y)); k.to('half' if z else 'main'); n = self.nf = len(self.o)
+        self.halves(at, [y for y in Z if y < yh - .015] + ([yh - g] if q['horn'] else []), lambda y: (0, share(y, -g)), 9, True, stuff)
+        self.halves(at, [y for y in Z if y < yh - .015] + ([yh - g] if q['horn'] else []), lambda y: (share(y, g), 1), 8, True, stuff)
+        r = len(self.o) - (len(self.o) - n) // 2
+        if q['horn']: self.halves(at, [yh - .0] + [y for y in Z if y > yh + .01], lambda y: (0, 1), 10, True, stuff)
+        for o in self.o[n:]:
             for v in o.data.vertices: v.co.z += z
-        self.k.to(); return o
+        k.box(.05, .035, .012, self.X(B(max(a, .35 if not z else a + .5))[1] + .01), .35 if not z else a + .5, z, stuff, bevel=.004); k.to(); self.rudder = self.o[r:]; return self.o[n] # the lamp or trim tab's horn at the back
 
     # ---- paint: the skin is cut along a band and the band gets another colour
     def band(self, objs, axis, a, b, stuff, test=None):
@@ -93,26 +121,41 @@ class Air:
                 if a < c.dot(no) < b and (not test or test(c, f.normal)): f.material_index = n
             bm.to_mesh(me); bm.free()
 
-    # ---- hood: glass over sections (s, top, sill, half width, squareness), with frames over some of them
-    def hood(self, sec, posts=(), rails=(), r=.017, crew=(), stuff='paint', dark=True):
-        k = self.k; sec = [tuple(q) + (.9,) * (5 - len(q)) for q in sec]; n = 18
-        def at(q, a): s, t, l, w, p = q; c, z = math.cos(a), math.sin(a); return V((self.X(s), l + max(0, c) ** p * (t - l), math.copysign(abs(z) ** p, z) * w))
-        hoop = lambda q, m=n: [at(q, a) for a in spread(m + 1, -PI / 2, PI / 2)]; f = through(sec); dense = sorted({round(s, 3) for a, b in zip(sec, sec[1:]) for s in spread(4, a[0], b[0])}); k.to(layer='glass'); o = k.loft([hoop(f(s)) for s in dense], 'glass', caps=(False, False), closed=False, angle=50); o['decal'] = 1; k.to(layer='body')
-        for i in posts: k.rod(hoop(sec[i], 12), r, stuff, seg=6, curve=False)
+    def rudder_bands(self, cols, s0, s1):
+        """upright bands over the whole rudder from s0 to its back edge s1"""
+        w = (s1 - s0) / len(cols)
+        for i, c in enumerate(cols): self.band(self.rudder, (-1, 0, 0), (s0 + i * w if i else 0) - self.N, (s0 + i * w + w if i < len(cols) - 1 else 99) - self.N, c)
+
+    # ---- hood: glass over sections (s, top, sill, half width, squareness), with flat strips of frame over some of them. Where a rail runs
+    # along both sides of the roof the panes between are nearly flat, as they were; crew [(s, y of the eyes)...]: opens the fuselage below
+    def hood(self, sec, posts=(), rails=(), r=.017, crew=(), stuff='paint', well=None):
+        k = self.k; sec = [tuple(q) + (.9,) * (5 - len(q)) for q in sec]; sec = [(s, t, min(l, max(self.top(s, w) + .012, l - .12)), w, p) for s, t, l, w, p in sec]; n = 24; g0 = next((g for i0, i1, g in rails if g and i0 and i1 - i0 > 1), None); flat = .78 if g0 else 0; f = through(sec)
+        def raw(a, p): c, z = math.cos(a), math.sin(a); return V((max(0, c) ** p, math.copysign(abs(z) ** p, z)))
+        def at(q, a, d=0, ds=0): # d: how far outside the glass
+            s, t, l, w, p = f(min(max(q[0] + ds, sec[0][0]), sec[-1][0])); u = raw(a, p); e = 1e-3; tn = raw(a + e, p) - raw(a - e, p)
+            if flat:
+                A0 = g0 * PI / 2; K = raw(A0, p); K.x = lerp(K.x, 1, .35); m = min(1, abs(a) / A0)
+                v = V((lerp(1.02, K.x, m * m), K.y * m)) if abs(a) <= A0 else V((K.x * (1 - (abs(a) - A0) / (PI / 2 - A0)), lerp(K.y, 1, (abs(a) - A0) / (PI / 2 - A0)))); v.y = math.copysign(v.y, a); u = u.lerp(v, flat)
+            N2 = V((u.x * max(.05, t - l), u.y * w)); N2 = N2 + V((u.x * w * .4, u.y * (t - l) * .2)); N2 = N2.normalized() if N2.length else V((1, 0)); return V((self.X(q[0] + ds), l + u.x * (t - l) + N2.x * d, u.y * w + N2.y * d))
+        A_ = sorted(set([round(q, 4) for q in spread(n + 1, -PI / 2, PI / 2)] + ([round(q * g0 * PI / 2, 4) for q in (-1, 1)] if g0 else []))); dense = sorted({round(s, 3) for a, b in zip(sec, sec[1:]) for s in spread(4, a[0], b[0])})
+        k.to(layer='glass'); o = k.loft([[at((s,), a) for a in A_] for s in dense], 'glass', caps=(False, False), closed=False, angle=24 if flat else 50); o['decal'] = 1; k.to(layer='body'); w = r * 1.08; out, inn = .007, -.016
+        def strip(P): k.loft(P, stuff, angle=40)
+        for i in posts: q = sec[i]; ww = w * (1.25 if i == 1 else 1); strip([[at(q, a, out, -ww), at(q, a, out, ww), at(q, a, inn, ww), at(q, a, inn, -ww)] for a in A_])
         for i0, i1, g in rails:
-            for q in ((-1, 1) if g else (1,)): k.rod([at(p, q * g * PI / 2) for p in sec[i0:i1 + 1]], r, stuff, seg=6, curve=False)
-        for q in (-1, 1): k.rod([at(f(s), q * PI / 2) for s in dense], r * 1.2, stuff, seg=6, curve=False)
-        a, b = sec[0][0], sec[-1][0]
-        if dark: # an open well below the glass
-            R = [[V((self.X(s), self.top(s, z) + .012, z)) for z in spread(7, -w, w)] for s in spread(9, a + (b - a) * .1, a + (b - a) * .86) for w in [f(s)[3] * .86]]; k.loft(R, 'dark', caps=(False, False), closed=False)
-        for s, y in crew: self.pilot(s, y)
-    def pilot(self, s, y, jacket='jacket', y0=None):
-        k = self.k; x = self.X(s); m = getattr(self, 'slim', 1)
-        k.pod(.235, .27, .2, x, y + .07, 0, 'leather', e=.95, n=14); k.pod(.1, .17, .13, x + .075, y + .035, 0, 'skin', e=.8, n=12); k.pod(.05, .07, .2, x + .115, y + .085, 0, 'lens', e=.6, n=12); k.pod(.1, .075, .1, x + .11, y - .01, 0, 'mask', e=.8, n=10)
-        for q in (-1, 1): k.pod(.08, .09, .035, x - .005, y + .05, q * .1, 'dark', n=8); k.pod(.2, .34, .15, x + .02, y - .27, q * .2 * m, jacket, n=10, lump=.05); k.rod([(x + .12, y - .42, q * .09), (x + .115, y - .16, q * .1), (x - .02, y - .085, q * .11), (x - .13, y - .2, q * .1)], .016, 'strap', seg=4)
-        k.pod(.25, .46, .38 * m, x, y - .3, 0, jacket, e=.75, n=16, lump=.04, seed=3); k.pod(.2, .1, .24, x - .01, y - .1, 0, 'wool', n=12, lump=.06)
-        k.box(.05, .72, .4 * m, x - .19, y - .22, 0, 'steel', bevel=.02, rz=.1); k.pod(.07, .16, .22, x - .16, y + .1, 0, 'leather', e=.5)
-        k.prism([(x + .42, y - .3), (x + .42, y - .08), (x + .5, y - .04), (x + .72, y - .12), (x + .72, y - .3)], -.24 * m, .24 * m, 'black', bevel=.02); k.box(.12, .1, .07, x + .5, y + .01, 0, 'dark', bevel=.01); k.box(.004, .1, .09, x + .46, y + .09, 0, 'glass', bevel=0, rz=.5)
+            S = [s for s in dense if sec[i0][0] - .001 <= s <= sec[i1][0] + .001]
+            for q in ((-1, 1) if g else (1,)):
+                P = []
+                for s in S: h = f(s); da = w * .9 / max(.12, (h[3] + h[1] - h[2]) / 2); a = q * g * PI / 2; P.append([at((s,), a - da, out), at((s,), a + da, out), at((s,), a + da, inn), at((s,), a - da, inn)])
+                strip(P)
+        ends = lambda s, e, q: [[V((self.X(s + e), self.top(s + e, .8 * f(s)[3]) + d, q * (f(s)[3] * .8 + g))) for d, g in ((.002, 0), (-.03, .01), (-.03, -.02), (.002, -.02))]] # its ends run into the skin
+        for q in (-1, 1): strip(ends(dense[0], -.09, q) + [[V((self.X(s), yy, q * (h[3] + g))) for yy, g in ((h[2] + .020, .002), (lo, .006), (lo, -.020), (h[2] + .020, -.016))] for s in dense for h in [f(s)] for lo in [min(h[2] - .016, self.top(s, h[3] + .006) - .016)]] + ends(dense[-1], .09, q)) # down to the skin
+        if crew:
+            import cockpit; a = sec[1][0] - .03; b = min(sec[-1][0] - .03, crew[-1][0] + .40); wd = lambda s: max(.10, f(min(max(s, sec[0][0]), sec[-1][0]))[3] * .97 - .020); cockpit.well(self, *(well or (a, b)), wd, crew)
+            t = lambda s: f(s)[2] + min(.15, (f(s)[1] - f(s)[2]) * .42); s = a + .10; cockpit.panel(self, s, t(s), wd(s) * .96)
+    def open_seat(self, s, y, l, w):
+        """an open cockpit, oval, l long and w wide to either side, its rim padded with leather"""
+        import cockpit; k = self.k; W = lambda q: w * math.sqrt(max(.06, 1 - ((q - s) / (l + .001)) ** 2)) if abs(q - s) < l else w * .25; cockpit.well(self, s - l, s + l, lambda q: w, [(s + .10, y - .05)], ends=(l * .8, l * .8), rest=False)
+        P = [(self.X(s) + math.cos(a) * l, self.top(s - math.cos(a) * l, math.sin(a) * w) + .012, math.sin(a) * w) for a in [2 * PI * i / 32 for i in range(32)]]; k.rod(P, .024, 'leather', seg=8, closed=True); cockpit.panel(self, s - l + .12, self.top(s - l + .12) - .01, w * .72)
 
     # ---- engines
     def prop(self, s, y, R, n, r=.3, len=.6, stuff='paint', tip='yellow', wide=1, blade='black', a0=.3, hub=None, z=0):
@@ -157,7 +200,9 @@ class Air:
         for i in range(4): k.add(k.boxmesh(l * .24, r * 1.0, .012, -l * .87, r * .62, 0), stuff, at=place(self.X(s), y, z) @ Matrix.Rotation(PI / 4 + i * PI / 2, 4, 'X'))
         k.lathe([(r * .98, -.99 * l), (r * .98, -.82 * l), (r * .94, -.82 * l), (r * .94, -.99 * l), (r * .98, -.99 * l)], 'x', self.X(s), y, z, stuff, seg=16)
     def aerial(self, s, y, h, lean=.08): self.k.loft([[V((self.X(s) - lean * t + math.cos(a) * .045 * (1 - .6 * t), y + h * t, math.sin(a) * .012 * (1 - .5 * t))) for a in [2 * PI * i / 8 for i in range(8)]] for t in (0, .5, 1)], 'black')
-    def wire(self, a, b): self.k.rod([(self.X(a[0]), a[1], a[2]), (self.X(b[0]), b[1], b[2])], .004, 'black', seg=4, curve=False)
+    def wire(self, a, b):
+        if abs(b[2]) < .3 and b[0] > self.ends[1] - 2: b = (*self.tip, 0) # to the top of the fin
+        self.k.rod([(self.X(a[0]), a[1], a[2]), (self.X(b[0]), b[1], b[2])], .004, 'black', seg=4, curve=False)
 
     # ---- markings
     def on_side(self, shapes, s, y, stuff, lift=.004): [self.k.decal(shapes, self.X(s), y, q * self.side(s, y), (0, .0, q), (0, 1, 0), stuff, lift=lift, on=self.o[:1], reach=.8) for q in (-1, 1)]
@@ -170,7 +215,7 @@ class Air:
         for n, S, a, b in (('w', self.w, z, y), ('t', self.t, z, y), ('f', self.f, y, z - self.fz if self.fz else P[:, 2])):
             on, u, c = look(S, a, b)
             if n == 'w': on &= z > self.root - .02
-            if n == 'f' and not self.fz: on &= y > np.interp(s, *zip(*[(q, self.fus(q)[1]) for q in np.linspace(*self.ends, 60)])) - .02
+            if n == 'f' and not self.fz: on &= (y > np.interp(s, *zip(*[(q, self.fus(q)[1]) for q in np.linspace(*self.ends, 60)])) - .02) | (s > self.hs)
             part[on & (part == 0)] = 'wtf'.index(n) + 1; C[n] = (a, u, c)
         mid = np.interp(s, *zip(*[(q, sum(self.fus(q)[1:3]) / 2) for q in np.linspace(*self.ends, 60)])); ang = np.arctan2(z, y - mid) / PI; hgt = np.maximum(.1, np.hypot(z, y - mid)); w = max(.0065, px * .62); cell = np.zeros(len(P))
         for n, kind, at, a, b, only, deep in self.lines:
@@ -197,11 +242,23 @@ def bar_star(r):
     c = lambda R: (circle(R, 36), []); return [('navy', [([(-r * 2.1, -r * .56), (r * 2.1, -r * .56), (r * 2.1, r * .56), (-r * 2.1, r * .56)], [])], .004), ('navy', [c(r * 1.14)], .005), ('white', [([(q * r * .98, -r * .25), (q * r * 1.95, -r * .25), (q * r * 1.95, r * .25), (q * r * .98, r * .25)], []) for q in (-1, 1)], .007), ('white', [(star(r), [])], .008)]
 SEG = {'0': 'abcdef', '1': 'bc', '2': 'abged', '3': 'abgcd', '4': 'fgbc', '5': 'afgcd', '6': 'afgedc', '7': 'abc', '8': 'abcdefg', '9': 'abcdfg'}
 def digits(text, h, t=.2):
-    """block figures as painted with a stencil, h high, middle at the origin"""
+    """figures as painted with a stencil, their corners cut, h high, middle at the origin"""
+    def cut(P, nx, ny, d): # what lies within nx * x + ny * y < d
+        Q = []
+        for (x0, y0), (x1, y1) in zip(P, P[1:] + P[:1]):
+            a, b = nx * x0 + ny * y0 - d, nx * x1 + ny * y1 - d
+            if a <= 0: Q.append((x0, y0))
+            if a * b < 0: t = a / (a - b); Q.append((x0 + (x1 - x0) * t, y0 + (y1 - y0) * t))
+        return Q
     w, b = h * .55, h * t * .8; out = []; X = -(len(text) - 1) * w * .72; R = lambda x0, y0, x1, y1: ([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], []); H = h / 2
     for c in text:
         P = dict(a=(-w / 2, H - b, w / 2, H), d=(-w / 2, -H, w / 2, -H + b), g=(-w / 2, -b / 2, w / 2, b / 2), f=(-w / 2, 0, -w / 2 + b, H), b=(w / 2 - b, 0, w / 2, H), e=(-w / 2, -H, -w / 2 + b, 0), c=(w / 2 - b, -H, w / 2, 0))
-        out += [R(X + P[q][0], P[q][1], X + P[q][2], P[q][3]) for q in SEG.get(c, '')]; X += w * 1.44
+        S = SEG.get(c, '')
+        for q in S:
+            shape = R(*P[q])[0]
+            for nx, ny, two in ((-1, 1, 'af'), (1, 1, 'ab'), (-1, -1, 'de'), (1, -1, 'dc')): shape = cut(shape, nx, ny, w / 2 + H - b * .95) if two[0] in S and two[1] in S else shape
+            out.append(([(X + x, y) for x, y in shape], []))
+        X += w * 1.44
     return out
 
 

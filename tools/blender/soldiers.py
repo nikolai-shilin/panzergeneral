@@ -12,12 +12,27 @@ STUFF.update({'m_skin': (12, '#cfc0b6', 0), 'hair': (8, '#4a3a2a'), 'eye': (12, 
 KEEP = {}; LEG = .3
 
 
+
+def yoke(j, body):
+    """carries the coat over the shoulders to the foot of the neck, however wide the cloth has hung open"""
+    bm = bmesh.new(); bm.from_mesh(body.data); skin = BVHTree.FromBMesh(bm); bm.free(); bm = bmesh.new(); bm.from_mesh(j.data); near = lambda a: .058 + .026 * abs(math.sin(a)) + .014 * max(0, math.cos(a))
+    edge = [e for e in bm.edges if e.is_boundary and all(v.co.z > .4 and abs(v.co.y) < .25 for v in e.verts)]; out = {v: v.co.copy() for e in edge for v in e.verts}
+    for t in (.25, .5, .75, 1):
+        new = bmesh.ops.extrude_edge_only(bm, edges=edge)['geom']; edge = [e for e in new if isinstance(e, bmesh.types.BMEdge)]; edge = [e for e in edge if e.is_boundary]; at = {}
+        for v in {v for e in edge for v in e.verts}:
+            c = v.co; a = math.atan2(c.y, c.x + .012); r = math.hypot(c.x + .012, c.y); q = min(r, lerp(r, near(a), .25 / (1.25 - t))); p = Vector((q * math.cos(a) - .012, q * math.sin(a), c.z)); h = skin.ray_cast(Vector((p.x, p.y, .60)), Vector((0, 0, -1)), .2)[0]
+            at[v] = Vector((p.x, p.y, max(lerp(c.z, h.z + .009, .6), h.z + .007))) if h and r > near(a) + .002 and abs(h.z - c.z) < .03 else Vector((c.x - .002 * math.cos(a), c.y - .002 * math.sin(a), c.z + .001))
+        for v, p in at.items(): v.co = p
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:]); bm.to_mesh(j.data); bm.free(); j.data.update()
+
+
 class Man:
     def __init__(self, k, jacket, trousers):
         self.k = k
         if not KEEP:
             for n in ('body', jacket, trousers): o = figure.load(n); bpy.context.scene.collection.objects.unlink(o); KEEP[n] = o
             b = KEEP['body']; W = np.zeros((len(b.data.vertices), 16)); [W.__setitem__((v.index, g.group), g.weight) for v in b.data.vertices for g in v.groups]; from mathutils.kdtree import KDTree; t = KDTree(len(W)); [t.insert(C @ v.co, v.index) for v in b.data.vertices]; t.balance(); KEEP['W'], KEEP['kd'] = W, t
+            yoke(KEEP[jacket], b)
         self.long = jacket in ('jacket-coat', 'jacket-tunic'); self.b, self.j, self.t = KEEP['body'], KEEP[jacket], KEEP[trousers]; self.part = KEEP['W'].argmax(1); self.trees = {}
     def copy(self, o, keep=None, push=None, clean=False):
         """a piece of the body or a garment as a mesh of its own, in the game's frame"""
@@ -27,7 +42,7 @@ class Man:
         if o is self.j and self.long: # the skirt hangs free of the legs, in a few wide folds
             for v in bm.verts:
                 if v.co.z < .05 and armd(v.co)[1] > .1:
-                    a = math.atan2(v.co.y, v.co.x + .012); q = max(0, (.05 - v.co.z)) / .4; r = math.hypot(v.co.x + .012, v.co.y); e = 1 / math.hypot(math.cos(a) / (.142 + .040 * q), math.sin(a) / (.200 + .034 * q)) + (.004 + .020 * q) * (math.sin(a * 6 + 1.3 * math.sin(a * 2) + .4) + .45 * math.sin(a * 13 + 2.0)); t = ss(-v.co.z, -.05, .03); r = lerp(r, e, t); v.co.x = r * math.cos(a) - .012; v.co.y = r * math.sin(a)
+                    a = math.atan2(v.co.y, v.co.x + .012); q = max(0, (.05 - v.co.z)) / .4; r = math.hypot(v.co.x + .012, v.co.y); e = 1 / math.hypot(math.cos(a) / (.154 + .046 * q), math.sin(a) / (.208 + .038 * q)) + (.004 + .020 * q) * (math.sin(a * 6 + 1.3 * math.sin(a * 2) + .4) + .45 * math.sin(a * 13 + 2.0)); t = ss(-v.co.z, -.05, .03); r = lerp(r, e, t); v.co.x = r * math.cos(a) - .012; v.co.y = r * math.sin(a)
         bmesh.ops.delete(bm, geom=dead, context='VERTS')
         if o is self.j and self.long: bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, -.375 if min(v.co.z for v in bm.verts) < -.3 else -.145), plane_no=(0, 0, -1), clear_outer=True)
         if clean: bmesh.ops.holes_fill(bm, edges=[e for e in bm.edges if e.is_boundary], sides=0)
@@ -45,19 +60,19 @@ class Man:
             self.trees[names] = BVHTree.FromBMesh(bm); bm.free()
         return self.trees[names]
     # ---- the man
-    def flesh(self, near=1900):
+    def flesh(self, near=2300):
         k = self.k
-        head = self.copy(self.b, lambda p, i: self.part[i] == 3 or (p.z > (.43 if self.k.hi else .455) and abs(p.y) < .11 and self.part[i] in (2, 3))); hands = [self.copy(self.b, lambda p, i, s=s: self.part[i] == 14 + s or (self.part[i] == 12 + s and armd(p)[0] > (.42 if self.k.hi else .455) and p.y * (1 if s == 0 else -1) > 0)) for s in (0, 1)]
+        head = self.copy(self.b, lambda p, i: self.part[i] == 3 or (p.z > (.40 if self.k.hi else .42) and abs(p.y) < .175 and self.part[i] in (2, 3))); hands = [self.copy(self.b, lambda p, i, s=s: self.part[i] == 14 + s or (self.part[i] == 12 + s and armd(p)[0] > (.42 if self.k.hi else .455) and p.y * (1 if s == 0 else -1) > 0)) for s in (0, 1)]
         for me, n in ((head, near), (hands[0], 420), (hands[1], 420)):
-            me = self.mods(me, ('SUBSURF', dict(levels=1))) if k.hi else self.less(me, n); me.materials.clear(); me.materials.append(k.mat('m_skin')); me.materials.append(k.mat('m_shirt'))
+            me = self.mods(me, ('SUBSURF', dict(levels=1))) if k.hi else self.less(me, n); me.materials.clear(); me.materials.append(k.mat('m_skin')); me.materials.append(k.mat('m_shirt')); me.materials.append(k.mat('m_jacket'))
             if n == near:
-                for p in me.polygons: p.material_index = int(p.center.y < .553 or p.center.x < -.02 and p.center.y < .575)
+                for p in me.polygons: p.material_index = 2 if abs(p.center.z) > .068 and p.center.y < .575 else int(p.center.y < .553 or p.center.x < -.02 and p.center.y < .575) # under the open neck of the coat: shirt, then more coat
             k.add(me, 'm_skin', angle=180)
         low = lambda p: .752 - .075 * ss(-p.x, -.055, -.03) - .05 * ss(-p.x, .0, .06) + .03 * ss(.030 - abs(p.x + .002), 0, .012) * ss(abs(p.y), .062, .07)  # the hairline: brow, temple, over the ear, nape
         me = self.copy(self.b, lambda p, i: self.part[i] == 3 and p.z > low(p), lambda p: .0015 + .004 * ss(p.z - low(p), 0, .03)); me = me if k.hi else self.less(me, 260); me.materials.clear(); self.rigid(k.add(me, 'hair', angle=180), 3)
         x, y, z = self.b['eye'][0], self.b['eye'][2], self.b['eye'][1]
         for s in (-1, 1): self.rigid([k.lathe([(0, -.012), (.007, -.0095), (.0112, -.003), (.0112, .003), (.0085, .0085), (.0048, .0110)], 'x', x - .0022, y, s * z, 'eye', seg=10), k.lathe([(.0048, .0110), (.0025, .0118), (0, .0121)], 'x', x - .0022, y, s * z, 'iris', seg=10)], 3)
-    def cloth(self, jacket=1500, trousers=1250):
+    def cloth(self, jacket=2300, trousers=1700):
         k = self.k
         for o, stuff, n in ((self.j, 'm_jacket', jacket), (self.t, 'm_trousers', trousers)):
             me = self.copy(o); me = self.mods(me, ('SUBSURF', dict(levels=0))) if k.hi else self.less(me, n); me.materials.clear(); me = self.mods(me, ('SOLIDIFY', dict(thickness=.004, offset=-1))) if k.hi else me; q = k.add(me, stuff, angle=75); q['skirt'] = int(self.long and stuff == 'm_jacket')
@@ -65,8 +80,11 @@ class Man:
         """drawn over the foot and up to a height: shoes, jackboots"""
         k = self.k
         for s in (1, -1):
-            me = self.copy(self.b, lambda p, i: p.z < top + .02 and p.y * s > 0, lambda p: .011 + (.008 * ss(p.z, -.80, -.70) + .016 * ss(p.z, -.72, -.52)) * (1 if top > -.7 else .2) + .004 * ss(-p.z, .84, .87), True); me = self.mods(me, ('REMESH', dict(mode='VOXEL', voxel_size=.006)), ('SMOOTH', dict(factor=.5, iterations=14))); bm = bmesh.new(); bm.from_mesh(me)
+            me = self.copy(self.b, lambda p, i: p.z < top + .02 and p.y * s > 0, lambda p: .011 + (.008 * ss(p.z, -.80, -.70) + .024 * ss(p.z, -.72, -.50)) * (1 if top > -.7 else .2) + .004 * ss(-p.z, .84, .87), True)
+            for v in me.vertices: v.co.z = -s * max(.012, -s * v.co.z) # never into the other leg
+            me = self.mods(me, ('REMESH', dict(mode='VOXEL', voxel_size=.006)), ('SMOOTH', dict(factor=.5, iterations=14))); bm = bmesh.new(); bm.from_mesh(me)
             for v in bm.verts:
+                v.co.z = -s * max(.006, -s * v.co.z)
                 if v.co.y < -.868: v.co.y = -.893; v.co.z = -s * .095 + (v.co.z + s * .095) * 1.05
                 elif k.hi and top > -.7: v.co += v.normal * .0035 * math.sin(v.co.y * 90 + v.co.x * 25) * ss(v.co.y, -.80, -.74) * (1 - ss(v.co.y, -.66, -.58))  # creases round the ankle
             bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, top, 0), plane_no=(0, 1, 0), clear_outer=True)
@@ -76,11 +94,10 @@ class Man:
             k.add(me, stuff, angle=60)
             if k.hi and sole: # welt, toecap and laces
                 t = BVHTree.FromPolygons([v.co for v in me.vertices], [p.vertices for p in me.polygons]); c = V((.045, -.856, -s * .1)); ring = [t.ray_cast(c + V((math.cos(a), 0, math.sin(a))) * .4, -V((math.cos(a), 0, math.sin(a))))[0] for a in spread(48, 0, 2 * PI)]; ring = [p for p in ring if p]; k.rod(ring, .004, 'sole', closed=True, seg=6)
-                if top <= -.7 or self.lace:
+                if top <= -.7:
                     for i in range(6):
                         y = -.80 + i * .016; r = [t.ray_cast(V((.35 - i * .006, y, -s * .098 + q)), V((-1, -.2, 0)))[0] for q in (-.02, -.008, .008, .02)]
                         if all(r): k.rod([p + V((.003, .002, 0)) for p in r], .003, 'lace', seg=5)
-    lace = True
     def leggings(self, lo=-.80, hi=-.55, off=.016, stuff='m_leg', n=260, wound=False):  # wound: strips of cloth, not canvas with hooks
         k = self.k
         for s in (1, -1):
@@ -106,10 +123,13 @@ class Man:
         return k.loft(R, stuff, caps=(not closed, not closed), bevel=bevel, angle=50)
     def strap(self, z, w, th, stuff, p0=-62, p1=242, c=(-.012, .33), n=34, lift=.002, on='j'):
         """a strap up the chest, over the shoulder and down the back: z(t) says how far to the side, t from 0 to 1"""
-        k = self.k; n = n * 2 if k.hi else n; R = []; t = self.tree(on)
+        k = self.k; n = n * 2 if k.hi else n; R = []; Q = []; t = self.tree(on)
         for i in range(n + 1):
             u = i / n; a = math.radians(lerp(p0, p1, u)); d = V((math.cos(a), math.sin(a), 0)); q = []
             for s in (-.5, .5): zz = z(u) + s * w; o = V((c[0], c[1], zz)); h = t.ray_cast(o, d, .5); q.append(((h[0] - o).dot(d) if h[0] else .14, zz))
+            Q.append((d, q))
+        for i, (d, q) in enumerate(Q): # drawn tight over the hollows of the cloth
+            m = [[(lerp(Q[i - w][1][e][0], Q[i + w][1][e][0], .5) if 0 <= i - w and i + w <= n else 0) for w in range(1, 9 if k.hi else 5)] for e in (0, 1)]; q = [(max([q[e][0]] + m[e]), q[e][1]) for e in (0, 1)]
             r = max(q[0][0], q[1][0]); R.append([V((c[0], c[1], zz)) + d * (lerp(e, r, .5) + b) for e, zz, b in ((*q[0], lift - .003), (*q[0], lift + th), (*q[1], lift + th), (*q[1], lift - .003))])
         return k.loft(R, stuff, angle=40)
     def frame(self, a, y, off=0, on='j', tilt=0):
@@ -186,7 +206,7 @@ class Man:
                 a[side == 1, 4:7] = 0; a[side == 2, 7:10] = 0
                 if o.get('skirt'):
                     for v in me.vertices:
-                        t = ss(-v.co.y, -.09, .19); r = ss(v.co.z, -.14, .14); m = .74 + .2 * abs(2 * r - 1); a[v.index] *= 1 - t; a[v.index, 4] += t * (1 - r) * m; a[v.index, 7] += t * r * m; a[v.index, 0] += t * (1 - m)
+                        t = ss(-v.co.y, -.09, .19); r = ss(v.co.z, -.14, .14); m = .86 + .12 * abs(2 * r - 1); a[v.index] *= 1 - t; a[v.index, 4] += t * (1 - r) * m; a[v.index, 7] += t * r * m; a[v.index, 0] += t * (1 - m)
                 a[:] = a; a /= np.maximum(1e-6, a.sum(1))[:, None]
             elif b >= 0: a[:, b] = 1
             elif True: a[:] = of(V(o['mid']) if 'mid' in o else sum((v.co for v in me.vertices), V()) / len(me.vertices), 10)
@@ -198,7 +218,7 @@ class Man:
             for q in range(4): l = me.attributes.new(f'w{q}', 'FLOAT_COLOR', 'POINT'); l.data.foreach_set('color', a[:, q * 4:q * 4 + 4].reshape(-1))
 
 
-INFO = dict(size=1024, skin=figure.DATA + 'textures/skin_middleage_caucasian_male.jpg', floor=-.893, weights=1, tint=1, cage=(.010, .024), far=dict(main=.24), wear=.006, views=[(.5, .12, 2.6, 0, -.05), (2.6, .12, 2.6, 0, -.05), (.35, .05, .9, 0, .62)])
+INFO = dict(size=1536, skin=figure.DATA + 'textures/skin_middleage_caucasian_male.jpg', floor=-.893, weights=1, tint=1, cage=(.010, .024), far=dict(main=.24), wear=.006, views=[(.5, .12, 2.6, 0, -.05), (2.6, .12, 2.6, 0, -.05), (.35, .05, .9, 0, .62)])
 
 
 def us(k):  # rifleman of 1944: field jacket, canvas leggings, cartridge belt, haversack
@@ -216,8 +236,8 @@ def us(k):  # rifleman of 1944: field jacket, canvas leggings, cartridge belt, h
     def canteen():
         m = M.frame(2.35, .045, .002); k.pod(.075, .19, .125, .038, -.03, 0, 'm_pack', e=.75, up=.6, n=12, lump=.03, at=m); k.cyl('y', .016, .035, .036, .078, 0, 'dark', seg=10, at=m)
         if k.hi: k.pod(.082, .09, .13, .038, .03, 0, 'm_pack', e=.7, up=.5, n=14, at=m); [k.cyl('x', .006, .004, .08, -.005, z, 'tin', seg=8, at=m) for z in (-.03, .03)]
-    M.group(canteen); M.pouch(-2.3, .075, .1, .085, .04, 'm_pack')
-    def shovel(): m = M.frame(-2.55, .05, .03, tilt=.16); k.box(.012, .2, .15, .01, -.05, 0, 'm_pack', bevel=.005, at=m); k.cyl('y', .015, .2, .012, -.22, 0, 'wood', seg=8, at=m); k.cyl('z', .013, .1, .012, -.32, 0, 'wood', seg=8, at=m)
+    M.group(canteen); M.pouch(-2.62, .075, .1, .085, .04, 'm_pack')
+    def shovel(): m = M.frame(-2.02, .05, .03, tilt=.10); k.box(.012, .2, .15, .01, -.05, 0, 'm_pack', bevel=.005, at=m); k.cyl('y', .015, .2, .012, -.22, 0, 'wood', seg=8, at=m); k.cyl('z', .013, .1, .012, -.32, 0, 'wood', seg=8, at=m)
     M.group(shovel); k.to('main', move='load')
     def pack():
         m = M.frame(PI, .30, .0); k.pod(.13, .36, .27, .058, .0, 0, 'm_pack', e=.42, up=.4, n=16, lump=.05, seed=4, at=m); k.pod(.06, .13, .17, .135, .07, 0, 'm_pack', e=.4, n=12, lump=.03, at=m)
@@ -225,7 +245,7 @@ def us(k):  # rifleman of 1944: field jacket, canvas leggings, cartridge belt, h
             k.pod(.14, .2, .285, .062, .095, 0, 'm_pack', e=.4, up=.5, n=16, lump=.03, seed=6, at=m)
             for z in (-.085, .085): k.rod([m @ V(p) for p in ((.0, .19, z), (.08, .2, z), (.135, .1, z), (.137, -.06, z), (.1, -.17, z), (.02, -.185, z))], .0075, 'm_strap', seg=6)
         k.pod(.09, .085, .33, .06, .205, 0, 'm_pack', e=.8, n=12, lump=.05, seed=8, at=m); [k.pod(.085, .34, .085, .06, .03, s * .165, 'm_pack', e=.8, n=12, lump=.05, seed=9 + s, at=m) for s in (-1, 1)]
-        k.cyl('y', .011, .3, .10, -.05, .212, 'dark', seg=8, at=m); k.cyl('y', .014, .1, .10, .14, .212, 'wood', seg=8, at=m)  # the bayonet
+        k.cyl('y', .011, .3, .10, -.05, .186, 'dark', seg=8, at=m); k.cyl('y', .014, .1, .10, .14, .186, 'wood', seg=8, at=m)  # the bayonet
     M.group(pack); k.to(); arms.carry(k, 'US'); M.weigh(); return dict(INFO)
 
 
