@@ -102,12 +102,12 @@ def t60(k):
 def kv2(k):
     """the KV with a 152 mm howitzer in a turret like a house"""
     kv_low(k); k.to('main', 'turret'); k.lathe([(.96, -.04), (.96, .05), (.90, .06)], 'y', 0, 0, 0, seg=40); h = 1.42
-    lo, hi = [(1.12, .62), (.92, .94), (-1.20, .94), (-1.40, .80)], [(.92, .58), (.76, .86), (-1.16, .86), (-1.34, .74)]
+    lo, hi = [(1.12, .64), (.30, .94), (-1.20, .94), (-1.40, .80)], [(.94, .60), (.22, .86), (-1.16, .86), (-1.34, .74)]
     k.loft([ring([(x * .97, z * .95) for x, z in lo], .05), ring(lo, .10), ring(hi, h)], bevel=.02, angle=7, limit=8)
     A = [V((x, .10, z)) for x, z in lo]; B = [V((x, h, z)) for x, z in hi]; P = [(A[i], A[i + 1], B[i + 1], B[i]) for i in range(3)]; [seams(k, [q[1], q[2]], [q[3], q[2]]) for q in P]; seams(k, [A[0], B[0]])
     # bolted strips along the edges, a flap in each side, handrails and steps up
     for i in range(3): rivets(k, on(P[i], .06, .94), on(P[i], .94, .94), .15, .013, out(list(P[i])))
-    sn = out(list(P[1])); [rivets(k, on(P[1], u, .08), on(P[1], u, .90), .15, .013, sn) for u in (.03, .97)]; visor(k, P[1], .30, .62, .16, .08, .03); c = on(P[1], .38, .46); [k.lathe([(.05, 0), (.05, .02), (0, .025)], 'z', c.x, c.y, s * c.z, flip=s, seg=12) for s in (-1, 1)]
+    sn = out(list(P[1])); [rivets(k, on(P[1], u, .08), on(P[1], u, .90), .15, .013, sn) for u in (.03, .97)]; visor(k, P[0], .62, .62, .16, .08, .03); c = on(P[0], .70, .46); [k.lathe([(.05, 0), (.05, .02), (0, .025)], 'z', c.x, c.y, s * c.z, flip=s, seg=12) for s in (-1, 1)]
     for s in (-1, 1): [k.rod([(x - .16, y, s * (z - .01)), (x - .16, y + .01, s * (z + .07)), (x + .16, y + .01, s * (z + .07)), (x + .16, y, s * (z - .01))], .014, seg=6, curve=False) for x, y, z in ((-.72, .42, .92), (-.72, .78, .90), (-.72, 1.14, .88))]; [k.eye((x, h, s * .76), (x - .16, h, s * .76), .018, (0, .07, 0)) for x in (.55, -1.05)]
     # the round shield of the howitzer and its short thick barrel
     y = .74; mask(k, .70, ((0, 1), (.36, 1), (.50, .92), (.60, .74)), y, 0, .50, .46, 30, .75); k.prism([(1.2, y - .30), (1.60, y - .26), (1.66, y - .18), (1.66, y + .22), (1.58, y + .28), (1.2, y + .32)], -.25, .25, bevel=.03)
