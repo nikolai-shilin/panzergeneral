@@ -6,8 +6,8 @@ ROAD = [1.85, 1.01, .42, -.42, -1.01, -1.85]; SP = (2.34, .74); ID = (-2.58, .69
 Z, W = 1.08, .42  # the middle of a track and its width
 
 
-def gear(k):
-    """one wheel, sprocket, idler, roller, link and bogie, placed all round"""
+def gear(k, ROAD=ROAD, SP=SP, ID=ID, pitch=1.43):
+    """one wheel, sprocket, idler, roller, link and bogie, placed all round; pitch: from bogie to bogie"""
     k.to('road', fine=.02)
     k.lathe([(.205, -.1), (.236, -.112), (.25, -.104), (.254, -.09), (.254, .09), (.25, .104), (.236, .112), (.205, .1)], 'z', 0, 0, 0, 'rubber', seg=26, angle=50)
     k.lathe([(.206, .09), (.196, .1), (.186, .092), (.184, .03), (.184, -.05), (.192, -.09), (.206, -.095)], 'z', 0, 0, 0, seg=26)
@@ -32,11 +32,11 @@ def gear(k):
     for s in (-1, 1):
         k.box(.034, .03, .2, 0, -.034, s * .082, 'pad', bevel=.006, ry=s * .5); k.prism([(.03, -.03), (.03, .022), (.05, .034), (.1, .034), (.122, .022), (.122, -.03)], s * .195 - .024, s * .195 + .024, 'link', bevel=.007); k.prism([(.046, .03), (.062, .1), (.09, .1), (.106, .03)], s * .178 - .008, s * .178 + .008, 'link', bevel=.004)
         k.bolts((.076, -.005, s * .218), (.076, -.005, s * .218), 1, (0, 0, s), .012, stuff='worn')
-    circles = [(*SP, .3)] + [(x, .325, .254) for x in ROAD] + [(*ID, .28), (-1.80, .895, .086)]
+    circles = [(*SP, .3)] + [(x, .325, .254) for x in ROAD] + [(*ID, .28), (-.37 - pitch, .895, .086)]
     for s in (-1, 1):
         for x in ROAD: k.wheel('road', x, .325, s * Z, .254)
         k.wheel('sprocket', *SP, s * Z, .3); k.wheel('idler', *ID, s * Z, .28)
-        for c in (1.43, 0, -1.43): k.wheel('roller', c - .37, .895, s * Z, .086); k.put('bogie', place(c, 0, s * Z, ry=0 if s > 0 else PI) if s > 0 else place(c, 0, -Z) @ Matrix.Diagonal((1, 1, -1, 1)))
+        for c in (pitch, 0, -pitch): k.wheel('roller', c - .37, .895, s * Z, .086); k.put('bogie', place(c, 0, s * Z, ry=0 if s > 0 else PI) if s > 0 else place(c, 0, -Z) @ Matrix.Diagonal((1, 1, -1, 1)))
         k.track('link', circles, s * Z, .1524, sag=.022, spans=3)
     # one bogie, its middle at x = 0 and z = 0 in the middle of the track: a cast bracket with the volute springs inside, arms to both axles
     k.to('bogie', fine=.012)
@@ -167,8 +167,8 @@ def turret(k, us=True, long=False):
         for s in (-1, 1): k.decal([(star(.2), [])], -.25, .42, s * .93, (0, .05, s), (0, 1, 0), reach=.6)
 
 
-def m4(k, us=True, long=False):
-    gear(k); lower(k); upper(k, us); turret(k, us, long)
+def m4(k, us=True, long=False): # the Firefly stands on the longer M4A4; its hull is drawn out in shapes.py
+    gear(k, [2.02, 1.19, .42, -.42, -1.19, -2.02], (2.53, .74), (-2.72, .69), 1.605) if long else gear(k); lower(k); upper(k, us); turret(k, us, long)
     return dict(pivot=[-.12, 1.9, 0], muzzle=[4.64 if long else 2.97, .36, 0], hatches=[[1.20, 1.96, .58, .19], [-.28, .82, .36, .29]], share=dict(link=1.5, road=1.3), near=dict(sprocket=.5, road=.62, bogie=.7, idler=.7, link=.8, half=.85, main=.85), far=dict(link=.12, road=.15, bogie=.15, half=.16))
 
 
