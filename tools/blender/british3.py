@@ -7,12 +7,13 @@ from soviets import six_ton, rivets, V9
 from cars2 import grab
 from panzers import house, exhausts, number
 from lorries import wheels
+from shapes import shape
 import tracks as T
 
 
 # ---- Churchill Mark VII with the flame projector in its bow
 def crocodile(k):
-    churchill(k, mk7=True); k.to('main', 'body'); f = lambda p: X @ V(p); O = -5.74; X = Matrix.Translation((O, 0, 0))
+    churchill(k, mk7=True); shape(k, {}, 'mk7'); k.to('main', 'body'); f = lambda p: X @ V(p); O = -5.94; X = Matrix.Translation((O, 0, 0))
     # the trailer: 1800 litres and five bottles of gas behind armour, on two wheels
     F = lambda L, t: [f(p) for p in L] + [f((p[0], p[1], -p[2])) for p in L[::-1]]
     ring_ = lambda y, x0, x1, x2, z1, z2: F([(x2, y, z2), (x1, y, z1), (x0, y, z1)], 0)
@@ -26,7 +27,7 @@ def crocodile(k):
     k.box(1.7, .03, .92, O - .62, 1.61, 0, bevel=.01)
     for x in (-1.3, -.75, -.2): k.lathe([(.16, 0), (.16, .03), (.13, .05), (0, .05)], 'y', O + x, 1.625, 0, seg=20); k.eye((O + x, 1.62, .28), (O + x, 1.62, .42), .012, (0, .06, 0), 'steel')
     k.lathe([(.05, 0), (.05, .16), (0, .17)], 'y', O + .72, 1.60, .2, seg=12); wheels(k, .62, [], [O], w=.36, gauge=1.12, rims=.31, holes=0, block=22, dual=False); k.to('main', 'body')
-    return heavy(muzzle=[3.16, .41, 0], pivot=[.50, 1.60, 0], hatches=[[-.36, .99, .36, .26], [-.14, .88, -.42, .2]], views=[(.72, .24, 17, -1.8, 1.1), (2.5, .4, 17, -1.8, 1.1), (0, .1, 14, 0, 1.1), (1.57, .05, 18, -1.8, 1.1)])
+    return heavy(muzzle=[3.16, .41, 0], pivot=[.42, 1.67, 0], hatches=[[-.36, .99, .36, .26], [-.14, .88, -.42, .2]], views=[(.72, .24, 17, -1.8, 1.1), (2.5, .4, 17, -1.8, 1.1), (0, .1, 14, 0, 1.1), (1.57, .05, 18, -1.8, 1.1)])
 
 
 # ---- Vickers Mark E, type B, in the paint of the Polish army

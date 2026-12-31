@@ -7,15 +7,15 @@ from planes2 import rings, bar, disc, circle, stripes, on_fin
 def bare(k, make):
     k.decal = lambda *a, **o: None # nothing is painted on it
     return make(k)
-def red(k, make, text, x, y, z, h):
-    """in the Red Army: only a white number on the turret"""
-    q = bare(k, make); del k.decal; k.to('main', 'turret'); panzers.number(k, text, x, y, z, (0, .1, 1), h); k.to('main', 'body'); return q
+def red(k, make, text, x, y, z, h, where='turret'):
+    """in the Red Army: only a white number"""
+    q = bare(k, make); del k.decal; k.to('main', where); panzers.number(k, text, x, y, z, (0, .1 if where == 'turret' else 0, 1), h); k.to('main', 'body'); return q
 def r35(k): return bare(k, light2.r35)
 def stuart(k): return bare(k, west2.m5)
 def valentine(k): return bare(k, west2.valentine)
 def honey(k): return bare(k, west2.honey)
-def lee(k): return red(k, america2.lee, '24', -.44, .30, .64, .24)
-def churchill(k): return red(k, british.churchill, '61', -.25, .22, .93, .34)
+def lee(k): return red(k, america2.lee, '24', .02, 1.54, 1.34, .30, 'body')
+def churchill(k): return red(k, british.churchill, '61', -.25, .26, .93, .32)
 def lt38(k): return bare(k, panzers.pz38)
 
 
