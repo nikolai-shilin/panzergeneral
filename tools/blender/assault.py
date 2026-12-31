@@ -40,14 +40,19 @@ def stug_b(k):
     return info(muzzle=[2.48, 1.46, .11], hatches=[[-.36, 1.91, -.50, .24], [-.36, 1.91, .50, .24]])
 
 
-def stug_room(k):
-    """the fighting room of the Ausf. G with its gun; the StuG IV has the same one"""
+def stug_room(k, gun=None):
+    """the fighting room of the Ausf. G with its gun; the StuG IV has the same one; gun 'h': the howitzer in its box shield"""
     fr, sd, bk, rf = block(k, (1.44, -1.02, 1.07, 1.10), (1.36, -1.02, 1.05, 1.60)); f2, s2, b2, r2 = block(k, (1.34, -1.04, 1.03, 1.59), (.92, -.98, .98, 1.98))
     # wide rooms over the tracks with their sloping fronts, bolted front plates, the pig's head round the long gun
     p = pannier(k, (1.02, -.84, 1.36, 1.14), (.66, -.74, 1.20, 1.92), .9); q = (V((1.02, 1.14, 1.36)), V((1.02, 1.14, .95)), V((.66, 1.92, .95)), V((.66, 1.92, 1.20))); seams(k, [q[1], q[2]], [q[0], q[3]], [p[0], p[3]], [p[3], p[2]]); edges(k, p, .3, .05, r=.013)
     for a, b in ((.02, .30), (.68, .98)): patch(k, fr, a, b, .03, .96, .035, both=False); [k.bolts(on(fr, u, v) + V((.035, 0, 0)), on(fr, u, v) + V((.035, 0, 0)), 1, (1, .15, 0), .02) for u in (a + .03, b - .03) for v in (.14, .85)] if k.hi else None
-    visor(k, [t + V((.035, 0, 0)) for t in fr], .83, .58, .40, .15, .05, both=False); n = .13; k.box(.62, .50, .86, 1.24, 1.56, n, bevel=.05); [k.prism([(1.42, 1.22), (1.40, 1.66), (.98, 1.96), (.84, 1.98), (.84, 1.22)], n + s * .46 - .025, n + s * .46 + .025, bevel=.01) for s in (-1, 1)]; pig(k, 1.50, 1.50, n, .62, .29, .125, 1.12)
-    tube(k, [(.105, 0), (.105, .30), (.080, .34), (.066, .36), (.056, 1.92), (.056, 1.94)], 1.50, z=n, x=2.06, bore=.0375); muzzle_brake(k, 3.98, 1.50, n)
+    visor(k, [t + V((.035, 0, 0)) for t in fr], .83, .58, .40, .15, .05, both=False); n = .13; k.box(.62, .50, .86, 1.24, 1.56, n, bevel=.05); [k.prism([(1.42, 1.22), (1.40, 1.66), (.98, 1.96), (.84, 1.98), (.84, 1.22)], n + s * .46 - .025, n + s * .46 + .025, bevel=.01) for s in (-1, 1)]
+    if gun == 'h': # welded of plates, wider at the foot, a thick sleeve round the howitzer
+        k.loft([[V((x + (y - 1.24) * g, y, n + z)) for y, z in ((1.24, -w), (1.24, w), (1.72, w * .96), (1.86, w * .72), (1.86, -w * .72), (1.72, -w * .96))] for x, w, g in ((1.30, .42, .0), (1.80, .33, -.30))], angle=14, bevel=.010); k.lathe([(.175, 0), (.175, .16), (.150, .20)], 'x', 1.66, 1.50, n, seg=24)
+        tube(k, [(.120, 0), (.120, .62), (.098, .68), (.088, .70), (.076, 1.52), (.080, 1.54)], 1.50, z=n, x=1.72, bore=.0525); m = k.move; k.to(k.group, move=[-1, 0, 0, -1]); k.muzzle('pak', 3.24, 1.50, n, .080, .053, .42); k.move = m
+    else:
+        pig(k, 1.50, 1.50, n, .62, .29, .125, 1.12)
+        tube(k, [(.105, 0), (.105, .30), (.080, .34), (.066, .36), (.056, 1.92), (.056, 1.94)], 1.50, z=n, x=2.06, bore=.0375); muzzle_brake(k, 3.98, 1.50, n)
     cupola(k, -.36, 1.98, -.60, .35, .19, 7); k.box(.62, .026, .60, -.46, 1.99, .50, bevel=.008); k.box(.03, .035, .60, -.46, 2.005, .50, 'dark'); k.box(.34, .024, .30, .52, 1.99, -.60, bevel=.008); k.cyl('y', .035, .20, .52, 2.07, -.60, 'dark'); k.box(.10, .08, .16, .54, 2.18, -.60, 'dark', bevel=.012)
     slab(k, [(.06, 1.99, .18), (.06, 1.99, .84), (-.06, 2.36, .76), (-.06, 2.36, .26)], .010, both=False, n=V((.95, .3, 0))); k.mg(-.02, 2.20, .52, .62); k.box(.40, .09, .06, -.16, 2.20, .52, 'dark', bevel=.01); k.box(.20, .10, .05, -.44, 2.18, .52, 'wood', bevel=.02); k.cyl('y', .02, .2, -.04, 2.09, .52, 'dark')
     k.lathe([(.14, 0), (.14, .05), (.10, .08), (0, .08)], 'y', -.72, 1.98, .02, seg=20)

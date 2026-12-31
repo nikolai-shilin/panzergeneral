@@ -60,10 +60,14 @@ def rad8(k):
     return info(muzzle=[1.56, .22, -.04], pivot=[.82, 1.895, 0], views=VIEW8, near=dict(wheel=.8))
 
 
-def puma(k):
+def puma(k): puma_hull(k); return puma_turret(k)
+
+
+def puma_hull(k, room=None):
     wheels(k, .51, [2.0, .70], [-.70, -2.0], w=.27, gauge=.93, rims=.28, holes=5, block=36, dual=False); k.to('main')
     R = hull(k, [[(2.56, .84, .46), (2.76, 1.15, .60), (2.46, 1.38, .58)], [(1.80, .50, .38), (1.82, 1.20, .86), (1.80, 1.59, .70)], [(1.70, .50, .38), (1.70, 1.21, .87), (1.69, 1.79, .56)], [(.70, .50, .38), (.70, 1.26, .96), (.70, 1.79, .70)],
                  [(-.33, .50, .38), (-.33, 1.25, .92), (-.33, 1.79, .62)], [(-.45, .50, .38), (-.45, 1.25, .92), (-.45, 1.56, .74)], [(-2.39, .62, .36), (-2.39, 1.16, .82), (-2.39, 1.45, .56)], [(-2.52, .74, .34), (-2.72, 1.03, .64), (-2.67, 1.09, .60)]])
+    if room: k.cut(k.objs[-1], k.prism(room, -.50, .50, bevel=0))
     seams(k, [r[1] for r in R], [r[2] for r in R], *[[R[i][1], R[i][2]] for i in (1, 4, 6)]); up = [quad(R, i, 1) for i in range(7)]; glacis, front, deck, tail, nose = across(R, 0), across(R, 1), across(R, 5), across(R, 6), (R[0][1], M(R[0][1]), M(R[0][2]), R[0][2]); chin = (R[0][0], M(R[0][0]), M(R[0][1]), R[0][1])
     for u in (.24, .76): visor(k, front, u, .55, .32, .14, .035, both=False)
     visor(k, up[2], .20, .62, .30, .13, .03); patch(k, glacis, .10, .92, .24, .76, .014, both=False); k.weld([R[0][2], M(R[0][2])], .008); patch(k, chin, .08, .92, .10, .90, .010, both=False); k.box(.012, .11, .50, 2.615, 1.275, 0, 'white', rz=.92, bevel=0)
@@ -81,6 +85,9 @@ def puma(k):
         for x, y in ((2.2, 1.36), (1.9, 1.47), (-.62, 1.58), (-.9, 1.56)): k.box(.07, .08, .04, x, y, s * .66, bevel=.008)
         for x in (2.0, .70, -.70, -2.0): k.rod([(x + .2, .52, s * .30), (x, .50, s * .84)], .030, 'dark', seg=6, curve=False); k.rod([(x - .2, .66, s * .30), (x, .62, s * .84)], .026, 'dark', seg=6, curve=False)
     k.rod([(2.62, .96, -1.12), (2.80, .98, -.95), (2.86, .98, 0), (2.80, .98, .95), (2.62, .96, 1.12)], .055, seg=10); [k.eye((2.66, .82, s * .3), (2.66, .92, s * .3), .02, (.09, 0, 0), 'steel') for s in (-1, 1)]; k.tool('shovel', 1.45, 1.42, .92, .9); k.tool('axe', 1.40, 1.43, -.90, .8); k.roll(-.62, 1.68, 0, .9, .10, seed=4); aerial(k, -1.0, 1.55, .42, 1.6)
+
+
+def puma_turret(k):
     # the turret, its walls bent round, the cast collar like a boar's head round the 5 cm gun
     k.to('main', 'turret'); P = [(.84, .30), (.78, .48), (.56, .68), (.10, .76), (-.36, .70), (-.68, .50), (-.84, .28)]; tower(k, P, [(0, 1), (.50, .765), (.515, .75)], angle=24); k.lathe([(.80, -.03), (.80, .0), (.76, .01)], 'y', 0, 0, 0, seg=36)
     for s in (-1, 1): k.weld([(x * .765, .505, s * z * .765) for x, z in P], .007)

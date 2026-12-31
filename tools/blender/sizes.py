@@ -22,6 +22,8 @@ SIZES = dict(
     b_rr=(4.93, None, 1.91, 2.54), b_aec=(5.18, None, 2.70, 2.69), b_com=(6.55, 7.66, 3.07, 2.67), b_tet=(4.115, 4.305, 2.31, 2.12), u_m12=(6.73, None, 2.67, 2.88), r_t31=(4.62, None, 2.44, 2.19), i_s47=(3.82, None, 1.92, 1.72), h_nim=(5.32, None, 2.31, 2.80),
     g_bis=(4.42, None, 2.17, 2.70), g_mar2=(None, 6.36, 2.28, 2.20), g_mar1=(None, 5.38, 1.88, 2.00), g_gri=(4.95, None, 2.15, 2.47), g_jp48=(None, 6.85, 3.17, 1.85), g_stu4=(None, 6.70, 2.95, 2.20), g_mobel=(5.92, None, 2.95, 2.73), g_pwerf=(6.00, None, 2.20, 2.50), g_stum=(5.80, None, 2.10, 2.07), g_104=(4.75, None, 2.16, 2.00),
     g_he111=(16.4, None, 22.6, None), g_ju88=(14.36, None, 20.08, None), g_do17=(15.8, None, 18.0, None), g_hs129=(9.75, None, 14.2, None), g_hs123=(8.33, None, 10.5, None), g_me262=(10.6, None, 12.65, None),
+    g_pz3n=(5.56, None, 2.90, 2.50), g_stuh=(None, 6.14, 2.95, 2.16), g_ost=(5.92, None, 2.95, 3.00), g_71=(6.85, None, 2.35, 2.62), g_2343=(6.02, None, 2.36, 2.10), g_250=(4.56, None, 1.95, 1.66),
+    g_109f=(8.94, None, 9.92, None), g_190d=(10.19, None, 10.51, None), g_me410=(12.48, None, 16.35, None), g_ar234=(12.64, None, 14.41, None), g_do217=(17.0, None, 19.0, None), g_fw189=(11.9, None, 18.4, None),
     u_dd=(106.15, None, 11.0, None), lcvp=(11.05, None, 3.30, None), # without the flag at the stern
 )
 

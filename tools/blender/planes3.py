@@ -67,7 +67,7 @@ def il2(k):
 
 # ---- Messerschmitt Bf 109: E of 1940 with square tips and struts under its tail, G of 1943 with its bumps
 def bf109(k, late=True):
-    A = Air(k, 2.9, 'g'); X = A.X; A.slim = .7 # a narrow cockpit; the E is the shorter one: its nose begins .3 m further back
+    F = late == 'F'; A = Air(k, 2.9, 'g'); X = A.X; A.slim = .7 # a narrow cockpit; the E is the shorter one: its nose begins .3 m further back
     A.body(([(.55, .375, -.34, .34), (.85, .45, -.39, .375), (1.35, .51, -.42, .4), (2.1, .58, -.46, .42)] if late else [(.66, .33, -.32, .3), (.9, .44, -.41, .36), (1.4, .51, -.46, .39), (2.1, .58, -.48, .42)]) + [(2.85, .63, -.49, .42), (3.2, .58, -.5, .42), (3.8, .58, -.5, .41), (4.05, .68, -.5, .4), (4.3, .815, -.48, .37), (5.0, .82, -.37, .33)], n=34, tail='bf109')
     A.prop(*((.41, 0, 1.55, 3, .365, .53) if late else (.53, 0, 1.55, 3, .315, .35)), stuff='olive' if late else 'white', wide=1.6, tip=None, blade='olive')
     if late: A.wing([(0, 2.02, 2.2, -.42, .36), (.6, 2.04, 2.12, -.41, .34), (4.96, 2.5, 1.08, .1, .12)], round=.62, cuts=[(3.1, 4.6, .77), (.75, 3.0, .8)], flare=.45)
@@ -79,12 +79,14 @@ def bf109(k, late=True):
     k.loft([[V((X(s), -.0 + .16 + math.cos(t) * r, -A.side(1.76, .16) - d + math.sin(t) * r)) for t in [2 * PI * j / 18 for j in range(18)]] for s, r, d in ((1.72, .105, .1), (1.9, .11, .08), (2.25, .09, 0))], caps=(True, True), angle=50); k.cyl('x', .085, .01, X(1.58), .16, -A.side(1.76, .16) - .1, 'black', seg=16, bevel=0)
     k.to('half'); _, s, _, y, _ = A.w['at'](1.55); A.tubes([(s + .55, y - .06, y - .22, .42, .5), (s + .8, y - .05, y - .27, .44, .5), (s + 1.45, y - .0, y - .2, .42, .5)], 1.55, mouth=.13); k.box(.02, .13, .74, X(s + 1.46), y - .1, 1.55, 'black', bevel=0)
     _, s, _, y, _ = A.w['at'](2.25)
-    if late: # the bulges over the breeches of the machine guns
+    if F: k.to(); [A.gun(.98, 1.35, .50, q * .1, .012) for q in (-1, 1)]
+    elif late: # the bulges over the breeches of the machine guns
         k.to(); [k.pod(.74, .26, .25, X(2.3), .445, q * .215, e=.8) for q in (-1, 1)]
     else: A.gun(s - .42, s + .05, y, 2.25, .024); k.lathe([(.042, 0), (.036, .12), (.028, .14)], 'x', X(s), y, 2.25, seg=12); k.to(); [k.rod([(X(7.7), .14, q * .08), (X(7.85), .77, q * .55)], .022, seg=8, curve=False) for q in (-1, 1)]
     k.to(); [(k.pod(.9, .05, .055, X(1.65), .505, q * .1, 'dark', e=.8), A.gun(1.05, 1.4, .49, q * .1, .014)) for q in (-1, 1)]; k.cyl('x', .034, .1, X(-.03 if late else .27), 0, 0, 'black', seg=12)
     if late: A.band(A.o[:1], (-1, 0, 0), 6.3 - A.N, 6.83 - A.N, 'yellow')
-    side(A, beams(.29), 5.5, .24); wing(A, beams(.47), 2.98, 3.7); wing(A, beams(.47), 2.98, 3.7, under=True); A.on_side(digits('4', .46), 4.75, .2, 'yellow' if late else 'white')
+    if F: A.band(A.o[:1], (-1, 0, 0), .3 - A.N, 1.49 - A.N, 'yellow', lambda c, n: c.y < -.14)
+    side(A, beams(.29), 5.5, .24); wing(A, beams(.47), 2.98, 3.7); wing(A, beams(.47), 2.98, 3.7, under=True); A.on_side(digits('9' if F else '4', .46), 4.75, .2, 'mark' if F else 'yellow' if late else 'white')
     A.aerial(4.32, .8, .5, .06); A.wire((4.36, 1.3, 0), (7.95, 1.42, 0)); tailgear(A, 7.96, -.22, .15); soot(A, 2.07, .0, .27)
     A.panels(body=[.99, (1.49, .5, 2), 2.34, 2.87, 4.23, 4.93, 5.84, 6.53, 7.18], long=[(.25, .64, 2.81), (.52, .64, 2.88), (.74, .64, 2.26), (1.0, 4.05, 8.28), (.001, 4.05, 7.63)], wing=[1.1, 1.9, 2.75, 3.5, 4.2], span=[(.13, .8, 4.6), (.42, .8, 4.6)], tail=(.5, 1.0), fin=(.7, 1.05))
     return done(A, [2.0, .5, 0], 2.6 if late else 2.45)

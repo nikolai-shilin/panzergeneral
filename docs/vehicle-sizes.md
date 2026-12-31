@@ -156,6 +156,18 @@ Every model is measured against these figures with `python tools/blender/sizes.p
 | Tetrarch (`b_tet`) | 4.12 | 4.30 | 2.31 | 2.12 | [Mk VII Tetrarch light tank](https://en.wikipedia.org/wiki/Tetrarch_(tank)) |
 | Comet (`b_com`) | 6.55 | 7.66 | 3.07 | 2.67 | [Comet (tank)](https://en.wikipedia.org/wiki/Comet_(tank)) |
 | Semovente 47/32 (`i_s47`) | 3.82 |  | 1.92 | 1.72 | [Semovente da 47/32](https://en.wikipedia.org/wiki/Semovente_da_47/32) |
+| Panzer III N (`g_pz3n`) | 5.56 |  | 2.90 | 2.50 | [Panzer III](https://en.wikipedia.org/wiki/Panzer_III) |
+| StuH 42 (`g_stuh`) |  | 6.14 | 2.95 | 2.16 | [Sturmgeschütz III](https://en.wikipedia.org/wiki/Sturmgesch%C3%BCtz_III) |
+| Ostwind (`g_ost`) | 5.92 |  | 2.95 | 3.00 | [Ostwind](https://en.wikipedia.org/wiki/Ostwind) |
+| Sd.Kfz. 7/1 (`g_71`) | 6.85 |  | 2.35 | 2.62 | [Sd.Kfz. 7](https://en.wikipedia.org/wiki/Sd.Kfz._7) |
+| Sd.Kfz. 234/3 (`g_2343`) | 6.02 |  | 2.36 | 2.10 | [Sd.Kfz. 234](https://en.wikipedia.org/wiki/Sd.Kfz._234) |
+| Sd.Kfz. 250 (`g_250`) | 4.56 |  | 1.95 | 1.66 | [Sd.Kfz. 250](https://en.wikipedia.org/wiki/Sd.Kfz._250) |
+| Bf 109 F (`g_109f`) | 8.94 |  | 9.92 |  | [Messerschmitt Bf 109 variants](https://en.wikipedia.org/wiki/Messerschmitt_Bf_109_variants) |
+| Fw 190 D-9 (`g_190d`) | 10.19 |  | 10.51 |  | [Focke-Wulf Fw 190](https://en.wikipedia.org/wiki/Focke-Wulf_Fw_190) |
+| Me 410 (`g_me410`) | 12.48 |  | 16.35 |  | [Messerschmitt Me 410](https://en.wikipedia.org/wiki/Messerschmitt_Me_410_Hornisse) |
+| Ar 234 (`g_ar234`) | 12.64 |  | 14.41 |  | [Arado Ar 234](https://en.wikipedia.org/wiki/Arado_Ar_234_Blitz) |
+| Do 217 (`g_do217`) | 17.00 |  | 19.00 |  | [Dornier Do 217](https://en.wikipedia.org/wiki/Dornier_Do_217) |
+| Fw 189 (`g_fw189`) | 11.90 |  | 18.40 |  | [Focke-Wulf Fw 189](https://en.wikipedia.org/wiki/Focke-Wulf_Fw_189_Uhu) |
 
 ## What stays different, and why
 

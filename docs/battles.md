@@ -1036,6 +1036,13 @@ The units of a battle are written with a small set of types. `lib/game/real.js` 
 | StuG IV | StuG III | The 17th SS Panzergrenadier Division at Carentan, Roncey and Mortain. |
 | Möbelwagen, Sd.Kfz. 10/4 | 8.8 cm Flak | The light flak of the panzer divisions: the 2 cm gun on a half-track to 1942, the 3.7 cm gun on a Panzer IV from the summer of 1944. |
 | Panzerwerfer 42, Sd.Kfz. 251/9 | Nebelwerfer, Sd.Kfz. 222 | Batteries of the rocket brigades of 1944 and 1945; the short 7.5 cm guns of the armoured reconnaissance battalions from 1943. |
+| Panzer III N | Panzer III J | The short 7.5 cm gun: heavy tank battalions 501 in Tunisia and 502 before Leningrad, later the panzer divisions. |
+| StuH 42 | StuG III G | The howitzer among the assault guns, from the summer of 1943. |
+| Sd.Kfz. 7/1, Ostwind | 8.8 cm Flak | The four-barrelled gun with the panzer divisions from the summer of 1943, a few Ostwinds in the last winter. |
+| Sd.Kfz. 250, 234/3 | Sd.Kfz. 222 | The light half-track of the reconnaissance battalions from the winter of 1941, the eight-wheeler with the short 7.5 cm gun from the autumn of 1944. |
+| Bf 109 F, Fw 190 D-9 | Bf 109 E, Bf 109 G | The fighter of 1941 and early 1942 in Russia and Africa; the long-nosed one of 1945, which can also be called up in the last battles. |
+| Do 217, Me 410, Ar 234 | Fw 190 F | The bombers with guided bombs at Salerno, the fast bombers over Anzio, the jets of Kampfgeschwader 76 in April 1945. |
+| Fw 189 | Ju 87 D | The two-boomed reconnaissance plane over the southern front. It sees five hexes. |
 | He 111, Do 17, Hs 123 | Ju 87 B | The bomber wings over Poland, France, Greece, Crete and Russia, and the biplanes of Lehrgeschwader 2. |
 | Ju 88, Hs 129 | Ju 87 D | The bomber wings at Voronezh, Stalingrad and Kharkov; the tank hunters from the summer of 1943. |
 | Me 262 | Fw 190 | Jets flew against the bridge at Remagen in March 1945 and over Prague in May. |

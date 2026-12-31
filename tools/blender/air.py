@@ -82,13 +82,13 @@ class Air:
                 v = (y + foil(u, up) * t * e) if not fin else (.5 if up else -.5) * NACA(u) * t * e; r.append(V((self.X(s + u * c), z, v) if fin else (self.X(s + u * c), v, z)))
             R.append(r)
         o = self.k.loft(R, stuff, angle=42); self.o.append(o); return o
-    def tail(self, st, round=.35, blunt=.45, hinge=.6, stuff='paint'):
+    def tail(self, st, round=.35, blunt=.45, hinge=.6, stuff='paint', whole=False):
         """tailplane and elevator, a slit between them; the elevator's tip reaches forward, its root is cut away for the rudder"""
         d, y = (self.shape or {}).get('at', (0, None)); st = [(q[0], q[1] + d, q[2], q[3] if y is None else y + q[3] - st[0][3], *q[4:]) for q in st]
         S = self.t = self.surface(st, round, blunt); b = S['b']; k = self.k; k.to('half'); g = .003; sh = lambda z: st[0][1] + st[0][2] * hinge + ((st[-1][1] + st[-1][2] * hinge) - (st[0][1] + st[0][2] * hinge)) * z / b
         zh = b - max(.16, round * .55); u = lambda z, e: (lambda r: min(.97, max(.03, (sh(z) + e - r[1]) / r[2])))(S['at'](z)); fine = lambda Z: sorted(set(Z + [lerp(p, q, t) for p, q in zip(Z, Z[1:]) for t in (.25, .5, .75)])) if k.hi else Z
         self.halves(S['at'], fine(sorted({q for q in S['Z'] if q < zh - .02} | {zh - g})), lambda z: (0, u(z, -g)), 8, stuff=stuff)
-        z0 = .05; back = lambda z: 1 - max(0, .30 - z) * .8 / S['at'](z)[2]
+        z0 = 0 if whole else .05; back = lambda z: 1 if whole else 1 - max(0, .30 - z) * .8 / S['at'](z)[2]
         self.halves(S['at'], fine(sorted({q for q in S['Z'] if z0 < q < zh - .02} | {z0, .16, .30, zh - g})), lambda z: (u(z, g), back(z)), 7, stuff=stuff)
         o = self.halves(S['at'], fine(sorted({q for q in S['Z'] if q > zh + .01} | {zh, zh + .01})), lambda z: (0, 1), 9, stuff=stuff); k.to(); return o
     def fin(self, st=None, t=.09, hinge=None, stuff='paint', round=.5, blunt=.55, z=0):
