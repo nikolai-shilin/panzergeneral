@@ -15,29 +15,6 @@ def walls(k, pts, low, high, t=.014, y0=1.0, close=False):
     return P
 
 
-# ---- Jagdpanzer IV with the long gun
-def jp4(k, short=False):
-    pz4_low(k); pz4_deck(k); k.prism([(2.62, .60), (2.92, .92), (2.04, 1.20), (1.6, 1.0), (1.6, .60)], -.92, .92, bevel=.012)
-    fr, sd, bk, rf = block(k, (2.16, -1.06, 1.46, 1.13), (1.16, -.90, 1.12, 1.86)); seams(k, [sd[1], sd[2]], [sd[0], sd[3]]); k.weld([(1.16, 1.865, -1.1), (1.16, 1.865, 1.1)], .008); k.weld([(2.16, 1.145, -1.4), (2.16, 1.145, 1.4)], .009)
-    n = .20; fn = V((.59, .81, 0)); k.loft([[V((1.45 + .34 * t, 1.44 + a * q * .33, n + b * q * .42)) for a, b in ((-1, -.8), (-.8, -1), (.8, -1), (1, -.8), (1, .8), (.8, 1), (-.8, 1), (-1, .8))] for t, q in ((-.6, 1), (.6, 1), (1.0, .86))], bevel=.03, angle=20, limit=20); pig(k, 1.78, 1.42, n, .66, .27, .13, 1.12)
-    if short: long_gun(k, [(.115, 0), (.112, .10), (.080, .14), (.066, .60), (.058, 1.12)], 1.42, 2.40, .0375, .33, z=n, kind='pak')
-    else: long_gun(k, [(.115, 0), (.112, .34), (.088, .40), (.070, 1.4), (.056, 3.10), (.062, 3.11), (.062, 3.17)], 1.42, 2.40, .0375, z=n)
-    # flaps for the machine guns, the driver's glass, sliding cover of the sight, lids
-    for z in (-.80, 1.0): p = on(fr, .5 - z / 2.5, .42); k.lathe([(.12, 0), (.12, .03), (.09, .05), (0, .05)], 'y', 0, 0, 0, seg=20, at=Matrix.Translation((lerp(2.16, 1.16, .42), lerp(1.13, 1.86, .42), z)) @ Matrix.Rotation(-.94, 4, 'Z'))
-    slab(k, [(lerp(2.16, 1.16, u), lerp(1.13, 1.86, u), z) for u, z in ((.62, -.42), (.62, -.80), (.76, -.80), (.76, -.42))], .04, both=False, n=fn, bevel=.01); slab(k, [(lerp(2.16, 1.16, u), lerp(1.13, 1.86, u), z) for u, z in ((.67, -.48), (.67, -.74), (.70, -.74), (.70, -.48))], .045, 'black', both=False, n=fn, bevel=0)
-    k.hatch(-.35, 1.87, -.52, .26); k.box(.50, .026, .44, -.40, 1.875, .52, bevel=.008); k.box(.50, .03, .30, .62, 1.875, -.50, bevel=.01); k.box(.10, .10, .14, .66, 1.93, -.50, 'dark', bevel=.012); [glass_box(k, x, 1.90, z, .18) for x, z in ((.30, .60), (-.02, -.52))]; k.lathe([(.14, 0), (.14, .05), (.10, .08), (0, .08)], 'y', .10, 1.86, .05, seg=20)
-    # aprons of thin plate on both sides
-    for s in (-1, 1):
-        k.rod([(1.75, 1.40, s * 1.58), (-2.55, 1.40, s * 1.58)], .016, 'dark', curve=False); [k.rod([(x, 1.35, s * 1.36), (x, 1.40, s * 1.58)], .013, 'dark', curve=False) for x in (1.45, .2, -.95)]
-        for i, x in enumerate((1.70, .74, -.22, -1.18, -2.14) if short else (1.60, .64, -.32, -1.28, -2.22)):
-            if (i, s) in ((3, 1),): continue
-            z = 1.60 + (i % 2) * .012; Pp = [(x - .47, .74), (x - .47, 1.44), (x + .47, 1.44), (x + .47, .74)]; Pp = Pp if i or short else [(x - .47, .74), (x - .47, 1.44), (x + .30, 1.44), (x + .47, 1.10), (x + .24, .74)]; k.prism(Pp, *sorted((s * z, s * (z + .008))), bevel=.002, at=place(0, 0, 0, 0, 0, (i % 3 - 1) * .006))
-    if short: spares(k, 11, 2.80, 1.02, 0, lean=1.0); spares(k, 9, 2.86, .80, 0, lean=-.3)
-    else: spares(k, 9, 2.86, .82, 0)
-    aerial(k, -.95, 1.62, 1.05, 1.8, .3); k.roll(-1.18, 1.72, 0, 1.6, .12, seed=7); p = on(sd, .42, .52); cross(k, p.x, p.y, p.z + .01, .95, (0, .42, 1)); number(k, '311' if short else '224', .86, 1.42, 1.32, (0, .46, 1), .24)
-    return info(muzzle=[3.86 if short else 5.58, 1.42, n], hatches=[[-.35, 1.94, -.52, .25]], views=[(.72, .24, 13, 0, 1), (2.5, .4, 12, 0, 1), (0, .1, 11, 0, 1), (1.57, .05, 14, 0, 1)])
-
-
 # ---- Jagdpanther
 def mask_jpth(k, n, y):
     """the Jagdpanther's casting let into the front plate (a flat lip, a rim swelling out of it, open round the gun) and the blunt cast shield, after the ones at Duxford and Munster"""

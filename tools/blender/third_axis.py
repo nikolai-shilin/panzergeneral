@@ -3,7 +3,8 @@
 from second_axis import *
 from second_axis import VS, pz1b_low
 from panzers import gear2, gear38
-from german2 import jp4, walls
+import museum
+from german2 import walls
 
 
 def sig33(k, x0, x1, y, z=0, tilt=0):
@@ -107,7 +108,7 @@ def grille(k):
 
 
 # ---- Jagdpanzer IV as it was built until the summer of 1944: the gun of the Panzer IV with its brake at the muzzle
-def jp48(k): return jp4(k, short=True)
+def jp48(k): return museum.jp4(k, short=True)
 
 
 # ---- Semovente 47/32 on the hull of the L6/40: a low open box, the gun ahead on the left, the driver a step behind on the right
