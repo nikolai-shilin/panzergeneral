@@ -87,7 +87,7 @@ def pz3_deck(k):
     exhausts(k, -2.86, .98, -.42, .70, .11); exhausts(k, -2.86, .98, .42, .70, .11); k.box(.30, .02, 1.7, -2.80, 1.20, 0); aerial(k, -.75, 1.50, 1.00, 1.7, .5)
 
 
-def pz3_hull(k, late):
+def pz3_hull(k, late, mark=(.13, 1.34, 1.10, .80)):
     pz3_low(k)
     S = hull(k, [[(1.36, 1.10, 1.09), (1.28, 1.50, 1.09)], [(-.98, 1.10, 1.09), (-.98, 1.50, 1.09)]]); front = (S[0][0], M(S[0][0]), M(S[0][1]), S[0][1]); sd = quad(S, 0, 0)
     if late: slab(k, [on(front, u, v) for u, v in ((.02, .04), (.98, .04), (.98, .94), (.02, .94))], .020, both=False, n=V((1, .15, 0)))
@@ -97,7 +97,7 @@ def pz3_hull(k, late):
     pz3_deck(k); k.box(1.7, .07, .09, -1.45, 1.55, 1.08, 'wood', bevel=.012)
     k.tool('shovel', .2, 1.16, 1.34, 1.1); k.tool('axe', -1.1, 1.16, 1.30, .9); k.box(.50, .20, .26, .55, 1.25, -1.28, bevel=.014); k.cyl('x', .09, .42, -.25, 1.24, -1.28, seg=16); k.tool('shovel', -1.3, 1.16, -1.30, 1.0); spare(k, -1.62, 1.33, 1.22, .26, .20) if late else k.box(.5, .16, .22, -2.0, 1.22, 1.28, bevel=.012)
     if late: spares(k, 11, 2.71, .76, 0)
-    cross(k, .35, 1.30, 1.10, .95)
+    cross(k, *mark)
 
 
 def turret3(k, late):

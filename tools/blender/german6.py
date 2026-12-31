@@ -28,7 +28,7 @@ def stuh(k):
     pz3_low(k); pz3_deck(k); nn = len(k.objs); stug_room(k, 'h'); aerial(k, -1.05, 1.62, -.90, 1.8, .3); aerial(k, -1.05, 1.62, .90, 1.8, .3); spares(k, 15, 2.71, .76, 0)
     for s in (-1, 1): spare(k, -1.95, 1.54, s * .66, .26, .2, rx=-PI / 2)
     k.roll(-1.26, 1.62, 0, 1.6, .12, seed=9); k.jerrycan(-2.40, 1.42, 0); k.tool('shovel', 1.75, 1.16, -1.32, .8); k.tool('axe', -1.7, 1.16, 1.32, .9)
-    side_skirts(k); cross(k, -.62, 1.24, 1.612, 1.0); k.remap(nn, y=[(1.14, 1.14), (1.50, 1.48), (1.99, 1.84), (2.20, 2.05)]); return P3.info(muzzle=[3.66, 1.48, .13], hatches=[[-.36, 2.07, -.60, .28], [-.46, 1.91, .50, .28]])
+    side_skirts(k); cross(k, -1.05, 1.24, 1.612, 1.0); k.remap(nn, y=[(1.14, 1.14), (1.50, 1.48), (1.99, 1.84), (2.20, 2.05)]); return P3.info(muzzle=[3.66, 1.48, .13], hatches=[[-.36, 2.07, -.60, .28], [-.46, 1.91, .50, .28]])
 
 
 # ---- Ostwind: one 3.7 cm gun in a six-sided turret without a roof, on the Panzer IV

@@ -94,7 +94,7 @@ def shape(k, info, id):
     s = SHAPES.get(id)
     done = info.pop('built', 0) # the parts made before stay with the wheels
     if not s: return info
-    from kit import V
+    from kit import V, laid
     body, tur = s.get('hull', {}), s.get('turret', {}); fixed = lambda o: o['group'] in ('main', 'half'); f = lambda q, i: k.pairs(q.get('xyz'[i], ()))
     low = s.get('low', .9); W = [i['m'].translation.x for i in k.inst if i['spin']] or [0]
     def high(o): # axles, springs and hubs stay with their wheels; hooks beyond the wheels go along
@@ -105,11 +105,12 @@ def shape(k, info, id):
         k.warp(L, **{a: q[a] for a in 'xyz' if a in q})
         if 'wide' in q: k.widen(L, q['wide'])
         if paint and q: tree = k.tree([o for o in L if o['group'] in ('main', 'half')])
-        laid = [] # where signs lie already: one painted over another stays above it
+        there = [] # where signs lie already: one painted over another stays above it
         for o in paint if q else []: # numbers and signs keep their form: moved as a whole, then laid on the plates again
             n = sum((p.normal * p.area for p in o.data.polygons), V()).normalized(); c = sum((v.co for v in o.data.vertices), V()) / len(o.data.vertices); d = to(c) - c
-            up = .004 + .0015 * sum((c - e).length < .25 for e in laid); laid.append(c)
-            for v in o.data.vertices: h = tree.ray_cast(v.co + d + n * .25, -n, .5); v.co = h[0] + n * up if h[0] else v.co + d
+            up = .004 + .0015 * sum((c - e).length < .25 for e in there); there.append(c)
+            P = [v.co + d for v in o.data.vertices]
+            for v, p, h in zip(o.data.vertices, P, laid(P, n, tree, .5)): v.co = h + n * up if h else p
     for i in k.inst: # what lies loose on the hull goes along
         if not i['move'] and i['group'] in ('link', 'jerry', 'box'): i['m'].translation = place_of(k, body if i['layer'] == 'body' else tur)(i['m'].translation)
     at = lambda q, p: [round(v, 3) for v in place_of(k, q)(p)]; has = 'pivot' in info; q = tur if has else body

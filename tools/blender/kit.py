@@ -4,7 +4,7 @@
 # A model is a function build(k) that is run twice: once plain (k.hi False: what the game draws) and once in fine detail
 # (k.hi True: rounder edges, rivets, welds, cast lettering). The second is baked onto the first: its surface as a normal map, the
 # light that reaches each point, and how near an edge is (the game's paint wears there).
-import bpy, bmesh, math, json, struct, gzip, os, time
+import bpy, bmesh, math, json, struct, gzip, os, time, random
 import numpy as np
 from mathutils import Vector, Matrix, Quaternion
 from mathutils.bvhtree import BVHTree
@@ -357,8 +357,8 @@ class Kit:
                     for q, p in zip(s.points, l): q.co = (*p, 0, 1)
             me = self.curve(c); bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=.0004)
             for _ in range(2): bmesh.ops.subdivide_edges(bm, edges=[e for e in bm.edges if e.calc_length() > .09], cuts=1); bmesh.ops.triangulate(bm, faces=bm.faces)
-            for v in bm.verts:
-                p = V((x, y, z)) + r * v.co.x + u * v.co.y; h = tree.ray_cast(p + n * reach / 2, -n, reach); v.co = (h[0] if h[0] else p) + n * lift
+            P = [V((x, y, z)) + r * v.co.x + u * v.co.y for v in bm.verts]
+            for v, p, h in zip(bm.verts, P, laid(P, n, tree, reach)): v.co = (h or p) + n * lift
             bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.normal_update()
             if sum((f.normal * f.calc_area() for f in bm.faces), V()).dot(n) < 0: bmesh.ops.reverse_faces(bm, faces=bm.faces)
             bm.to_mesh(me); bm.free(); o = self.add(me, stuff, angle=60); o['decal'] = 1
@@ -370,6 +370,26 @@ class Kit:
             if o['group'] == 'half': t.transform(Matrix.Diagonal((1, 1, -1, 1))); bm.from_mesh(t)
             D.meshes.remove(t)
         t = BVHTree.FromBMesh(bm); bm.free(); return t
+
+
+def plate(q):
+    """the flat plate that most of the points (across, up, out) lie on, as a function of across and up; None when they lie on no plate"""
+    best, f = 0, None; rnd = random.Random(1)
+    for _ in range(60 if len(q) > 5 else 0):
+        (a, b, c), (d, e, g), (h, i, j) = rnd.sample(q, 3); t = (d - a) * (i - b) - (h - a) * (e - b)
+        if abs(t) < 1e-5: continue
+        X, Y = ((g - c) * (i - b) - (j - c) * (e - b)) / t, ((d - a) * (j - c) - (h - a) * (g - c)) / t
+        if abs(X) + abs(Y) > 1.2: continue
+        w = lambda x, y, a=a, b=b, c=c, X=X, Y=Y: c + X * (x - a) + Y * (y - b); m = sum(max(0, 1 - abs(w(x, y) - z) / .012) for x, y, z in q)
+        if m > best: best, f = m, w
+    return f if best >= .45 * len(q) else None
+
+
+def laid(P, n, tree, reach):
+    """where points seen along n meet what lies under them; a tool or a lamp before the plate is passed by, so the paint stays on the plate behind it"""
+    r = V((0, 1, 0) if abs(n.y) < .9 else (1, 0, 0)).cross(n).normalized(); u = n.cross(r); hit = [tree.ray_cast(p + n * reach / 2, -n, reach)[0] for p in P]
+    at = plate([(h.dot(r), h.dot(u), h.dot(n)) for h in hit if h]); d = [h and at and at(h.dot(r), h.dot(u)) - h.dot(n) for h in hit]
+    return [h + n * q if h and q and q < -.03 else h for h, q in zip(hit, d)]
 
 
 def ax(axis, a, b, c): return V((c, a, b)) if axis == 'x' else V((b, c, a)) if axis == 'y' else V((a, b, c))
