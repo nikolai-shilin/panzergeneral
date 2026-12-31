@@ -1,7 +1,8 @@
 # The second dozen of 31 December, the Axis and one American: Toldi and Zrinyi of Hungary, Panzerjaeger I, Sturmtiger, Wirbelwind, and the M3 half-track with its 75 mm gun; from
 # their published dimensions and the photographs from the front, the rear and the sides listed in docs/vehicle-photos.md.
 from german2 import *
-from panzers import pz4_hull, cupola
+import museum
+from panzers import cupola
 from continental2 import turan_low, cable
 from halftracks import m3
 import tracks as T
@@ -157,7 +158,7 @@ def sturmtiger(k):
 
 # ---- Wirbelwind: four 20 mm guns in a nine-sided turret without a roof, on the Panzer IV
 def wirbelwind(k):
-    pz4_hull(k, 'h'); k.box(.50, .24, .34, -.55, 1.30, 1.30, bevel=.012); [k.put('road', place(x, 1.38, -1.34, ry=PI)) for x in (-.35, .20)]
+    museum.pz4(k, 'h', bare=True); k.box(.50, .24, .34, -.55, 1.30, 1.30, bevel=.012); [k.put('road', place(x, 1.38, -1.34, ry=PI)) for x in (-.35, .20)]
     k.to('main', 'turret'); k.lathe([(.90, -.03), (.90, .03), (.86, .05)], 'y', 0, 0, 0, seg=40); k.lathe([(0, .02), (.84, .02)], 'y', 0, 0, 0, 'dark', seg=32)
     # the plan: a face of two plates that meet in the middle, then four on each side, one behind; outward up to the belt, inward above
     A = [(1.00, 0), (.97, .50), (.84, .80), (.10, .83), (-.44, .70), (-1.40, .33), (-1.40, 0)]; B_ = [(1.18, 0), (1.15, .58), (1.00, .94), (.12, .98), (-.52, .82), (-1.62, .38), (-1.62, 0)]; C_ = [(.96, 0), (.93, .48), (.82, .78), (.08, .82), (-.44, .69), (-1.40, .32), (-1.40, 0)]; y0, y1, y2 = .06, .54, 1.04; t = .016

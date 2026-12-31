@@ -6,12 +6,12 @@ import german3 as G3
 from cars2 import grab, across, M
 from lorries import planks
 from plates import lamp
-from panzers import pz4_hull
+import museum
 from assault import muzzle_brake, block
 
 
 # ---- Panzer III Ausf. N: the hull of the L with the short 7.5 cm gun of the first Panzer IVs
-def pz3n(k): P3.pz3_hull(k, True); P3.turret3(k, 'n'); return P3.info(muzzle=[2.04, .28, 0], pivot=[.12, 1.52, 0], hatches=[[-.58, .94, 0, .28]])
+def pz3n(k): return {**museum.pz3(k, 'n'), 'muzzle': [2.04, .28, 0]}
 
 
 # ---- Sturmhaubitze 42: the assault gun with the 10.5 cm howitzer in a box shield
@@ -24,16 +24,12 @@ def side_skirts(k, z=1.60, xs=(2.02, 1.20, .30, -.60, -1.50, -2.30), y0=.78, y1=
             for x in (a - .28, b + .18): k.box(.05, .10, .03, x, y1 - .07, s * (z + .014), 'dark', bevel=.006)
 
 
-def stuh(k):
-    pz3_low(k); pz3_deck(k); nn = len(k.objs); stug_room(k, 'h'); aerial(k, -1.05, 1.62, -.90, 1.8, .3); aerial(k, -1.05, 1.62, .90, 1.8, .3); spares(k, 15, 2.71, .76, 0)
-    for s in (-1, 1): spare(k, -1.95, 1.54, s * .66, .26, .2, rx=-PI / 2)
-    k.roll(-1.26, 1.62, 0, 1.6, .12, seed=9); k.jerrycan(-2.40, 1.42, 0); k.tool('shovel', 1.75, 1.16, -1.32, .8); k.tool('axe', -1.7, 1.16, 1.32, .9)
-    side_skirts(k); cross(k, -1.05, 1.24, 1.612, 1.0); k.remap(nn, y=[(1.14, 1.14), (1.50, 1.48), (1.99, 1.84), (2.20, 2.05)]); return P3.info(muzzle=[3.66, 1.48, .13], hatches=[[-.36, 2.07, -.60, .28], [-.46, 1.91, .50, .28]])
+def stuh(k): q = museum.stug_g(k, 'h'); side_skirts(k); cross(k, -1.05, 1.24, 1.612, 1.0); return {**q, 'muzzle': [3.64, 1.50, .15]}
 
 
 # ---- Ostwind: one 3.7 cm gun in a six-sided turret without a roof, on the Panzer IV
 def ostwind(k):
-    pz4_hull(k, 'h'); k.box(.50, .24, .34, -.55, 1.30, 1.30, bevel=.012); [k.put('road', place(x, 1.38, -1.34, ry=PI)) for x in (-.35, .20)]
+    museum.pz4(k, 'h', bare=True); k.box(.50, .24, .34, -.55, 1.30, 1.30, bevel=.012); [k.put('road', place(x, 1.38, -1.34, ry=PI)) for x in (-.35, .20)]
     k.to('main', 'turret'); k.lathe([(1.0, -.03), (1.0, .03), (.96, .05)], 'y', 0, 0, 0, seg=40); y0, y1, y2 = .05, .56, 1.05; k.plan([(1.16, 0), (.30, .86), (-.62, .86), (-1.20, 0), (-.62, -.86), (.30, -.86)], .03, .06, 'dark')
     A = [(1.20, 0), (.30, .88), (-.68, .88), (-1.33, 0)]; B = [(1.42, 0), (.425, 1.16), (-.87, 1.16), (-1.67, 0)]; C = [(1.02, 0), (.31, .82), (-.70, .82), (-1.33, 0)]; slot = .085
     for s in (-1, 1):

@@ -3,7 +3,8 @@
 from german2 import *
 from panzers import pz4_low, pz4_deck
 from assault import stug_room
-from halftracks import sd251, bench, FAR as HALF
+import museum
+from halftracks import bench, FAR as HALF
 from lorries import wheels, flat_wing, wing
 from guns import lay, back, handwheel
 import tracks as T
@@ -169,15 +170,15 @@ def panzerwerfer(k):
 # ---- Sd.Kfz. 251/9 "Stummel": the short 7.5 cm gun beside the driver of the half-track
 def stummel(k):
     def top(k):
-        z = .20; y = 2.07; x = .72
+        z = .20; y = 2.07; x = .72; nn = len(k.objs)
         # raised plates left and right that fall towards the rear, a face with its opening; the box round the gun, the thick jacket and the short barrel
         for s in (-1, 1): slab(k, [V((.62, 1.75, s * .75)), V((-.86, 1.77, s * .81)), V((-.80, 1.88, s * .76)), V((-.16, 2.13, s * .60)), V((.44, 2.13, s * .57))], .010, both=False, n=V((0, .35, s)), sink=.004, bevel=.003); k.bolts((.50, 1.80, s * .745), (-.70, 1.81, s * .79), 5, (0, .35, s), .014) if k.hi else None
         F = lambda yy, zz: V((.62 - .18 * (yy - 1.75) / .38, yy, zz)); n = V((.9, .43, 0)).normalized(); w = lambda yy: .75 - .18 * (yy - 1.75) / .38
         for P in ([F(1.75, -w(1.75)), F(1.75, z - .21), F(2.13, z - .21), F(2.13, -w(2.13))], [F(1.75, z + .21), F(1.75, w(1.75)), F(2.13, w(2.13)), F(2.13, z + .21)], [F(1.75, z - .21), F(1.75, z + .21), F(1.84, z + .21), F(1.84, z - .21)]): slab(k, P, .012, both=False, n=n, sink=.004, bevel=.004)
         k.prism([(.44, 1.80), (.86, 1.84), (.96, 1.92), (.96, 2.18), (.88, 2.24), (.34, 2.24), (.30, 2.10)], z - .20, z + .20, bevel=.014); [k.prism([(.40, 1.78), (.80, 1.80), (.62, 2.30), (.34, 2.32), (.24, 2.10)], *sorted((z + s * .215, z + s * .235)), bevel=.006) for s in (-1, 1)]
         long_gun(k, [(.125, 0), (.125, .34), (.115, .36), (.078, .38), (.076, .74), (.070, .76)], y, .96, .0375, z=z); k.box(.60, .20, .20, .10, y, z, 'steel', bevel=.02); k.rod([(.10, 1.95, z), (.05, 1.70, z), (.05, .90, z)], .05, 'dark', seg=10, curve=False); k.box(.40, .28, .03, -.10, y - .02, z - .19, bevel=.01); handwheel(k, .0, 1.94, z - .30, .11, 'z', -1); k.box(.10, .18, .09, .16, 2.18, z - .30, 'dark', bevel=.012)
-        k.mg(.62, 2.28, z + .10, .40); k.box(.36, .08, .06, .34, 2.27, z + .10, 'dark', bevel=.01); [k.cyl('x', .042, .34, -2.0, 1.0 + (i // 4) * .09, .30 + (i % 4) * .10, 'brass', seg=12) for i in range(8)]
-    q = sd251(k, False, top); number(k, '523', -1.15, 1.50, .925, (0, .33, 1), .22, 'white'); return {**q, 'muzzle': [1.39, 2.07, .20], 'hatches': [], 'stow': 0}
+        k.mg(.62, 2.28, z + .10, .40); k.box(.36, .08, .06, .34, 2.27, z + .10, 'dark', bevel=.01); [k.cyl('x', .042, .34, -2.0, 1.0 + (i // 4) * .09, .30 + (i % 4) * .10, 'brass', seg=12) for i in range(8)]; k.remap(nn, x=[(-3, -3.2), (3, 2.8)])
+    q = museum.sd251(k, False, top); number(k, '523', -1.85, 1.50, .925, (0, .33, 1), .22, 'white'); return {**q, 'muzzle': [1.19, 2.07, .20], 'hatches': [], 'stow': 0}
 
 
 # ---- the 2 cm Flak 38 with its shield, on a turntable

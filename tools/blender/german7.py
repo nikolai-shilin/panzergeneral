@@ -1,6 +1,7 @@
 # The third German batch: Flammpanzer III, Sturm-Infanteriegeschuetz 33B, Flakpanzer 38(t), Sd.Kfz. 251/22, Sd.Kfz. 234/1 and
 # the 15 cm sFH 13 on the Lorraine tractor, after the photographs and drawings listed in docs/vehicle-photos.md.
 from german6 import *
+import museum
 from german5 import lorraine
 from panzers import gear38, drive_box, ball_mg, exhausts
 from german2 import walls
@@ -9,13 +10,13 @@ from third_axis import sig33
 
 # ---- Flammpanzer III: the hull of the M, a flame thrower in the jacket of a gun
 def flamm(k):
-    P3.pz3_hull(k, True); P3.turret3(k, 'f'); k.to('main', 'body'); return P3.info(muzzle=[2.98, .28, 0], pivot=[.12, 1.52, 0], hatches=[[-.58, .94, 0, .28]])
+    return {**museum.pz3(k, 'f'), 'muzzle': [2.98, .28, 0]}
 
 
 # ---- Sturm-Infanteriegeschuetz 33B: the 15 cm infantry gun in a tall box as wide as the whole vehicle
 def stuig(k):
-    pz3_low(k); pz3_deck(k); w, y0, y1 = 1.43, 1.14, 2.30
-    A = [[V((1.60, y0, w)), V((1.30, y1, 1.17))], [V((-.84, y0, w)), V((-.68, y1, 1.17))]]; R = hull(k, A, bevel=.010); k.box(.40, .36, 2.04, -.86, 1.30, 0, bevel=.01)
+    museum.gear_three(k); museum.three_low(k, lamp=False); museum.three_deck(k); w, y0, y1 = 1.43, 1.262, 2.30
+    A = [[V((1.60, y0, w)), V((1.30, y1, 1.17))], [V((-.84, y0, w)), V((-.68, y1, 1.17))]]; R = hull(k, A, bevel=.010)
     f = (R[0][0], M(R[0][0]), M(R[0][1]), R[0][1]); fn = out(list(f)); s0 = quad(R, 0, 0); rear = (R[1][0], M(R[1][0]), M(R[1][1]), R[1][1]); rn = out(list(rear)); rn = rn if rn.x < 0 else -rn
     seams(k, [R[0][0], R[0][1]], [R[1][0], R[1][1]], [R[0][1], R[1][1]]); k.weld([R[0][1], M(R[0][1])], .009); F = lambda z, y, d=0: V((1.60 - (y - y0) * .30 / (y1 - y0), y, z)) + fn * d
     for a, b in ((-1.36, -.17), (.61, 1.36)): # the extra plates bolted on in front, either side of the gun
@@ -26,7 +27,7 @@ def stuig(k):
     slab(k, [F(n - .29, 1.32), F(n + .29, 1.32), F(n + .29, y1 + .12), F(n - .29, y1 + .12)], .055, both=False, n=fn, bevel=.01); k.loft([[F(z, q, t) for z in (n - .27, n + .27)] + [F(z, q - .02, t - .02) for z in (n + .27, n - .27)] for q, t in ((1.36, .05), (1.27, .10), (1.20, .19))], bevel=.004)
     k.lathe([(.17, 0), (.17, .03), (.14, .05), (.135, .03)], 'x', F(n, y, .05).x, y, n, seg=24); k.cyl('x', .135, .01, F(n, y, .06).x, y, n, 'black', seg=20, bevel=0); sig33(k, 1.44, 2.64, y, n)
     # the driver's flap in a thick block at the foot; the ball with its machine gun on the other side
-    k.prism([(1.50, 1.12), (1.76, 1.12), (1.72, 1.40), (1.50, 1.40)], -1.06, -.56, bevel=.02); vf = (V((1.76, 1.12, -.56)), V((1.76, 1.12, -1.06)), V((1.72, 1.40, -1.06)), V((1.72, 1.40, -.56))); visor(k, vf, .5, .52, .38, .15, .045, both=False); q = F(.93, 1.62, .03); ball_mg(k, q.x, q.y, q.z, .13, .30)
+    k.prism([(1.50, 1.24), (1.76, 1.24), (1.72, 1.52), (1.50, 1.52)], -1.06, -.56, bevel=.02); vf = (V((1.76, 1.24, -.56)), V((1.76, 1.24, -1.06)), V((1.72, 1.52, -1.06)), V((1.72, 1.52, -.56))); visor(k, vf, .5, .52, .38, .15, .045, both=False); q = F(.93, 1.62, .03); ball_mg(k, q.x, q.y, q.z, .13, .30)
     # the roof: the round lid on its posts, two hatches, periscopes, hooks at the corners
     k.cyl('y', .36, .018, .72, y1 + .115, -.40, seg=32, bevel=.006); [k.rod([(.72 + .22 * a, y1, -.40 + .22 * b), (.72 + .22 * a, y1 + .11, -.40 + .22 * b)], .012, seg=6) for a in (-1, 1) for b in (-1, 1)]; k.cyl('y', .20, .03, .72, y1 + .01, -.40, 'dark', seg=24)
     for x, z in ((-.25, -.52), (-.25, .52)): k.box(.62, .024, .56, x, y1 + .01, z, bevel=.008); [k.box(.05, .03, .10, x + d * .18, y1 + .025, z - math.copysign(.28, z), bevel=.005) for d in (-1, 1)]
@@ -35,9 +36,9 @@ def stuig(k):
     # behind: a long box on legs over the engine, wire racks on the air slots, spare wheels on the guards
     k.box(.34, .26, 1.50, -2.05, 1.76, 0, bevel=.01); k.box(.37, .03, 1.54, -2.05, 1.895, 0, bevel=.006); [k.box(.03, .20, .03, -2.05 + a * .14, 1.55, b * .66, 'steel') for a in (-1, 1) for b in (-1, 1)]
     for s in (-1, 1):
-        [k.rod([V((x, 1.36, s * 1.08)), V((x, 1.36, s * 1.38)), V((x, 1.16, s * 1.38))], .008, seg=4, curve=False) for x in spread(7, -1.02, -1.80)]; [k.rod([V((-1.02, a, s * b)), V((-1.80, a, s * b))], .009, seg=4, curve=False) for a, b in ((1.36, 1.08), (1.36, 1.23), (1.36, 1.38), (1.26, 1.38), (1.17, 1.38))]
-        [spare(k, -2.30, 1.20 + h, s * 1.22, .26, .11, rx=-PI / 2) for h in (.02, .14)]
-    spares(k, 11, 2.71, .76, 0); k.tool('shovel', 2.30, 1.17, 1.16, .8)
+        [k.rod([V((x, 1.44, s * 1.0)), V((x, 1.44, s * 1.36)), V((x, 1.28, s * 1.36))], .008, seg=4, curve=False) for x in spread(7, -1.02, -1.80)]; [k.rod([V((-1.02, a, s * b)), V((-1.80, a, s * b))], .009, seg=4, curve=False) for a, b in ((1.44, 1.0), (1.44, 1.18), (1.44, 1.36), (1.36, 1.36), (1.29, 1.36))]
+        [spare(k, -2.20, 1.29 + h, s * 1.22, .26, .11, rx=-PI / 2) for h in (.02, .14)]
+    [k.lamp(2.0, 1.36, s * .98, .085) for s in (-1, 1)]; spares(k, 11, 2.385, .74, 0)
     P3.cross(k, .02, 1.78, w - .26 * (1.78 - y0) / (y1 - y0) + .004, .8, (0, .22, 1)); number(k, 'G2', .02, 2.06, w - .26 * (2.06 - y0) / (y1 - y0) + .004, (0, .22, 1), .18, 'white'); aerial(k, -.62, 2.24, -1.08, 1.5, .3); return P3.info(muzzle=[2.66, y, n], hatches=[[-.25, 2.34, -.52, .28], [-.25, 2.34, .52, .28]])
 
 
@@ -88,7 +89,7 @@ def pakwagen(k):
         [k.rod([V((x0 + .42 + dx, 1.82, s * z)) for dx, z in ((0, .30), (-.55, .24))], .012, 'steel', seg=5) for s in (-1, 1)]
         [k.prism([(.30, 1.76), (.36, 1.76), (.36, 1.97), (.30, 1.97)], *sorted((s * .075, s * .10)), bevel=.004) for s in (-1, 1)]; k.box(.10, .04, .26, .33, 1.775, 0, bevel=.006) # the fork that holds the barrel on the march
         k.lathe([(.11, -.01), (.125, 0), (.11, .01), (.10, 0)], 'z', x0 - .22, 1.90, -.32, 'steel', seg=20); k.box(.10, .16, .09, x0 - .05, 2.14, -.27, 'dark', bevel=.012); [k.cyl('x', .046, .72, -2.0, 1.0 + (i // 3) * .10, .42 + (i % 3) * .11, 'brass', seg=12) for i in range(9)]
-    q = sd251(k, False, top, flat=True); k.lamp(2.40, 1.20, .84, .10); number(k, '512', -1.15, 1.50, .925, (0, .33, 1), .22, 'white'); return {**q, 'muzzle': [2.52, 2.02, 0], 'hatches': [], 'stow': 0}
+    q = museum.sd251(k, False, top); number(k, '512', -1.85, 1.50, .925, (0, .33, 1), .22, 'white'); return {**q, 'muzzle': [2.52, 2.02, 0], 'hatches': [], 'stow': 0}
 
 
 # ---- Sd.Kfz. 234/1: the eight-wheeled car with the open six-sided turret of the light cars
