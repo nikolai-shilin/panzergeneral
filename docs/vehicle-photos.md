@@ -339,6 +339,12 @@ Looked at on 28 December 2026, from Wikimedia Commons. The bodies, hoods, wings 
 | Typhoon | [Hawker Typhoon 3-view](https://commons.wikimedia.org/wiki/File:Hawker_Typhoon_3-view.svg) |
 | Yak-9 (from above) | [Yakovlev Yak-1 3-view line drawing](https://commons.wikimedia.org/wiki/File:Yakovlev_Yak-1_3-view_line_drawing.svg) |
 | Yak-9 (side) | [Yakovlev Yak-9P 3-view line drawing](https://commons.wikimedia.org/wiki/File:Yakovlev_Yak-9P_3-view_line_drawing.svg) |
+| Do 17 | [Dornier Do-17Z-2](https://commons.wikimedia.org/wiki/File:Dornier_Do-17Z-2.svg) |
+| He 111 | [Heinkel He 111 H-1 3-view line drawing](https://commons.wikimedia.org/wiki/File:Heinkel_He_111_H-1_3-view_line_drawing.svg) |
+| Hs 123 | [Henschel Hs 123 drawing](https://commons.wikimedia.org/wiki/File:Henschel_Hs_123_drawing.jpg) |
+| Hs 129 | [Henschel Hs 129 B](https://commons.wikimedia.org/wiki/File:Henschel_Hs_129_B.svg) |
+| Ju 88 (drawn 4% short; brought to its published length) | [Junkers Ju 88 A-4](https://commons.wikimedia.org/wiki/File:Junkers_Ju_88_A-4.svg) |
+| Me 262 | [Messerschmitt Me 262 Schwalbe 3d drawing](https://commons.wikimedia.org/wiki/File:Messerschmitt_Me_262_Schwalbe_3d_drawing.svg) |
 
 ## Drawings and side photographs of the vehicles
 
@@ -693,3 +699,73 @@ Looked at on 28 December 2026, from Wikimedia Commons, to measure outlines: from
 - [M3 75mm gun motor carriage](https://commons.wikimedia.org/wiki/File:M3_75mm_gun_motor_carriage.jpg)
 - [IWM-E-17430-Bishop-SP-gun-19420925](https://commons.wikimedia.org/wiki/File:IWM-E-17430-Bishop-SP-gun-19420925.jpg)
 - [The British Army in Italy 1943 NA7710](https://commons.wikimedia.org/wiki/File:The_British_Army_in_Italy_1943_NA7710.jpg)
+
+### The third dozen and the German batch, 31 December 2026
+
+Rolls-Royce, AEC, Comet, Tetrarch, M12, Bison, Marder II, Grille, Jagdpanzer IV, Semovente 47/32, Nimród and the T-26 of 1931 (`third_west.py`, `third_axis.py`, `third_east.py`); StuG IV, Möbelwagen, Marder I, Panzerwerfer 42, Sd.Kfz. 251/9 and Sd.Kfz. 10/4 (`german5.py`). The Marder I was found from two photographs solved together; of the Panzerwerfer there was only a distant side view, so it is the least certain.
+
+- [Rolls-Royce Armoured Car Bardia 1940](https://commons.wikimedia.org/wiki/File:Rolls-Royce_Armoured_Car_Bardia_1940.jpg)
+- [Rolls Royce Armoured Car (3665496047)](https://commons.wikimedia.org/wiki/File:Rolls_Royce_Armoured_Car_%283665496047%29.jpg)
+- [Tanks and Afvs of the British Army 1939-45 STT6214](https://commons.wikimedia.org/wiki/File:Tanks_and_Afvs_of_the_British_Army_1939-45_STT6214.jpg)
+- [Tanks and Afvs of the British Army 1939-45 STT6215](https://commons.wikimedia.org/wiki/File:Tanks_and_Afvs_of_the_British_Army_1939-45_STT6215.jpg)
+- [Tanks and Afvs of the British Army 1939-45 STT4443](https://commons.wikimedia.org/wiki/File:Tanks_and_Afvs_of_the_British_Army_1939-45_STT4443.jpg)
+- [Tanks and Afvs of the British Army 1939-45 STT6929](https://commons.wikimedia.org/wiki/File:Tanks_and_Afvs_of_the_British_Army_1939-45_STT6929.jpg)
+- [Tanks and Afvs of the British Army 1939-45 MH4107](https://commons.wikimedia.org/wiki/File:Tanks_and_Afvs_of_the_British_Army_1939-45_MH4107.jpg)
+- [Tanks and Afvs of the British Army 1939-45 KID957](https://commons.wikimedia.org/wiki/File:Tanks_and_Afvs_of_the_British_Army_1939-45_KID957.jpg)
+- [Tanks and Afvs of the British Army 1939-45 KID1534](https://commons.wikimedia.org/wiki/File:Tanks_and_Afvs_of_the_British_Army_1939-45_KID1534.jpg)
+- [Tanks and Afvs of the British Army 1939-45 KID1325A](https://commons.wikimedia.org/wiki/File:Tanks_and_Afvs_of_the_British_Army_1939-45_KID1325A.jpg)
+- [AEC Armoured Car Mark II rear-right 2017 Bovington](https://commons.wikimedia.org/wiki/File:AEC_Armoured_Car_Mark_II_rear-right_2017_Bovington.jpg)
+- [Comet with markings for 11th Armoured Division pic-002](https://commons.wikimedia.org/wiki/File:Comet_with_markings_for_11th_Armoured_Division_pic-002.JPG)
+- [Rear of Comet Tank](https://commons.wikimedia.org/wiki/File:Rear_of_Comet_Tank.jpg)
+- [The British Army in the United Kingdom 1939-45 H28340](https://commons.wikimedia.org/wiki/File:The_British_Army_in_the_United_Kingdom_1939-45_H28340.jpg)
+- [Tetrarch front 2017 Bovington](https://commons.wikimedia.org/wiki/File:Tetrarch_front_2017_Bovington.jpg)
+- [Marder II Sins 1](https://commons.wikimedia.org/wiki/File:Marder_II_Sins_1.jpg)
+- [Marder II Sins 2](https://commons.wikimedia.org/wiki/File:Marder_II_Sins_2.jpg)
+- [Grille Aberdeen.00044ijk05](https://commons.wikimedia.org/wiki/File:Grille_Aberdeen.00044ijk05.jpg)
+- [Grille Ausf. H](https://commons.wikimedia.org/wiki/File:Grille_Ausf._H.jpg)
+- [D. 600, Sd. Kfz. 138-1](https://commons.wikimedia.org/wiki/File:D._600,_Sd._Kfz._138-1.png)
+- [D. 600, schweres Infanteriegeschütz 33-1 (Sf) auf Gw. 38 (Sd. Kfz. 138-1)](https://commons.wikimedia.org/wiki/File:D._600,_schweres_Infanteriegesch%C3%BCtz_33-1_%28Sf%29_auf_Gw._38_%28Sd._Kfz._138-1%29.png)
+- [Bundesarchiv Bild 101III-King-053-10, Russland, Waffen-SS beim Angriff](https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101III-King-053-10,_Russland,_Waffen-SS_beim_Angriff.jpg)
+- [Bundesarchiv Bild 101I-716-0010-26, Italien, getarnte Selbstfahrlafette 'Grille'](https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-716-0010-26,_Italien,_getarnte_Selbstfahrlafette_%27Grille%27.jpg)
+- [Sturmpanzer I B](https://commons.wikimedia.org/wiki/File:Sturmpanzer_I_B.jpeg)
+- [Jagdpanzer IV in Kubinka](https://commons.wikimedia.org/wiki/File:Jagdpanzer_IV_in_Kubinka.jpg)
+- [SdKfz162](https://commons.wikimedia.org/wiki/File:SdKfz162.jpg)
+- [Panzermuseum Munster 2010 0449](https://commons.wikimedia.org/wiki/File:Panzermuseum_Munster_2010_0449.JPG)
+- [D. 653-39, Jagdpanzer IV Ausf. F](https://commons.wikimedia.org/wiki/File:D._653-39,_Jagdpanzer_IV_Ausf._F.png)
+- [US Army Artillery Museum M12](https://commons.wikimedia.org/wiki/File:US_Army_Artillery_Museum_M12.jpg)
+- [M12 Gun Motor Carriage](https://commons.wikimedia.org/wiki/File:M12_Gun_Motor_Carriage.jpg)
+- [155mm-GMC-M12-France-1944](https://commons.wikimedia.org/wiki/File:155mm-GMC-M12-France-1944.jpg)
+- [155 Gun Motor Carriage M12](https://commons.wikimedia.org/wiki/File:155_Gun_Motor_Carriage_M12.png)
+- [The Campaign in Normandy 1944 B5413](https://commons.wikimedia.org/wiki/File:The_Campaign_in_Normandy_1944_B5413.jpg)
+- [Semovente 47-32 in Aberdeen](https://commons.wikimedia.org/wiki/File:Semovente_47-32_in_Aberdeen.jpg)
+- [DA 47 32-07](https://commons.wikimedia.org/wiki/File:DA_47_32-07.jpg)
+- [Sem47-32](https://commons.wikimedia.org/wiki/File:Sem47-32.jpg)
+- [Semovente da 47-32](https://commons.wikimedia.org/wiki/File:Semovente_da_47-32.jpg)
+- [40M Nimród – Hungarian Anti-Aircraft tank (23946899598)](https://commons.wikimedia.org/wiki/File:40M_Nimr%C3%B3d_%E2%80%93_Hungarian_Anti-Aircraft_tank_%2823946899598%29.jpg)
+- [40M Nimród légvédelmi gépágyú. Fortepan 29040](https://commons.wikimedia.org/wiki/File:40M_Nimr%C3%B3d_l%C3%A9gv%C3%A9delmi_g%C3%A9p%C3%A1gy%C3%BA._Fortepan_29040.jpg)
+- [Nimród Battery 02](https://commons.wikimedia.org/wiki/File:Nimr%C3%B3d_Battery_02.jpg)
+- [T-26 Model 1931 1](https://commons.wikimedia.org/wiki/File:T-26_Model_1931_1.jpg)
+- [T-26 Model 1931 2](https://commons.wikimedia.org/wiki/File:T-26_Model_1931_2.jpg)
+- [Танк Т-26 образца 1931 г](https://commons.wikimedia.org/wiki/File:%D0%A2%D0%B0%D0%BD%D0%BA_%D0%A2-26_%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D1%86%D0%B0_1931_%D0%B3.jpg)
+- [Sturmgeschutz iv Muzeum Broni Pancernej CSWL 2](https://commons.wikimedia.org/wiki/File:Sturmgeschutz_iv_Muzeum_Broni_Pancernej_CSWL_2.JPG)
+- [Sturmgeschütz IV](https://commons.wikimedia.org/wiki/File:Sturmgesch%C3%BCtz_IV.jpg)
+- [Munster StugIV Modell (dark1)](https://commons.wikimedia.org/wiki/File:Munster_StugIV_Modell_%28dark1%29.jpg)
+- [FlakPzIV-Moebelwagen](https://commons.wikimedia.org/wiki/File:FlakPzIV-Moebelwagen.jpg)
+- [Flakpanzer IV Möbelwagen (3,7 cm Flak 43)](https://commons.wikimedia.org/wiki/File:Flakpanzer_IV_M%C3%B6belwagen_%283,7_cm_Flak_43%29.jpg)
+- [Flakpanzer IV Möbelwagen](https://commons.wikimedia.org/wiki/File:Flakpanzer_IV_M%C3%B6belwagen.jpg)
+- [German Flakpanzer IV Möbelwagen at Hosingen, Luxembourg, in February 1945 (342-FH-3A19950-D56218AC)](https://commons.wikimedia.org/wiki/File:German_Flakpanzer_IV_M%C3%B6belwagen_at_Hosingen,_Luxembourg,_in_February_1945_%28342-FH-3A19950-D56218AC%29.jpg)
+- [Marder-I-Saumur](https://commons.wikimedia.org/wiki/File:Marder-I-Saumur.jpg)
+- [Bundesarchiv Bild 101I-297-1701-11, Jagdpanzer "Marder I"](https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-297-1701-11,_Jagdpanzer_%22Marder_I%22.jpg)
+- [Bundesarchiv Bild 101I-297-1701-29, Im Westen, Panzer "Marder I"](https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-297-1701-29,_Im_Westen,_Panzer_%22Marder_I%22.jpg)
+- [Bundesarchiv Bild 101I-297-1701-21, Im Westen, Panzerjäger "Marder I"](https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-297-1701-21,_Im_Westen,_Panzerj%C3%A4ger_%22Marder_I%22.jpg)
+- [Panzerwerfer alias Maultier](https://commons.wikimedia.org/wiki/File:Panzerwerfer_alias_Maultier.jpg)
+- [Panzermuseum Munster 2010 0342](https://commons.wikimedia.org/wiki/File:Panzermuseum_Munster_2010_0342.JPG)
+- [The British Army in North-west Europe 1944-45 BU3430](https://commons.wikimedia.org/wiki/File:The_British_Army_in_North-west_Europe_1944-45_BU3430.jpg)
+- [The British Army in North-west Europe 1944-45 BU3431](https://commons.wikimedia.org/wiki/File:The_British_Army_in_North-west_Europe_1944-45_BU3431.jpg)
+- [The British Army in Normandy 1944 B9593](https://commons.wikimedia.org/wiki/File:The_British_Army_in_Normandy_1944_B9593.jpg)
+- [SdKfz251-9](https://commons.wikimedia.org/wiki/File:SdKfz251-9.jpg)
+- [SdKfz 251 Stummel](https://commons.wikimedia.org/wiki/File:SdKfz_251_Stummel.jpg)
+- [D. 600, Selbstfahrlafette (Sd. Kfz. 10-4) Fahgestell des le. zgkw. 1 t mit 2 cm Flak 30](https://commons.wikimedia.org/wiki/File:D._600,_Selbstfahrlafette_%28Sd._Kfz._10-4%29_Fahgestell_des_le._zgkw._1_t_mit_2_cm_Flak_30.png)
+- [SdKfz 10.4 captured in Africa 1942](https://commons.wikimedia.org/wiki/File:SdKfz_10.4_captured_in_Africa_1942.jpg)
+- [Bundesarchiv Bild 101I-055-1572-30, Frankreich, Zugmaschine mit Flak in Ortschaft](https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-055-1572-30,_Frankreich,_Zugmaschine_mit_Flak_in_Ortschaft.jpg)
+- [Bundesarchiv Bild 101I-218-0507-10, Russland, leichte Flak auf Halbkettenfahrzeug](https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-218-0507-10,_Russland,_leichte_Flak_auf_Halbkettenfahrzeug.jpg)

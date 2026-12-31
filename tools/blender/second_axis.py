@@ -87,7 +87,8 @@ def zrinyi(k):
 
 
 # ---- Panzerjaeger I: the Czech 47 mm gun behind a shield on the hull of the Panzer I B
-def panzerjaeger(k):
+def pz1b_low(k):
+    """Panzer I Ausf. B up to its mudguards"""
     Z = .86; T.road(k, .26, .12, 'open', tyre=.05, hubr=.065, n=6); T.sprocket(k, .29, .20, 21, 'disc', h=.025); T.idler(k, .26, .14, 'open', 6, tyre=.03); T.roller(k, .085, .15); T.link(k, .091, .28, 'open', horn=.06)
     X = [1.00, .46, -.14, -.74, -1.36]; T.run(k, Z, [(x, .285, .26) for x in X], (1.55, .64, .29), (-1.96, .54, .26), [(.86, .82, .085), (.16, .82, .085), (-.54, .82, .085), (-1.24, .82, .085)], pitch=.091, sag=.02, spans=4, gap=.02)
     for s in (-1, 1): # the first wheel has its own coil, the other four hang on two pairs of leaves under one beam
@@ -99,6 +100,10 @@ def panzerjaeger(k):
     k.prism([(1.56, .34), (1.84, .54), (1.90, .70), (1.66, .86), (.88, 1.02), (-2.02, 1.0), (-2.26, .80), (-2.08, .34)], -w, w, bevel=.012); k.cyl('z', .13, .30, 1.74, .84, 0, seg=20, bevel=.02); gl = (V((.90, 1.02, w)), V((.90, 1.02, -w)), V((1.66, .865, -w)), V((1.66, .865, w))); patch(k, gl, .16, .84, .12, .88, .012, both=False); [grab(k, gl, .8, v, both=False) for v in (.25, .75)]
     for s in (-1, 1): k.prism(rounded([(1.80, .44), (1.86, .66), (2.0, .62), (2.02, .52)], .03), s * .46 - .022, s * .46 + .022, bevel=.008); k.lamp(1.44, 1.10, s * .82, .085)
     rivets(k, (1.68, .865, -.64), (1.68, .865, .64), .12, n=(.6, .8, 0), both=False); T.fenders(k, [(2.02, .66), (1.86, .95), (1.55, 1.045), (1.0, 1.02), (-2.00, 1.0), (-2.38, .82)], w, 1.03, lip=.05)
+
+
+def panzerjaeger(k):
+    pz1b_low(k)
     # the low part of the old superstructure: driver on the left behind his flap
     S = hull(k, [[(.98, 1.0, .56), (.78, 1.36, .50)], [(.74, 1.0, .86), (.58, 1.36, .74)], [(-.50, 1.0, .86), (-.50, 1.36, .74)]]); f = (S[0][0], M(S[0][0]), M(S[0][1]), S[0][1]); visor(k, f, .74, .55, .34, .13, .05, both=False); edges(k, f, .14, .03); edges(k, quad(S, 1, 0), .14, .03); visor(k, quad(S, 1, 0), .22, .60, .20, .09, .03); visor(k, quad(S, 0, 0), .5, .58, .16, .09, .03)
     E = hull(k, [[(-.50, .98, .66), (-.50, 1.27, .60)], [(-1.82, .98, .66), (-1.82, 1.20, .60)], [(-2.24, .92, .62), (-2.16, 1.02, .58)]]); top = across(E, 0); [patch(k, top, .06, .94, a, b, .014, both=False) for a, b in ((.06, .47), (.53, .94))]; [k.box(.10, .02, .10, x, 1.24, z, bevel=.006) for x in (-.8, -1.4) for z in (-.3, .3)]; louvre(k, across(E, 1), .1, .85, .1, .9, 5, both=False); louvre(k, quad(E, 0, 0), .2, .8, .2, .8, 5)

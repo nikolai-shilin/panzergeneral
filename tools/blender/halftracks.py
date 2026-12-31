@@ -92,7 +92,8 @@ def m16(k):
 def sd251c(k): return sd251(k, True) # Ausf. C, 1940 to 1943: lockers standing on the mudguards, a rear wall bent out at the belt, flaps for slits, cowls over the vents
 
 
-def sd251(k, early=False):
+def sd251(k, early=False, gun=None):
+    """gun: what stands behind the cab in place of the machine gun and its shield"""
     Z = .90; wheels(k, .47, [2.02], [], w=.19, gauge=.80, rims=.27, holes=0, block=26, dual=False); T.road(k, .30, .075, 'holes', tyre=.045, n=8, hubr=.08); T.road(k, .30, .075, 'holes', tyre=.045, n=8, hubr=.08, name='road2', double=.10); T.sprocket(k, .27, .22, 12, 'holes', 8, h=.015); T.idler(k, .27, .14, 'holes', 8); T.link(k, .14, .28, 'open', horn=.08)
     k.to('link', fine=.05); k.box(.09, .03, .20, 0, -.022, 0, 'pad', bevel=.008)
     X = spread(6, .02, -1.72); W = [(x, .355, .30) for x in X]; T.run(k, Z, W, (.66, .60, .27), (-2.26, .50, .27), [], pitch=.14, sag=.05, spans=5, gap=.028, roads=['road2' if i % 2 else 'road' for i in range(6)])
@@ -130,10 +131,12 @@ def sd251(k, early=False):
     bench(k, -.32, -2.30, 1.20, .56, .32, .34); k.box(.36, .1, .4, .55, 1.12, .40, 'hide', bevel=.03); k.box(.36, .1, .4, .55, 1.12, -.40, 'hide', bevel=.03)
     for s in (-1, 1): [k.rod([(x, 1.15, s * .76), (x, 1.62, s * .74)], .012, 'dark', seg=5, curve=False) for x in (-.6, -1.3, -2.0)]
     # the machine gun behind its bent shield; what the men carry
-    slab(k, [(.44, 1.78, -.40), (.44, 1.78, .40), (.24, 2.16, .28), (.24, 2.16, -.28)], .010, both=False, n=V((.88, .47, 0)))
-    for s in (-1, 1): slab(k, [(.44, 1.78, s * .40), (.02, 1.78, s * .54), (-.02, 2.10, s * .42), (.24, 2.16, s * .28)], .010, both=False, n=V((.3, .4, s)))
-    k.cyl('y', .035, .26, .16, 1.88, 0, 'steel', seg=10); k.box(.42, .09, .07, .10, 2.02, 0, 'dark', bevel=.012); k.mg(.28, 2.03, 0, .70); k.box(.22, .10, .05, -.18, 2.00, 0, 'wood', bevel=.02); k.pod(.12, .14, .12, .12, 1.98, -.11, 'dark', e=.8)
-    k.roll(top_ - .14 * (not early) + .06 * early, 1.86, 0, 1.2, .12, seed=4); k.tool('shovel', 1.45, 1.06, .92, .9); k.tool('axe', 1.5, 1.06, -.92, .8); aerial(k, -.02, 1.76, -.72, 1.6)
+    if gun: gun(k)
+    else:
+        slab(k, [(.44, 1.78, -.40), (.44, 1.78, .40), (.24, 2.16, .28), (.24, 2.16, -.28)], .010, both=False, n=V((.88, .47, 0)))
+        for s in (-1, 1): slab(k, [(.44, 1.78, s * .40), (.02, 1.78, s * .54), (-.02, 2.10, s * .42), (.24, 2.16, s * .28)], .010, both=False, n=V((.3, .4, s)))
+        k.cyl('y', .035, .26, .16, 1.88, 0, 'steel', seg=10); k.box(.42, .09, .07, .10, 2.02, 0, 'dark', bevel=.012); k.mg(.28, 2.03, 0, .70); k.box(.22, .10, .05, -.18, 2.00, 0, 'wood', bevel=.02); k.pod(.12, .14, .12, .12, 1.98, -.11, 'dark', e=.8)
+    k.roll(top_ - .14 * (not early) + .06 * early + .30 * bool(gun), 1.86 - .03 * bool(gun), 0, 1.2, .12, seed=4); k.tool('shovel', 1.45, 1.06, .92, .9); k.tool('axe', 1.5, 1.06, -.92, .8); aerial(k, -.02, 1.76, -.72, 1.6)
     X_ = [(-.03, -.15), (.03, -.15), (.03, -.03), (.15, -.03), (.15, .03), (.03, .03), (.03, .15), (-.03, .15), (-.03, .03), (-.15, .03), (-.15, -.03), (-.03, -.03)]
     for s in (-1, 1): k.decal([([(x * 1.32, y * 1.32) for x, y in X_], [])], -.28, 1.44, s * .945, (0, .33, s), (0, 1, 0), 'white'); k.decal([(X_, [])], -.28, 1.44, s * .945, (0, .33, s), (0, 1, 0), 'mark', lift=.0045)
     return info(muzzle=[1.0, 2.02, 0], share=dict(wheel=1.1, link=1.3, road=1.1, road2=.9), near=dict(link=.8, road=.8, road2=.8), far=dict(FAR, main=.18, link=.12), size=1536, views=[(.72, .24, 11, -.1, 1.1), (2.5, .4, 11, -.1, 1.1), (0, .1, 10, 0, 1), (1.57, .05, 11, 0, 1)])

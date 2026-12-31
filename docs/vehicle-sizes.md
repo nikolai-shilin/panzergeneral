@@ -49,7 +49,7 @@ Every model is measured against these figures with `python tools/blender/sizes.p
 | Ferdinand (`g_ferd`) |  | 8.14 | 3.38 | 2.97 | [Elefant](https://en.wikipedia.org/wiki/Elefant) |
 | Jagdpanzer 38 (`g_hetz`) | 4.77 | 6.27 | 2.63 | 2.17 | [Jagdpanzer 38](https://en.wikipedia.org/wiki/Jagdpanzer_38) |
 | Hummel (`g_hum`) |  | 7.17 | 2.97 | 2.81 | [Hummel (vehicle)](https://en.wikipedia.org/wiki/Hummel_(vehicle)) |
-| Jagdpanzer IV (`g_jp4`) |  | 8.50 | 3.17 | 1.85 | [Jagdpanzer IV](https://en.wikipedia.org/wiki/Jagdpanzer_IV) |
+| Panzer IV/70 (`g_jp4`) |  | 8.50 | 3.17 | 1.85 | [Jagdpanzer IV](https://en.wikipedia.org/wiki/Jagdpanzer_IV) |
 | Jagdpanther (`g_jpth`) | 6.87 | 9.87 | 3.42 | 2.71 | [Jagdpanther](https://en.wikipedia.org/wiki/Jagdpanther) |
 | Jagdtiger (`g_jtig`) |  | 10.65 | 3.60 | 2.80 | [Jagdtiger](https://en.wikipedia.org/wiki/Jagdtiger) |
 | Panzer II Luchs (`g_luchs`) | 4.63 |  | 2.48 | 2.21 | [Panzer II](https://en.wikipedia.org/wiki/Panzer_II) |
@@ -132,6 +132,30 @@ Every model is measured against these figures with `python tools/blender/sizes.p
 | T-38 (`r_t38`) | 3.78 |  | 2.10 | 1.63 | [T-38 tank](https://en.wikipedia.org/wiki/T-38_tank) |
 | M3 gun half-track (`u_gmc`) | 6.24 |  | 2.22 | 2.49 | [M3 Gun Motor Carriage](https://en.wikipedia.org/wiki/M3_Gun_Motor_Carriage) |
 | M8 Scott (`u_m8h`) | 4.98 |  | 2.32 | 2.72 | [Howitzer Motor Carriage M8](https://en.wikipedia.org/wiki/Howitzer_Motor_Carriage_M8) |
+| Bison (`g_bis`) | 4.42 |  | 2.17 | 2.70 | [15 cm sIG 33 (Sf)](https://en.wikipedia.org/wiki/15_cm_sIG_33_(Sf)_auf_Panzerkampfwagen_I_Ausf_B) |
+| Marder I (`g_mar1`) |  | 5.38 | 1.88 | 2.00 | [Marder I](https://en.wikipedia.org/wiki/Marder_I) |
+| Marder II (`g_mar2`) |  | 6.36 | 2.28 | 2.20 | [Marder II](https://en.wikipedia.org/wiki/Marder_II) |
+| Grille (`g_gri`) | 4.95 |  | 2.15 | 2.47 | [Grille (artillery)](https://en.wikipedia.org/wiki/Grille_(artillery)) |
+| Jagdpanzer IV (`g_jp48`) |  | 6.85 | 3.17 | 1.85 | [Jagdpanzer IV](https://en.wikipedia.org/wiki/Jagdpanzer_IV) |
+| StuG IV (`g_stu4`) |  | 6.70 | 2.95 | 2.20 | [Sturmgeschütz IV](https://en.wikipedia.org/wiki/Sturmgesch%C3%BCtz_IV) |
+| Möbelwagen (`g_mobel`) | 5.92 |  | 2.95 | 2.73 | [Möbelwagen](https://en.wikipedia.org/wiki/M%C3%B6belwagen) |
+| Sd.Kfz. 10/4 (`g_104`) | 4.75 |  | 1.93 | 2.00 | [Sd.Kfz. 10](https://en.wikipedia.org/wiki/Sd.Kfz._10) |
+| Panzerwerfer 42 (`g_pwerf`) | 6.00 |  | 2.20 | 2.50 | [Panzerwerfer](https://en.wikipedia.org/wiki/Panzerwerfer) |
+| Sd.Kfz. 251/9 (`g_stum`) | 5.80 |  | 2.10 | 2.07 | [Sd.Kfz. 251](https://en.wikipedia.org/wiki/Sd.Kfz._251) |
+| He 111 (`g_he111`) | 16.40 |  | 22.60 |  | [Heinkel He 111](https://en.wikipedia.org/wiki/Heinkel_He_111) |
+| Do 17 (`g_do17`) | 15.80 |  | 18.00 |  | [Dornier Do 17](https://en.wikipedia.org/wiki/Dornier_Do_17) |
+| Hs 123 (`g_hs123`) | 8.33 |  | 10.50 |  | [Henschel Hs 123](https://en.wikipedia.org/wiki/Henschel_Hs_123) |
+| Ju 88 (`g_ju88`) | 14.36 |  | 20.08 |  | [Junkers Ju 88](https://en.wikipedia.org/wiki/Junkers_Ju_88) |
+| Hs 129 (`g_hs129`) | 9.75 |  | 14.20 |  | [Henschel Hs 129](https://en.wikipedia.org/wiki/Henschel_Hs_129) |
+| Me 262 (`g_me262`) | 10.60 |  | 12.65 |  | [Messerschmitt Me 262](https://en.wikipedia.org/wiki/Messerschmitt_Me_262) |
+| Nimród (`h_nim`) | 5.32 |  | 2.31 | 2.80 | [40M Nimród](https://en.wikipedia.org/wiki/40M_Nimr%C3%B3d) |
+| T-26 (1931) (`r_t31`) | 4.62 |  | 2.44 | 2.19 | [T-26](https://en.wikipedia.org/wiki/T-26) |
+| M12 155 mm (`u_m12`) | 6.73 |  | 2.67 | 2.88 | [M12 Gun Motor Carriage](https://en.wikipedia.org/wiki/M12_Gun_Motor_Carriage) |
+| Rolls-Royce (`b_rr`) | 4.93 |  | 1.93 | 2.54 | [Rolls-Royce armoured car](https://en.wikipedia.org/wiki/Rolls-Royce_armoured_car) |
+| AEC Mk II (`b_aec`) | 5.18 |  | 2.70 | 2.69 | [AEC armoured car](https://en.wikipedia.org/wiki/AEC_armoured_car) |
+| Tetrarch (`b_tet`) | 4.12 | 4.30 | 2.31 | 2.12 | [Mk VII Tetrarch light tank](https://en.wikipedia.org/wiki/Tetrarch_(tank)) |
+| Comet (`b_com`) | 6.55 | 7.66 | 3.07 | 2.67 | [Comet (tank)](https://en.wikipedia.org/wiki/Comet_(tank)) |
+| Semovente 47/32 (`i_s47`) | 3.82 |  | 1.92 | 1.72 | [Semovente da 47/32](https://en.wikipedia.org/wiki/Semovente_da_47/32) |
 
 ## What stays different, and why
 
@@ -140,5 +164,6 @@ Every model is measured against these figures with `python tools/blender/sizes.p
 - For assault guns and tank destroyers the tool takes the gun for a part of the hull, because it does not turn; compare the length with the gun.
 - Skirts, side boxes, aerials and machine guns on the roof count too: the Panzer IV with its skirts, the Luchs with its aerial, the Staghound with its machine gun.
 - Where a photograph taken straight from the side and the published height disagreed (Semovente, Cruiser Mk IV, Valentine), the photograph won: published heights of the same tank differ from book to book.
+- The Sd.Kfz. 10/4 carries a basket ahead of its bumper and chests at its sides, the StuG IV its aprons: both reach past the published size. The Rolls-Royce, the Nimród and the Grille follow their photographs, which show them lower than the published height.
 - Towed guns stand ready to fire with the trails apart, so they are not as long as on the road. They were compared by barrel, shield and wheels.
 - The Spitfire is a Mk IX. The three-view drawing we have is a Mk V, whose nose is 35 cm shorter.
