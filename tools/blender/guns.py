@@ -198,22 +198,38 @@ def gun47(k): # the Italian gun lies low on its trails, without a shield
 
 
 # ---- the longer ones
+def pak_shield(k, m, y0, y1, zi, z0, z1, zo, lean, sweep):
+    """two sheets a hand apart: a leaf on either side of the gun, flat beside it, folded and swept back outside, open between them up to the bridge that joins them at the top; an apron between the wheels"""
+    for d in (0, .045):
+        f = lambda y: m - d - (y - y0) * lean
+        for s in (-1, 1):
+            sheet(k, [(f(y0), y0, s * zi), (f(y0), y0, s * z0), (f(y1), y1, s * z1), (f(y1), y1, s * zi)], (1, lean, 0), both=False); b = lambda y, z: V((f(y) - sweep * (z - lerp(z0, z1, (y - y0) / (y1 - y0))) / (zo - z0), y, s * z)); w = [(y0, z0), (y0, zo), (y1 - .22, zo), (y1 - .13, zo - .012), (y1 - .07, zo - .05), (y1 - .035, zo - .12), (y1, z1)]
+            slab(k, [b(*q) for q in w], .008, both=False, n=(b(y0, zo) - b(y0, z0)).cross(b(y1 - .3, z0) - b(y0, z0)) * -s, sink=.008, bevel=.003); k.hi and d == 0 and [rivets(k, b(ya, za), b(yb, zb), .16, .012, (1, lean, s * .5), both=False) for ya, za, yb, zb in ((y0 + .05, zo - .05, y1 - .24, zo - .05), (y1 - .06, zo - .16, y1 - .05, z1 + .04))]
+            if s < 0 and d == 0: q = [b(y, z) + V((.004, 0, 0)) for y, z in ((y1 - .34, z1 + .10), (y1 - .34, z1 + .20), (y1 - .24, z1 + .20), (y1 - .24, z1 + .10))]; slab(k, q, .010, 'black', both=False, n=V((1, lean, -.45)), bevel=0)
+        arch = [(y1 - .13, -zi - .05), (y1 - .13, zi + .05), (y1 + .0, zi + .05), (y1 + .045, zi * .6), (y1 + .06, 0), (y1 + .045, -zi * .6), (y1 + .0, -zi - .05)]; slab(k, [V((f(y) + .008, y, z)) for y, z in arch], .008, both=False, n=V((1, lean, 0)), bevel=.003)
+        if k.hi and d == 0: [rivets(k, (f(y) + .016, y, -zi), (f(y) + .016, y, zi), .055, .009, (1, lean, 0), both=False) for y in (y1 - .11, y1 - .01)]
+
+
+def apron(k, x, y0, y1, y2, z): # hinged in the middle so that it folds up on the road
+    sheet(k, [(x, y1 + .004, z), (x, y1 + .004, -z), (x - .03, y2, -z), (x - .03, y2, z)], (1, .06, 0), both=False); sheet(k, [(x + .02, y0, z - .03), (x + .02, y0, -z + .03), (x, y1 - .004, -z), (x, y1 - .004, z)], (1, .06, 0), both=False)
+    for q in (-.62, -.22, .22, .62): k.box(.022, .07, .055, x + .012, y1, q * z / .7, 'steel', bevel=.006); k.cyl('z', .012, .08, x + .022, y1, q * z / .7, 'steel', seg=8)
+
+
+def chin(k, G, x0, x1, w, top, low): # the boxed cradle below the barrel, its nose cut back
+    k.loft([[V((x, y, z)) for y, z in ((t, -w), (t, w), (m, w), (b, w * .55), (b, -w * .55), (m, -w))] for x, t, m, b in ((x0, top, lerp(top, low, .6), low), (x1 - .16, top, lerp(top, low, .6), low), (x1, top - .01, lerp(top, low, .45), lerp(top, low, .62)))], at=G, bevel=.008, angle=20)
+    if k.hi: [rivets(k, G @ V((x0 + .1, top - .02, s * w)), G @ V((x1 - .06, top - .02, s * w)), .09, .009, (0, 0, s), both=False) for s in (-1, 1)]
+
+
 def pak38(k):
-    y = wheel(k, .43, .13, 'cast', z=.76); axle(k, y, .76, .05, w=.36, h=.16); trails(k, 2.32, .55, y + .04, .055, spade=.38); cheeks(k, .46, .76, .13, -.24, .24, .016); t = .03; G = lay(-.05, .80, t)
-    barrel(k, G, t, [(.074, 0), (.074, .56), (.062, .60), (.050, .64), (.040, 2.38)], .025, (.38, .20, .18), 'baffles'); cradle(k, G, -.35, 1.05, -.095, .17, .075); guard(k, G, .60, .13)
-    for d in (0, .05): # two sheets apart, the middle flat, the wings swept back
-        m = .42 + d; [sheet(k, [(m, .46, s * .10), (m, .46, s * .42), (m - .32, 1.04, s * .38), (m - .32, 1.04, s * .10)], (1, .55, 0), both=False) for s in (-1, 1)]; [sheet(k, [(m, .46, s * .42), (m - .25, .46, s * .88), (m - .56, 1.0, s * .82), (m - .32, 1.04, s * .38)], (1, .55, s * .55), both=False) for s in (-1, 1)]; sheet(k, [(m - .22, .87, .10), (m - .22, .87, -.10), (m - .32, 1.04, -.10), (m - .32, 1.04, .10)], (1, .55, 0), both=False, holes=False); sheet(k, [(m, .46, .10), (m, .46, -.10), (m - .11, .67, -.10), (m - .11, .67, .10)], (1, .55, 0), both=False, holes=False)
-    sheet(k, [(.44, .45, .56), (.44, .45, -.56), (.46, .16, -.50), (.46, .16, .50)], (1, .06, 0), both=False); k.box(.07, .20, .22, .31, .81, 0, rz=.5, bevel=.02); sight(k, -.14, .96, -.18); handwheel(k, -.28, .72, -.24, .095); handwheel(k, -.40, .62, -.20, .085, 'x'); ammo(k, -1.4, 1.3, .034, .52, n=5); return info(muzzle=[2.58, .89, 0])
+    y = wheel(k, .43, .13, 'cast', z=.76); axle(k, y, .76, .05, w=.36, h=.16); trails(k, 2.32, .55, y + .04, .055, spade=.38); cheeks(k, .46, .76, .13, -.24, .24, .016); t = .03; G = lay(-.05, .82, t)
+    barrel(k, G, t, [(.074, 0), (.074, .70), (.066, .74), (.054, .98), (.040, 2.38)], .025, (.38, .20, .18), 'baffles'); chin(k, G, -.35, 1.06, .095, -.035, -.20); k.box(.05, .15, .23, .90, -.06, 0, at=G, bevel=.012); k.lathe([(.078, .20), (.085, .22), (.085, .84), (.078, .86)], 'x', 0, 0, 0, at=G, seg=22); guard(k, G, .60, .13); k.box(.30, .30, .20, .10, .56, 0, bevel=.02)
+    pak_shield(k, .30, .48, 1.08, .115, .40, .30, .80, .45, .36); apron(k, .42, .16, .34, .50, .64); sight(k, -.14, .98, -.18); handwheel(k, -.28, .72, -.24, .095); handwheel(k, -.40, .62, -.20, .085, 'x'); ammo(k, -1.4, 1.3, .034, .52, n=5); return info(muzzle=[2.58, .91, 0])
 
 
 def pak40(k):
-    y = wheel(k, .46, .14, 'cast', z=.80); axle(k, y, .80, .06, w=.40, h=.18); trails(k, 2.75, .55, y + .04, .062, spade=.42); cheeks(k, .50, .82, .15, -.28, .26, .018); t = .03; G = lay(-.05, .86, t)
-    barrel(k, G, t, [(.092, 0), (.092, .52), (.080, .58), (.066, .64), (.052, 2.92)], .0375, (.44, .25, .23), 'baffles'); cradle(k, G, -.75, 1.10, -.115, .22, .085); guard(k, G, .55, .16)
-    for d in (0, .05):
-        m = .42 + d; f = lambda y_: m - (y_ - .50) * .56
-        for s in (-1, 1): sheet(k, [(f(.50), .50, s * .12), (f(.50), .50, s * .44), (f(1.14), 1.14, s * .44), (f(1.18), 1.18, s * .36), (f(1.12), 1.12, s * .12)], (1, .56, 0), both=False); rivets(k, (f(.56) + .01, .56, s * .39), (f(1.08) + .01, 1.08, s * .39), .09, n=(1, .56, 0), both=False); sheet(k, [(f(.50), .50, s * .44), (f(.50) - .26, .50, s * .95), (f(1.08) - .24, 1.08, s * .92), (f(1.14), 1.14, s * .44)], (1, .56, s * .5), both=False)
-        sheet(k, [(f(.94), .94, .12), (f(.94), .94, -.12), (f(1.12), 1.12, -.12), (f(1.12), 1.12, .12)], (1, .56, 0), both=False, holes=False); sheet(k, [(f(.50), .50, .12), (f(.50), .50, -.12), (f(.70), .70, -.12), (f(.70), .70, .12)], (1, .56, 0), both=False, holes=False)
-    sheet(k, [(.46, .49, .60), (.46, .49, -.60), (.48, .15, -.56), (.48, .15, .56)], (1, .05, 0), both=False); [k.box(.02, .04, .10, .475, .49, q, 'steel', bevel=.005) for q in (-.4, -.13, .13, .4)]; k.box(.08, .24, .28, .30, .87, 0, rz=.5, bevel=.025); sight(k, -.18, 1.04, -.21); handwheel(k, -.32, .78, -.28, .11); handwheel(k, -.46, .66, -.24, .10, 'x'); ammo(k, -1.8, 1.4, .046, .74, n=4); return info(muzzle=[3.18, .97, 0])
+    y = wheel(k, .46, .14, 'cast', z=.80); axle(k, y, .80, .06, w=.40, h=.18); trails(k, 2.75, .55, y + .04, .062, spade=.42); cheeks(k, .50, .82, .15, -.28, .26, .018); t = .03; G = lay(-.05, .90, t)
+    barrel(k, G, t, [(.092, 0), (.092, .62), (.080, .66), (.072, .98), (.066, 1.02), (.052, 2.92)], .0375, (.44, .25, .23), 'baffles'); chin(k, G, -.75, .98, .135, -.075, -.29); [k.box(.05, .10, .24, x, -.05, 0, at=G, bevel=.012) for x in (.50, .84)]; guard(k, G, .55, .16); k.box(.34, .34, .24, .12, .56, 0, bevel=.02); k.box(.10, .22, .26, .33, .58, 0, bevel=.02)
+    pak_shield(k, .28, .52, 1.22, .15, .42, .30, .92, .42, .30); apron(k, .46, .15, .35, .54, .69); [k.eye((.485, y_, q - .04), (.485, y_, q + .04), .008, (.03, 0, 0)) for y_, q in ((.24, .50), (.24, -.50))]; sight(k, -.18, 1.08, -.21); handwheel(k, -.32, .80, -.28, .11); handwheel(k, -.46, .68, -.24, .10, 'x'); ammo(k, -1.8, 1.4, .046, .74, n=4); return info(muzzle=[3.18, 1.01, 0])
 
 
 def pounder17(k):

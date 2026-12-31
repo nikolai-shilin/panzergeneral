@@ -793,3 +793,43 @@ The cameras of two to five photos at once were found (`tools/blender/bundle.py`)
 - [LT vz 35 2](https://commons.wikimedia.org/wiki/File:LT_vz_35_2.JPG)
 - [Panzer-35](https://commons.wikimedia.org/wiki/File:Panzer-35.jpg)
 - [Belgrade Military Museum - PzKpfw 35(t)](https://commons.wikimedia.org/wiki/File:Belgrade_Military_Museum_-_PzKpfw_35%28t%29.JPG)
+
+A third group followed on the same day, in the same way: Hetzer, Wespe, Panzer I, Sd.Kfz. 251 late and early, Luchs (all in
+`museum.py`) and the Ferdinand (`german3.py`), whose hull had stood 60 cm too far forward. The Tiger II and Jagdtiger were corrected in
+`heavies.py`, the Pak 38 and Pak 40 got new shields and cradles in `guns.py`. The Bf 110 and Ju 87 D were laid over drawings and needed no
+change; the other German vehicles were compared with their photographs by eye only.
+
+Less sure: the back of the Luchs (no photograph of it was found), how far the back of the Wespe reaches (photographs and published length
+differ; the model stands between them), the length of the Sd.Kfz. 251 (stretched by 5.5 % from the photographs to the published 5.80 m),
+and the early Sd.Kfz. 251 (one photograph, by eye).
+
+- [Hetzer lesany](https://commons.wikimedia.org/wiki/File:Hetzer_lesany.jpg)
+- [Jagdpanzer 38(t) Hetzer ‘322973’ (37769385322)](https://commons.wikimedia.org/wiki/File:Jagdpanzer_38%28t%29_Hetzer_%E2%80%98322973%E2%80%99_%2837769385322%29.jpg)
+- [Jagdpanzer 38(t) "Hetzer" (6089949436)](https://commons.wikimedia.org/wiki/File:Jagdpanzer_38%28t%29_%22Hetzer%22_%286089949436%29.jpg)
+- [Jagdpanzer 38t Hetzer TMFM](https://commons.wikimedia.org/wiki/File:Jagdpanzer_38t_Hetzer_TMFM.JPG)
+- [Panzerhaubitze Wespe](https://commons.wikimedia.org/wiki/File:Panzerhaubitze_Wespe.JPG)
+- [SdKfz 124 Wespe in the Musée des Blindés, France, pic-1](https://commons.wikimedia.org/wiki/File:SdKfz_124_Wespe_in_the_Mus%C3%A9e_des_Blind%C3%A9s,_France,_pic-1.JPG)
+- [SdKfz 124 Wespe in the Musée des Blindés, France, pic-2](https://commons.wikimedia.org/wiki/File:SdKfz_124_Wespe_in_the_Mus%C3%A9e_des_Blind%C3%A9s,_France,_pic-2.JPG)
+- [Tiger II (production) ‘104’ (35808215973)](https://commons.wikimedia.org/wiki/File:Tiger_II_%28production%29_%E2%80%98104%E2%80%99_%2835808215973%29.jpg)
+- [Panzerkampfwagen VI Ausfuhrung B (Tiger II 104) rear-right 2017 Bovington](https://commons.wikimedia.org/wiki/File:Panzerkampfwagen_VI_Ausfuhrung_B_%28Tiger_II_104%29_rear-right_2017_Bovington.jpg)
+- [Panzerkampfwagen VI Ausfuhrung B (Tiger II 104) front-left 2017 Bovington](https://commons.wikimedia.org/wiki/File:Panzerkampfwagen_VI_Ausfuhrung_B_%28Tiger_II_104%29_front-left_2017_Bovington.jpg)
+- [Bovington Tiger II grey bg](https://commons.wikimedia.org/wiki/File:Bovington_Tiger_II_grey_bg.jpg)
+- [Panzerkampfwagen I Ausf A](https://commons.wikimedia.org/wiki/File:Panzerkampfwagen_I_Ausf_A.JPG)
+- [SdKfz101](https://commons.wikimedia.org/wiki/File:SdKfz101.jpg)
+- [SdKfz251-9](https://commons.wikimedia.org/wiki/File:SdKfz251-9.jpg)
+- [SdKfz251-7](https://commons.wikimedia.org/wiki/File:SdKfz251-7.jpg)
+- [Muzeum Wojska Polskiego 38 Sd.Kfz. 251](https://commons.wikimedia.org/wiki/File:Muzeum_Wojska_Polskiego_38_Sd.Kfz._251.jpg)
+- [SdKfz251-ZA2](https://commons.wikimedia.org/wiki/File:SdKfz251-ZA2.JPG)
+- [Panzer II Aus.L (Luchs) ‘4121’ (36448331902)](https://commons.wikimedia.org/wiki/File:Panzer_II_Aus.L_%28Luchs%29_%E2%80%984121%E2%80%99_%2836448331902%29.jpg)
+- [Panzer II Ausf. L ‘Luchs’. Musée des Blindés, Saumur, France. 11-7-2022 (53283252913)](https://commons.wikimedia.org/wiki/File:Panzer_II_Ausf._L_%E2%80%98Luchs%E2%80%99._Mus%C3%A9e_des_Blind%C3%A9s,_Saumur,_France._11-7-2022_%2853283252913%29.jpg)
+- [PzIIL.Saumur.000a4p5p](https://commons.wikimedia.org/wiki/File:PzIIL.Saumur.000a4p5p.jpg)
+- [Elefant USAOM-01](https://commons.wikimedia.org/wiki/File:Elefant_USAOM-01.jpg)
+- [Elefant USAOM-02](https://commons.wikimedia.org/wiki/File:Elefant_USAOM-02.jpg)
+- [Elefant USAOM-003](https://commons.wikimedia.org/wiki/File:Elefant_USAOM-003.jpg)
+- [Ferdinand in the Kubinka](https://commons.wikimedia.org/wiki/File:Ferdinand_in_the_Kubinka.jpg)
+- [Pak40 cfb borden 1](https://commons.wikimedia.org/wiki/File:Pak40_cfb_borden_1.JPG)
+- [Heeresgeschichtliches Museum Wien 7,5cm PaK 40](https://commons.wikimedia.org/wiki/File:Heeresgeschichtliches_Museum_Wien_7,5cm_PaK_40.jpg)
+- [Pak38 cfb borden 2](https://commons.wikimedia.org/wiki/File:Pak38_cfb_borden_2.JPG)
+- [5cm Pak38 L60 DD](https://commons.wikimedia.org/wiki/File:5cm_Pak38_L60_DD.jpg)
+- [Messerschmitt bf 110](https://commons.wikimedia.org/wiki/File:Messerschmitt_bf_110.svg)
+- [Junkers Ju 87B-2 Stuka](https://commons.wikimedia.org/wiki/File:Junkers_Ju_87B-2_Stuka.svg)
