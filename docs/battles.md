@@ -1012,6 +1012,17 @@ The units of a battle are written with a small set of types. `lib/game/real.js` 
 | FCM 36, M11/39 | Hotchkiss H39, M13/40 | The 7th tank battalion at Bulson near Sedan; Egypt and Bardia in the first winter. |
 | Ferdinand, Brummbär | Tiger, StuG | Panzerjäger-Regiment 656 at Ponyri and Zaporizhzhia, Sturmpanzer-Abteilung 216 at Ponyri and Anzio. |
 | Turán | Panzer IV | The Hungarian 2nd Armoured Division at Torda. |
+| M26 Pershing, Sherman Jumbo, M3 Lee | Sherman | The first Pershings, of the 14th Tank Battalion, at Remagen; the heavily armoured Shermans that led the 4th Armored Division into Bastogne; the last Lees of the 1st Armored Division at Thala. |
+| M3 Lee and Churchill with Soviet crews | T-34 | A tank regiment with the 6th Guards Army at Cherkasskoye; the heavy tank regiment of the 18th Tank Corps at Prokhorovka. The Churchills at Krymskaya only got their Soviet paint. |
+| T-35, BT-5 | T-26, BT-7 | The 67th and 68th Tank Regiments of the 34th Tank Division had all the T-35 that went to war; the older BT-5 was still common in 1941. |
+| KV-1S, ISU-122 | KV-1, ISU-152 | The lighter KV of the guards tank regiments from the winter of Stalingrad; the same hull as the ISU-152 with a long 122 mm gun, side by side with it in 1945. |
+| Churchill Crocodile | Churchill | The flame-throwers of the 141st Regiment Royal Armoured Corps at Brest and ’s-Hertogenbosch, in the Reichswald and at Groningen. |
+| Staghound, M22 Locust | Humber | Armoured car regiments in Italy and the 12th Manitoba Dragoons at Woensdrecht; the airborne light tanks that landed by glider at Hamminkeln. |
+| Vickers E | 7TP | The two British tank companies of 1939, the 121st at Jordanów and the 12th at Tomaszów. |
+| Nashorn, Jagdtiger | StuG, Panther | Heavy tank destroyer battalions: the 655th at Orsha, the 525th in Italy, the 512th at Remagen. |
+| Panzer II Luchs | Sd.Kfz. 222 | The tracked scouts of the reconnaissance battalions of the 4th Panzer Division (Šiauliai) and the 9th (Celles). |
+
+The Hummel has numbers of its own: from 1943 the German side can call it up, as it can the Wespe. The computer calls up the towed howitzers.
 
 ## Bent for play
 
