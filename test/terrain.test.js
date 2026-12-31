@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { statSync } from 'node:fs';
 import { groundDetail } from '../lib/three/meadow.js';
 import { Ways } from '../lib/three/ways.js';
+import { Fields, seasonOf, PASTURE, WHEAT, STUBBLE, ROOTS, HAY, YOUNG } from '../lib/three/fields.js';
 
 test('the grain of the ground lights as much as it darkens, and repeats without a seam', () => {
   const n = 128, d = groundDetail(n); assert.equal(d.length, n * n * 4);
@@ -18,3 +19,14 @@ test('a street is paved along its houses, with pavements beside it, and what sta
   w.under(10, 10, 2, 0.5); assert.ok(w.read(10, 10, 3) > w.read(11, 10, 3)); assert.equal(w.read(13, 10, 3), 0);
 });
 test('the sheet of leaves is there and stays light to load', () => assert.ok(statSync(new URL('../public/scenery/leaves.webp', import.meta.url)).size < 1.3e6));
+const box = { x0: 0, z0: 0, w: 160, h: 120 }, all = () => 1;
+test('the farmland is the same every time, with every crop of the season in it and balks between the fields', () => {
+  const a = new Fields(box, { season: 'harvest' }), b = new Fields(box, { season: 'harvest' }), D = a.texture(all).image.data, E = b.texture(all).image.data; assert.deepEqual(D, E);
+  const seen = {}; let edge = 0; for (let o = 0; o < D.length; o += 4) { seen[D[o] / 40] = (seen[D[o] / 40] || 0) + 1; if (D[o + 2] < 60) edge++; } for (const k of [PASTURE, WHEAT, STUBBLE, ROOTS, HAY]) assert.ok(seen[k] > D.length / 4 * 0.02, 'crop ' + k); assert.ok(!seen[YOUNG]);
+  assert.ok(edge / (D.length / 4) > 0.03 && edge / (D.length / 4) < 0.35, 'share of balks ' + edge / (D.length / 4));
+});
+test('nothing is sown where there is no room, and what stands at a point is what the ground shows there', () => {
+  const f = new Fields(box, { season: 'early' }); f.texture((x) => (x < 80 ? 0 : 1)); for (let i = 0; i < 400; i++) { const x = (i * 37.7) % 160, z = (i * 17.3) % 120, k = f.crop(x, z); if (x < 79) assert.equal(k, PASTURE); else if (k !== PASTURE) { const q = f.at(x, z); if (q.edge > 0.8) assert.equal(k, q.type); } }
+  assert.equal(f.crop(-5, 3), PASTURE);
+});
+test('what grows goes by the month', () => { for (const [d, s] of [['12 July 1943', 'harvest'], ['6 June 1944', 'early'], ['10 May 1940', 'spring'], ['17 September 1944', 'autumn'], ['16 December 1944', 'autumn'], ['30 January 1943', 'autumn']]) assert.equal(seasonOf(d), s, d); });
