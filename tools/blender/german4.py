@@ -1,20 +1,10 @@
-# Four more German vehicles: the Nashorn and the Hummel on one long chassis of Panzer III and IV parts, the Jagdtiger and the Panzer II "Luchs"; from
+# The Jagdtiger, and the walls and engine slats that the Nashorn and the Hummel in museum.py share; from
 # their published dimensions, the side views in Allied handbooks and the photographs listed in docs/vehicle-photos.md. No emblems but the plain cross.
 from german2 import *
 from german2 import walls, cross
 from panzers import gear4, drive_box, cupola, number, spares, ball_mg
 from heavies import heavy, tiger2_low, long_gun, brake, glass_box, aerial, ring
 BIG4 = [(.72, .24, 11, 0, 1.3), (2.5, .4, 11, 0, 1.3), (0, .1, 10, 0, 1.3), (1.57, .05, 12, 0, 1.3)]
-
-
-def carriage(k):
-    """the lengthened chassis with its engine in the middle, the driver's room across the bow and the high open room behind"""
-    gear4(k); k.to('main'); w = .93; k.prism([(2.26, .40), (2.62, .60), (2.78, .84), (2.70, .96), (1.98, 1.19), (-2.62, 1.19), (-2.78, .86), (-2.62, .52), (-2.40, .40)], -w, w, bevel=.014); drive_box(k, 2.40, .72, 1.08, .24, .92); k.weld([(2.70, .97, -w), (2.70, .97, w)], .009)
-    T.fenders(k, [(2.92, .90), (2.72, 1.12), (2.30, 1.20), (-2.80, 1.20), (-3.02, 1.10)], w, 1.46, lip=.05)
-    # the driver's room: a sloping front with two flaps
-    S = hull(k, [[(2.12, 1.17, 1.02), (1.50, 1.60, .92)], [(.55, 1.17, 1.30), (.55, 1.62, 1.02)]]); f = (S[0][0], M(S[0][0]), M(S[0][1]), S[0][1]); [visor(k, f, u, .62, .36, .15, .045, both=False) for u in (.24, .76)]; edges(k, f, .16, .035) if 0 else seams(k, [f[0], f[3]], r=.007); t = across(S, 0); [patch(k, t, .06, .52, a, b, .016, both=False) for a, b in ((.08, .36), (.64, .92))]; [grab(k, t, .3, v, both=False) for v in (.22, .78)]
-    for s in (-1, 1): k.lamp(2.44, 1.22, s * 1.16, .085); k.prism(rounded([(2.60, .56), (2.70, .82), (2.88, .78), (2.90, .68), (2.80, .58)], .03), s * .74 - .03, s * .74 + .03, bevel=.008); k.prism(rounded([(-2.64, .56), (-2.68, .78), (-2.86, .74), (-2.86, .64)], .03), s * .62 - .03, s * .62 + .03, bevel=.008)
-    spares(k, 13, 2.84, .84, 0, pitch=.124, w=.36, lean=.25); k.box(2.0, .03, 1.7, -1.6, 1.215, 0, 'dark', bevel=.003); k.cyl('z', .11, 1.3, -2.88, .92, 0, 'rust', seg=18, bevel=.02); k.box(.10, .06, 2.6, -2.98, 1.12, 0, bevel=.01)
 
 
 def room(k, A, H, y0=1.21):
@@ -32,40 +22,11 @@ def slats(k, P, x0, x1, y0=1.27, y1=1.60): # the engine's slatted openings at th
     for i in range(4): x = lerp(x0, x1, i / 3); slab(k, [at(x + .012, y0 - .03), at(x - .012, y0 - .03), at(x - .012, y1 + .03), at(x + .012, y1 + .03)], .050, n=n, bevel=.004)
 
 
-# ---- Hummel: the 15 cm field howitzer
-def hummel(k):
-    carriage(k); A = [(.94, .42, -.10, .34), (.76, 1.36, -.14, .84), (-.90, 1.44, -.95, .98), (-3.02, 1.38, -2.76, 1.02)]; P = room(k, A, [2.53, 2.53, 2.50, 2.23]); slats(k, P, .44, -.60)
-    for p in P[1:]: seams(k, [p[0], p[2]], r=.005)
-    # howitzer, recoil gear above and below, the plate between the shields that moves with it
-    y = 2.18; m = k.move; k.box(1.5, .14, .30, .20, y - .20, 0, bevel=.015); [k.prism([(-1.0, 1.25), (-.80, y + .05), (-.45, y + .05), (-.10, 1.25)], s * .26 - .02, s * .26 + .02, bevel=.008) for s in (-1, 1)]; k.box(.7, .5, .6, -.55, 1.45, 0, bevel=.02)
-    k.lathe([(0, -1.05), (.075, -1.03), (.085, -.9), (.085, .40), (.10, .42), (.10, .56), (0, .60)], 'x', 0, 2.47, 0, seg=20); k.lathe([(0, -.95), (.10, -.95), (.10, .66), (.115, .68), (.115, .78), (.06, .90), (0, .91)], 'x', 0, 1.92, 0, seg=22); [k.box(.07, .66, .24, x, y + .02, 0, bevel=.012) for x in (-.55, .32)]; k.box(.03, .72, .66, .02, 2.10, 0, rz=.62, bevel=.006)
-    k.to('main', move=[-1, 0, 0, -1]); k.lathe([(0, -1.3), (.16, -1.3), (.16, -.8), (.130, -.72), (.127, 1.10), (.112, 1.16), (.100, 3.28), (.106, 3.30), (.106, 3.44), (.0745, 3.44), (.0745, 3.1), (0, 3.1)], 'x', 0, y, 0, seg=28); k.cyl('x', .073, .004, 3.12, y, 0, 'black', seg=18, bevel=0); k.box(.42, .36, .36, -1.42, y, 0, 'steel', bevel=.025); k.to('main'); k.move = m
-    # travelling lock folded on the bow, sight, wheels, shells and cases, sacks at the back
-    k.rod([(2.10, 1.24, -.42), (2.22, 1.27, 0), (2.10, 1.24, .42)], .026, 'steel', seg=8, curve=False); k.rod([(2.42, 1.10, -.55), (2.34, 1.16, .5)], .024, 'steel', seg=8, curve=False); k.box(.12, .26, .12, -.70, 2.42, -.40, 'dark', bevel=.012); k.cyl('z', .13, .02, -.70, 1.95, -.46, 'steel', seg=20); k.cyl('z', .13, .02, -.92, 1.85, .46, 'steel', seg=20)
-    for i in range(4): k.lathe([(.075, 0), (.075, .34), (.045, .50), (0, .58)], 'y', -1.9 - i * .19, 1.23, 1.10, 'steel', seg=14); k.cyl('y', .078, .30, -1.9 - i * .19, 1.38, -1.10, 'brass', seg=14)
-    k.roll(-2.88, 2.24, 0, 1.7, .11, seed=6); k.jerrycan(-2.4, 1.23, -.72); k.tool('shovel', 1.7, 1.215, 1.34, .9); k.tool('axe', 1.7, 1.215, -1.34, .8); cross(k, -.46, 2.02, 1.155, 1.1, (0, .35, 1)); aerial(k, -2.66, 2.25, -.98, 1.7, .3)
-    return {**heavy(muzzle=[3.44, y, 0], stow=0, views=BIG4), 'hatches': []}
-
-
-# ---- Nashorn: the long 8.8 cm on the same chassis, its room lower
-def nashorn(k):
-    carriage(k); A = [(1.06, .36, .20, .30), (.86, 1.34, .14, .82), (-.86, 1.44, -.90, .96), (-3.02, 1.38, -2.76, 1.02)]; P = room(k, A, [2.42, 2.44, 2.49, 2.10]); slats(k, P, .58, -.46)
-    y = 2.06; k.box(1.9, .16, .30, .35, y - .22, 0, bevel=.015); [k.prism([(-.80, 1.25), (-.62, y), (-.28, y), (.05, 1.25)], s * .26 - .02, s * .26 + .02, bevel=.008) for s in (-1, 1)]; k.box(.7, .5, .6, -.35, 1.45, 0, bevel=.02); k.lathe([(0, -1.1), (.07, -1.1), (.07, 1.2), (.05, 1.26), (0, 1.27)], 'x', 0, y + .22, 0, seg=18); [k.box(.06, .50, .24, x, y + .02, 0, bevel=.012) for x in (-.4, .75)]
-    # the shield that turns with the gun, bent round it
-    k.loft([[V((.30 + .42 * math.cos(a) - (yy - 1.66) * .40, yy, .62 * math.sin(a))) for a in spread(9, -1.25, 1.25)] + [V((.285 + .42 * math.cos(a) - (yy - 1.66) * .40, yy, .605 * math.sin(a))) for a in spread(9, 1.25, -1.25)] for yy in (1.62, 2.46)], angle=30)
-    long_gun(k, [(.140, -1.2), (.138, .35), (.112, .40), (.104, 1.9), (.090, 1.94), (.074, 4.16)], y, .86, .044, .42); m = k.move; k.to('main', move=[-1, 0, 0, -1]); k.box(.36, .34, .34, -.50, y, 0, 'steel', bevel=.02); k.to('main'); k.move = m
-    # the travelling lock, raised under the barrel
-    [k.rod([(2.52, 1.04, s * .52), (2.62, 1.98, s * .06)], .034, 'steel', seg=10, curve=False) for s in (-1, 1)]; k.lathe([(.105, -.05), (.135, -.05), (.135, .05), (.105, .05)], 'x', 2.62, y, 0, seg=22); k.rod([(2.55, 1.36, -.36), (2.55, 1.36, .36)], .022, 'steel', seg=8, curve=False)
-    k.box(.12, .24, .12, -.55, 2.36, -.38, 'dark', bevel=.012); k.cyl('z', .12, .02, -.62, 1.90, -.46, 'steel', seg=20); [k.cyl('x', .066, 1.0, -2.1, 1.30 + (i // 4) * .14, .72 + (i % 4) * .15 + (i // 4) * .04, 'brass', seg=12) for i in range(7)]; k.box(1.0, .42, .34, -2.0, 1.43, -1.12, bevel=.015)
-    k.roll(-2.88, 2.12, 0, 1.6, .10, seed=3); k.jerrycan(-2.5, 1.23, -.6); k.tool('shovel', 1.7, 1.215, 1.34, .9); k.tool('axe', 1.7, 1.215, -1.34, .8); cross(k, -1.55, 1.86, 1.20, 1.0, (0, .40, 1)); number(k, '131', -.62, 1.96, 1.165, (0, .40, 1), .26, 'red'); aerial(k, -2.66, 2.12, -.98, 1.7, .3)
-    return {**heavy(muzzle=[5.44, y, 0], stow=0, views=BIG4), 'hatches': []}
-
-
 # ---- Jagdtiger: seventy tons and a gun of 12.8 cm
 def jagdtiger(k):
     tiger2_low(k, e=.26); k.to('main'); fr, sd, bk, rf = block(k, (1.52, -1.44, 1.56, 1.90), (1.12, -1.24, 1.10, 2.82), bevel=.016); seams(k, [sd[1], sd[2]], [sd[0], sd[3]]); k.weld([(1.12, 2.825, -1.08), (1.12, 2.825, 1.08)], .010); k.weld([(1.53, 1.92, -1.54), (1.53, 1.92, 1.54)], .012)
     # the cast head and the barrel with its collars, no brake
-    y = 2.20; k.lathe([(.60, -.34), (.60, .05), (.56, .09)], 'x', 1.36, y, 0, seg=36); pig(k, 1.40, y, 0, .92, .50, .20, 1.08); long_gun(k, [(.190, 0), (.188, .34), (.165, .38), (.150, 1.55), (.136, 1.60), (.118, 4.06), (.126, 4.08), (.126, 4.20)], y, 2.28, .064)
+    y = 2.20; k.lathe([(.60, -.34), (.60, .05), (.56, .09)], 'x', 1.36, y, 0, seg=36); k.lathe([(0, 1.20), (.505, 1.20), (.500, 1.42), (.462, 1.54), (.405, 1.67), (.352, 1.80), (.325, 1.895), (.314, 1.90), (.290, 2.13), (.264, 2.35), (.250, 2.372), (.205, 2.376), (.200, 2.35), (0, 2.35)], 'x', 0, y, 0, seg=44); long_gun(k, [(.190, 0), (.188, .34), (.165, .38), (.150, 1.55), (.136, 1.60), (.118, 4.06), (.126, 4.08), (.126, 4.20)], y, 2.28, .064)
     # roof: the commander's turning lid and glasses, the slot of the sight, vents and the mount for a machine gun
     k.lathe([(.36, 0), (.36, .05), (.32, .08), (0, .085)], 'y', .62, 2.82, -.62, seg=30); k.box(.30, .06, .16, .62, 2.93, -.62, 'dark', bevel=.012); k.hatch(-.70, 2.825, .52, .28); k.box(.52, .03, .46, .70, 2.83, .60, bevel=.01); k.box(.34, .10, .10, .70, 2.88, .60, 'dark', bevel=.012); [k.lathe([(.17, 0), (.17, .05), (.12, .09), (0, .095)], 'y', x, 2.82, z, seg=22) for x, z in ((.10, 0), (-.80, -.55))]; [glass_box(k, x, 2.85, z, .20) for x, z in ((.10, .78), (-.20, -.80), (-.95, .05))]; k.lathe([(.05, 0), (.05, .20), (.03, .22), (0, .22)], 'y', -.30, 2.82, -.25, seg=12)
     # behind: the two doors with their hinges
