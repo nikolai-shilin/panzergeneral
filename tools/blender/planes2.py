@@ -54,7 +54,7 @@ def p51(k):
         A.band(A.o[:1], (-1, 0, 0), 6.75 + i * .2 - 3.2, 6.95 + i * .2 - 3.2, 'black' if i % 2 else 'white', lambda c, n: c.y < .1); A.band([w], (0, 0, 1), 1.45 + i * .2, 1.65 + i * .2, 'black' if i % 2 else 'white', lambda c, n: n.y < -.35)
     for c, sh, up in bar_star(.33): A.on_side(sh, 6.04, .04, c, up)
     for c, sh, up in bar_star(.44): A.on_wing(sh, 3.69, -4.2, c, lift=up); A.on_wing(sh, 3.69, 4.2, c, True, up)
-    A.on_side(digits('84', .42), 4.92, .03, 'black'); on_fin(A, [('black', digits('72216', .17), .004)], 9.01, .89); A.aerial(6.6, .55, .5, .0); A.wire((5.0, .82, 0), (8.86, 1.78, 0)); tailgear(A, 8, -.36, .15); soot(A, 2.2, .07, .3)
+    A.on_side(digits('84', .42), 4.92, .03, 'black'); on_fin(A, [('black', digits('72216', .17), .004)], 9.01, .89); A.aerial(6.6, .55, .5, .0); A.wire((5.0, .82, 0), (8.86, 1.78, 0)); tailgear(A, 7.8, -.36, .15); soot(A, 2.2, .07, .3)
     A.panels(body=[1.15, (1.78, .5, 2), 2.86, 3.33, (4.63, .3, 2), 5.41, 6.23, 7, 7.7, 8.41], long=[(.3, .71, 2.91), (.55, .71, 2.91), (.8, .71, 2.81), (.36, 3.38, 8.71), (.6, 3.38, 8.51)], wing=[1.25, 1.95, 2.65, 3.1, 3.9, 4.7, 5.3], span=[(.15, 1.3, 5.4), (.42, 1.3, 5.4), (.66, .9, 5.4)]); A.lines += [('w', *q, 1, 1) for q in (('z', 2.0, .2, .55), ('z', 2.6, .2, .55), ('u', .2, 2.0, 2.6), ('u', .55, 2.0, 2.6))]; ports(A, (2.1, 2.3, 2.5))
     return dict(muzzle=[.7, -.25, 0], prop=2.75, fly=1, metal=1, size=1536, draw=A.draw, views=VIEW, **SHARE)
 

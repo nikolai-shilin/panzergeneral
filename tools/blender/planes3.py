@@ -30,7 +30,7 @@ def la5(k):
 def i16(k):
     A = Air(k, 2.25, 'r'); X = A.X; A.slim = .85
     A.body([(1.1, .66, -.67, .69), (1.5, .65, -.65, .7), (2.1, .64, -.63, .7), (2.5, .63, -.615, .7), (3.2, .61, -.56, .68), (3.6, .585, -.51, .645)], n=30, tail='i16')
-    cowl(A, [(.24, .58), (.29, .635), (.45, .685), (.7, .695), (1.3, .68)]); A.prop(.13, 0, 1.4, 2, r=.26, len=.5, stuff='red', wide=1.55)
+    cowl(A, [(.24, .58), (.29, .635), (.45, .685), (.7, .695), (1.3, .68)]); A.prop(.13, 0, 1.4, 2, r=.26, len=.33, stuff='red', wide=1.55)
     # the front is a plate with openings; the pipes come out through holes round the cowling
     k.lathe([(.66, 0), (.3, .02), (.24, .02), (.24, -.1), (.66, -.1)], 'x', X(.36), 0, 0, seg=40); [k.lathe([(0, .026), (.105, .026)], 'x', X(.36), math.cos(a) * .46, math.sin(a) * .46, 'black', seg=16) for a in [2 * PI * i / 9 for i in range(9)]]; [k.lathe([(.1, 0), (.118, .02), (.118, .0)], 'x', X(.355), math.cos(a) * .46, math.sin(a) * .46, seg=16) for a in [2 * PI * i / 9 for i in range(9)]]
     k.to('half'); [k.loft([[V((X(s) + 0, (.69 + d) * math.cos(a) + math.cos(t) * .042, (.69 + d) * math.sin(a) + math.sin(t) * .042)) for t in [2 * PI * j / 10 for j in range(10)]] for s, d in ((.82, -.06), (1.0, .01), (1.2, .025))], 'rust', angle=50) for a in (.45, 1.15, 1.8, 2.45)]; k.to()
@@ -60,7 +60,7 @@ def il2(k):
     for z in (3.35, 3.75, 4.15, 4.55): _, s, _, y, _ = A.w['at'](z); k.box(.95, .05, .03, X(s + .5), y - .2, z, 'steel', bevel=0); A.bomb(s - .02, y - .27, z, .95, .05, 'olive')
     k.to(); [A.stubs(6, 1.2, 2.2, .17, .042, .2, side=q) for q in (-1, 1)]; k.box(.05, .2, .42, X(2.44), -.34, .95, 'black', bevel=.04)
     side(A, red_star(.44), 7.5, .07); wing(A, red_star(.66), 4.59, 5.3, under=True); on_fin(A, red_star(.38), 10.16, 1.26); A.on_side(digits('24', .52), 6.6, .12, 'white')
-    A.aerial(5.1, 1.06, .35, .02); A.wire((5.12, 1.41, 0), (10.7, 1.9, 0)); tailgear(A, 9.93, -.22, .17); soot(A, 2.98, .16, .35, 2.0, .1)
+    A.aerial(5.1, 1.06, .35, .02); A.wire((5.12, 1.41, 0), (10.7, 1.9, 0)); tailgear(A, 11.05, -.22, .17); soot(A, 2.98, .16, .35, 2.0, .1)
     A.panels(body=[1.23, 1.99, 2.76, 3.53, 6.3, 7.32, 8.28, 9.01, 9.75], long=[(.28, .79, 3.53), (.5, .79, 6.1), (.75, .79, 6.1)], wing=[1.2, 2.0, 2.9, 3.8, 4.7, 5.6, 6.4], span=[(.18, .8, 6.8), (.45, .8, 6.8)], tail=(.6, 1.2, 1.8), fin=(.8, 1.3))
     return done(A, [2.4, -.45, 0], 3.9, views=[(a, b, d * 1.35, x - .8, y) for a, b, d, x, y in VIEW])
 
@@ -85,7 +85,7 @@ def bf109(k, late=True):
     k.to(); [(k.pod(.9, .05, .055, X(1.65), .505, q * .1, 'dark', e=.8), A.gun(1.05, 1.4, .49, q * .1, .014)) for q in (-1, 1)]; k.cyl('x', .034, .1, X(-.03 if late else .27), 0, 0, 'black', seg=12)
     if late: A.band(A.o[:1], (-1, 0, 0), 6.3 - A.N, 6.83 - A.N, 'yellow')
     side(A, beams(.29), 5.5, .24); wing(A, beams(.47), 2.98, 3.7); wing(A, beams(.47), 2.98, 3.7, under=True); A.on_side(digits('4', .46), 4.75, .2, 'yellow' if late else 'white')
-    A.aerial(4.32, .8, .5, .06); A.wire((4.36, 1.3, 0), (7.95, 1.42, 0)); tailgear(A, 7.54, -.22, .15); soot(A, 2.07, .0, .27)
+    A.aerial(4.32, .8, .5, .06); A.wire((4.36, 1.3, 0), (7.95, 1.42, 0)); tailgear(A, 7.96, -.22, .15); soot(A, 2.07, .0, .27)
     A.panels(body=[.99, (1.49, .5, 2), 2.34, 2.87, 4.23, 4.93, 5.84, 6.53, 7.18], long=[(.25, .64, 2.81), (.52, .64, 2.88), (.74, .64, 2.26), (1.0, 4.05, 8.28), (.001, 4.05, 7.63)], wing=[1.1, 1.9, 2.75, 3.5, 4.2], span=[(.13, .8, 4.6), (.42, .8, 4.6)], tail=(.5, 1.0), fin=(.7, 1.05))
     return done(A, [2.0, .5, 0], 2.6 if late else 2.45)
 def bf109e(k): return bf109(k, False)
@@ -116,7 +116,7 @@ def ju87(k, late=True):
     aft = [(3.1, .755, -.72, .48), (3.5, .62, -.74, .48), (5.5, .59, -.68, .455), (5.95, .555, -.56, .425), (6.5, .54, -.455, .39)] # one body, two noses: the B with its deep chin, the D smoother
     if late: A.body([(.62, .32, -.35, .335), (1.0, .42, -.47, .42), (1.6, .53, -.6, .47), (2.35, .66, -.7, .48)] + aft, n=36, tail='ju87')
     else: A.body([(.62, .31, -.34, .335), (.85, .41, -.46, .43), (1.35, .50, -.55, .5), (1.6, .56, -.62, .5), (2.35, .67, -.7, .48)] + aft, n=36, tail='ju87')
-    A.prop(.48, 0, 1.7, 3, r=.31, len=.6, stuff='olive', wide=1.75, tip=None, blade='olive')
+    o = len(k.objs); A.prop(.08 if late else .48, 0, 1.7, 3, r=.31, len=.6, stuff='olive', wide=1.75, tip=None, blade='olive'); own = k.objs[o:]
     A.wing([(0, 2.75, 2.95, -.36, .46), (.6, 2.76, 2.86, -.38, .45), (1.60, 2.78, 2.52, -.58, .42), (1.90, 2.80, 2.43, -.56, .4), (4.3, 2.97, 1.72, -.18, .28), (6.9, 3.15, .8, .26, .13)], round=.18, blunt=.35, cuts=[(4.35, 6.7, .82), (1.95, 4.25, .82), (.7, 1.5, .82)], flare=.4)
     A.tail([(0, 9.3, 1.03, .62, .12), (2.42, 9.34, .98, .62, .08)], round=.14, blunt=.3, hinge=.58); A.nf = len(A.o); A.fin(t=.13)
     k.to('half') # the second small wing behind the first, on its hinges: flaps and ailerons of all Junkers machines
@@ -139,7 +139,8 @@ def ju87(k, late=True):
     side(A, beams(.31), 7.69, .09); wing(A, beams(.7), 3.74, 5.1); wing(A, beams(.7), 3.74, 5.1, under=True); A.on_side(digits('6' if late else '3', .46), 6.63, .08, 'mark'); A.on_side(digits('5', .46), 8.83, .12, 'white')
     A.aerial(4.74, 1.08, .72, .01); A.wire((4.76, 1.78, 0), (10.2, 1.92, 0)); tailgear(A, 9.9, -.3, .19); soot(A, 2.05, -.15, .35, 2.1, .1)
     A.panels(body=[1.03, 1.63, 2.39, 3.08, 5.85, 6.98, 8.12, 9.05, 9.8], long=[(.27, .77, 3.08), (.5, .77, 10.13), (.76, .77, 7.97)], wing=[1.2, 1.6, 2.6, 3.7, 4.6, 5.5, 6.3], span=[(.15, .8, 6.7), (.35, .8, 6.7), (.6, .8, 6.7)], tail=(.6, 1.2, 1.9), fin=(.8, 1.3))
-    return done(A, [2.0, -.75, 0], 3.7 + n * .8, views=[(a, b, d * 1.3, x - .8, y - .4) for a, b, d, x, y in VIEW])
+    if late: k.warp([o for o in k.objs if o not in own], x=[(X(2.35), X(2.35)), (X(.9), X(.9) + .4)]) # the D is half a metre longer than the B, all of it in the nose
+    return done(A, [2.0, -.75, 0], 3.7 + n * 2.6, views=[(a, b, d * 1.3, x - .8, y - .4) for a, b, d, x, y in VIEW])
 def ju87b(k): return ju87(k, False)
 
 
@@ -215,7 +216,7 @@ def hurricane(k):
     A.tubes([(3.3, -.84, -1.20, .3, .6), (3.6, -.82, -1.29, .33, .6), (4.25, -.82, -1.27, .32, .65), (4.62, -.82, -1.06, .26, .7)], mouth=.2); k.box(.02, .14, .34, X(4.61), -.96, 0, 'black', bevel=0); A.tubes([(2.12, -.82, -1.0, .09, .8), (2.35, -.82, -1.01, .1, .8), (2.85, -.86, -.95, .06)], mouth=.08)
     [A.stubs(6, .98, 1.8, .1, .04, side=q) for q in (-1, 1)]; k.to('half'); [(A.gun(s - a, s + .06, y, z, .024), k.lathe([(.045, 0), (.04, .16), (.03, .18)], 'x', X(s), y, z, seg=12)) for z, a in ((2.35, .62), (2.68, .5)) for _, s, _, y, _ in (A.w['at'](z),)]; k.to()
     wing(A, raf_top(.66), 3.16, 4.2); wing(A, raf_side(.44), 3.16, 4.2, under=True); side(A, raf_side(.44), 6.05, -.11); on_fin(A, stripes(.5, .62, ['red', 'white', 'blue']), 8.79, .71, True); A.on_side(digits('7', .56), 4.99, -.06, 'sky'); A.on_side(digits('3', .56), 7.12, -.14, 'sky')
-    A.aerial(4.99, .71, .72, .12); A.wire((5.14, 1.4, 0), (9.05, 1.58, 0)); tailgear(A, 8.9, -.36, .15); soot(A, 2.18, .08, .32, 1.9, .09)
+    A.aerial(5.28, .71, .72, .12); A.wire((5.43, 1.4, 0), (9.05, 1.58, 0)); tailgear(A, 8.33, -.36, .15); soot(A, 2.18, .08, .32, 1.9, .09)
     A.panels(body=[.93, 1.72, 2.51, 3.11], long=[(.27, .69, 3.11), (.52, .69, 4.44), (.78, .69, 4.44)], wing=[1.4, 2.1, 3.0, 3.9, 4.8, 5.5], span=[(.2, .8, 5.6), (.5, .8, 5.6)]); A.soot.append(lambda s, y, z, N: .16 * (s > 5.2) * (s < 8.9) * (np.abs(z) < .45) * np.exp(-((((y * 7.5) % 1) - .5) / .12) ** 2)) # stringers under the cloth
     return done(A, [1.0, -.4, 0], 2.85)
 

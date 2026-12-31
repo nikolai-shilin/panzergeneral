@@ -20,7 +20,7 @@ def guards(k):
 
 
 # ---- Medium Tank M3, called Grant: the 75 mm gun in the side of the hull
-def grant(k):
+def grant(k, lee=False):
     S.gear(k); S.lower(k); k.to('main')
     # square guards over the front of the tracks, a plate hanging from them along the side
     G = [(1.0, 1.10), (1.0, 1.17), (1.9, 1.33), (2.34, 1.35), (2.74, 1.23), (2.80, .98)]; W = [(-1.10, 1.15), (.93, 1.15), (1.9, 1.33), (2.34, 1.35), (2.74, 1.23), (2.80, .98), (2.60, .96), (2.26, .80), (1.72, .82), (.72, .93), (-.76, .96), (-1.10, 1.02)]
@@ -45,6 +45,7 @@ def grant(k):
     k.hatch(.42, 2.20, .72, .22); door(k, .25, 2.21, -.92, .30, .5); t = across(E, 0); louvre(k, t, .30, .90, .20, .80, 12, both=False); patch(k, t, .05, .24, .1, .9, .014, both=False); tail(k, 1.6)
     for s in (-1, 1): k.crate(-2.1, 1.87, s * .98, 1.0, .20, .32, stuff='paint'); k.lamp(2.28, 1.36, s * 1.02, .085); k.eye((1.95, 1.39, s * .7), (1.75, 1.47, s * .7), .018, (.03, .09, 0))
     k.roll(-2.35, 2.02, 0, 1.6, .13, seed=3); k.jerrycan(-1.25, 1.93, .92, yaw=PI / 2); k.jerrycan(-1.25, 1.93, -.92, yaw=PI / 2); k.tool('shovel', -.5, 2.215, 1.02, 1.0); k.rod([(1.6, 1.5, -1.0), (1.0, 1.42, -1.36), (-.6, 1.34, -1.345), (-2.3, 1.42, -1.345), (-2.7, 1.5, -1.25)], .017, 'steel', seg=6)
+    if lee: from america2 import lee_turret; return lee_turret(k)
     number(k, 'T24193', -2.10, 1.56, 1.31, (0, .1, 1), .15)
     k.to('main', 'turret'); lo = [(.84, .30), (.60, .62), (.12, .80), (-.50, .82), (-.98, .56), (-1.10, .22)]; n = 60 if k.hi else 36
     sm = lambda f, y, dx=0: [V((x * f + dx, y(x) if callable(y) else y, z * f)) for x, z in spline(lo + [(x, -z) for x, z in lo[::-1]], n)]

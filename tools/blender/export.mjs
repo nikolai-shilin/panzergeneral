@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import { MODELS } from '../../lib/three/models.js';
 import { lod, tags } from '../../lib/three/build.js';
+import { CREWS } from '../../lib/three/more.js';
 import { useFigures } from '../../lib/three/soldiers.js';
 
 const root = new URL('../../', import.meta.url), [dir, ...ids] = process.argv.slice(2); fs.mkdirSync(dir, { recursive: true });
@@ -24,4 +25,5 @@ for (const id of ids.length ? ids : Object.keys(MODELS)) {
   fs.writeFileSync(`${dir}/${id}.f32`, Buffer.concat(out)); fs.writeFileSync(`${dir}/${id}.json`, JSON.stringify({ layers, info: { ...rest, hatches: lod.hatches }, places: tags.list }));
   console.log(id, Object.entries(layers).map(([k, [, n]]) => k + ' ' + n / 3).join(', '), '|', tags.list.length, Object.keys(rest).join());
 }
-if (!ids.length) fs.writeFileSync(new URL('lib/three/seats.js', root), `// Where the men of open vehicles and boats are: [part, who, pose, weapon, x, y, z of his feet, the way he looks]. Written by tools/blender/export.mjs.\nexport const SEATS = {\n${Object.entries(seats).map(([k, v]) => `  ${k}: ${JSON.stringify(v)},`).join('\n')}\n};\n`);
+// whoever has a crew in more.js borrows only the shape of his stand-in, not its men
+if (!ids.length) fs.writeFileSync(new URL('lib/three/seats.js', root), `// Where the men of open vehicles and boats are: [part, who, pose, weapon, x, y, z of his feet, the way he looks]. Written by tools/blender/export.mjs.\nexport const SEATS = {\n${Object.entries(seats).filter(([k]) => !CREWS[k] || k === 'lcvp').map(([k, v]) => `  ${k}: ${JSON.stringify(v)},`).join('\n')}\n};\n`);

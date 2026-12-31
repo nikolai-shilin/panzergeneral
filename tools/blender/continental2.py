@@ -57,16 +57,21 @@ def fcm(k):
     return info(muzzle=[1.10, .215, -.06], pivot=[.35, 1.47, 0], hatches=[], size=1280, views=V11, stow=0)
 
 
+def turan_low(k, Z=1.02, X=(1.72, 1.24, .84, .36, -.04, -.52, -.92, -1.40, -1.80)):
+    """the running gear of the Turán; Z: half the gauge, wider under the Zrínyi"""
+    T.road(k, .205, .12, 'disc', tyre=.04, double=.08, hubr=.065, dish=.02, bolts=6); T.sprocket(k, .35, .30, 21, 'holes', 9, h=.03); T.idler(k, .34, .28, 'holes', 8); T.roller(k, .11, .24); T.link(k, .104, .40, 'slim', horn=.08)
+    T.run(k, Z, [(x, .235 if i else .38, .205) for i, x in enumerate(X)], (2.24, .80, .35), (-2.30, .74, .34), [(1.55, .98, .11), (.78, .98, .11), (.0, .98, .11), (-.78, .98, .11), (-1.55, .98, .11)], pitch=.104, sag=.015, spans=6, gap=.022); drive_box(k, 2.24, .80, Z - .18, .28, Z - .30)
+    for s in (-1, 1):
+        for c in ((X[2] + X[3]) / 2 + .04, (X[6] + X[7]) / 2 + .04): # two carriages of four wheels, each under one pack of leaves
+            for i in range(8): k.box(1.10 - i * .10, .015, .08, c, .57 + i * .0165, s * (Z + .15), 'steel', bevel=.002)
+            k.box(.18, .28, .11, c, .70, s * (Z + .13), bevel=.02); k.lathe([(.09, 0), (.09, .05), (.05, .07), (0, .07)], 'z', c, .70, s * (Z + .16), flip=s, seg=14)
+            for d in (-1, 1): e = c + d * .42; k.prism(rounded([(e - .26, .21), (e - .26, .28), (e - .06, .48), (e + .06, .48), (e + .26, .28), (e + .26, .21), (e + .04, .37), (e - .04, .37)], .02), *sorted((s * (Z + .16), s * (Z + .20))), bevel=.008); k.rod([(e, .46, s * (Z + .18)), (c + d * .52, .58, s * (Z + .15))], .024, seg=8, curve=False); [k.cyl('z', .05, .05, e + q * .20, .235, s * (Z + .18), seg=10) for q in (-1, 1)]
+        k.box(3.1, .05, .06, -.24, .80, s * (Z + .15), bevel=.01); k.prism(rounded([(1.92, .84), (1.60, .80), (1.58, .42), (1.72, .36), (1.84, .42)], .04), *sorted((s * (Z + .08), s * (Z + .18))), bevel=.014)
+
+
 def turan(k):
     """40.M Turan I: the Hungarian cruiser with the Skoda running gear, riveted, a 40 mm gun"""
-    Z = 1.02; T.road(k, .205, .12, 'disc', tyre=.04, double=.08, hubr=.065, dish=.02, bolts=6); T.sprocket(k, .35, .30, 21, 'holes', 9, h=.03); T.idler(k, .34, .28, 'holes', 8); T.roller(k, .11, .24); T.link(k, .104, .40, 'slim', horn=.08)
-    X = [1.72, 1.24, .84, .36, -.04, -.52, -.92, -1.40, -1.80]; T.run(k, Z, [(x, .235 if i else .38, .205) for i, x in enumerate(X)], (2.24, .80, .35), (-2.30, .74, .34), [(1.55, .98, .11), (.78, .98, .11), (.0, .98, .11), (-.78, .98, .11), (-1.55, .98, .11)], pitch=.104, sag=.015, spans=6, gap=.022); drive_box(k, 2.24, .80, .84, .28, .72)
-    for s in (-1, 1):
-        for c in (.64, -1.12): # two carriages of four wheels, each under one pack of leaves
-            for i in range(8): k.box(1.10 - i * .10, .015, .08, c, .57 + i * .0165, s * 1.17, 'steel', bevel=.002)
-            k.box(.18, .28, .11, c, .70, s * 1.15, bevel=.02); k.lathe([(.09, 0), (.09, .05), (.05, .07), (0, .07)], 'z', c, .70, s * 1.18, flip=s, seg=14)
-            for d in (-1, 1): e = c + d * .42; k.prism(rounded([(e - .26, .21), (e - .26, .28), (e - .06, .48), (e + .06, .48), (e + .26, .28), (e + .26, .21), (e + .04, .37), (e - .04, .37)], .02), *sorted((s * 1.18, s * 1.22)), bevel=.008); k.rod([(e, .46, s * 1.20), (c + d * .52, .58, s * 1.17)], .024, seg=8, curve=False); [k.cyl('z', .05, .05, e + q * .20, .235, s * 1.20, seg=10) for q in (-1, 1)]
-        k.box(3.1, .05, .06, -.24, .80, s * 1.17, bevel=.01); k.prism(rounded([(1.92, .84), (1.60, .80), (1.58, .42), (1.72, .36), (1.84, .42)], .04), *sorted((s * 1.10, s * 1.20)), bevel=.014)
+    turan_low(k)
     w = .80; k.prism([(2.12, .40), (2.52, .52), (2.62, .84), (2.50, 1.02), (1.30, 1.16), (-2.36, 1.14), (-2.62, .84), (-2.34, .40)], -w, w, bevel=.012); gl = tuple(V(p) for p in ((1.32, 1.16, w), (1.32, 1.16, -w), (2.49, 1.022, -w), (2.49, 1.022, w))); edges(k, gl, .13, .035, r=.014); [slab(k, [on(gl, u, v) for u, v in ((a, .25), (a + .30, .25), (a + .30, .80), (a, .80))], .016, both=False) for a in (.12, .58)]; no = tuple(V(p) for p in ((2.52, .52, w), (2.52, .52, -w), (2.62, .84, -w), (2.62, .84, w))); edges(k, no, .13, .035, r=.015); [k.prism(rounded([(2.56, .58), (2.62, .78), (2.76, .74), (2.78, .62)], .03), s * .46 - .03, s * .46 + .03, bevel=.01) for s in (-1, 1)]
     [k.put('link', Matrix.Translation((2.52, 1.045, (i - 5.5) * .108)) @ Matrix(((0, .35, -.94, 0), (0, .94, .35, 0), (1, 0, 0, 0), (0, 0, 0, 1)))) for i in range(12)]
     T.fenders(k, [(2.70, .86), (2.56, 1.08), (2.26, 1.20), (1.90, 1.20), (-2.30, 1.17), (-2.66, 1.02)], w, 1.22, lip=.05); [k.box(3.9, .17, .012, -.30, 1.09, s * 1.222, bevel=.003) for s in (-1, 1)]
