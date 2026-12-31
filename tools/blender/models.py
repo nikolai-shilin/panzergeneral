@@ -33,6 +33,8 @@ MODELS = {
     **{i: ('german5', f) for i, f in dict(g_stu4='stug4', g_mobel='moebelwagen', g_mar1='marder1', g_pwerf='panzerwerfer', g_stum='stummel', g_104='flak10').items()},
     **{i: ('german_planes', f) for i, f in dict(g_he111='he111', g_ju88='ju88', g_do17='do17', g_hs129='hs129', g_hs123='hs123', g_me262='me262').items()},
     **{i: ('german_planes2', f) for i, f in dict(g_109f='bf109f', g_190d='fw190d', g_me410='me410', g_ar234='ar234', g_do217='do217', g_fw189='fw189').items()},
+    **{i: ('german_planes3', f) for i, f in dict(g_ju188='ju188', g_he177='he177', g_hs126='hs126', g_he162='he162', g_87g='ju87g', g_190f='fw190f').items()},
+    **{i: ('german7', f) for i, f in dict(g_flam='flamm', g_stuig='stuig', g_38f='flak38t', g_2522='pakwagen', g_2341='kanone2341', g_lor='lorraine15').items()},
     **{i: ('german6', f) for i, f in dict(g_pz3n='pz3n', g_stuh='stuh', g_ost='ostwind', g_71='sd7', g_2343='kanone234', g_250='sd250').items()},
     'u_dd': ('ships', 'destroyer'), 'lcvp': ('ships', 'lcvp'),
     **{i: ('planes3', f) for i, f in dict(r_la5='la5', r_i16='i16', r_il2='il2', g_109e='bf109e', g_109='bf109', g_190='fw190', g_87b='ju87b', g_87='ju87', p_11='p11', p_23='karas', f_ms='ms406', b_hur='hurricane', b_kit='kittyhawk', b_typ='typhoon', i_mc='c202').items()},

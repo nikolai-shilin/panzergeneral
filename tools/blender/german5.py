@@ -71,7 +71,8 @@ def moebelwagen(k):
 
 
 # ---- Marder I: the 7.5 cm Pak 40 in an open room on the French Lorraine tractor
-def marder1(k):
+def lorraine(k):
+    """the French carrier: running gear, tub, driver, engine in the middle; its flat bed behind is empty"""
     Z = .71; X = [1.22, .70, .18, -.34, -.86, -1.38]; T.road(k, .245, .15, 'disc', tyre=.05, hubr=.05, dish=.05, bolts=0); T.sprocket(k, .275, .20, 15, 'solid', 0, h=.03); T.idler(k, .24, .18, 'disc'); T.roller(k, .07, .16); T.link(k, .095, .22, 'open', horn=.06)
     T.run(k, Z, [(x, .295, .245) for x in X], (1.77, .60, .275), (-1.76, .55, .24), [(1.12, .80, .07), (.40, .80, .07), (-.36, .80, .07), (-1.12, .78, .07)], pitch=.095, sag=.012, spans=5, gap=.024)
     # a carrier of two wheels: arms from an upright box, a leaf spring over it
@@ -93,6 +94,10 @@ def marder1(k):
     for s in (-1, 1): # the round covers of the air ducts beside the engine
         k.loft([[V((x, .95 + r * (.15 + .16 * math.sin(a)) , s * (.60 + r * .20 * math.cos(a) - .02))) for a in spread(13, -PI / 2, PI / 2)] + [V((x, .95 + r * .31, s * .50)), V((x, .95, s * .50))] for x, r in ((.60, .96), (.56, 1), (-.28, 1))], bevel=.004, angle=40); k.cyl('x', .085, .10, .60, 1.13, s * .66, seg=18)
         for i in range(8): k.box(.018, .13, .012, .08 - i * .042, 1.06, s * .782, 'black', bevel=0)
+
+
+def marder1(k):
+    lorraine(k)
     # the room: walls out to the belt, above it inward; the plates at the gun overlap them
     P0 = [V((-.30, .93, .80)), V((-2.16, .93, .80))]; P1 = [V((-.38, 1.24, .95)), V((-2.36, 1.14, .93))]; P2 = [V((-.72, 1.90, .72)), V((-2.03, 1.78, .77))]
     for s in (-1, 1):
