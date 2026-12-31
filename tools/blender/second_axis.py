@@ -1,7 +1,8 @@
 # The second dozen of 31 December, the Axis and one American: Toldi and Zrinyi of Hungary, Panzerjaeger I, Sturmtiger, Wirbelwind, and the M3 half-track with its 75 mm gun; from
 # their published dimensions and the photographs from the front, the rear and the sides listed in docs/vehicle-photos.md.
 from german2 import *
-from panzers import pz4_hull, cupola
+import museum
+from panzers import cupola
 from continental2 import turan_low, cable
 from halftracks import m3
 import tracks as T
@@ -87,7 +88,8 @@ def zrinyi(k):
 
 
 # ---- Panzerjaeger I: the Czech 47 mm gun behind a shield on the hull of the Panzer I B
-def panzerjaeger(k):
+def pz1b_low(k):
+    """Panzer I Ausf. B up to its mudguards"""
     Z = .86; T.road(k, .26, .12, 'open', tyre=.05, hubr=.065, n=6); T.sprocket(k, .29, .20, 21, 'disc', h=.025); T.idler(k, .26, .14, 'open', 6, tyre=.03); T.roller(k, .085, .15); T.link(k, .091, .28, 'open', horn=.06)
     X = [1.00, .46, -.14, -.74, -1.36]; T.run(k, Z, [(x, .285, .26) for x in X], (1.55, .64, .29), (-1.96, .54, .26), [(.86, .82, .085), (.16, .82, .085), (-.54, .82, .085), (-1.24, .82, .085)], pitch=.091, sag=.02, spans=4, gap=.02)
     for s in (-1, 1): # the first wheel has its own coil, the other four hang on two pairs of leaves under one beam
@@ -99,12 +101,16 @@ def panzerjaeger(k):
     k.prism([(1.56, .34), (1.84, .54), (1.90, .70), (1.66, .86), (.88, 1.02), (-2.02, 1.0), (-2.26, .80), (-2.08, .34)], -w, w, bevel=.012); k.cyl('z', .13, .30, 1.74, .84, 0, seg=20, bevel=.02); gl = (V((.90, 1.02, w)), V((.90, 1.02, -w)), V((1.66, .865, -w)), V((1.66, .865, w))); patch(k, gl, .16, .84, .12, .88, .012, both=False); [grab(k, gl, .8, v, both=False) for v in (.25, .75)]
     for s in (-1, 1): k.prism(rounded([(1.80, .44), (1.86, .66), (2.0, .62), (2.02, .52)], .03), s * .46 - .022, s * .46 + .022, bevel=.008); k.lamp(1.44, 1.10, s * .82, .085)
     rivets(k, (1.68, .865, -.64), (1.68, .865, .64), .12, n=(.6, .8, 0), both=False); T.fenders(k, [(2.02, .66), (1.86, .95), (1.55, 1.045), (1.0, 1.02), (-2.00, 1.0), (-2.38, .82)], w, 1.03, lip=.05)
+
+
+def panzerjaeger(k):
+    pz1b_low(k)
     # the low part of the old superstructure: driver on the left behind his flap
     S = hull(k, [[(.98, 1.0, .56), (.78, 1.36, .50)], [(.74, 1.0, .86), (.58, 1.36, .74)], [(-.50, 1.0, .86), (-.50, 1.36, .74)]]); f = (S[0][0], M(S[0][0]), M(S[0][1]), S[0][1]); visor(k, f, .74, .55, .34, .13, .05, both=False); edges(k, f, .14, .03); edges(k, quad(S, 1, 0), .14, .03); visor(k, quad(S, 1, 0), .22, .60, .20, .09, .03); visor(k, quad(S, 0, 0), .5, .58, .16, .09, .03)
     E = hull(k, [[(-.50, .98, .66), (-.50, 1.27, .60)], [(-1.82, .98, .66), (-1.82, 1.20, .60)], [(-2.24, .92, .62), (-2.16, 1.02, .58)]]); top = across(E, 0); [patch(k, top, .06, .94, a, b, .014, both=False) for a, b in ((.06, .47), (.53, .94))]; [k.box(.10, .02, .10, x, 1.24, z, bevel=.006) for x in (-.8, -1.4) for z in (-.3, .3)]; louvre(k, across(E, 1), .1, .85, .1, .9, 5, both=False); louvre(k, quad(E, 0, 0), .2, .8, .2, .8, 5)
     k.cyl('z', .10, .62, -2.28, 1.08, -.28, 'rust', seg=20, bevel=.02); k.rod([(-2.28, 1.08, .03), (-2.28, 1.09, .14), (-2.20, 1.10, .20)], .035, 'rust', seg=8); k.cyl('z', .04, 1.0, -2.24, .62, 0, 'steel', seg=12)
     k.tool('shovel', .3, 1.03, .96, .8); k.tool('axe', .2, 1.03, -.96, .7); k.box(.50, .16, .20, -.95, 1.10, .92, bevel=.012); k.box(.50, .16, .20, -.95, 1.10, -.92, bevel=.012); [k.jerrycan(-1.02 - i * .19, 1.23, z) for i in range(6) for z in (-.24, .24)]; k.box(1.24, .10, .02, -1.50, 1.30, .46, bevel=.004); k.box(1.24, .10, .02, -1.50, 1.30, -.46, bevel=.004)
-    cross(k, .02, 1.18, .85, .62, (0, .28, 1)); k.box(1.1, .02, 1.3, .05, 1.365, 0, 'dark', bevel=.003)
+    cross(k, .02, 1.225, .85, .50, (0, .28, 1)); k.box(1.1, .02, 1.3, .05, 1.365, 0, 'dark', bevel=.003)
     # the shield: a wide face, two bent sides, thin plates open above and behind
     A = [(.80, .54, .47, .44), (.56, .84, .32, .62), (-.72, .86, -.58, .66)]; P = walls(k, A, 1.36, [2.24, 2.24, 2.21], t=.02); zg = .04
     F = lambda y, z: V((.80 - .33 * (y - 1.36) / .88, y, z)); fn = V((.936, .351, 0)); hw = lambda y: .54 - .10 * (y - 1.36) / .88; yb, yt = 1.60, 2.10
@@ -119,40 +125,9 @@ def panzerjaeger(k):
     return info(muzzle=[1.95, 1.84, zg], hatches=[], size=1280, views=VS(8.4))
 
 
-# ---- Sturmtiger: a rocket mortar of 380 mm in a room of thick plates on the hull of the Tiger
-def sturmtiger(k):
-    Z = 1.41; T.road(k, .40, .10, 'cover', tyre=.03, hubr=.11, bolts=12, steel=True); T.road(k, .40, .10, 'cover', tyre=.03, hubr=.11, bolts=12, steel=True, name='road2', double=.14); T.sprocket(k, .41, .52, 20, 'spokes', 10, h=.05); T.idler(k, .30, .40, 'spokes', 8); T.link(k, .130, .725, 'open', horn=.09, horns=.18)
-    X = [1.82 - i * .515 for i in range(8)]; T.run(k, Z, [(x, .44, .40) for x in X], (2.62, .84, .41), (-2.58, .62, .30), [], pitch=.130, sag=.03, spans=6, gap=.03, stagger=[.08 if i % 2 else -.12 for i in range(8)], roads=['road' if i % 2 else 'road2' for i in range(8)])
-    k.prism([(2.70, .47), (3.12, .82), (3.02, 1.30), (2.10, 1.34), (-2.95, 1.30), (-3.02, .90), (-2.60, .47)], -.95, .95, bevel=.012); drive_box(k, 2.62, .84, 1.12, .32, .93)
-    nose = (V((3.115, .84, .93)), V((3.115, .84, -.93)), V((3.02, 1.29, -.93)), V((3.02, 1.29, .93))); slab(k, nose, .05, both=False, n=V((.98, .2, 0)), bevel=.012); [k.lathe([(.034, 0), (.034, .02), (.02, .035), (0, .035)], 'x', on(nose, u, v).x + .055, on(nose, u, v).y, on(nose, u, v).z, seg=12, at=None) for u, v in [(u, v) for v in (.12, .88) for u in spread(6, .08, .92)] + [(.06, .5), (.94, .5)]]
-    for s in (-1, 1): k.cyl('z', .12, .2, -2.58, .62, s * 1.02, seg=16); k.prism(rounded([(2.96, .62), (3.10, 1.10), (3.30, 1.04), (3.36, .84), (3.22, .64)], .05), s * .92 - .04, s * .92 + .04, bevel=.01); k.box(.05, .60, .07, 3.10, 1.02, s * .97, rz=.2, bevel=.008)
-    # the tank's own sides up to the belt, the engine deck behind
-    B = hull(k, [[(2.23, 1.33, 1.56), (1.78, 1.86, 1.56)], [(-3.02, 1.30, 1.56), (-3.14, 1.86, 1.56)]]); seams(k, [B[0][0], B[0][1]]); [k.lathe([(.05, 0), (.05, .012), (.035, .035), (0, .035)], 'z', x, y, s * 1.565, flip=s, seg=14) for s in (-1, 1) for x, y in ((1.85, 1.50), (1.80, 1.74), (.9, 1.80), (-.2, 1.80), (-1.2, 1.80))]
-    # the room: a face laid back 47 degrees, sides leaning in, one rolled corner to the next
-    C = hull(k, [[(2.24, 1.36, 1.55), (1.85, 1.79, 1.55), (.98, 2.80, 1.24)], [(-1.52, 1.36, 1.55), (-1.55, 1.84, 1.55), (-1.40, 2.74, 1.25)]], bevel=.018); fr = (V((2.25, 1.36, 1.52)), V((2.25, 1.36, -1.52)), V((.99, 2.80, -1.22)), V((.99, 2.80, 1.22))); fn = V((.743, .669, 0)); k.box(.72, .05, 1.84, 2.56, 1.345, 0, rz=-.05, bevel=.012)
-    for s in (-1, 1): k.weld([(1.85, 1.80, s * 1.555), (.98, 2.80, s * 1.24)], .016); k.weld([(-1.55, 1.84, s * 1.555), (-1.40, 2.74, s * 1.25)], .014); k.prism(rounded([(.92, 2.68), (1.08, 2.68), (1.12, 2.84), (.98, 2.90), (.86, 2.82)], .03), *sorted((s * 1.15, s * 1.27)), bevel=.015); k.prism(rounded([(-1.24, 2.64), (-1.40, 2.64), (-1.44, 2.77), (-1.30, 2.83), (-1.18, 2.77)], .03), *sorted((s * 1.16, s * 1.28)), bevel=.015)
-    P = lambda y, z: V((2.25 - 1.26 * (y - 1.36) / 1.44, y, z)); zg = .25
-    # driver: a sight hole high on the left, his two blocks lower down; a machine gun in a ball on the right
-    [slab(k, [P(y0, a), P(y0, b), P(y1, b), P(y1, a)], .004, 'black', both=False, n=fn, bevel=0) for y0, y1, a, b in ((2.14, 2.32, -.62, -.40),)]; slab(k, [P(2.13, -.64), P(2.13, -.38), P(2.11, -.38), P(2.11, -.64)], .02, both=False, n=fn); v = P(1.82, -.60) + fn * .02; k.box(.14, .16, .42, v.x, v.y - .02, v.z, bevel=.015); k.box(.02, .06, .13, v.x + .07, v.y - .02, v.z + .09, 'black', bevel=0); k.box(.02, .06, .13, v.x + .07, v.y - .02, v.z - .09, 'black', bevel=0); k.box(.20, .02, .46, v.x + .01, v.y + .07, v.z, bevel=.006)
-    m = P(1.98, 1.0); k.lathe([(.22, -.03), (.21, .02), (.15, .05)], 'x', 0, 0, 0, seg=28, at=Matrix.Translation(m) @ Matrix.Rotation(.733, 4, 'Z')); k.pod(.24, .22, .22, m.x + .02, m.y + .02, m.z, e=1); k.mg(m.x + .10, m.y + .03, m.z, .28)
-    # the mortar: a ball in a deep ring, a short flared tube with the holes for its gases round the bore, a collar of weight
-    c = P(2.24, zg); tilt = .10; at = Matrix.Translation(c - fn * .10) @ Matrix.Rotation(tilt, 4, 'Z'); k.lathe([(.56, -.04), (.56, .03), (.50, .05)], 'x', 0, 0, 0, seg=40, at=Matrix.Translation(c) @ Matrix.Rotation(.733, 4, 'Z')); k.pod(1.00, .92, .92, c.x - .10, c.y - .08, c.z, e=1)
-    k.lathe([(.46, .16), (.48, .32), (.475, .38), (.37, .60), (.300, .78), (.290, 1.08), (.36, 1.10), (.40, 1.12), (.40, 1.30), (.385, 1.32), (.215, 1.32), (.20, 1.30), (.19, .80), (0, .80)], 'x', 0, 0, 0, seg=40, at=at); k.box(.16, .10, .20, 1.21, .42, 0, bevel=.02, at=at); k.box(.16, .10, .20, 1.21, -.42, 0, bevel=.02, at=at); [k.lathe([(0, .001), (.017, .001)], 'x', 1.321, .28 * math.cos(a), .28 * math.sin(a), 'black', seg=10, at=at) for a in [i / 30 * 2 * PI for i in range(30)]]; [k.lathe([(0, .805), (.188, .805)], 'x', 0, 0, 0, 'black', seg=24, at=at)]
-    # roof: the loading hatch in two leaves, the commander's low ring, a fan, the crane for the rounds folded at the back
-    [k.box(.62, .035, .50, -.25, 2.79, z, bevel=.010) for z in (-.02, .50)]; k.lathe([(.24, 0), (.22, .16), (.16, .17), (0, .17)], 'y', .52, 2.79, .62, seg=26); k.lathe([(.27, 0), (.27, .05), (.22, .07), (0, .07)], 'y', -.95, 2.76, -.55, seg=26); k.lathe([(.18, 0), (.18, .05), (.12, .08), (0, .08)], 'y', -1.0, 2.755, .65, seg=24); glass_box(k, 1.0, 2.80, -.30, .16)
-    k.lathe([(.29, 0), (.29, .03), (.24, .05), (0, .05)], 'x', -1.49, 2.24, 0, flip=-1, seg=28)
-    k.box(1.5, .04, .72, -2.25, 1.87, 1.10, bevel=.012); k.box(1.5, .04, .72, -2.25, 1.87, -1.10, bevel=.012); [k.grille(-2.25 + x, 1.885, s * 1.10, .62, .60, 9) for x in (-.36, .36) for s in (-1, 1)]; k.box(1.1, .05, 1.1, -2.25, 1.88, 0, bevel=.014); [k.lathe([(.10, 0), (.10, .07), (0, .09)], 'y', -2.25 + x, 1.90, 0, seg=16) for x in (-.3, .3)]
-    for s in (-1, 1):
-        slab(k, [(2.24, 1.40, s * .96), (2.24, 1.40, s * 1.78), (3.02, 1.36, s * 1.78), (3.02, 1.36, s * .96)], .014, both=False, n=V((.1, 1, 0))); slab(k, [(3.02, 1.365, s * .98), (3.02, 1.365, s * 1.78), (3.26, 1.12, s * 1.78), (3.26, 1.12, s * .98)], .014, both=False, n=V((.7, .7, 0))); k.cyl('z', .018, .80, 3.02, 1.38, s * 1.38, seg=8)
-        [slab(k, [(x, 1.42, s * 1.565), (x - 1.05, 1.42, s * 1.565), (x - 1.05, 1.24, s * 1.785), (x, 1.24, s * 1.785)], .010, both=False, n=V((0, .83, s * .56))) for x in (2.22, 1.14, .06, -1.02, -2.10)]; k.rod([(2.1, 1.46, s * 1.60), (-3.0, 1.46, s * 1.60)], .018, 'steel', seg=8, curve=False); slab(k, [(-3.02, 1.32, s * .96), (-3.02, 1.32, s * 1.78), (-3.30, 1.02, s * 1.78), (-3.30, 1.02, s * .96)], .012, both=False, n=V((-.7, .7, 0)))
-        [[k.cyl('z', .035, .05, x + d, 2.04, s * 1.505, seg=10) for d in (-.05, .05)] for x in (1.45, .35, -.75)]; k.lathe([(.18, 0), (.18, .50), (.12, .56), (.12, .86), (.10, .87)], 'y', -3.24, 1.02, s * .42, 'rust', seg=18); k.box(.30, .70, .46, -3.32, 1.32, s * .42, bevel=.02)
-    k.tool('shovel', -1.9, 1.90, .60, .9); cross(k, .90, 2.10, 1.462, .75, (0, .33, 1), lift=.012); number(k, '19', -.90, 2.46, 1.34, (0, .33, 1), .22, 'red', lift=.012); aerial(k, -1.0, 2.74, .95, 1.8, .3)
-    h = at @ V((1.32, 0, 0)); return heavy(muzzle=[round(h.x, 2), round(h.y, 2), zg], hatches=[], views=VS(12.0, 1.3))
-
-
 # ---- Wirbelwind: four 20 mm guns in a nine-sided turret without a roof, on the Panzer IV
 def wirbelwind(k):
-    pz4_hull(k, 'h'); k.box(.50, .24, .34, -.55, 1.30, 1.30, bevel=.012); [k.put('road', place(x, 1.38, -1.34, ry=PI)) for x in (-.35, .20)]
+    museum.pz4(k, 'h', bare=True); k.box(.50, .24, .34, -.55, 1.30, 1.30, bevel=.012); [k.put('road', place(x, 1.38, -1.34, ry=PI)) for x in (-.35, .20)]
     k.to('main', 'turret'); k.lathe([(.90, -.03), (.90, .03), (.86, .05)], 'y', 0, 0, 0, seg=40); k.lathe([(0, .02), (.84, .02)], 'y', 0, 0, 0, 'dark', seg=32)
     # the plan: a face of two plates that meet in the middle, then four on each side, one behind; outward up to the belt, inward above
     A = [(1.00, 0), (.97, .50), (.84, .80), (.10, .83), (-.44, .70), (-1.40, .33), (-1.40, 0)]; B_ = [(1.18, 0), (1.15, .58), (1.00, .94), (.12, .98), (-.52, .82), (-1.62, .38), (-1.62, 0)]; C_ = [(.96, 0), (.93, .48), (.82, .78), (.08, .82), (-.44, .69), (-1.40, .32), (-1.40, 0)]; y0, y1, y2 = .06, .54, 1.04; t = .016

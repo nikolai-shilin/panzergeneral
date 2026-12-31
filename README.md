@@ -41,6 +41,9 @@ Visits are counted with Vercel Web Analytics (`app/layout.jsx`), one page view f
 | `lib/three/details.js`, `ways.js`, `airfields.js` | Fences, yards, field works and harbours; roads and railways; airfields and their signs. |
 | `lib/three/bridges.js` | Where roads and railways cross rivers, and the bridge that stands there. |
 | `lib/three/trees.js`, `water.js` | Trees, bushes and reeds by country and season; the water of rivers, lakes, floods and the sea. |
+| `lib/three/fields.js` | The farmland: which field grows what, by country and month. |
+| `lib/three/meadow.js` | The fine grain of the ground, and the grass and grain that stand near the camera. |
+| `public/scenery/leaves.webp` | Leaves, bark, boughs, reeds and grass for all plants, drawn by `tools/art/leaves.py` (Python with Pillow and NumPy). |
 | `lib/three/edge.js` | Where the map ends: the cut along the outermost hexes. |
 | `lib/three/sky.js`, `sea.js` | Sun, clouds, rain, snow and the sea. `atmosphere.js` is ryc-regatta's file, unchanged. |
 | `lib/three/tanks.js`, `cars.js`, `lorries.js`, `guns.js`, `airframe.js`, `planes.js`, `ships.js` | The vehicles, guns, aircraft and ships, shaped from dimensions and photographs (`docs/vehicle-photos.md`). |
@@ -68,7 +71,7 @@ Blender runs without a window, as a Python module: Python 3.13 and `pip install 
 1. Every vehicle, gun, aircraft and ship is a function in one of the files in `tools/blender` (`panzers.py`, `soviets2.py`, `guns.py`, `planes3.py`, `ships.py` and so on). `models.py` says which id is made by which function. They share the tools in `kit.py`, `tracks.py`, `air.py` and `guns.py`. The frame is metres: x forward, y up, z to the right. The older shapes in `lib/three` stay for the short time before a file has loaded, and say where turrets turn and crews stand (`more.js` for the newest types); `node tools/blender/export.mjs /tmp/js` writes `lib/three/seats.js` from them.
 2. Soldiers are in `soldiers.py`; aircraft take their pilots from the same body (`cockpit.py`). Both need the body and the cloth first: `python tools/blender/figure.py` says how. The cavalry horse is in `horse.py`: joined volumes made one skin, then modelled.
 3. `python tools/blender/bake.py <id> --quick` rounds the edges, works out shade, wear and dirt, and writes `<id>.bin`, `<id>.webp` and a second picture to `public/models/`. A vehicle takes about four minutes on one core. Without `--quick` it is smoother and much slower. The files hold points in steps of 1/4000 m, which reaches 8 m each way. A larger aircraft says `grain=3600`; the destroyer is handed over at a tenth of its size (`tenth`).
-4. `shapes.py` stretches the hull and turret of a type onto its drawing by pairs (from, to) in metres, after the function has built it. See [Style](docs/style.md) for how to measure. The published sizes of the real ones stand in `sizes.py` and in [Sizes](docs/vehicle-sizes.md): `python tools/blender/sizes.py` lists every baked model that is off by more than 2%.
+4. `shapes.py` stretches the hull and turret of a type onto its drawing by pairs (from, to) in metres, after the function has built it. See [Style](docs/style.md) for how to measure. The published sizes of the real ones stand in `sizes.py` and in [Sizes](docs/vehicle-sizes.md): `python tools/blender/sizes.py` lists every baked model that is off by more than 2%. A vehicle of which there are only photographs taken at an angle is measured with `bundle.py`, which finds the cameras of several of them at once; its head says how.
 5. Add the id to `BAKED` in `lib/three/baked.js`. Until a file has loaded, or if it is missing, the game draws the older shape from `lib/three`.
 
 ## Adding a battle

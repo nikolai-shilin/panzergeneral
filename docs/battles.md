@@ -994,7 +994,7 @@ The units of a battle are written with a small set of types. `lib/game/real.js` 
 | Panzer I | Panzer II | About half of the light tanks in Poland, and still many in France in 1940. |
 | Panzer 35(t) | Panzer 38(t) | The 6th Panzer Division had it: at Monthermé, Raseiniai and on the Luga. |
 | Bf 110 | Ju 87 B | The heavy fighter flew ground attacks beside the dive bombers from Poland to France, over Skopje and Crete (Zerstörergeschwader 26) and from Kirkenes. |
-| Jagdpanzer IV, Jagdpanther | StuG, Panther | The tank destroyer battalions of 1944 and 1945; at Colmar the Jagdpanthers of Panzerjäger-Abteilung 654. |
+| Jagdpanzer IV, Panzer IV/70, Jagdpanther | StuG, Panther | The tank destroyer battalions of 1944 and 1945: the Jagdpanzer IV with its first, shorter gun in the spring and summer of 1944, the Panzer IV/70 with the long gun from the autumn; at Colmar the Jagdpanthers of Panzerjäger-Abteilung 654. |
 | Renault R35, Dewoitine D.520 | Hotchkiss H39, Morane 406 | The most numerous French tank of 1940; the best French fighter, over Sedan from May 1940. |
 | Cruiser Mk IV, Stuart, Valentine | Crusader, Matilda | The 1st Armoured Division in France, and Libya in the first winter, before the Crusader came; the 4th Armoured Brigade and the army tank brigades in the desert. |
 | Cromwell, Achilles | Sherman, Firefly | The 7th Armoured Division and the reconnaissance regiments; the anti-tank regiments. |
@@ -1031,10 +1031,39 @@ The units of a battle are written with a small set of types. `lib/game/real.js` 
 | Panzerjäger I | Pak 36, Pak 38 | The independent anti-tank battalions: 1940 on the Somme, 1941 in Russia, and the 605th in Africa. |
 | Sturmtiger | Nebelwerfer | One of the three companies that had all 18 of them, behind the Reichswald. |
 | Toldi IIA, Zrínyi II | Sd.Kfz. 222, Jagdpanzer 38 | The light tanks of the Hungarian 2nd Armoured Division at Torda; the assault gun battalions in Budapest. |
+| Bison, Grille | leFH 18 | The heavy infantry gun companies 701 to 706 of the panzer divisions with the gun on a Panzer I in 1940 and 1941; the same gun on the hull of the Panzer 38(t) from 1943. |
+| Marder I, Marder II | Pak 40 | The Pak 40 on French tractors in infantry divisions, and on the Panzer II with the panzer divisions of 1942 and 1943. |
+| StuG IV | StuG III | The 17th SS Panzergrenadier Division at Carentan, Roncey and Mortain. |
+| Möbelwagen, Sd.Kfz. 10/4 | 8.8 cm Flak | The light flak of the panzer divisions: the 2 cm gun on a half-track to 1942, the 3.7 cm gun on a Panzer IV from the summer of 1944. |
+| Panzerwerfer 42, Sd.Kfz. 251/9 | Nebelwerfer, Sd.Kfz. 222 | Batteries of the rocket brigades of 1944 and 1945; the short 7.5 cm guns of the armoured reconnaissance battalions from 1943. |
+| Panzer III N | Panzer III J | The short 7.5 cm gun: heavy tank battalions 501 in Tunisia and 502 before Leningrad, later the panzer divisions. |
+| StuH 42 | StuG III G | The howitzer among the assault guns, from the summer of 1943. |
+| Sd.Kfz. 7/1, Ostwind | 8.8 cm Flak | The four-barrelled gun with the panzer divisions from the summer of 1943, a few Ostwinds in the last winter. |
+| Sd.Kfz. 250, 234/3 | Sd.Kfz. 222 | The light half-track of the reconnaissance battalions from the winter of 1941, the eight-wheeler with the short 7.5 cm gun from the autumn of 1944. |
+| Bf 109 F, Fw 190 D-9 | Bf 109 E, Bf 109 G | The fighter of 1941 and early 1942 in Russia and Africa; the long-nosed one of 1945, which can also be called up in the last battles. |
+| Do 217, Me 410, Ar 234 | Fw 190 F | The bombers with guided bombs at Salerno, the fast bombers over Anzio, the jets of Kampfgeschwader 76 in April 1945. |
+| Flammpanzer III | Panzer III J | The flame thrower tanks of the Hermann Göring and the 26th Panzer Division in Italy. |
+| StuIG 33B | StuG III B | The heavy assault guns at the Barrikady works in Stalingrad, November 1942. |
+| Flakpanzer 38(t), Sd.Kfz. 251/22 | 8.8 cm Flak, Pak 40 | The 2 cm guns of the 12th SS Panzer Division in Normandy; the Pak 40 on the half-track in the last winter. |
+| 15 cm Lorraine | leFH 18 | The old heavy howitzer on a French tractor: before Alam el Halfa and with the 21st Panzer Division in Normandy. |
+| Sd.Kfz. 234/1 | Sd.Kfz. 222 | The eight-wheeler with the 2 cm gun from the autumn of 1944. |
+| Hs 126 | Ju 87 B | The spotter of the army from 1939 to 1942. It sees five hexes and hits little. |
+| Ju 87 G, He 177 | Ju 87 D | The tank hunter with two 3.7 cm guns from Prokhorovka on; the heavy bombers that flew from East Prussia in the summer of 1944. |
+| Fw 190 F-8, Ju 188 | Fw 190 F | The close support plane of the last year; one Ju 188 over Pomerania. |
+| He 162 | Bf 109 G | Stands in no battle, but can be called up in the last ones. |
+| Fw 189 | Ju 87 D | The two-boomed reconnaissance plane over the southern front. It sees five hexes. |
+| He 111, Do 17, Hs 123 | Ju 87 B | The bomber wings over Poland, France, Greece, Crete and Russia, and the biplanes of Lehrgeschwader 2. |
+| Ju 88, Hs 129 | Ju 87 D | The bomber wings at Voronezh, Stalingrad and Kharkov; the tank hunters from the summer of 1943. |
+| Me 262 | Fw 190 | Jets flew against the bridge at Remagen in March 1945 and over Prague in May. |
+| Rolls-Royce, AEC Mk II | Humber | The 11th Hussars went into the desert war with their old Rolls-Royces; cars with 6-pounders in Italy. |
+| M12 | M2A1 105 mm | The 155 mm guns of the corps artillery and of the 991st Field Artillery Battalion with the 3rd Armored Division. |
+| Semovente 47/32, Nimród, T-26 of 1931 | 47 mm gun, 8.8 cm Flak, T-26 | Self-propelled guns in Sicily; the anti-aircraft tanks of the Hungarians at Ostrogozhsk; the first T-26 with two turrets, still about to 1941. |
 
 The Hummel has numbers of its own: from 1943 the German side can call it up, as it can the Wespe. The computer calls up the towed howitzers. The Wirbelwind is a unit of its own too, and the German side can call it up from the summer of 1944.
 
-Of the vehicles from Renault FT to Zrínyi II, the vehicle and the army or campaign come from the articles in [vehicle-numbers.md](vehicle-numbers.md); which division of a battle had them is partly from general knowledge, without a source read for it.
+The Comet and the Tetrarch stand in no battle. The British side can call up the Comet at Hamminkeln and Groningen, and the Tetrarch, which flew in with the 6th Airborne Division, at Caen.
+
+Of the vehicles from Renault FT to the T-26 of 1931, and of the three German batches after them, the vehicle and the army or campaign come from the articles in [vehicle-numbers.md](vehicle-numbers.md); which division of a battle had them is partly from general knowledge, without a source read for it.
 
 ## Bent for play
 

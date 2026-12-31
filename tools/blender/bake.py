@@ -194,6 +194,7 @@ def take(o):
     for q in ('shade', 'step'): # a coat's own colours, and the stride of a leg (horse.py)
         if q in me.attributes: b = np.empty(len(me.vertices) * 4, np.float32); me.attributes[q].data.foreach_get('color', b); own[q] = b.reshape(-1, 4)[vi, :3]
     if 'shade' in own: col = np.clip(col * (1 + own['shade']), 0, 1)
+    if len(co) and np.abs(co).max() * GRAIN > 32767: raise SystemExit(f'{np.abs(co).max():.1f} m from the middle: too far for a grain of {GRAIN}')
     row = np.concatenate([np.round(co[vi] * GRAIN), np.round(nn.reshape(-1, 3) * 63) * 2, np.round(uv.reshape(-1, 2) * 16384), np.round(np.sqrt(col) * 255), paint[:, None]] + ([bones(me)[vi], np.array([STUFF[q][2] if len(STUFF[q]) > 2 else 0 for q in names])[fm][:, None]] if info.get('weights') else []) + ([np.round(own['step'] * GRAIN)] if 'step' in own else []), 1).astype(np.int32); u, inv = np.unique(row, axis=0, return_inverse=True); tr = np.empty(len(me.loop_triangles) * 3, np.int32); me.loop_triangles.foreach_get('loops', tr); idx = inv.reshape(-1)[tr].reshape(-1, 3); idx = idx[(idx[:, 0] != idx[:, 1]) & (idx[:, 1] != idx[:, 2]) & (idx[:, 0] != idx[:, 2])]
     order = np.full(len(u), -1); seq = []; # corners in the order in which they are used: packs better
     for i in idx.reshape(-1):
