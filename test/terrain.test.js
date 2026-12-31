@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { statSync } from 'node:fs';
-import { groundDetail } from '../lib/three/meadow.js';
+import * as THREE from 'three';
+import { groundDetail, Meadow } from '../lib/three/meadow.js';
 import { Ways } from '../lib/three/ways.js';
 import { Fields, seasonOf, PASTURE, WHEAT, STUBBLE, ROOTS, HAY, YOUNG } from '../lib/three/fields.js';
 
@@ -30,3 +31,10 @@ test('nothing is sown where there is no room, and what stands at a point is what
   assert.equal(f.crop(-5, 3), PASTURE);
 });
 test('what grows goes by the month', () => { for (const [d, s] of [['12 July 1943', 'harvest'], ['6 June 1944', 'early'], ['10 May 1940', 'spring'], ['17 September 1944', 'autumn'], ['16 December 1944', 'autumn'], ['30 January 1943', 'autumn']]) assert.equal(seasonOf(d), s, d); });
+test('grass near the camera: only what stands is drawn, and it stays right while the camera moves about', () => {
+  const grows = (x, z) => (Math.floor(x / 5) + Math.floor(z / 7)) % 3 !== 0, m = new Meadow({ picture: null, at: new THREE.Vector4(), where: (x, z) => (grows(x, z) ? [0, 1] : null), count: 900 }), M = m.mesh.instanceMatrix.array;
+  for (const [x, z] of [[20, 20], [24, 21], [60, 5], [61, 40], [20, 20]]) {
+    m.update(x, z, 10); let want = 0; for (let i = 0; i < 900; i++) if (grows(m.at[i * 2], m.at[i * 2 + 1])) { want++; const s = m.slot[i]; assert.equal(m.own[s], i); assert.ok(Math.abs(M[s * 16 + 12] - m.at[i * 2]) < 1e-4 && Math.abs(M[s * 16 + 14] - m.at[i * 2 + 1]) < 1e-4); } else assert.equal(m.slot[i], -1);
+    assert.equal(m.mesh.count, want); assert.ok(want > 300 && want < 900);
+  }
+});
