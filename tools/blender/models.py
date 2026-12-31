@@ -25,6 +25,7 @@ MODELS = {
     'b_croc': ('british3', 'crocodile'), 'p_vic': ('british3', 'vickers'),
     **{i: ('german4', f) for i, f in dict(g_nas='nashorn', g_hum='hummel', g_jtig='jagdtiger', g_luchs='luchs').items()},
     **{i: ('second_east', f) for i, f in dict(r_kv85='kv85', r_t38='t38', p_ft='ft').items()},
+    **{i: ('second_axis', f) for i, f in dict(h_tol='toldi', h_zri='zrinyi', g_pj1='panzerjaeger', g_stig='sturmtiger', g_wirb='wirbelwind', u_gmc='gmc').items()},
     **{i: ('second_west', f) for i, f in dict(b_arc='archer', b_bis='bishop', u_m8h='scott').items()},
     'u_dd': ('ships', 'destroyer'), 'lcvp': ('ships', 'lcvp'),
     **{i: ('planes3', f) for i, f in dict(r_la5='la5', r_i16='i16', r_il2='il2', g_109e='bf109e', g_109='bf109', g_190='fw190', g_87b='ju87b', g_87='ju87', p_11='p11', p_23='karas', f_ms='ms406', b_hur='hurricane', b_kit='kittyhawk', b_typ='typhoon', i_mc='c202').items()},

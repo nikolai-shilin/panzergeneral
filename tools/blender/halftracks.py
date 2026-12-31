@@ -22,7 +22,7 @@ def bogie(k):
     k.cyl('z', .05, .30, 0, .48, 0, seg=14)
 
 
-def m3(k, quad_=False):
+def m3(k, quad_=False, racks=True):
     Z = .96; wheels(k, .48, [2.02], [], w=.24, gauge=.84, rims=.27, holes=6, block=24, dual=False)
     T.road(k, .155, .095, 'disc', tyre=.03, double=.07, hubr=.05); T.sprocket(k, .30, .20, 18, 'holes', 8, h=.03, both=False); T.idler(k, .27, .20, 'spokes', 8); T.roller(k, .09, .16); bogie(k)
     # a rubber band for a track: blocks close together over steel cross bars
@@ -42,7 +42,8 @@ def m3(k, quad_=False):
         k.box(.30, .03, .22, .62, 1.24, s * .5, 'hide', bevel=.02); k.box(.09, .5, .44, .36, 1.46, s * .5, 'hide', bevel=.03)
     # windscreen: glass in its frame, the plate over it lifted; the dashboard and wheel behind
     k.box(.04, .06, 2.0, 1.12, 1.53, 0); k.box(.04, .05, 2.0, .955, 1.92, 0); k.box(.035, .42, .05, 1.03, 1.73, 0, rz=.42); slab(k, [(1.09, 1.56, -.96), (1.09, 1.56, -.03), (.965, 1.90, -.03), (.965, 1.90, -.96)], .004, 'glass', bevel=0, n=V((.93, .37, 0)), both=True)
-    slab(k, [(.94, 1.95, -1.0), (.94, 1.95, 1.0), (1.34, 2.08, 1.0), (1.34, 2.08, -1.0)], .008, both=False, n=V((-.3, .95, 0)), sink=.004); [k.rod([(1.10, 1.6, s * .94), (1.30, 2.06, s * .94)], .010, 'steel', seg=5, curve=False) for s in (-1, 1)]; [slab(k, [(1.05, 1.995, z - .16), (1.05, 1.995, z + .16), (1.11, 2.015, z + .16), (1.11, 2.015, z - .16)], .010, 'black', both=False, bevel=0, n=V((-.3, .95, 0))) for z in (-.45, .45)]
+    if racks: # under a gun it lies folded away
+        slab(k, [(.94, 1.95, -1.0), (.94, 1.95, 1.0), (1.34, 2.08, 1.0), (1.34, 2.08, -1.0)], .008, both=False, n=V((-.3, .95, 0)), sink=.004); [k.rod([(1.10, 1.6, s * .94), (1.30, 2.06, s * .94)], .010, 'steel', seg=5, curve=False) for s in (-1, 1)]; [slab(k, [(1.05, 1.995, z - .16), (1.05, 1.995, z + .16), (1.11, 2.015, z + .16), (1.11, 2.015, z - .16)], .010, 'black', both=False, bevel=0, n=V((-.3, .95, 0))) for z in (-.45, .45)]
     k.lathe([(.19, -.012), (.205, 0), (.19, .012), (.178, 0)], 'x', .82, 1.50, -.46, 'dark', seg=20, at=None); k.rod([(.82, 1.5, -.46), (1.1, 1.3, -.46)], .018, 'dark', curve=False); k.box(.05, .20, 1.9, 1.08, 1.40, 0, 'dark')
     # all of the front so far on the lines of the side drawing: windscreen half a metre behind the front of the cab, a long bonnet
     k.warp(k.objs[front:], x=[(-3, -3.46), (.30, -.16), (.93, .45), (1.14, .70), (1.34, 1.15), (1.90, 1.88), (2.62, 2.36), (3, 2.7)])
@@ -52,7 +53,7 @@ def m3(k, quad_=False):
         k.box(x0 - x1, h1 - y0, .014, (x0 + x1) / 2, (y0 + h1) / 2, s * w, bevel=.003); k.box(.02, h1 - .66, .12, x0, (h1 + .66) / 2 + .0, s * (w - .055)); k.box(x0 - x1, .05, .05, (x0 + x1) / 2, h1 - .025, s * (w - .025)); k.box(x0 - x1, .04, .05, (x0 + x1) / 2, y0 + .03, s * (w - .025)); [k.box(.04, h1 - y0, .04, x, (h1 + y0) / 2, s * (w - .025)) for x in (-.6, -1.35, -2.1, -2.95)]
         for y in (y0 + .05, h1 - .05): rivets(k, (x0 - .06, y, s * (w + .007)), (x1 + .06, y, s * (w + .007)), .14, n=(0, 0, s), both=False, r=.013)
         for x in (-.6, -1.35, -2.1): rivets(k, (x, y0 + .14, s * (w + .007)), (x, h1 - .14, s * (w + .007)), .14, n=(0, 0, s), both=False, r=.013)
-        if not quad_:
+        if not quad_ and racks:
             for y in (1.04, 1.22): k.rod([(-.35, y, s * w), (-.35, y, s * 1.125), (-2.66, y, s * 1.125), (-2.66, y, s * w)], .012, curve=False, seg=6)
             for x in spread(5, -.35, -2.66): k.rod([(x, 1.04, s * 1.125), (x, 1.22, s * 1.125)], .009, curve=False, seg=5); k.rod([(x, 1.04, s * w), (x, 1.04, s * 1.125)], .009, curve=False, seg=5)
             k.roll(-.90, 1.13, s * 1.06, .95, .066, 'x', seed=3 + s); k.roll(-2.10, 1.13, s * 1.06, .75, .064, 'x', 'canvas', seed=6 + s)
