@@ -1,33 +1,14 @@
-# Italian M11/39, French FCM 36, Hungarian Turan and the Soviet T-28, measured from photographs and drawings (docs/vehicle-photos.md).
+# French FCM 36, Hungarian Turan and the Soviet T-28, measured from photographs and drawings (docs/vehicle-photos.md).
 from plates import *
 from cars2 import across, M, grab
 from panzers import info, house, number, door, drive_box, exhausts, ball_mg
 from british import cable
 from heavies import long_gun
-from continental import m_low, V11
+from continental import V11
 import tracks as T
 
 BIG = [(.72, .24, 12, 0, 1.2), (2.5, .4, 12, 0, 1.2), (0, .1, 11, 0, 1.2), (1.57, .05, 12, 0, 1.2)]
 def bullet(k, x, y, z, s, r=.020): k.lathe([(r, 0), (r, .010), (r * .6, .018), (0, .020)], 'z', x, y, z, flip=s, seg=10)
-
-
-def m11(k):
-    """M11/39: the gun stands in the hull on the right, the small turret on the left holds only two machine guns"""
-    m_low(k); S = hull(k, [[(1.22, 1.06, .98), (1.14, 1.36, .95), (1.02, 1.66, .84)], [(.70, 1.06, 1.05), (.70, 1.36, 1.03), (.66, 1.72, .90)], [(-.60, 1.06, 1.05), (-.60, 1.36, 1.03), (-.60, 1.74, .90)], [(-.86, 1.06, .98), (-.84, 1.36, .96), (-.78, 1.70, .84)]])
-    f = (S[0][0], M(S[0][0]), M(S[0][2]), S[0][2]); edges(k, f, .13, .04, .015); [edges(k, quad(S, i, j), .13, .04, .014) for i in range(3) for j in (0, 1)]; edges(k, across(S, 1), .15, .04, .013)
-    # the 37 mm gun in a round-headed sponson beside the driver
-    k.lathe([(.30, -.10), (.30, .03), (.27, .07), (.20, .10)], 'x', 1.12, 1.36, .44, seg=30); k.pod(.34, .40, .40, 1.20, 1.36, .44, e=.9); k.lathe([(.10, 0), (.10, .12), (.075, .16)], 'x', 1.32, 1.36, .44, seg=18); long_gun(k, [(.060, 0), (.058, .26), (.044, .30), (.036, .78), (.042, .79), (.042, .85)], 1.36, 1.42, .0185, z=.44)
-    visor(k, f, .72, .56, .40, .18, .04, both=False); sd = quad(S, 1, 0); slab(k, [(.42, 1.12, -1.045), (-.20, 1.12, -1.045), (-.20, 1.62, -.945), (.42, 1.62, -.945)], .026, both=False, n=V((0, .12, -1)), bevel=.012); visor(k, quad(S, 1, 1), .22, .5, .18, .10, .03)
-    E = hull(k, [[(-.80, 1.04, .98), (-.80, 1.50, .90)], [(-1.95, 1.04, .98), (-1.95, 1.34, .90)], [(-2.34, .96, .86), (-2.26, 1.12, .84)]]); t = across(E, 0); edges(k, quad(E, 0, 0), .13, .035); [louvre(k, t, u, u + .36, v, v + .36, 8, both=False) for u in (.10, .54) for v in (.08, .56)]; [grab(k, t, u, .5, both=False) for u in (.28, .72)]; [exhaust(k, -.95, -1.75, 1.20, s * 1.06, .085) for s in (-1, 1)]
-    k.lamp(1.55, 1.24, .86, .08, guard=False); k.lamp(1.55, 1.24, -.86, .08, guard=False); k.jerrycan(-2.05, 1.18, .55, yaw=PI / 2); k.jerrycan(-2.05, 1.18, -.55, yaw=PI / 2); k.roll(-1.98, 1.44, 0, 1.0, .11, seed=5); k.tool('shovel', .3, 1.13, 1.09, .8); k.tool('axe', .9, 1.13, -1.09, .7); spare(k, -1.45, 1.50, 0, .20, .10, rx=-PI / 2)
-    door(k, .10, 1.735, .46, .60, .62); k.periscope(.62, 1.74, .30); aerial(k, -.62, 1.70, .62, 1.9, .25); number(k, '4', -.42, 1.13, 1.05, (0, .05, 1), .17)
-    # eight plates for a turret, two Breda guns in one ball, the lid folded back. It stays part of the hull: whoever aims the 37 mm gun has to turn the whole tank
-    n = len(k.objs); P = [(.47, .24), (.26, .45), (-.26, .45), (-.47, .24)]; k.lathe([(.48, -.04), (.48, .02), (.44, .03)], 'y', 0, 0, 0, seg=30); tower(k, P, [(.01, 1), (.50, .90)], bevel=.012)
-    for s in (-1, 1): [bullet(k, x, y, s * (.45 - y * .09), s, .014) for x in (-.20, -.07, .07, .20) for y in (.06, .44)] if k.hi else None; k.box(.16, .08, .03, -.02, .30, s * .425, bevel=.008); k.box(.10, .014, .032, -.02, .30, s * .428, 'black', bevel=0)
-    k.lathe([(.17, -.03), (.17, .02), (.14, .05), (.12, .05)], 'x', .44, .26, 0, seg=24); k.pod(.22, .24, .24, .48, .26, 0, e=1); [k.mg(.56, .26, d, .34) for d in (-.045, .045)]; k.box(.40, .03, .54, -.10, .515, 0, bevel=.01); [k.cyl('z', .018, .12, -.31, .52, z, seg=8) for z in (-.16, .16)]; k.periscope(.24, .50, .16)
-    for o in k.objs[n:]:
-        for v in o.data.vertices: v.co += V((.02, 1.73, -.34))
-    return info(muzzle=[2.27, 1.36, .44], hatches=[[-.08, 2.26, -.34, .2]], size=1280, views=V11)
 
 
 def fcm(k):

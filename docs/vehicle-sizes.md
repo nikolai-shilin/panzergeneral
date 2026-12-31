@@ -53,7 +53,7 @@ Every model is measured against these figures with `python tools/blender/sizes.p
 | Jagdpanther (`g_jpth`) | 6.87 | 9.87 | 3.42 | 2.71 | [Jagdpanther](https://en.wikipedia.org/wiki/Jagdpanther) |
 | Jagdtiger (`g_jtig`) |  | 10.65 | 3.60 | 2.80 | [Jagdtiger](https://en.wikipedia.org/wiki/Jagdtiger) |
 | Panzer II Luchs (`g_luchs`) | 4.63 |  | 2.48 | 2.21 | [Panzer II](https://en.wikipedia.org/wiki/Panzer_II) |
-| Marder III (`g_mard`) | 4.65 |  | 2.35 | 2.48 | [Marder III](https://en.wikipedia.org/wiki/Marder_III) |
+| Marder III (`g_mard`) | 4.95 |  | 2.15 | 2.48 | [Marder III](https://en.wikipedia.org/wiki/Marder_III) |
 | Nashorn (`g_nas`) | 6.20 | 8.44 | 2.95 | 2.65 | [Nashorn](https://en.wikipedia.org/wiki/Nashorn) |
 | Puma (`g_puma`) | 6.02 | 6.80 | 2.36 | 2.38 | [Sd.Kfz. 234](https://en.wikipedia.org/wiki/Sd.Kfz._234) |
 | Panzer I (`g_pz1`) | 4.02 |  | 2.06 | 1.72 | [Panzer I](https://en.wikipedia.org/wiki/Panzer_I) |

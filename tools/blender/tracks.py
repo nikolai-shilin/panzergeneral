@@ -38,7 +38,7 @@ def road(k, r, w, kind='disc', tyre=.045, double=0, n=6, name='road', hubr=None,
 def sprocket(k, r, w, teeth=18, kind='spokes', n=6, name='sprocket', h=.05, both=True, hubr=None):
     """toothed rings on both sides of the wheel; kind: spokes, holes, disc"""
     k.to(name, fine=.012); hubr = hubr or r * .34; T = [(q * math.cos((i + t) / teeth * 2 * PI), q * math.sin((i + t) / teeth * 2 * PI)) for i in range(teeth) for t, q in ((-.42, r), (-.17, r + h), (.17, r + h), (.42, r))]; hole = []
-    if kind == 'spokes': hole = [[(math.cos(a + t) * q, math.sin(a + t) * q) for t, q in ((-.36, r * .74), (0, r * .78), (.36, r * .74), (.26, r * .46), (-.26, r * .46))] for a in ring(n)]
+    if kind == 'spokes': g = min(.36, .9 * PI / n) if n < 9 else .75 * PI / n; hole = [[(math.cos(a + t) * q, math.sin(a + t) * q) for t, q in ((-g, r * .74), (0, r * .78), (g, r * .74), (g * .72, r * .46), (-g * .72, r * .46))] for a in ring(n)]
     elif kind == 'holes': hole = [circle(r * .15, 10, r * .62 * math.cos(a), r * .62 * math.sin(a)) for a in ring(n)]
     k.sheet(T, hole, .028, bevel=.006, at=place(0, 0, w / 2 - .02))
     if both: k.sheet(T, [circle(r * .5, 12)], .028, bevel=.006, at=place(0, 0, -w / 2 + .02))

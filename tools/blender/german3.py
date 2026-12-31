@@ -7,6 +7,9 @@ from heavies import heavy, long_gun
 from panzers import number, drive_box, exhausts
 import panzers as P
 import tracks as T
+from italian import facing
+
+Q = lambda *p: tuple(V(q) for q in p)
 
 VIEW8 = [(.7, .22, 11, 0, 1.1), (2.5, .35, 11, 0, 1.1), (0, .1, 10, 0, 1.1), (1.57, .04, 12, 0, 1)]
 CROSS = [(-.03, -.15), (.03, -.15), (.03, -.03), (.15, -.03), (.15, .03), (.03, .03), (.03, .15), (-.03, .15), (-.03, .03), (-.15, .03), (-.15, -.03), (-.03, -.03)]
@@ -102,30 +105,49 @@ def puma_turret(k):
 
 
 def ferdinand(k):
-    """Panzerjaeger Tiger (P), called Ferdinand: a block of 200 mm armour over the rear of a Porsche Tiger, with the long 8.8 cm gun"""
-    Z = 1.35; T.road(k, .395, .24, 'cover', tyre=.03, hubr=.15, bolts=12, steel=True); T.sprocket(k, .41, .46, 19, 'disc', h=.055, hubr=.2); T.link(k, .13, .62, 'open', horn=.11); T.sprocket(k, .41, .46, 19, 'disc', h=.055, hubr=.2, name='idler'); T.run(k, Z, [(x, .44, .395) for x in (1.86, 1.06, .22, -.56, -1.36, -2.04)], (2.72, .80, .41), (-2.90, .80, .41), [], pitch=.13, sag=.06, spans=2, gap=.035); drive_box(k, 2.72, .80, 1.12, .36, .98); drive_box(k, -2.90, .80, 1.12, .36, .98)
+    """Panzerjaeger Tiger (P), called Ferdinand: a block of 200 mm armour over the rear of a Porsche Tiger, with the long 8.8 cm gun; measured over
+    three photographs of the one from Aberdeen and one of that at Kubinka"""
+    Z = 1.37; S0 = (2.56, .82); I0 = (-2.93, .75); w = .95; T.road(k, .395, .24, 'cover', tyre=.03, hubr=.15, bolts=12, steel=True); T.sprocket(k, .41, .46, 19, 'disc', h=.055, hubr=.2); T.link(k, .13, .64, 'open', horn=.11); T.sprocket(k, .41, .46, 19, 'disc', h=.055, hubr=.2, name='idler'); T.run(k, Z, [(x, .44, .395) for x in (1.83, 1.08, .22, -.52, -1.42, -2.13)], (*S0, .41), (*I0, .41), [], pitch=.13, sag=.06, spans=2, gap=.035); drive_box(k, *S0, 1.12, .36, w); drive_box(k, *I0, 1.12, .36, w)
     for s in (-1, 1):
-        for c in (1.46, -.17, -1.70): k.prism(rounded([(c - .30, .56), (c + .30, .56), (c + .16, .34), (c - .16, .34)], .05), *sorted((s * .98, s * 1.14)), bevel=.02) # the three carriages between the wheels
-    w = .98; k.prism([(2.90, .48), (3.36, .60), (3.58, .92), (3.38, 1.40), (2.70, 1.46), (-2.96, 1.46), (-3.12, 1.20), (-3.02, .60), (-2.80, .48)], -w, w, bevel=.014); fp = tuple(V(p) for p in ((3.585, .93, w), (3.585, .93, -w), (3.385, 1.40, -w), (3.385, 1.40, w))); nut = lambda p, n, r=.042: k.lathe([(r, -.01), (r, .02), (r * .7, .038), (0, .045)], 'y', 0, 0, 0, seg=12, at=Matrix.Translation(p) @ V((0, 1, 0)).rotation_difference(n).to_matrix().to_4x4()); fn = V((.92, .39, 0)); [nut(on(fp, u, v), fn) for u, v in ((.10, .72), (.26, .72), (.42, .72), (.58, .72), (.74, .72), (.90, .72), (.26, .22), (.74, .22), (.92, .22), (.08, .22))]
-    [k.prism(rounded([(3.42, 1.02), (3.42, 1.30), (3.62, 1.24), (3.72, 1.12), (3.66, 1.00)], .04), s * .56 - .035, s * .56 + .035, bevel=.012) for s in (-1, 1)]
-    flat_wing(k, [(3.78, .98), (3.66, 1.24), (3.34, 1.42), (2.50, 1.44)], w, 1.66, lip=.07, t=.014)
-    # the sponsons with their upswept ends, the driver's bolted front between them
-    S = hull(k, [[(2.42, 1.44, .96), (2.42, 1.44, 1.62), (2.40, 1.88, 1.62)], [(1.70, 1.18, .96), (1.70, 1.18, 1.65), (1.70, 1.88, 1.65)], [(-2.30, 1.18, .96), (-2.30, 1.18, 1.65), (-2.30, 1.88, 1.65)], [(-3.10, 1.42, .96), (-3.10, 1.42, 1.60), (-3.18, 1.88, 1.60)]], bevel=.012); seams(k, [S[0][2], S[1][2], S[2][2], S[3][2]], [S[0][1], S[0][2]]); k.box(.012, .70, .02, .06, 1.53, 1.655, bevel=.003); k.box(.012, .70, .02, .06, 1.53, -1.655, bevel=.003)
-    D = hull(k, [[(2.98, 1.42, .84), (2.86, 1.88, .84)], [(2.36, 1.42, 1.30), (2.36, 1.88, 1.30)]], bevel=.012); df = (D[0][0], M(D[0][0]), M(D[0][1]), D[0][1]); dn = V((.968, .25, 0)); [nut(on(df, u, v), dn) for u in (.07, .30, .50, .72, .93) for v in (.18, .84)]; k.box(.06, .22, .32, 2.95, 1.66, -.34, rz=.25, bevel=.015); k.box(.08, .06, .20, 2.945, 1.67, -.34, 'black', rz=.25, bevel=.005); [k.lathe([(.14, 0), (.14, .012), (.11, .02), (0, .02)], 'x', 2.41, 1.66, s * 1.46, seg=24) for s in (-1, 1)]
-    k.hatch(2.35, 1.90, -.55, .26); k.box(.62, .05, .56, 2.30, 1.90, .55, bevel=.012); k.grille(1.35, 1.905, .0, 1.0, .90, 14); k.grille(1.35, 1.905, 1.02, 1.0, .62, 12); k.grille(1.35, 1.905, -1.02, 1.0, .62, 12); [k.box(1.12, .03, .05, 1.35, 1.905, z, bevel=.006) for z in (-.60, .60)]
-    [k.put('link', Matrix.Translation((3.20, 1.48, .10 + i * .13)) @ Matrix.Rotation(PI / 2, 4, 'Y')) for i in range(4)]
-    # the casemate, its walls 25 degrees and more off the upright
-    C = hull(k, [[(.08, 1.86, 1.62), (-.14, 2.90, 1.10)], [(-3.30, 1.86, 1.62), (-2.72, 2.94, 1.12)]], bevel=.014); f = (C[0][0], M(C[0][0]), M(C[0][1]), C[0][1]); sd = quad(C, 0, 0); r = (C[1][0], M(C[1][0]), M(C[1][1]), C[1][1]); seams(k, [C[0][0], C[0][1]], [C[0][1], C[1][1]], [C[1][0], C[1][1]]); k.weld([(-.14, 2.905, -1.09), (-.14, 2.905, 1.09)], .008)
-    k.prism([(-3.18, 1.88), (-3.30, 1.88), (-3.22, 1.52), (-3.08, 1.42)], -1.60, 1.60, bevel=.01); sn = out(list(sd)); [nut(V((p.x, p.y, s * p.z)), V((sn.x, sn.y, s * sn.z)), .035) for p in [on(sd, u, v) for u, v in ((.12, .30), (.30, .30), (.62, .30), (.86, .30))] for s in (-1, 1)]
-    # shield ring, ball, and the shield added in the field
-    m = Matrix.Translation((.0, 2.36, 0)) @ Matrix.Rotation(-(PI / 2 - .21), 4, 'Z'); k.lathe([(.60, -.06), (.60, .05), (.56, .08), (.42, .08)], 'y', 0, 0, 0, seg=8, at=m @ Matrix.Rotation(PI / 8, 4, 'Y')); k.pod(.80, .86, .86, .10, 2.34, 0, e=1); k.lathe([(.26, 0), (.25, .10), (.19, .24), (.165, .26)], 'x', .46, 2.34, 0, seg=26); [k.lathe([(.03, 0), (.03, .02), (.02, .03), (0, .03)], 'y', .50 * math.cos(a), .08, .50 * math.sin(a), 'steel', seg=8, at=m) for a in T.ring(8)] if k.hi else None
-    k.box(.03, .62, .86, .60, 2.34, 0, bevel=.012); long_gun(k, [(.150, 0), (.146, .40), (.122, .46), (.106, 2.0), (.090, 2.04), (.076, 3.82)], 2.34, .60, .044, .42)
-    [k.rod([(2.70, 1.90, z), (2.58, 2.18, z * .3)], .028, seg=8, curve=False) for z in (-.24, .24)]; k.box(.06, .05, .22, 2.58, 2.19, 0, bevel=.01) # the travelling lock
-    k.hatch(-.80, 2.925, .55, .27); k.box(.66, .035, .60, -1.15, 2.93, -.50, bevel=.01); k.lathe([(.20, 0), (.20, .05), (.14, .10), (0, .10)], 'y', -1.75, 2.925, .10, seg=22); k.box(.30, .05, .24, -.42, 2.92, -.42, bevel=.01); k.box(.10, .10, .16, -.36, 2.95, .20, bevel=.012); [k.box(.24, .05, .24, x, 2.94, z, bevel=.01) for x, z in ((-2.35, .75), (-2.35, -.75))]
-    k.lathe([(.44, 0), (.44, .03), (.40, .05), (0, .05)], 'x', 0, 0, 0, flip=-1, seg=30, at=Matrix.Translation((-3.03, 2.36, 0)) @ Matrix.Rotation(-.49, 4, 'Z')); [k.eye((x, 2.93, s * .98), (x - .18, 2.93, s * .98), .022, (0, .07, 0)) for x in (-.35, -2.4) for s in (-1, 1)]
-    k.rod([(2.2, 1.78, 1.67), (.4, 1.72, 1.67), (-1.2, 1.74, 1.67), (-2.6, 1.76, 1.66)], .020, 'steel', seg=6); k.box(.80, .30, .34, -3.36, 1.62, .0, bevel=.015); k.roll(-3.35, 1.90, 0, 1.0, .12, seed=6)
-    q = on(sd, .42, .42); P.cross(k, q.x, q.y, q.z + .01, 1.15, (0, .46, 1)); q = on(sd, .72, .44); number(k, '624', q.x, q.y - .15, q.z + .07, (0, .46, 1), .32); aerial(k, -2.55, 2.94, -.95, 1.9, .3)
-    return heavy(muzzle=[4.86, 2.34, 0], hatches=[[-.80, 3.02, .55, .26]])
+        for c in (1.455, -.15, -1.775): k.prism(rounded([(c - .30, .56), (c + .30, .56), (c + .16, .34), (c - .16, .34)], .05), *sorted((s * .95, s * 1.12)), bevel=.02) # the three carriages between the wheels
+    nose = Q((2.98, .885, w), (2.98, .885, -w), (2.745, 1.316, -w), (2.745, 1.316, w)); C = (0, 1.2, 0)
+    k.prism([(2.66, .43), (2.86, .486), (2.98, .885), (2.745, 1.316), (2.18, 1.385), (-3.10, 1.385), (-3.26, 1.15), (-3.16, .56), (-2.95, .43)][::-1], -w, w, bevel=.014)
+    nut = lambda p, n, r=.042: k.lathe([(r, -.01), (r, .02), (r * .7, .038), (0, .045)], 'y', 0, 0, 0, seg=12, at=Matrix.Translation(p) @ V((0, 1, 0)).rotation_difference(n).to_matrix().to_4x4()); fn = facing(nose, C); [nut(on(nose, (w - z) / (2 * w), v), fn) for z in (.81, .485, .16, -.165, -.49, -.82) for v in (.18, .84)]
+    for s in (-1, 1): # the tow eyes with their pin blocks, the plates of the hull's sides beside the nose
+        k.prism(rounded([(2.80, 1.02), (2.80, 1.30), (2.93, 1.27), (3.05, 1.16), (3.04, 1.02), (2.94, .98)][::-1], .05), s * .60 - .04, s * .60 + .04, bevel=.018); k.cyl('z', .042, .26, 2.95, 1.09, s * .79, seg=14, bevel=.01); k.prism([(2.50, 1.30), (2.76, 1.30), (3.00, .90), (2.88, .50), (2.50, .60)], *sorted((s * (w - .01), s * (w + .035))), bevel=.008)
+    # one sheet over each track: the hinged flap in front, up over the sprocket, low along the sponson, up again behind
+    f = [(3.15, 1.115), (2.87, 1.415), (1.99, 1.375), (1.58, 1.115), (-2.14, 1.105), (-2.56, 1.215), (-3.38, 1.265)]; flat_wing(k, f, w - .01, 1.69, lip=.045, t=.014)
+    for s in (-1, 1): [k.cyl('z', .016, .16, 2.875, 1.425, s * z, 'steel', seg=8) for z in (1.14, 1.50)]; k.rod([(2.885, 1.405, s * 1.695), (3.14, 1.12, s * 1.695)], .012, seg=6, curve=False)
+    # the sponsons: straight sides, the corner in front cut off slantwise with a round cap in it; the driver's bolted plate between them
+    B = 1.53; W = [[(2.19, 1.37, w), (2.19, 1.775, w)], [(1.98, 1.37, 1.137), (1.98, 1.775, 1.137)], [(1.575, 1.11, B), (1.575, 1.78, B)], [(-2.12, 1.10, B), (-2.12, 1.76, B)], [(-2.13, 1.24, B), (-2.13, 1.76, B)], [(-3.23, 1.27, B), (-3.49, 1.72, B)]]; hull(k, W, bevel=.010)
+    if k.hi: [k.weld([(2.19, 1.37, s * w), (2.19, 1.775, s * w)], .012) for s in (-1, 1)]; [k.weld([(1.575, 1.13, s * B), (1.575, 1.775, s * B)], .009) for s in (-1, 1)]
+    for s in (-1, 1):
+        n = V((.576, 0, s * .66)).normalized(); m = Matrix.Translation(V((1.88, 1.545, s * 1.235)) + n * .004) @ V((0, 1, 0)).rotation_difference(n).to_matrix().to_4x4(); k.lathe([(.135, 0), (.135, .012), (.105, .030), (0, .030)], 'y', 0, 0, 0, seg=24, at=m); k.lamp(2.22, 1.60, s * 1.08, .075, guard=False)
+        k.box(.13, .50, .05, -.14, 1.775, s * (B + .012), bevel=.012); [nut(V((-.14, y, s * (B + .034))), V((0, 0, s)), .022) for y in (1.58, 1.68)]; [k.eye((x, 1.50, s * B), (x - .12, 1.50, s * B), .014, (0, -.05, s * .05)) for x in (1.05, -1.52)]
+        [nut(V((x, y, s * B)), V((0, 0, s)), .035) for x, y in ((-.72, 1.60), (-.88, 1.55), (-1.66, 1.60), (-1.82, 1.55), (-2.72, 1.62), (-2.88, 1.57))]
+    df = Q((2.215, 1.385, w - .06), (2.215, 1.385, -w + .06), (2.205, 1.765, -w + .06), (2.205, 1.765, w - .06)); dn = V((1, 0, 0)); k.box(.05, .385, 2 * w - .10, 2.19, 1.575, 0, bevel=.010); k.box(.09, .36, .53, 2.245, 1.575, .565, bevel=.014)
+    [nut(V((2.213, y, z)), dn) for z, y in ((.16, 1.69), (-.16, 1.69), (-.48, 1.69), (-.83, 1.69), (0, 1.50), (-.42, 1.50), (-.72, 1.50), (.87, 1.69), (.87, 1.50))]; [nut(V((2.288, y, z)), dn) for z in (.75, .39) for y in (1.72, 1.50)]
+    k.box(.03, .16, .27, 2.292, 1.62, .575, bevel=.02); k.box(.02, .105, .20, 2.302, 1.62, .575, 'black', bevel=.012); k.box(.03, .07, .09, 2.298, 1.625, .585, bevel=.012)
+    # the deck over the engines: slatted lids side by side, the drum of the air intake, the round guard, the four lifting eyes
+    k.box(1.62, .03, 2.76, .92, 1.79, 0, bevel=.008); [k.box(1.25, .045, d, .74, 1.815, z, bevel=.010) for z, d in ((1.0, .60), (.36, .60), (-.36, .60), (-1.0, .60))]; k.grille(.74, 1.842, 1.0, 1.05, .46, 12); k.grille(.74, 1.842, -1.0, 1.05, .46, 12); k.grille(.74, 1.842, 0, 1.05, 1.10, 12)
+    k.lathe([(.165, 0), (.165, .13), (.15, .15), (.05, .15), (.05, .20), (.018, .21), (.018, .36), (0, .36)], 'y', 1.62, 1.79, .92, seg=22); k.lathe([(.27, 0), (.27, .012), (.255, .012), (.255, 0)], 'y', 1.78, 1.92, -.48, 'dark', seg=28); k.lathe([(.27, 0), (.27, .012), (.255, .012), (.255, 0)], 'y', 1.78, 1.80, -.48, 'dark', seg=28); [k.box(.02, .13, .02, 1.78 + .262 * math.cos(a), 1.86, -.48 + .262 * math.sin(a), 'dark', bevel=.003) for a in T.ring(6)]
+    k.hatch(1.85, 1.80, .52, .24); [k.eye((x, 1.80, s * 1.40), (x + .10, 1.80, s * 1.40), .016, (0, .12, 0)) for x in (.10, 1.45) for s in (-1, 1)]
+    [k.put('link', Matrix.Translation((2.40, 1.42, -.05 - i * .13)) @ Matrix.Rotation(PI / 2, 4, 'Y')) for i in range(4)]
+    # the casemate, its walls 25 degrees and more off the upright, the roof falling a little to the front
+    H = hull(k, [[(-.07, 1.78, B), (-.33, 2.75, 1.06)], [(-3.51, 1.71, B + .005), (-3.065, 2.867, 1.056)]], bevel=.014); f = (H[0][0], M(H[0][0]), M(H[0][1]), H[0][1]); sd = quad(H, 0, 0); r = (H[1][0], M(H[1][0]), M(H[1][1]), H[1][1]); seams(k, [H[0][0], H[0][1]], [H[0][1], H[1][1]], [H[1][0], H[1][1]]); sn = out(list(sd))
+    [nut(V((p.x, p.y, s * p.z)), V((sn.x, sn.y, s * sn.z)), .035) for p in [on(sd, u, v) for u, v in ((.20, .20), (.245, .15), (.46, .20), (.505, .15), (.755, .20), (.80, .15))] for s in (-1, 1)]; q = on(sd, .775, .46); [k.lathe([(.085, 0), (.085, .010), (.06, .018), (0, .018)], 'y', 0, 0, 0, seg=20, at=Matrix.Translation((q.x, q.y, s * q.z)) @ V((0, 1, 0)).rotation_difference(V((sn.x, sn.y, s * sn.z))).to_matrix().to_4x4()) for s in (-1, 1)]
+    for s in (-1, 1): k.prism([(-.10, 1.86), (-.02, 1.86), (-.12, 1.98), (-.18, 2.02)][::-1], *sorted((s * .62, s * 1.40)), bevel=.006) # the rain rail at the foot of the front plate
+    # shield ring in eight corners, ball, and the shield added in the field
+    m = Matrix.Translation((-.195, 2.36, 0)) @ Matrix.Rotation(-(PI / 2 - .262), 4, 'Z'); O_ = [(.65, -.27), (.65, .13), (.38, .40), (-.38, .40), (-.65, .13), (-.65, -.27), (-.38, -.42), (.38, -.42)]; mm = Matrix.Translation((-.225, 2.36, 0)) @ Matrix(((0, -math.sin(.262), math.cos(.262), 0), (0, math.cos(.262), math.sin(.262), 0), (-1, 0, 0, 0), (0, 0, 0, 1))); k.sheet(O_, [], .13, bevel=.012, at=mm); k.pod(.94, .80, .90, .0, 2.36, 0, e=1); k.lathe([(.27, -.06), (.27, .05), (.25, .10), (.19, .22), (.165, .24)], 'x', .42, 2.36, 0, seg=26); [nut(mm @ V((x, y, .062)), V((math.cos(.262), math.sin(.262), 0)), .034) for x, y in ((.58, .08), (.58, -.22), (.40, .30), (.40, -.35), (-.58, .08), (-.58, -.22), (-.40, .30), (-.40, -.35))] if k.hi else None
+    k.sheet(rounded([(-.44, -.33), (.44, -.33), (.44, .33), (-.44, .33)], .14), [], .035, bevel=.008, at=Matrix.Translation((.50, 2.36, 0)) @ Matrix.Rotation(PI / 2, 4, 'Y')); long_gun(k, [(.150, 0), (.146, .30), (.112, .36), (.104, 1.7), (.090, 1.74), (.076, 3.40)], 2.36, .60, .044, .42)
+    [k.rod([(2.10, 1.80, z), (2.00, 2.19, z * .30)], .028, seg=8, curve=False) for z in (-.26, .26)]; k.box(.06, .06, .24, 2.00, 2.20, 0, bevel=.01); k.cyl('z', .03, .62, 2.10, 1.82, 0, seg=10) # the travelling lock
+    # roof: the commander's cupola at the right, the sight's opening, two hatches behind
+    ry = lambda x: 2.75 + (-.33 - x) * .0428; k.lathe([(.36, -.03), (.34, .06), (.31, .075), (.24, .075)], 'y', -1.12, ry(-1.12), .52, seg=30); k.hatch(-1.12, ry(-1.12) + .06, .52, .23); [k.periscope(-1.12 + .285 * math.cos(a), ry(-1.12) + .07, .52 + .285 * math.sin(a), -a) for a in T.ring(6)]
+    k.box(.42, .06, .20, -1.95, ry(-1.95) + .02, -.08, bevel=.012); k.box(.50, .035, .42, -.85, ry(-.85) + .01, -.50, bevel=.012, rz=-.043); k.box(.10, .10, .16, -.50, ry(-.5) + .04, .10, bevel=.012); [k.hatch(-2.55, ry(-2.55) + .01, z, .24) for z in (-.55, .55)]
+    k.lathe([(.44, 0), (.44, .03), (.40, .05), (0, .05)], 'x', 0, 0, 0, flip=-1, seg=30, at=Matrix.Translation((-3.265, 2.35, 0)) @ Matrix.Rotation(-.367, 4, 'Z')); [k.eye((x, ry(x) - .01, s * 1.03), (x - .18, ry(x) - .01, s * 1.03), .022, (0, .05, s * .03)) for x in (-.40, -2.85) for s in (-1, 1)]
+    k.rod([(.98, 1.20, 1.60), (-1.12, 1.19, 1.60)], .038, seg=12, curve=False); k.box(.42, .26, .60, -3.36, 1.42, 0, bevel=.015); [k.prism(rounded([(-3.18, .72), (-3.20, .96), (-3.36, .92), (-3.37, .80)], .03), s * .60 - .035, s * .60 + .035, bevel=.01) for s in (-1, 1)]
+    q = on(sd, .36, .42); P.cross(k, q.x, q.y, q.z + .01, 1.15, (0, .46, 1)); q = on(sd, .64, .44); number(k, '624', q.x, q.y - .15, q.z + .07, (0, .46, 1), .32); aerial(k, -2.85, ry(-2.85), -.85, 1.9, .3)
+    return heavy(muzzle=[4.42, 2.36, 0], hatches=[[-1.12, ry(-1.12) + .12, .52, .26]])
 
 
 def brummbaer(k):

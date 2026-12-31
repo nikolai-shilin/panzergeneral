@@ -89,9 +89,6 @@ def m16(k):
 
 
 # ---- Sd.Kfz. 251
-def sd251c(k): return sd251(k, True) # Ausf. C, 1940 to 1943: lockers standing on the mudguards, a rear wall bent out at the belt, flaps for slits, cowls over the vents
-
-
 def sd251(k, early=False, gun=None, flat=False):
     """gun: what stands behind the cab in place of the machine gun and its shield; flat: the nose of the last ones, one plate with six corners"""
     Z = .90; wheels(k, .47, [2.02], [], w=.19, gauge=.80, rims=.27, holes=0, block=26, dual=False); T.road(k, .30, .075, 'holes', tyre=.045, n=8, hubr=.08); T.road(k, .30, .075, 'holes', tyre=.045, n=8, hubr=.08, name='road2', double=.10); T.sprocket(k, .27, .22, 12, 'holes', 8, h=.015); T.idler(k, .27, .14, 'holes', 8); T.link(k, .14, .28, 'open', horn=.08)
