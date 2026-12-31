@@ -972,7 +972,7 @@ and the early Sd.Kfz. 251 (one photograph, by eye).
 
 A fourth group, on the same evening. Rebuilt over their photographs, in `museum.py`: Panzer IV/70, Sturmtiger, Nashorn, Hummel, and the
 gun mask of the Hetzer with the casting round it. The Puma (`german3.py`, stretches in `shapes.py`) was laid over two wartime photographs:
-a longer and thinner gun, a new gun mask, a lower hull, a longer nose and tail. Every other German gun mask was then held against
+a longer and thinner gun, a lower hull, a longer nose and tail; its gun mask, a round dish drawn in to a short neck, was measured on both. Every other German gun mask was then held against
 photographs from close by: those of the Jagdpanther (`german2.mask_jpth`), Brummbär and Jagdtiger were wrong and were made again; those of the
 Ferdinand, Tiger I and II, Panther, StuG III G and Marder III were left as they are.
 
