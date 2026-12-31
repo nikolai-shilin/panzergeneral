@@ -833,3 +833,46 @@ and the early Sd.Kfz. 251 (one photograph, by eye).
 - [5cm Pak38 L60 DD](https://commons.wikimedia.org/wiki/File:5cm_Pak38_L60_DD.jpg)
 - [Messerschmitt bf 110](https://commons.wikimedia.org/wiki/File:Messerschmitt_bf_110.svg)
 - [Junkers Ju 87B-2 Stuka](https://commons.wikimedia.org/wiki/File:Junkers_Ju_87B-2_Stuka.svg)
+
+A fourth group, on the same evening. Rebuilt over their photographs, in `museum.py`: Panzer IV/70, Sturmtiger, Nashorn, Hummel, and the
+gun mask of the Hetzer with the casting round it. The Puma (`german3.py`, stretches in `shapes.py`) was laid over two wartime photographs:
+a longer and thinner gun, a new gun mask, a lower hull, a longer nose and tail. Every other German gun mask was then held against
+photographs from close by: those of the Jagdpanther (`german2.mask_jpth`), Brummbär and Jagdtiger were wrong and were made again; those of the
+Ferdinand, Tiger I and II, Panther, StuG III G and Marder III were left as they are.
+
+Less sure: the back of the Sturmtiger (its camera could not be found, so it was built by eye), and the Hummel, which follows the
+photographs at Saumur and comes out 26 cm shorter and 19 cm lower than the published size.
+
+- [Jagdpanzer IV Tank Destroyer pic01](https://commons.wikimedia.org/wiki/File:Jagdpanzer_IV_Tank_Destroyer_pic01.JPG)
+- [Jagdpanzer IV Tank Destroyer pic02](https://commons.wikimedia.org/wiki/File:Jagdpanzer_IV_Tank_Destroyer_pic02.JPG)
+- [Jagdpanzer IV Tank Destroyer pic03](https://commons.wikimedia.org/wiki/File:Jagdpanzer_IV_Tank_Destroyer_pic03.JPG)
+- [Jagdpanzer IV Tank Destroyer pic04](https://commons.wikimedia.org/wiki/File:Jagdpanzer_IV_Tank_Destroyer_pic04.JPG)
+- [Jagdpanzer IV Tank Destroyer pic05](https://commons.wikimedia.org/wiki/File:Jagdpanzer_IV_Tank_Destroyer_pic05.JPG)
+- [Jagdpanzer IV Saumur](https://commons.wikimedia.org/wiki/File:Jagdpanzer_IV_Saumur.JPG)
+- [Panzer IV L70 at the Canadian War Museum](https://commons.wikimedia.org/wiki/File:Panzer_IV_L70_at_the_Canadian_War_Museum.jpg)
+- [Maibach T-4](https://commons.wikimedia.org/wiki/File:Maibach_T-4.JPG)
+- [Panzermuseum Munster 2010 0449](https://commons.wikimedia.org/wiki/File:Panzermuseum_Munster_2010_0449.JPG)
+- [Sturmtiger ’19 red’ (s-n 205543) – Patriot Museum, Kubinka (38240137396)](https://commons.wikimedia.org/wiki/File:Sturmtiger_%E2%80%9919_red%E2%80%99_%28s-n_205543%29_%E2%80%93_Patriot_Museum,_Kubinka_%2838240137396%29.jpg)
+- [Sturmtiger ’19 red’ (s-n 205543) – Patriot Museum, Kubinka (38240140176)](https://commons.wikimedia.org/wiki/File:Sturmtiger_%E2%80%9919_red%E2%80%99_%28s-n_205543%29_%E2%80%93_Patriot_Museum,_Kubinka_%2838240140176%29.jpg)
+- [Sturmtiger ’19 red’ (s-n 205543) – Patriot Museum, Kubinka (38240142916)](https://commons.wikimedia.org/wiki/File:Sturmtiger_%E2%80%9919_red%E2%80%99_%28s-n_205543%29_%E2%80%93_Patriot_Museum,_Kubinka_%2838240142916%29.jpg)
+- [38-cm-SturmmörserHeck2024](https://commons.wikimedia.org/wiki/File:38-cm-Sturmm%C3%B6rserHeck2024.jpg)
+- [Sturmtiger in Munster](https://commons.wikimedia.org/wiki/File:Sturmtiger_in_Munster.jpg)
+- [Sturmtiger](https://commons.wikimedia.org/wiki/File:Sturmtiger.jpeg)
+- [Sturmtiger - Panzermuseum Munster-20240529 (1)](https://commons.wikimedia.org/wiki/File:Sturmtiger_-_Panzermuseum_Munster-20240529_%281%29.JPG)
+- [German Nashorn 1](https://commons.wikimedia.org/wiki/File:German_Nashorn_1.jpg)
+- [German Nashorn 2](https://commons.wikimedia.org/wiki/File:German_Nashorn_2.jpg)
+- [Nashorn ‘131 red’ – Patriot Museum, Kubinka (26518901069)](https://commons.wikimedia.org/wiki/File:Nashorn_%E2%80%98131_red%E2%80%99_%E2%80%93_Patriot_Museum,_Kubinka_%2826518901069%29.jpg)
+- [SdKfz 165 Hummel, Musée des Blindés, France, pic-1](https://commons.wikimedia.org/wiki/File:SdKfz_165_Hummel,_Mus%C3%A9e_des_Blind%C3%A9s,_France,_pic-1.JPG)
+- [SdKfz 165 Hummel, Musée des Blindés, France, pic-2](https://commons.wikimedia.org/wiki/File:SdKfz_165_Hummel,_Mus%C3%A9e_des_Blind%C3%A9s,_France,_pic-2.JPG)
+- [Hummel Saumur 1](https://commons.wikimedia.org/wiki/File:Hummel_Saumur_1.JPG)
+- [Panzerhaubitze-Hummel](https://commons.wikimedia.org/wiki/File:Panzerhaubitze-Hummel.jpg)
+- [Hetzer lesany](https://commons.wikimedia.org/wiki/File:Hetzer_lesany.jpg)
+- [Jagdpanzer 38(t) Hetzer ‘322973’ (37769385322)](https://commons.wikimedia.org/wiki/File:Jagdpanzer_38%28t%29_Hetzer_%E2%80%98322973%E2%80%99_%2837769385322%29.jpg)
+- [Hetzer cfb borden 1](https://commons.wikimedia.org/wiki/File:Hetzer_cfb_borden_1.JPG)
+- [Jagdpanther IWM Duxford](https://commons.wikimedia.org/wiki/File:Jagdpanther_IWM_Duxford.JPG)
+- [Jagdpanzer V Jagdpanther 1](https://commons.wikimedia.org/wiki/File:Jagdpanzer_V_Jagdpanther_1.jpg)
+- [Jagdpanther ‘23 red’ – Patriot Museum, Kubinka (37583220904)aa](https://commons.wikimedia.org/wiki/File:Jagdpanther_%E2%80%9823_red%E2%80%99_%E2%80%93_Patriot_Museum,_Kubinka_%2837583220904%29aa.png)
+- [Sturmpanzer.Saumur.0008gkp7](https://commons.wikimedia.org/wiki/File:Sturmpanzer.Saumur.0008gkp7.jpg)
+- [Jagdtiger (s-n 305083) – Patriot Museum, Kubinka (38294634781)](https://commons.wikimedia.org/wiki/File:Jagdtiger_%28s-n_305083%29_%E2%80%93_Patriot_Museum,_Kubinka_%2838294634781%29.jpg)
+- [Sd.Kfz 234-2 side view](https://commons.wikimedia.org/wiki/File:Sd.Kfz_234-2_side_view.jpg)
+- [Sd.Kfz 234-2 front-diagonal view](https://commons.wikimedia.org/wiki/File:Sd.Kfz_234-2_front-diagonal_view.jpg)
