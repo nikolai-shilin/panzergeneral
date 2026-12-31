@@ -119,7 +119,7 @@ def turret3(k, late):
     k.lathe([(.05, 0), (.05, .12), (.03, .13)], 'x', .95, .30, .27, seg=12); k.mg(1.00, .30, .27, .34); k.lathe([(.04, 0), (.04, .02), (.02, .03)], 'x', .95, .32, -.27, 'black', seg=12); k.rod([(.45, .54, .28), (.80, .49, .28)], .008, 'steel', seg=5)
     if late: # the bin behind
         R = [V((-.84, .10, .50)), V((-1.50, .13, .38)), V((-1.47, .55, .38)), V((-.84, .58, .50))]; k.loft([[R[0], M(R[0]), M(R[3]), R[3]], [R[1], M(R[1]), M(R[2]), R[2]]], bevel=.03, angle=7, limit=8); k.box(.60, .025, .90, -1.16, .575, 0, rz=.04); [k.box(.03, .09, .05, -1.50, .44, z, 'steel') for z in (-.25, .25)]
-    number(k, 'F23' if late == 'f' else '832' if late == 'n' else '512' if late else '125', -.18, .19, .80, (0, .33, 1), .17)
+    number(k, 'F23' if late == 'f' else '832' if late == 'n' else '512' if late else '125', *((-.325, .19) if late == 'f' else (-.18, .19)), .80, (0, .33, 1), .12 if late == 'f' else .17)
 
 
 def pz3(k): pz3_hull(k, False); turret3(k, False); return info(muzzle=[2.44, .28, 0], pivot=[.12, 1.52, 0], hatches=[[-.58, .94, 0, .28]])
@@ -253,9 +253,9 @@ def pz2(k):
 
 
 # ---- Panzer 38(t)
-def gear38(k, Z=.90):
-    T.road(k, .3875, .12, 'disc', tyre=.045, hubr=.075, dish=.045, bolts=12); T.sprocket(k, .32, .20, 19, 'holes', 8, h=.03); T.idler(k, .27, .20, 'spokes', 8); T.roller(k, .11, .14); T.link(k, .104, .293, 'slim', horn=.075)
-    X = [1.28, .44, -.46, -1.30]; T.run(k, Z, [(x, .41, .3875) for x in X], (2.0, .66, .32), (-2.0, .58, .27), [(.86, .95, .11), (-.04, .95, .11)], pitch=.104, sag=.035, spans=3, gap=.02)
+def gear38(k, Z=.90, front=(2.0, .66, .32), back=(-2.0, .58, .27), rim='spokes'):
+    T.road(k, .3875, .12, 'disc', tyre=.045, hubr=.075, dish=.045, bolts=12); T.sprocket(k, .32, .20, 19, 'holes', 8, h=.03); T.idler(k, .27, .20, rim, 8); T.roller(k, .11, .14); T.link(k, .104, .293, 'slim', horn=.075)
+    X = [1.28, .44, -.46, -1.30]; T.run(k, Z, [(x, .41, .3875) for x in X], front, back, [(.86, .95, .11), (-.04, .95, .11)], pitch=.104, sag=.035, spans=3, gap=.02)
     for s in (-1, 1):
         for c in ((X[0] + X[1]) / 2, (X[2] + X[3]) / 2):
             k.lathe([(.11, 0), (.11, .08), (.07, .10), (0, .10)], 'z', c, .60, s * .74, flip=s, seg=16)

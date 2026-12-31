@@ -168,6 +168,18 @@ Every model is measured against these figures with `python tools/blender/sizes.p
 | Ar 234 (`g_ar234`) | 12.64 |  | 14.41 |  | [Arado Ar 234](https://en.wikipedia.org/wiki/Arado_Ar_234_Blitz) |
 | Do 217 (`g_do217`) | 17.00 |  | 19.00 |  | [Dornier Do 217](https://en.wikipedia.org/wiki/Dornier_Do_217) |
 | Fw 189 (`g_fw189`) | 11.90 |  | 18.40 |  | [Focke-Wulf Fw 189](https://en.wikipedia.org/wiki/Focke-Wulf_Fw_189_Uhu) |
+| Flammpanzer III (`g_flam`) |  |  | 2.95 | 2.50 | [Panzer III](https://en.wikipedia.org/wiki/Panzer_III) |
+| StuIG 33B (`g_stuig`) | 5.40 |  | 2.90 | 2.30 | [Sturm-Infanteriegeschütz 33B](https://en.wikipedia.org/wiki/Sturm-Infanteriegesch%C3%BCtz_33B) |
+| Flakpanzer 38(t) (`g_38f`) | 4.61 |  | 2.15 | 2.25 | [Flakpanzer 38(t)](https://en.wikipedia.org/wiki/Flakpanzer_38(t)) |
+| Sd.Kfz. 251/22 (`g_2522`) | 5.80 |  | 2.10 |  | [Sd.Kfz. 251](https://en.wikipedia.org/wiki/Sd.Kfz._251) |
+| Sd.Kfz. 234/1 (`g_2341`) | 6.02 |  | 2.36 | 2.10 | [Sd.Kfz. 234](https://en.wikipedia.org/wiki/Sd.Kfz._234) |
+| 15 cm Lorraine (`g_lor`) |  | 5.31 | 1.83 | 2.23 | [Lorraine 37L](https://en.wikipedia.org/wiki/Lorraine_37L) |
+| Ju 87 G (`g_87g`) | 11.50 |  | 15.00 |  | [Junkers Ju 87](https://en.wikipedia.org/wiki/Junkers_Ju_87) |
+| Fw 190 F-8 (`g_190f`) | 8.95 |  | 10.50 |  | [Focke-Wulf Fw 190](https://en.wikipedia.org/wiki/Focke-Wulf_Fw_190) |
+| Ju 188 (`g_ju188`) | 14.95 |  | 22.00 |  | [Junkers Ju 188](https://en.wikipedia.org/wiki/Junkers_Ju_188) |
+| He 177 (`g_he177`) | 20.40 |  | 31.44 |  | [Heinkel He 177](https://en.wikipedia.org/wiki/Heinkel_He_177_Greif) |
+| Hs 126 (`g_hs126`) | 10.85 |  | 14.50 |  | [Henschel Hs 126](https://en.wikipedia.org/wiki/Henschel_Hs_126) |
+| He 162 (`g_he162`) | 9.05 |  | 7.20 |  | [Heinkel He 162](https://en.wikipedia.org/wiki/Heinkel_He_162) |
 
 ## What stays different, and why
 
@@ -179,3 +191,4 @@ Every model is measured against these figures with `python tools/blender/sizes.p
 - The Sd.Kfz. 10/4 carries a basket ahead of its bumper and chests at its sides, the StuG IV its aprons: both reach past the published size. The Rolls-Royce, the Nimród and the Grille follow their photographs, which show them lower than the published height.
 - Towed guns stand ready to fire with the trails apart, so they are not as long as on the road. They were compared by barrel, shield and wheels.
 - The Spitfire is a Mk IX. The three-view drawing we have is a Mk V, whose nose is 35 cm shorter.
+- The StuIG 33B is measured with its mudguards and exhaust boxes, the Flakpanzer 38(t) with the room that reaches out behind its tracks; the Ju 188, He 177 and He 162 with the guns or the tube in the nose and tail.

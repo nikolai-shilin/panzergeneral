@@ -181,14 +181,14 @@ def stummel(k):
 
 
 # ---- the 2 cm Flak 38 with its shield, on a turntable
-def flak38(k, h=.66, t=.30):
+def flak38(k, h=.66, t=.30, shield=True):
     k.lathe([(.52, 0), (.52, .04), (.46, .06), (0, .06)], 'y', 0, 0, 0, seg=36)
     for s in (-1, 1): k.prism(rounded([(-.28, .06), (.24, .06), (.16, .40), (.10, h + .08), (-.10, h + .08), (-.18, .40)], .04), *sorted((s * .15, s * .18)), bevel=.010); k.cyl('z', .075, .04, 0, h, s * .20, seg=18); k.box(.15, .16, .12, .02, h - .16, s * .27, bevel=.02)
     handwheel(k, -.02, h - .16, -.36, .11, 'z', -1); handwheel(k, .12, h - .30, .34, .09, 'z', 1)
     k.rod([(-.22, .08, 0), (-.58, .22, 0), (-.64, .38, 0)], .026, seg=8); k.lathe([(0, .38), (.15, .38), (.18, .41), (.14, .425), (0, .41)], 'y', -.66, 0, 0, seg=20); k.rod([(-.78, .41, -.12), (-.88, .62, -.10), (-.88, .62, .10), (-.78, .41, .12)], .012, seg=6)
     G = lay(0, h, t); mv = k.move; k.to(k.group, move=back(t)); k.lathe([(0, .30), (.034, .30), (.032, .55), (.022, .60), (.018, 1.38), (.026, 1.39), (.030, 1.56), (.024, 1.57), (.010, 1.56), (.010, 1.45), (0, 1.45)], 'x', 0, 0, 0, seg=16, at=G); k.to(k.group); k.move = mv
     k.box(.92, .12, .11, -.08, 0, 0, 'steel', at=G, bevel=.02); k.box(.34, .06, .08, .34, -.07, 0, at=G, bevel=.01); k.box(.20, .07, .24, .06, .02, -.16, 'dark', at=G, bevel=.012); k.rod([G @ V((-.05, .06, .05)), G @ V((-.10, .30, .12))], .010, 'dark', seg=6, curve=False); k.box(.10, .08, .12, *(G @ V((-.10, .33, .12))), 'dark', bevel=.012); k.box(.34, .14, .26, -.24, .06, .24, stuff='paint', at=G, bevel=.02)
-    for s in (-1, 1): # two plates leaning back, their outer edges bent
+    for s in (-1, 1) if shield else (): # two plates leaning back, their outer edges bent
         a, b, c, d = V((.50, .10, s * .06)), V((.42, .10, s * .60)), V((.12, .98, s * .60)), V((.20, .98, s * .06)); n = V((.92, .34, s * .15)).normalized(); slab(k, [a, b, c, d], .007, both=False, n=n, sink=.004, bevel=.003); slab(k, [b, V((.28, .18, s * .82)), V((.0, .90, s * .82)), c], .007, both=False, n=V((.75, .30, s * .55)).normalized(), sink=.004, bevel=.003); k.rod([(.34, .34, s * .24), (.06, .36, s * .16)], .012, 'dark', seg=6); k.rod([(.20, .74, s * .30), (.0, h + .02, s * .18)], .012, 'dark', seg=6)
     p = G @ V((1.57, 0, 0)); return [p.x, p.y, 0]
 

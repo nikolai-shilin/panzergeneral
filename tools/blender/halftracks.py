@@ -92,14 +92,14 @@ def m16(k):
 def sd251c(k): return sd251(k, True) # Ausf. C, 1940 to 1943: lockers standing on the mudguards, a rear wall bent out at the belt, flaps for slits, cowls over the vents
 
 
-def sd251(k, early=False, gun=None):
-    """gun: what stands behind the cab in place of the machine gun and its shield"""
+def sd251(k, early=False, gun=None, flat=False):
+    """gun: what stands behind the cab in place of the machine gun and its shield; flat: the nose of the last ones, one plate with six corners"""
     Z = .90; wheels(k, .47, [2.02], [], w=.19, gauge=.80, rims=.27, holes=0, block=26, dual=False); T.road(k, .30, .075, 'holes', tyre=.045, n=8, hubr=.08); T.road(k, .30, .075, 'holes', tyre=.045, n=8, hubr=.08, name='road2', double=.10); T.sprocket(k, .27, .22, 12, 'holes', 8, h=.015); T.idler(k, .27, .14, 'holes', 8); T.link(k, .14, .28, 'open', horn=.08)
     k.to('link', fine=.05); k.box(.09, .03, .20, 0, -.022, 0, 'pad', bevel=.008)
     X = spread(6, .02, -1.72); W = [(x, .355, .30) for x in X]; T.run(k, Z, W, (.66, .60, .27), (-2.26, .50, .27), [], pitch=.14, sag=.05, spans=5, gap=.028, roads=['road2' if i % 2 else 'road' for i in range(6)])
     k.to('main')
-    N = hull(k, [[(2.62, .70, .44), (2.80, 1.20, .56), (2.66, 1.44, .46)], [(1.02, .60, .60), (1.00, 1.26, .90), (.74, 1.58, .70)]]); nose, top, side, low = (N[0][0], M(N[0][0]), M(N[0][1]), N[0][1]), across(N, 0), quad(N, 0, 1), quad(N, 0, 0); fr2 = (N[0][1], M(N[0][1]), M(N[0][2]), N[0][2])
-    patch(k, top, .05, .80, .05, .48, .010, both=False); patch(k, top, .05, .80, .52, .95, .010, both=False); [grab(k, top, .5, v, both=False) for v in (.2, .8)]; patch(k, side, .30, .80, .15, .85, .012); patch(k, fr2, .12, .88, .15, .85, .014, both=False); k.box(.012, .11, .50, 2.722, .95, 0, 'white', rz=-.35, bevel=0)
+    N = hull(k, [[(2.64, .70, .46), (2.72, 1.18, .60), (2.763, 1.44, .40)] if flat else [(2.62, .70, .44), (2.80, 1.20, .56), (2.66, 1.44, .46)], [(1.02, .60, .60), (1.00, 1.26, .90), (.74, 1.58, .70)]]); nose, top, side, low = (N[0][0], M(N[0][0]), M(N[0][1]), N[0][1]), across(N, 0), quad(N, 0, 1), quad(N, 0, 0); fr2 = (N[0][1], M(N[0][1]), M(N[0][2]), N[0][2])
+    patch(k, top, .05, .80, .05, .48, .010, both=False); patch(k, top, .05, .80, .52, .95, .010, both=False); [grab(k, top, .5, v, both=False) for v in (.2, .8)]; patch(k, side, .30, .80, .15, .85, .012); flat or patch(k, fr2, .12, .88, .15, .85, .014, both=False); k.box(.012, .11, .50, 2.690 if flat else 2.722, .95, 0, 'white', rz=-.166 if flat else -.35, bevel=0)
     if early: # what sucks the air for the engine is covered on both sides by a long cowl, open behind
         for s in (-1, 1): k.loft([[V((x, y, s * z)) for y, z in p] for x, p in ((2.34, [(.86, .52), (1.10, .56), (1.12, .66), (.90, .66)]), (2.20, [(.84, .52), (1.14, .60), (1.16, .74), (.86, .74)]), (1.42, [(.80, .60), (1.16, .74), (1.18, .92), (.82, .88)]))], bevel=.008); k.box(.012, .26, .16, 1.414, .99, s * .80, 'black', bevel=0)
     C = hull(k, [[(1.02, .60, .62), (.98, 1.26, .94), (.60, 1.74, .76)], [(.10, .60, .62), (.08, 1.27, 1.04), (.10, 1.76, .83)]]); fr = (C[0][1], M(C[0][1]), M(C[0][2]), C[0][2])
@@ -120,7 +120,10 @@ def sd251(k, early=False, gun=None):
             k.prism([(.98, .92), (.98, .98), (.55, 1.272), (-2.72, 1.272), (-2.90, .92), (-2.88, .87), (.94, .87)][::-1], s * .70, s * 1.052, bevel=.01)
             for x0, x1 in ((.48, -.36), (-.46, -1.36), (-1.46, -2.50)): k.prism([(x0, .96), (x0, 1.20), (x1, 1.20), (x1, .96)], s * 1.046, s * 1.062, bevel=.006); k.box(.10, .11, .012, (x0 + x1) / 2, 1.10, s * 1.064, 'dark'); k.box(.02, .07, .02, (x0 + x1) / 2, 1.10, s * 1.068, 'steel')
         for x in (-.7, -1.7): slab(k, [F(V(p)) for p in ((x, 1.42, .976), (x + .26, 1.42, .976), (x + .26, 1.54, .924), (x, 1.54, .924))], .012, both=False, n=V((0, .33, s)))
-        k.lathe([(0, -.05), (.03, -.05), (.04, .0), (.05, .05), (0, .05)], 'x', 2.36, 1.27, s * .88, 'dark', seg=10); k.rod([(2.30, 1.10, s * 1.0), (2.30, 1.42, s * 1.02)], .006, 'dark', seg=4); k.rod([(2.36, 1.08, s * .88), (2.36, 1.26, s * .88)], .012, 'dark', seg=6); k.pod(.035, .035, .035, 2.30, 1.43, s * 1.02, 'white', e=1); early or k.box(.03, .46, .30, -2.62, 1.30, s * .26)
+        if not flat: k.lathe([(0, -.05), (.03, -.05), (.04, .0), (.05, .05), (0, .05)], 'x', 2.36, 1.27, s * .88, 'dark', seg=10)
+        k.rod([(2.30, 1.10, s * 1.0), (2.30, 1.42, s * 1.02)], .006, 'dark', seg=4)
+        if not flat: k.rod([(2.36, 1.08, s * .88), (2.36, 1.26, s * .88)], .012, 'dark', seg=6)
+        k.pod(.035, .035, .035, 2.30, 1.43, s * 1.02, 'white', e=1); early or k.box(.03, .46, .30, -2.62, 1.30, s * .26)
     k.box(2.9, .03, 1.4, -1.2, .84, 0, 'dark'); lb = B
     for i in (0, 1): slab(k, [lb[i], (lb[i][0], lb[i][1], -lb[i][2]), (lb[i + 1][0], lb[i + 1][1], -lb[i + 1][2]), lb[i + 1]], .012, both=False, n=V((-.91, .41 if i or not early else -.41, 0)), sink=.004)
     if early:
@@ -138,5 +141,5 @@ def sd251(k, early=False, gun=None):
         k.cyl('y', .035, .26, .16, 1.88, 0, 'steel', seg=10); k.box(.42, .09, .07, .10, 2.02, 0, 'dark', bevel=.012); k.mg(.28, 2.03, 0, .70); k.box(.22, .10, .05, -.18, 2.00, 0, 'wood', bevel=.02); k.pod(.12, .14, .12, .12, 1.98, -.11, 'dark', e=.8)
     k.roll(top_ - .14 * (not early) + .06 * early + .30 * bool(gun), 1.86 - .03 * bool(gun), 0, 1.2, .12, seed=4); k.tool('shovel', 1.45, 1.06, .92, .9); k.tool('axe', 1.5, 1.06, -.92, .8); aerial(k, -.02, 1.76, -.72, 1.6)
     X_ = [(-.03, -.15), (.03, -.15), (.03, -.03), (.15, -.03), (.15, .03), (.03, .03), (.03, .15), (-.03, .15), (-.03, .03), (-.15, .03), (-.15, -.03), (-.03, -.03)]
-    for s in (-1, 1): k.decal([([(x * 1.32, y * 1.32) for x, y in X_], [])], -.28, 1.44, s * .945, (0, .33, s), (0, 1, 0), 'white'); k.decal([(X_, [])], -.28, 1.44, s * .945, (0, .33, s), (0, 1, 0), 'mark', lift=.0045)
+    for s in (-1, 1): k.decal([([(x * 1.32, y * 1.32) for x, y in X_], [])], -.22 if flat else -.28, 1.44, s * .945, (0, .33, s), (0, 1, 0), 'white'); k.decal([(X_, [])], -.22 if flat else -.28, 1.44, s * .945, (0, .33, s), (0, 1, 0), 'mark', lift=.0045)
     return info(muzzle=[1.0, 2.02, 0], share=dict(wheel=1.1, link=1.3, road=1.1, road2=.9), near=dict(link=.8, road=.8, road2=.8), far=dict(FAR, main=.18, link=.12), size=1536, views=[(.72, .24, 11, -.1, 1.1), (2.5, .4, 11, -.1, 1.1), (0, .1, 10, 0, 1), (1.57, .05, 11, 0, 1)])

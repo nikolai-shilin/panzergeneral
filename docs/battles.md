@@ -1042,6 +1042,15 @@ The units of a battle are written with a small set of types. `lib/game/real.js` 
 | Sd.Kfz. 250, 234/3 | Sd.Kfz. 222 | The light half-track of the reconnaissance battalions from the winter of 1941, the eight-wheeler with the short 7.5 cm gun from the autumn of 1944. |
 | Bf 109 F, Fw 190 D-9 | Bf 109 E, Bf 109 G | The fighter of 1941 and early 1942 in Russia and Africa; the long-nosed one of 1945, which can also be called up in the last battles. |
 | Do 217, Me 410, Ar 234 | Fw 190 F | The bombers with guided bombs at Salerno, the fast bombers over Anzio, the jets of Kampfgeschwader 76 in April 1945. |
+| Flammpanzer III | Panzer III J | The flame thrower tanks of the Hermann Göring and the 26th Panzer Division in Italy. |
+| StuIG 33B | StuG III B | The heavy assault guns at the Barrikady works in Stalingrad, November 1942. |
+| Flakpanzer 38(t), Sd.Kfz. 251/22 | 8.8 cm Flak, Pak 40 | The 2 cm guns of the 12th SS Panzer Division in Normandy; the Pak 40 on the half-track in the last winter. |
+| 15 cm Lorraine | leFH 18 | The old heavy howitzer on a French tractor: before Alam el Halfa and with the 21st Panzer Division in Normandy. |
+| Sd.Kfz. 234/1 | Sd.Kfz. 222 | The eight-wheeler with the 2 cm gun from the autumn of 1944. |
+| Hs 126 | Ju 87 B | The spotter of the army from 1939 to 1942. It sees five hexes and hits little. |
+| Ju 87 G, He 177 | Ju 87 D | The tank hunter with two 3.7 cm guns from Prokhorovka on; the heavy bombers that flew from East Prussia in the summer of 1944. |
+| Fw 190 F-8, Ju 188 | Fw 190 F | The close support plane of the last year; one Ju 188 over Pomerania. |
+| He 162 | Bf 109 G | Stands in no battle, but can be called up in the last ones. |
 | Fw 189 | Ju 87 D | The two-boomed reconnaissance plane over the southern front. It sees five hexes. |
 | He 111, Do 17, Hs 123 | Ju 87 B | The bomber wings over Poland, France, Greece, Crete and Russia, and the biplanes of Lehrgeschwader 2. |
 | Ju 88, Hs 129 | Ju 87 D | The bomber wings at Voronezh, Stalingrad and Kharkov; the tank hunters from the summer of 1943. |
@@ -1054,7 +1063,7 @@ The Hummel has numbers of its own: from 1943 the German side can call it up, as 
 
 The Comet and the Tetrarch stand in no battle. The British side can call up the Comet at Hamminkeln and Groningen, and the Tetrarch, which flew in with the 6th Airborne Division, at Caen.
 
-Of the vehicles from Renault FT to the T-26 of 1931, the vehicle and the army or campaign come from the articles in [vehicle-numbers.md](vehicle-numbers.md); which division of a battle had them is partly from general knowledge, without a source read for it.
+Of the vehicles from Renault FT to the T-26 of 1931, and of the three German batches after them, the vehicle and the army or campaign come from the articles in [vehicle-numbers.md](vehicle-numbers.md); which division of a battle had them is partly from general knowledge, without a source read for it.
 
 ## Bent for play
 

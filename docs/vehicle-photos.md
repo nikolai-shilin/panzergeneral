@@ -805,3 +805,27 @@ Bf 109 F, Fw 190 D-9, Me 410, Ar 234, Do 217 and Fw 189 (`german_planes2.py`, th
 - [Sturmhaubitze-42](https://commons.wikimedia.org/wiki/File:Sturmhaubitze-42.jpg)
 - [Bovington Tank Museum, Panzer III 'Ausf N' tank - geograph.org.uk - 6647219](https://commons.wikimedia.org/wiki/File:Bovington_Tank_Museum,_Panzer_III_%27Ausf_N%27_tank_-_geograph.org.uk_-_6647219.jpg)
 - [Sd Kfz 141-2 Panzerkampfwagen III Ausf N](https://commons.wikimedia.org/wiki/File:Sd_Kfz_141-2_Panzerkampfwagen_III_Ausf_N.jpg)
+
+### The third German batch, 31 December 2026
+
+Ju 188, He 177, Hs 126 and He 162 (`german_planes3.py`), laid over the drawings from the side and from above. The Ju 87 G and the Fw 190 F-8 are the Ju 87 D and the Fw 190 checked earlier, with the long wing and the two guns, and with the racks. Guns in the nose and tail and the pitot tube make the Ju 188, the He 177 and the He 162 longer than published. `german7.py` holds the vehicles. The Flakpanzer 38(t) follows photographs from the side, from above and at an angle: its room reaches well behind the track, past the published hull length. The Lorraine follows a straight side photograph and one from the front, the StuIG 33B two museum photographs and a wartime one from behind. For the Sd.Kfz. 251/22 and 234/1 only one photograph each was found of this version; their hulls are those of the earlier models. The Flammpanzer III is the Panzer III of the N with a flame tube; its total length was not checked, since the published one is that of the tank with the gun.
+
+- [Junkers Ju 188](https://commons.wikimedia.org/wiki/File:Junkers_Ju_188.svg)
+- [Heinkel He 177 A-1](https://commons.wikimedia.org/wiki/File:Heinkel_He_177_A-1.svg)
+- [Heinkel He 177 A-5 3-seitenriss](https://commons.wikimedia.org/wiki/File:Heinkel_He_177_A-5_3-seitenriss.jpg)
+- [Henschel Hs 126](https://commons.wikimedia.org/wiki/File:Henschel_Hs_126.svg)
+- [Heinkel He 162 3-view](https://commons.wikimedia.org/wiki/File:Heinkel_He_162_3-view.svg)
+- [IWM (STT 7484) - Flakpanzer 38(t) (Right side view)](https://commons.wikimedia.org/wiki/File:IWM_%28STT_7484%29_-_Flakpanzer_38%28t%29_%28Right_side_view%29.jpg)
+- [IWM (STT 7486) - Flakpanzer 38(t) - (Front view)](https://commons.wikimedia.org/wiki/File:IWM_%28STT_7486%29_-_Flakpanzer_38%28t%29_-_%28Front_view%29.jpg)
+- [IWM (STT 7488) - Flakpanzer 38(t) - (Top view)](https://commons.wikimedia.org/wiki/File:IWM_%28STT_7488%29_-_Flakpanzer_38%28t%29_-_%28Top_view%29.jpg)
+- [ETO Report 158, Sd. Kfz. 234-1](https://commons.wikimedia.org/wiki/File:ETO_Report_158,_Sd._Kfz._234-1.png)
+- [ETO Report 308, Sd. Kfz. 251-22](https://commons.wikimedia.org/wiki/File:ETO_Report_308,_Sd._Kfz._251-22.png)
+- [Sig33bstalingradsk2](https://commons.wikimedia.org/wiki/File:Sig33bstalingradsk2.jpg)
+- [Sturminfanteriegeschütz 33B ‘G-2’ - Patriot Museum, Kubinka (38346470826)](https://commons.wikimedia.org/wiki/File:Sturminfanteriegesch%C3%BCtz_33B_%E2%80%98G-2%E2%80%99_-_Patriot_Museum,_Kubinka_%2838346470826%29.jpg)
+- [Sturminfanteriegeschütz 33B ‘G-2’ - Patriot Museum, Kubinka (38346467286)](https://commons.wikimedia.org/wiki/File:Sturminfanteriegesch%C3%BCtz_33B_%E2%80%98G-2%E2%80%99_-_Patriot_Museum,_Kubinka_%2838346467286%29.jpg)
+- [StuIG 33B in the Kubinka Museum](https://commons.wikimedia.org/wiki/File:StuIG_33B_in_the_Kubinka_Museum.jpg)
+- [Geschutzwagen lorraine 150 mm self-propelled howitzer 1](https://commons.wikimedia.org/wiki/File:Geschutzwagen_lorraine_150_mm_self-propelled_howitzer_1.JPG)
+- [Geschutzwagen lorraine 150 mm self-propelled howitzer 2](https://commons.wikimedia.org/wiki/File:Geschutzwagen_lorraine_150_mm_self-propelled_howitzer_2.JPG)
+- [15 cm sFH 13.1 (Sf) auf Geschützwagen Lorraine Schlepper(f) in North Africa, in early 1943 (342-FH-3A28600-D23289AC)](https://commons.wikimedia.org/wiki/File:15_cm_sFH_13.1_%28Sf%29_auf_Gesch%C3%BCtzwagen_Lorraine_Schlepper%28f%29_in_North_Africa,_in_early_1943_%28342-FH-3A28600-D23289AC%29.jpg)
+- [Panzer III F1 sk](https://commons.wikimedia.org/wiki/File:Panzer_III_F1_sk.jpg)
+- [Bundesarchiv Bild 101I-306-0730-30, Italien, Flammpanzer III](https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-306-0730-30,_Italien,_Flammpanzer_III.jpg)
