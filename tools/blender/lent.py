@@ -1,6 +1,6 @@
 # Vehicles and aircraft that a second army used, without the markings of the first or with its own: the Bf 109 E of the Yugoslavs, the
 # Ju 87 B of the Italians, the Renault of the Yugoslavs, the welded Stuart of the Partisans and the LT-38 of the Slovak insurgents, the Valentine, the Stuart, the Lee and the Churchill of the Red Army.
-import planes3 as P, light2, west2, panzers, america2, british
+import planes3 as P, light2, west2, panzers, america2, british, museum
 from planes2 import rings, bar, disc, circle, stripes, on_fin
 
 
@@ -16,7 +16,7 @@ def valentine(k): return bare(k, west2.valentine)
 def honey(k): return bare(k, west2.honey)
 def lee(k): return red(k, america2.lee, '24', .02, 1.54, 1.34, .30, 'body')
 def churchill(k): return red(k, british.churchill, '61', -.25, .26, .93, .32)
-def lt38(k): return bare(k, panzers.pz38)
+def lt38(k): return bare(k, museum.pz38)
 
 
 def flown(k, make, sign, fin):
