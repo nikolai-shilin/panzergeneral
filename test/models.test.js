@@ -22,3 +22,8 @@ test('every soldier from Blender can be drawn with and without a weapon, as in t
     for (const [pose, arm] of [['stand', 'rifle'], ['rest', 'smg'], ['serve', 'none'], ['hatch', 'none']]) for (const level of ['near', 'far']) { const g = soldier(figuresReady(), who, 'summer', pose, level, arm); assert.ok(g.attributes.position.count > 500, `${who} ${pose} ${level}`); }
   }
 });
+
+test('every aircraft has its own size on the map: at a vehicle\'s scale its wings would cover the next hexes', async () => {
+  const { SMALL } = await import('../lib/three/pieces.js'), { TYPES } = await import('../lib/game/data.js');
+  for (const id of Object.keys(MODELS).filter((k) => TYPES[k]?.mc === 'air')) assert.ok(SMALL[id] < 0.62, id);
+});
