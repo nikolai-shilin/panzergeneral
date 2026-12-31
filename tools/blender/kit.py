@@ -36,6 +36,7 @@ class Kit:
     def __init__(self, hi):
         self.hi, self.objs, self.inst, self.group, self.layer, self.move = hi, [], [], 'main', 'body', None
         self.stuff = {}
+        self.gear = lambda x: x  # moves the running gear along the hull: 'gear' in shapes.py
         self.fine = .005  # in the plain pass smaller bevels than this are left to the normal map
 
     # ---- where parts go. main: once; half: made on the right and mirrored; any other name: made once at the origin and
@@ -102,7 +103,11 @@ class Kit:
         bm.to_mesh(me); bm.free(); return me
 
     # ---- parts made once at the origin (group) and placed many times
-    def put(self, group, m, layer='body', move=None, spin=False): self.inst.append(dict(group=group, m=m, layer=layer, move=move, spin=spin))
+    def put(self, group, m, layer='body', move=None, spin=False):
+        if layer == 'body' and not (move and move[0] == 'next'): # a track is laid round wheels that stand in their places already
+            m = m.copy(); m.translation.x = self.gear(m.translation.x)
+            if spin: move = [self.gear(move[0]), *move[1:]]
+        self.inst.append(dict(group=group, m=m, layer=layer, move=move, spin=spin))
 
     @staticmethod
     def pairs(P):
@@ -134,7 +139,7 @@ class Kit:
     def wheel(self, group, x, y, z, r, steer=0): self.put(group, place(x, y, z, ry=PI if z < 0 else 0), move=[x, y, r, 1 + steer], spin=True)
 
     def track(self, group, circles, z, pitch, **k):
-        l, p = belt(circles, pitch, **k)
+        l, p = belt([(self.gear(x), y, r) for x, y, r in circles], pitch, **k)
         for i, (x, y, a) in enumerate(l): self.put(group, place(x, y, z, rz=a), move=['next', (i + 1) % len(l) - i, p])
 
     # ---- solids

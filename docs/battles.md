@@ -987,7 +987,7 @@ The Czechoslovak forces are a nation of their own, with Soviet uniforms and tank
 
 ## Which types were there
 
-The units of a battle are written with a small set of types. `lib/game/real.js` then says where some or all of them were another vehicle or aircraft in truth. The other type has the numbers of the one it replaces, so it changes what you see and not how the battle goes. How many of a battle's units change is our judgement from the usual mix of that army and year, not a count from its records.
+The units of a battle are written with a small set of types. `lib/game/real.js` then says where some or all of them were another vehicle or aircraft in truth. The other type has its own numbers where the real one was better or worse (`OWN` in that file, reasons in [vehicle-numbers.md](vehicle-numbers.md)), so a Pershing hits and stands more than the Sherman it replaces, and a Panzer I less than a Panzer II. How many of a battle's units change is our judgement from the usual mix of that army and year, not a count from its records.
 
 | Seen | Instead of | Why |
 | --- | --- | --- |

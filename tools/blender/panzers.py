@@ -60,7 +60,7 @@ def exhausts(k, x, y, z, l, r): k.cyl('z', r, l, x, y, z, 'rust', seg=18, bevel=
 # ---- Panzer III
 def gear3(k):
     Z = 1.245; T.road(k, .26, .09, 'holes', tyre=.055, double=.075, n=8, hubr=.085); T.sprocket(k, .335, .30, 21, 'holes', 8, h=.03); T.idler(k, .33, .26, 'spokes', 8); T.roller(k, .15, .24); T.link(k, .122, .37, 'open', horn=.085)
-    X = spread(6, 1.43, -1.43); T.run(k, Z, [(x, .285, .26) for x in X], (2.20, .70, .335), (-2.17, .66, .33), [(1.12, .90, .15), (-.02, .90, .15), (-1.12, .90, .15)], pitch=.122, sag=.03, spans=4, gap=.026)
+    X = spread(6, 1.43, -1.43); T.run(k, Z, [(x, .285, .26) for x in X], (2.20, .70, .335), (-2.04, .66, .33), [(1.12, .90, .15), (-.02, .90, .15), (-1.12, .90, .15)], pitch=.122, sag=.03, spans=4, gap=.026)
     for s in (-1, 1):
         for i, x in enumerate(X): k.lathe([(.085, 0), (.085, .05), (.05, .07), (.05, .14)], 'z', x + .18, .40, s * .93, flip=s, seg=14); k.prism([(x + .20, .46), (x + .24, .38), (x + .04, .24), (x - .03, .27), (x - .01, .34)], s * .985, s * 1.025, bevel=.01); k.box(.10, .07, .10, x - .10, .60, s * .97, bevel=.012)
         for x in (X[0], X[-1]): k.cyl('y', .05, .30, x + .02, .62, s * 1.00, seg=12); k.cyl('y', .036, .22, x + .02, .82, s * 1.00, 'steel', seg=10)

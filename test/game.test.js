@@ -6,7 +6,7 @@ import * as K from '../lib/game/campaign.js';
 import * as E from '../lib/game/engine.js';
 import { aiTurn } from '../lib/game/ai.js';
 import { carry } from '../lib/game/moved.js';
-import { ALIKE, REAL } from '../lib/game/real.js';
+import { ALIKE, OWN, REAL } from '../lib/game/real.js';
 import { BAKED } from '../lib/three/baked.js';
 import { FORCES } from '../lib/game/forces.js';
 import { THEATRES } from '../lib/game/theatres.js';
@@ -287,8 +287,8 @@ test('where the attacker may leave some marked places, both orders give the righ
   for (const [id, sc] of Object.entries(SCENARIOS)) { const all = sc.objectives.length, need = E.goal(sc); if (need === all) continue; assert.ok(sc.brief.includes(`Hold ${W[need]} of the ${W[all]} marked places at once.`), id); assert.ok(sc.briefDef.includes(`at least ${W[all - need + 1]} marked places`), id); }
 });
 
-test('a vehicle that takes the place of another has its numbers, its own shape, and stands in the battles named for it', () => {
-  for (const [id, [as, name]] of Object.entries(ALIKE)) { assert.deepEqual(TYPES[id], { ...TYPES[as], name }, id); assert.notEqual(name, TYPES[as].name); assert.ok(BAKED.has(id), `${id} has a model`); }
+test('a vehicle that takes the place of another keeps its arm, has its own numbers and shape, and stands in the battles named for it', () => {
+  for (const [id, [as, name]] of Object.entries(ALIKE)) { assert.deepEqual(TYPES[id], { ...TYPES[as], ...OWN[id], name }, id); assert.ok(OWN[id] && Object.entries(OWN[id]).every(([k, v]) => k in TYPES[as] && v !== TYPES[as][k]), `${id} differs from ${as} in what is named`); assert.equal(TYPES[id].cls, TYPES[as].cls); assert.notEqual(name, TYPES[as].name); assert.ok(BAKED.has(id), `${id} has a model`); }
   for (const [b, swaps] of Object.entries(REAL)) {
     const sc = SCENARIOS[b]; assert.ok(sc, b); const all = [...sc.units.A, ...sc.units.G, ...(sc.waves || []).flatMap((w) => w.units)], count = (t) => all.filter((u) => u[0] === t).length;
     for (const [from, to] of Object.entries(swaps)) for (const [type, n] of to) { assert.equal(ALIKE[type][0], from, `${b}: ${type}`); assert.ok(n ? count(type) >= n : count(type) > 0 && !count(from), `${b}: ${type}`); }

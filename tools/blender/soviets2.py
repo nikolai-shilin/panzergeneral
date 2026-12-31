@@ -65,14 +65,14 @@ def su76(k):
     # the ZiS-3: a boxed cradle of armour, bolted shield, long barrel with its brake
     c = -.02; y = 1.72; k.prism([(.30, 1.36), (.98, 1.42), (1.10, 1.52), (1.10, 1.96), (.92, 2.06), (.30, 2.10)], c - .30, c + .30, bevel=.035); k.prism([(1.04, 1.46), (1.62, 1.52), (1.66, 1.58), (1.66, 1.88), (1.58, 1.94), (1.04, 1.98)], c - .20, c + .20, bevel=.03)
     if k.hi: [k.bolts((1.12, yy, c + s * .202), (1.56, yy, c + s * .202), 4, (0, 0, s), .013) for s in (-1, 1) for yy in (1.58, 1.88)]
-    long_gun(k, [(.075, 0), (.072, .5), (.056, 1.44)], y + .02, 1.64, .038, .34, z=c, kind='pak'); k.box(.9, .24, .26, -.1, y, c, 'steel', bevel=.02); k.cyl('x', .05, .9, -.2, y + .20, c, 'steel', seg=12); k.box(.20, .30, .30, -.62, y, c, 'steel', bevel=.02)
+    long_gun(k, [(.075, 0), (.072, .5), (.056, .95)], y + .02, 1.64, .038, .34, z=c, kind='pak'); k.box(.9, .24, .26, -.1, y, c, 'steel', bevel=.02); k.cyl('x', .05, .9, -.2, y + .20, c, 'steel', seg=12); k.box(.20, .30, .30, -.62, y, c, 'steel', bevel=.02)
     k.cyl('z', .12, .02, -.10, 1.62, .52, 'steel', seg=18); k.rod([(-.1, 1.62, .3), (-.1, 1.62, .55)], .014, 'steel', curve=False); k.cyl('y', .02, .40, -.1, 1.92, -.34, 'dark', seg=8)
     for i in range(10): k.cyl('y', .042, .10, -.5 - (i % 5) * .115, 1.36, (-1 if i < 5 else 1) * .98, 'brass', seg=10); 
     for s in (-1, 1): k.box(.72, .32, .24, -.72, 1.17, s * 1.00, bevel=.01)
     # beside: the exhaust along the right, a box, tools; the engine door
     k.rod([(.9, 1.10, 1.24), (.75, 1.16, 1.36), (-.3, 1.16, 1.36), (-.55, 1.12, 1.36)], .05, 'rust', seg=12); k.cyl('x', .09, .62, .20, 1.16, 1.36, 'rust', seg=16, bevel=.02); k.box(.80, .18, .18, 1.0, 1.08, -1.24, bevel=.012); k.tool('shovel', -1.3, 1.02, 1.36, .9); k.tool('axe', .1, 1.02, -1.36, .8); patch(k, g, .30, .86, .70, .94, .014, both=False)
     k.roll(-1.75, 1.58, 0, 1.6, .12, seed=4); number(k, '207', -1.0, 1.36, 1.215, (0, .24, 1), .24); red_star(k, -.12, 1.52, 1.175, .13, (0, .24, 1), stuff='white')
-    return {**info(muzzle=[3.42, y + .02, c], stow=0, size=1280, views=V9), 'hatches': []}
+    return {**info(muzzle=[2.93, y + .02, c], stow=0, size=1280, views=V9), 'hatches': []}
 
 
 # ---- T-60
