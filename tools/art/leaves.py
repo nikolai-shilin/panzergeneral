@@ -133,7 +133,7 @@ def frond():
 def blades(n, lo, hi, wide, lean, heads=0, ears=0, spread=0.42):  # grass, reeds or corn from one root line
     p = Part()
     for i in range(n):
-        f = i / n; x = 0.5 + R.uniform(-spread, spread); l = R.uniform(lo, hi) * (1 - 0.45 * (abs(x - 0.5) / 0.5) ** 2); q = (x - 0.5) * lean * 1.4 + R.gauss(0, lean * 0.4); v = 72 + 92 * f + R.gauss(0, 10); was = (x, 0.0); m = 9
+        f = i / n; x = 0.5 + R.uniform(-spread, spread); l = R.uniform(lo, hi) * (1 - (0.06 if ears else 0.45) * (abs(x - 0.5) / 0.5) ** 2); q = (x - 0.5) * lean * 1.4 + R.gauss(0, lean * 0.4); v = 72 + 92 * f + R.gauss(0, 10); was = (x, 0.0); m = 9
         for k in range(1, m + 1):
             t = k / m; now = (x + q * t * t, l * (t - 0.16 * abs(q) * t * t * 2)); p.line(was, now, wide * (1 - (k - 1) / m) ** 0.7, wide * (1 - k / m) ** 0.7 + 0.0004, p.col(v * (0.62 + 0.46 * t), 0.05)); was = now
         if R.random() < heads: a = math.atan2(1, q * 1.5); p.leaf(was[0] - math.cos(a) * 0.05, was[1] - 0.05, a, 0.1, 0.011, v * 0.86, 0.22)
