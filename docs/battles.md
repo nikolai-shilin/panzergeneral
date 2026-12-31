@@ -1021,8 +1021,20 @@ The units of a battle are written with a small set of types. `lib/game/real.js` 
 | Vickers E | 7TP | The two British tank companies of 1939, the 121st at Jordanów and the 12th at Tomaszów. |
 | Nashorn, Jagdtiger | StuG, Panther | Heavy tank destroyer battalions: the 655th at Orsha, the 525th in Italy, the 512th at Remagen. |
 | Panzer II Luchs | Sd.Kfz. 222 | The tracked scouts of the reconnaissance battalions of the 4th Panzer Division (Šiauliai) and the 9th (Celles). |
+| Renault FT | TKS | The 112th and 113th Light Tank Companies barred the gate of the fortress of Brześć with these tanks of 1918. |
+| T-38 | BA-10 | The amphibious scouts of the rifle divisions in the Winter War and of the mechanised corps in June 1941. |
+| KV-85 | T-34 | Regiments with the KV-85 fought in the south, at Melitopol in the autumn of 1943 and at Perekop in the spring. |
+| Bishop | 25-pounder | The first British self-propelled gun: with the infantry at Alamein, and in Sicily. |
+| Archer | 17-pounder | With the divisional anti-tank regiments from the autumn of 1944, here in the Reichswald. |
+| M8 Scott | M7 Priest | The howitzer tanks of the cavalry squadrons of the 2nd, 3rd and 9th Armored Divisions in the Ardennes. |
+| M3 gun half-track | 57 mm gun | The 601st and 805th Tank Destroyer Battalions in Tunisia. |
+| Panzerjäger I | Pak 36, Pak 38 | The independent anti-tank battalions: 1940 on the Somme, 1941 in Russia, and the 605th in Africa. |
+| Sturmtiger | Nebelwerfer | One of the three companies that had all 18 of them, behind the Reichswald. |
+| Toldi IIA, Zrínyi II | Sd.Kfz. 222, Jagdpanzer 38 | The light tanks of the Hungarian 2nd Armoured Division at Torda; the assault gun battalions in Budapest. |
 
-The Hummel has numbers of its own: from 1943 the German side can call it up, as it can the Wespe. The computer calls up the towed howitzers.
+The Hummel has numbers of its own: from 1943 the German side can call it up, as it can the Wespe. The computer calls up the towed howitzers. The Wirbelwind is a unit of its own too, and the German side can call it up from the summer of 1944.
+
+Of the vehicles from Renault FT to Zrínyi II, the vehicle and the army or campaign come from the articles in [vehicle-numbers.md](vehicle-numbers.md); which division of a battle had them is partly from general knowledge, without a source read for it.
 
 ## Bent for play
 

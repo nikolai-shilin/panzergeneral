@@ -120,6 +120,18 @@ Every model is measured against these figures with `python tools/blender/sizes.p
 | M26 Pershing (`u_m26`) | 6.34 | 8.65 | 3.51 | 2.78 | [M26 Pershing](https://en.wikipedia.org/wiki/M26_Pershing) |
 | P-47 Thunderbolt (`u_p47`) | 11.02 |  | 12.43 |  | [Republic P-47 Thunderbolt](https://en.wikipedia.org/wiki/Republic_P-47_Thunderbolt) |
 | P-51 Mustang (`u_p51`) | 9.83 |  | 11.28 |  | [North American P-51 Mustang](https://en.wikipedia.org/wiki/North_American_P-51_Mustang) |
+| Archer (`b_arc`) |  | 6.68 | 2.76 | 2.25 | [Archer (tank destroyer)](https://en.wikipedia.org/wiki/Archer_(tank_destroyer)) |
+| Bishop (`b_bis`) |  |  | 2.77 | 3.05 | [Bishop (artillery)](https://en.wikipedia.org/wiki/Bishop_(artillery)) |
+| Panzerjäger I (`g_pj1`) | 4.42 |  | 2.06 | 2.14 | [Panzerjäger I](https://en.wikipedia.org/wiki/Panzerj%C3%A4ger_I) |
+| Sturmtiger (`g_stig`) | 6.28 |  | 3.57 | 2.85 | [Sturmtiger](https://en.wikipedia.org/wiki/Sturmtiger) |
+| Wirbelwind (`g_wirb`) | 5.89 |  | 2.88 | 2.76 | [Wirbelwind](https://en.wikipedia.org/wiki/Wirbelwind) |
+| Toldi IIA (`h_tol`) | 4.75 |  | 2.14 | 1.87 | [38M Toldi](https://en.wikipedia.org/wiki/38M_Toldi) |
+| Zrínyi II (`h_zri`) |  | 5.90 | 2.99 | 1.90 | [43M Zrínyi](https://en.wikipedia.org/wiki/43M_Zr%C3%ADnyi) |
+| Renault FT (`p_ft`) | 5.00 |  | 1.74 | 2.14 | [Renault FT](https://en.wikipedia.org/wiki/Renault_FT) |
+| KV-85 (`r_kv85`) |  | 8.49 | 3.25 | 2.87 | [KV tank family](https://en.wikipedia.org/wiki/KV_tank_family) |
+| T-38 (`r_t38`) | 3.78 |  | 2.10 | 1.63 | [T-38 tank](https://en.wikipedia.org/wiki/T-38_tank) |
+| M3 gun half-track (`u_gmc`) | 6.24 |  | 2.22 | 2.49 | [M3 Gun Motor Carriage](https://en.wikipedia.org/wiki/M3_Gun_Motor_Carriage) |
+| M8 Scott (`u_m8h`) | 4.98 |  | 2.32 | 2.72 | [Howitzer Motor Carriage M8](https://en.wikipedia.org/wiki/Howitzer_Motor_Carriage_M8) |
 
 ## What stays different, and why
 

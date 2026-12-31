@@ -10,13 +10,13 @@ def info(**q): return {**dict(far=FAR, near=dict(link=.5, road=.55, sprocket=.5,
 X_ = [(-.03, -.15), (.03, -.15), (.03, -.03), (.15, -.03), (.15, .03), (.03, .03), (.03, .15), (-.03, .15), (-.03, .03), (-.15, .03), (-.15, -.03), (-.03, -.03)]
 
 
-def cross(k, x, y, z, f=1, n=(0, 0, 1)):
+def cross(k, x, y, z, f=1, n=(0, 0, 1), lift=.003):
     """the plain black cross with its white edge, on both sides"""
-    for s in (-1, 1): N = (n[0], n[1], n[2] * s); k.decal([([(a * 1.32 * f, b * 1.32 * f) for a, b in X_], [])], x, y, s * z, N, (0, 1, 0)); k.decal([([(a * f, b * f) for a, b in X_], [])], x, y, s * z, N, (0, 1, 0), 'mark', lift=.0045)
+    for s in (-1, 1): N = (n[0], n[1], n[2] * s); k.decal([([(a * 1.32 * f, b * 1.32 * f) for a, b in X_], [])], x, y, s * z, N, (0, 1, 0), lift=lift); k.decal([([(a * f, b * f) for a, b in X_], [])], x, y, s * z, N, (0, 1, 0), 'mark', lift=lift + .0015)
 
 
-def number(k, text, x, y, z, n=(0, 0, 1), h=.24, stuff='white'):
-    for s in (-1, 1): k.decal(text, x, y, s * z, (n[0], n[1], n[2] * s), (0, 1, 0), stuff, size=h)
+def number(k, text, x, y, z, n=(0, 0, 1), h=.24, stuff='white', lift=.003):
+    for s in (-1, 1): k.decal(text, x, y, s * z, (n[0], n[1], n[2] * s), (0, 1, 0), stuff, size=h, lift=lift)
 
 
 def house(k, base, top, bevel=.014, stuff='paint'):
