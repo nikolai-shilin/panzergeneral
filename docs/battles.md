@@ -1051,6 +1051,16 @@ The units of a battle are written with a small set of types. `lib/game/real.js` 
 | Ju 87 G, He 177 | Ju 87 D | The tank hunter with two 3.7 cm guns from Prokhorovka on; the heavy bombers that flew from East Prussia in the summer of 1944. |
 | Fw 190 F-8, Ju 188 | Fw 190 F | The close support plane of the last year; one Ju 188 over Pomerania. |
 | He 162 | Bf 109 G | Stands in no battle, but can be called up in the last ones. |
+| Karl 60 cm | leFH 18 | Two of the 60 cm mortars fired on the fortress of Brest in June 1941, three on Sevastopol a year later for the LIV Corps. One in each battle. |
+| Neubaufahrzeug | Panzer III | The one of three that reached the front in the Gudbrand valley, with Group Pellengahr at Kvam. |
+| Sturer Emil | Pak 40 | Two were built; both went to the eastern front, one was captured at Stalingrad. One stands at Vertyachy and one at Kotluban. |
+| Flammpanzer II | Panzer III | The flame tanks that marched into Russia in 1941: near Smolensk and Yartsevo. |
+| Sd.Kfz. 221 | Sd.Kfz. 222 | The small armoured car with one machine gun, in Poland and France. |
+| Sd.Kfz. 251/21 | 8.8 cm Flak | The half-track with three aircraft guns, in the last winter. |
+| Ju 52, Fw 200 Condor | Ju 87 B | The Ju 52 was last used as a bomber over Warsaw; the Condors had the range for Narvik. |
+| Ar 196, Fi 156 Storch | Ju 87 D | The floatplane over Leros; the slow spotter that sees five hexes and hardly hits, at Vertyachy, Ponyri, on the Neretva and at Drvar. |
+| Ta 152 H | Bf 109 G | The last fighter of Jagdgeschwader 301, over the Seelow Heights. |
+| Me 163 Komet | Bf 109 G | Stands in no battle, but can be called up in the last ones. |
 | Fw 189 | Ju 87 D | The two-boomed reconnaissance plane over the southern front. It sees five hexes. |
 | He 111, Do 17, Hs 123 | Ju 87 B | The bomber wings over Poland, France, Greece, Crete and Russia, and the biplanes of Lehrgeschwader 2. |
 | Ju 88, Hs 129 | Ju 87 D | The bomber wings at Voronezh, Stalingrad and Kharkov; the tank hunters from the summer of 1943. |
@@ -1063,7 +1073,7 @@ The Hummel has numbers of its own: from 1943 the German side can call it up, as 
 
 The Comet and the Tetrarch stand in no battle. The British side can call up the Comet at Hamminkeln and Groningen, and the Tetrarch, which flew in with the 6th Airborne Division, at Caen.
 
-Of the vehicles from Renault FT to the T-26 of 1931, and of the three German batches after them, the vehicle and the army or campaign come from the articles in [vehicle-numbers.md](vehicle-numbers.md); which division of a battle had them is partly from general knowledge, without a source read for it.
+Of the vehicles from Renault FT to the T-26 of 1931, and of the four German batches after them, the vehicle and the army or campaign come from the articles in [vehicle-numbers.md](vehicle-numbers.md); which division of a battle had them is partly from general knowledge, without a source read for it.
 
 ## Bent for play
 
