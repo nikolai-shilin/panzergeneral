@@ -79,26 +79,39 @@ def t45(k, short=False):
 
 # ---- German
 def sd222(k, light=False):
-    """from the plan of the Sd.Kfz. 222: the widest line of the hull climbs to the turret and falls again to the pointed tail"""
-    wheels(k, .45, [1.42], [-1.42], w=.21, gauge=.81, rims=.27, holes=0 if light else 8, block=24, dual=False); k.to('main')
+    """from the plan of the Sd.Kfz. 222 and eight photographs (docs/vehicle-photos.md): the widest line of the hull climbs to the turret and falls again to the pointed tail"""
+    import panzers as P; from cars2 import grab
+    wheels(k, .45, [1.42], [-1.42], w=.21, gauge=.81, rims=.27, holes=0 if light else 5, block=24, dual=False, small=True); k.to('main')
     R = hull(k, [[(1.98, .55, .36), (2.09, .66, .43), (1.77, 1.09, .29)], [(1.10, .55, .42), (1.12, 1.01, .68), (1.13, 1.295, .49)], [(.90, .55, .44), (.90, 1.09, .74), (.91, 1.57, .40)], [(.22, .55, .46), (.22, 1.32, .91), (.22, 1.57, .74)], [(-.69, .55, .46), (-.69, 1.32, .91), (-.69, 1.57, .74)], [(-1.56, .55, .44), (-1.56, 1.05, .67), (-1.56, 1.57, .35)], [(-1.66, .52, .43), (-1.66, 1.02, .65), (-1.66, 1.45, .40)], [(-2.10, .40, .36), (-2.36, .90, .47), (-2.34, 1.23, .36)], [(-2.42, .66, .28), (-2.60, .81, .28), (-2.58, .85, .27)]])
     seams(k, [r[1] for r in R], [r[2] for r in R], *[[r[1], r[2]] for r in R[1:]]); q = [quad(R, i, 1) for i in range(8)]; low = [quad(R, i, 0) for i in range(8)]
     M = lambda a: V((a.x, a.y, -a.z)); front = (R[1][2], M(R[1][2]), M(R[2][2]), R[2][2]); bonnet = (R[0][2], M(R[0][2]), M(R[1][2]), R[1][2]); nose = (R[0][1], M(R[0][1]), M(R[0][2]), R[0][2])
     for u in (.25, .75): visor(k, front, u, .55, .30, .15, .035, both=False)
-    visor(k, q[2], .28, .60, .26, .12, .03); patch(k, bonnet, .1, .9, .12, .9, .010, both=False); patch(k, nose, .15, .85, .15, .85, .012, both=False); patch(k, q[6], .15, .75, .15, .85, .012)
-    deck = (R[6][2], M(R[6][2]), M(R[7][2]), R[7][2]); patch(k, deck, .06, .92, .1, .9, .012, both=False); louvre(k, deck, .16, .82, .18, .82, 8, across=True, both=False); k.grille(-1.15, 1.58, 0, .46, .80, 9)
-    if light: from lorries import flat_wing; flat_wing(k, [(1.90, .96), (1.72, 1.06), (1.14, 1.08), (.90, .60)], .50, .97); flat_wing(k, [(-.84, .58), (-1.08, 1.04), (-1.78, 1.04), (-2.02, .56)], .50, .97)
-    else: wing(k, [(1.83, .98), (1.66, 1.10), (1.13, 1.10), (.93, .70)], .50, .97, .012, .05); wing(k, [(-.87, .60), (-1.10, 1.04), (-1.76, 1.04), (-2.02, .58)], .50, .97, .012, .05)
-    # stowage boxes at the left, the spare wheel at the right with a box before it, the door
-    k.box(.66, .60, .26, -.25, .88, -.83, bevel=.014); k.box(.67, .02, .28, -.25, 1.19, -.83, bevel=.006); [k.box(.02, .22, .012, x, .98, -.966, 'dark', bevel=0) for x in (0, -.25, -.50)]; k.box(.66, .15, .24, -.25, .47, -.80, bevel=.012); k.box(.40, .14, .16, -.80, 1.10, -.80, bevel=.014)
-    k.cyl('z', .43, .17, -.22, .86, .90, 'black', seg=36, bevel=.05); k.lathe([(.27, 0), (.27, .02), (.12, .03), (0, .03)], 'z', -.22, .86, .98, seg=24)
-    for s in (-1, 1): slab(k, [(.86, .62, s * .50), (.30, .62, s * .52), (.28, 1.16, s * .80), (.42, 1.20, s * .79), (.86, 1.02, s * .68)], .014, both=False, n=V((0, -.4, s))); k.box(.30, .32, .10, .55, .82, s * .68, bevel=.02); lamp(k, 1.95, 1.02, s * .57, .10); k.rod([(1.60, 1.10, s * .72), (1.56, 1.36, s * .74)], .010, 'dark', seg=5); k.cyl('x', .07, .02, 1.53, 1.42, s * .75, 'dark', seg=16); k.box(.26, .16, .12, -1.96, .88, s * .82, bevel=.012, rz=.6)
+    k.box(.05, .045, .80, .885, 1.585, 0, bevel=.008, rz=.1); visor(k, q[2], .28, .60, .26, .12, .03); patch(k, bonnet, .1, .9, .12, .9, .010, both=False); patch(k, nose, .15, .85, .15, .85, .012, both=False); patch(k, q[6], .15, .75, .15, .85, .012)
+    deck = (R[6][2], M(R[6][2]), M(R[7][2]), R[7][2]); slab(k, [on(deck, u, v) for u, v in ((.08, .12), (.08, .88), (.90, .78), (.90, .22))], .014, both=False, n=out(list(deck))); [k.box(.07, .03, .08, *(on(deck, .10, v) + V((0, .02, 0))), 'dark', bevel=.006) for v in (.24, .76)]; grab(k, deck, .62, .5, both=False); k.grille(-1.15, 1.58, 0, .46, .80, 9)
+    # the mudguards: flat plates with a turned-down rim outside
+    for G in ([(1.84, .93), (1.63, 1.10), (1.13, 1.10), (.93, .70)], [(-.85, .56), (-1.09, 1.045), (-1.74, 1.045), (-2.03, .58)]):
+        for s in (-1, 1):
+            for a, b in zip(G, G[1:]):
+                n = V((a[1] - b[1], b[0] - a[0], 0)).normalized(); n = n if n.y > 0 else -n; slab(k, [(*a, s * .48), (*b, s * .48), (*b, s * .972), (*a, s * .972)], .003, both=False, n=n, sink=.012, bevel=0)
+                slab(k, [(*a, s * .966), (*b, s * .966), (b[0] - n.x * .075, b[1] - n.y * .075, s * .970), (a[0] - n.x * .075, a[1] - n.y * .075, s * .970)], .004, both=False, n=V((0, 0, s)), sink=.008, bevel=0)
+            k.rod([(*p, s * .968) for p in G], .011, seg=6, curve=False); [k.rod([(*p, s * .50), (*p, s * .966)], .008, seg=6, curve=False) for p in G[1:3]]
+    # the long locker on the left with its lid and straps, two boxes under it, a small one behind; the spare wheel on the right, a pannier on each door
+    k.box(.67, .66, .28, -.245, .865, -.815, bevel=.012); k.box(.69, .03, .30, -.245, 1.195, -.815, bevel=.006); k.box(.69, .012, .30, -.245, .98, -.817, bevel=.003); [k.box(.025, .20, .012, x, .96, -.965, 'dark', bevel=.003) for x in (0, -.245, -.49)]
+    for x in (-.075, -.415): k.box(.325, .15, .22, x, .455, -.80, bevel=.010); k.box(.03, .06, .012, x, .50, -.914, 'dark', bevel=.003)
+    k.box(.42, .13, .18, -.81, 1.13, -.80, bevel=.010); [k.box(.03, .12, .012, x, 1.12, -.896, 'dark', bevel=.003) for x in (-.66, -.95)]
+    spare(k, -.22, .86, .875, .45, .20); k.cyl('z', .05, .05, -.22, .86, .93, 'dark', seg=14)
+    for s in (-1, 1): slab(k, [(.90, .62, s * .50), (.27, .62, s * .52), (.27, 1.20, s * .82), (.42, 1.245, s * .81), (.90, 1.06, s * .69)], .014, both=False, n=V((0, -.4, s))); k.box(.34, .36, .14, .53, .80, s * .70, bevel=.02); k.box(.36, .06, .16, .53, .96, s * .70, bevel=.01); k.box(.05, .12, .02, .53, .93, s * .785, 'dark', bevel=.004); [k.box(.07, .07, .04, .285, y, s * z, 'dark', bevel=.008, rx=-s * .5) for y, z in ((.72, .585), (1.11, .795))]; lamp(k, 1.96, 1.02, s * .57, .105)
+    k.cyl('y', .05, .05, 1.62, 1.20, -.80, seg=14); k.pod(.13, .05, .08, 1.63, 1.25, -.80, e=.7); k.rod([(1.60, 1.10, -.80), (1.62, 1.20, -.80)], .014, seg=6, curve=False); k.rod([(1.58, 1.10, .72), (1.55, 1.30, .76)], .009, 'dark', seg=5); k.cyl('x', .055, .018, 1.54, 1.36, .77, 'dark', seg=16); k.box(.26, .16, .12, -1.96, .88, .82, bevel=.012, rz=.6); k.box(.26, .16, .12, -1.96, .88, -.82, bevel=.012, rz=.6)
     k.rod([(2.06, .60, -.82), (2.16, .62, -.45), (2.17, .62, 0), (2.16, .62, .45), (2.06, .60, .82)], .030, seg=8, curve=True); [k.rod([(1.95, .58, s * .30), (2.15, .61, s * .33)], .020, seg=6, curve=False) for s in (-1, 1)]; k.box(.012, .11, .50, 2.115, .80, 0, 'white', rz=.62, bevel=0)
-    k.roll(-1.30, 1.66, 0, .60, .09, seed=4); light or (k.jerrycan(.98, 1.12, .82, yaw=0), k.jerrycan(-1.42, 1.06, -.84, yaw=0)); exhaust(k, -1.7, -2.3, .72, -.60)
+    k.roll(-1.30, 1.66, 0, .60, .09, seed=4)
+    for s in (-1, 1): # the pipe that comes out of the side of the tail and bends down to its thick end
+        k.rod([(-2.08, 1.15, s * .46), (-2.20, 1.15, s * .55), (-2.25, 1.08, s * .59), (-2.24, .84, s * .62), (-2.20, .72, s * .64)], .032, 'rust', seg=10); k.cyl('y', .048, .16, -2.20, .64, s * .645, 'rust', seg=14, bevel=.01)
+    P.cross(k, -.30, 1.445, .828, .55, (0, .56, .83))
     for s in (-1, 1): k.rod([(1.78, 1.0, s * .94), (1.78, 1.36, s * .96)], .006, 'dark', seg=4); k.pod(.030, .030, .030, 1.78, 1.37, s * .96, 'white', e=1)
     if light: return turret221(k)
     # ten-sided open turret with its walls leaning in, the wire screens folded out, the 2 cm gun and the machine gun on their post
     k.to('main', 'turret'); P = [(.80, .10), (.70, .47), (.33, .71), (-.34, .71), (-.67, .50), (-.85, .08)]; tower(k, P, [(0, 1), (.20, .82), (.245, .79)], open=.018); men_hole(k, .54, .05); [visor(k, (V((-.30, .02, .70)), V((.28, .02, .70)), V((.23, .24, .56)), V((-.27, .24, .56))), .32, .5, .24, .10, .03)]
+    for z, h in ((0, .15), (-.30, .12)): k.box(.11, h, .055, .72 - abs(z) * .25, .245 - h / 2, z, 'black', bevel=.004)
     for s in (-1, 1): # screens
         a = [V((.40, .25, s * .50)), V((-.40, .25, s * .54)), V((-.44, .60, s * .86)), V((.44, .60, s * .82))]; k.rod(a, .013, seg=6, curve=False, closed=True); f = lambda u, v: a[0].lerp(a[1], u).lerp(a[3].lerp(a[2], u), v)
         for u in spread(6 if k.hi else 4, .14, .86): k.rod([f(u, 0), f(u, 1)], .0045, seg=4, curve=False)

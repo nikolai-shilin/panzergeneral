@@ -7,7 +7,7 @@ A battle is written down with a small set of types, and `lib/game/real.js` says 
 - **Soft attack** follows the weight of the shell, **initiative** the reach of the gun and how well the crew sees, **move** the speed across country, **fuel** the range.
 - **Cost** follows from the rest.
 
-The types that already were in the game keep their numbers: checked against the same articles, their order is right.
+The types that already were in the game keep their numbers: checked against the same articles, their order is right. One exception, changed on 1 January 2027: the 8.8 cm Flak 36 had the same hard attack as the 7.5 cm Pak 40. Its shell goes through more (about 110 mm at 500 m), so it now has **15** (13) and costs **270** (260); the 30 battles this tipped were evened out again. The last column and the numbers in brackets below show what was before.
 
 | Vehicle | Armour, gun, speed, range of the real one | Cost | Move | Init. | Soft | Hard | Air | Def. | Fuel | Before, as | Article |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

@@ -24,7 +24,7 @@ def cap(k, r, a, l): k.lathe([(0, -.10), (r, -.10), (r, a), (r * .86, a + l * .5
 def wheel(k, r, w, kind='holes', rim=None, lugs=24, z=.7, y=None, x=0):
     """a pair of wheels; kind: holes (pressed disc), wire, cast (solid tyre on a rim with ten strong spokes), disc (solid tyre, plain disc), wood"""
     k.to('wheel', fine=.012); rim = rim or r * .62
-    if kind in ('holes', 'wire'): rubber(k, r, w, rim, lugs); rim_(k, rim, w)
+    if kind in ('holes', 'wire', 'dish'): rubber(k, r, w, rim, lugs); rim_(k, rim, w)
     if kind == 'holes':
         n = 8
         k.sheet(circle(rim - .016, 28), [circle(rim * .15, 9, rim * .66 * math.cos(a), rim * .66 * math.sin(a)) for a in T.ring(n)], .016, bevel=.004, at=X((0, 0, .015))); k.lathe([(0, -.01), (rim * .46, -.01), (rim * .46, .02), (rim * .40, .045), (0, .05)], 'z', 0, 0, .02, seg=22); T.nuts(k, 6, rim * .34, .072, .011, .014); cap(k, r * .15, .06, .06)
@@ -37,6 +37,14 @@ def wheel(k, r, w, kind='holes', rim=None, lugs=24, z=.7, y=None, x=0):
         h = w / 2; q = r - .045; k.lathe([(q, -h), (r - .008, -h), (r, -h * .8), (r, h * .8), (r - .008, h), (q, h)], 'z', 0, 0, 0, 'rubber', seg=36); k.lathe([(q + .004, -h * 1.04), (q - .02, -h * 1.04), (q - .03, -h * .7), (q - .034, 0), (q - .03, h * .7), (q - .02, h * 1.04), (q + .004, h * 1.04)], 'z', 0, 0, 0, seg=36)
         for a in T.ring({'star': 12, 'six': 6}.get(kind, 10)): k.loft([[V((x, y * f, z * g)) for y, z in rounded([(.032, .026), (-.032, .026), (-.032, -.026), (.032, -.026)], .012, 2)] for x, f, g in (((r * .18, 1.6, 1.4), (r * .34, 1.9, 1.3), (q - .07, 1.0, 1.1), (q - .015, 1.5, 1.2)) if kind == 'star' else ((r * .18, 1.5, 1.3), (r * .32, .95, 1), (q - .06, .9, 1), (q - .015, 1.7, 1.2)))], at=Matrix.Rotation(a, 4, 'Z'), angle=40)
         cap(k, r * .22, .06, .09)
+    if kind == 'dish': # a plain pressed disc with one slot for the valve and a long hub
+        k.sheet(circle(rim - .012, 32), [[(x * 1.0, y - rim * .72) for x, y in rounded([(-.014, -.028), (.014, -.028), (.014, .028), (-.014, .028)], .013, 3)]], .014, bevel=.003, at=X((0, 0, .01))); k.lathe([(rim - .05, .012), (rim - .03, .034), (rim - .012, .040), (rim - .004, .020)], 'z', 0, 0, 0, seg=32); k.lathe([(0, .0), (rim * .40, .01), (rim * .38, .022), (rim * .24, .030), (rim * .22, .10), (rim * .19, .115), (rim * .19, .135), (0, .140)], 'z', 0, 0, 0, seg=24); T.nuts(k, 6, rim * .31, .026, .011, .016)
+    if kind == 'alloy': # the light howitzer's cast wheel: a flat dome, twelve broad hollow spokes, a window between each two at the rim
+        h = w / 2; q = r - .045; k.lathe([(q, -h), (r - .010, -h), (r, -h * .75), (r, h * .75), (r - .010, h), (q, h)], 'z', 0, 0, 0, 'rubber', seg=40); k.lathe([(q + .004, -h * 1.02), (q - .022, -h * 1.02), (q - .034, -h * .6), (q - .036, h * .6), (q - .022, h * 1.02), (q + .004, h * 1.02)], 'z', 0, 0, 0, seg=40)
+        W = lambda a: [(x * math.cos(a) - y * math.sin(a), x * math.sin(a) + y * math.cos(a)) for x, y in rounded([(r * .69, .026), (r * .69, -.026), (r * .87, -.052), (r * .87, .052)], .020, 3)]
+        k.sheet(circle(q - .015, 48), [W((i + .5) * PI / 6) for i in range(12)], .016, bevel=.004)
+        for a in T.ring(12): k.loft([[V((x, y * f, z * g - .004)) for y, z in rounded([(.036, .036), (-.036, .036), (-.046, -.008), (.046, -.008)], .014, 2)] for x, f, g in ((r * .36, 1.0, 1.25), (r * .60, .95, 1.1), (q - .06, .95, 1.0), (q - .02, 1.15, .8))], at=Matrix.Rotation(a, 4, 'Z'), angle=45)
+        k.lathe([(r * .44, -.02), (r * .44, .012), (r * .41, .046), (r * .36, .056), (r * .12, .070), (0, .070)], 'z', 0, 0, 0, seg=36); k.lathe([(.075, .06), (.075, .080), (.055, .088), (.050, .135), (.034, .142), (0, .142)], 'z', 0, 0, 0, seg=18); T.nuts(k, 6, .030, .138, .008, .010)
     if kind == 'disc':
         h = w / 2; q = r - .06; k.lathe([(q, -h), (r - .012, -h), (r, -h * .7), (r, h * .7), (r - .012, h), (q, h)], 'z', 0, 0, 0, 'rubber', seg=36); k.lathe([(0, -.03), (q, -.03), (q + .006, -h * .9), (q + .006, h * .9), (q - .02, h * .9), (q - .035, .01), (r * .55, -.012), (r * .34, .02), (r * .27, .055), (0, .06)], 'z', 0, 0, 0, seg=36); T.nuts(k, 12, r * .68, .004, .012, .014); cap(k, r * .2, .07, .10)
     if kind == 'wood':
@@ -271,11 +279,43 @@ def m2a1(k):
 
 
 def lefh(k, late=True):
-    y = wheel(k, .60, .13, 'star', z=.86); axle(k, y, .86, .07, w=.44, h=.20); trails(k, 3.0, .58, y + .03, .080, box=True, spade=.46); cheeks(k, .66, 1.16, .18, -.34, .32, .022); t = .26; G = lay(-.05, 1.12, t)
-    barrel(k, G, t, [(.140, 0), (.140, .60), (.120, .66), (.104, .74), (.082, 2.20 if late else 2.36)] + ([] if late else [(.088, 2.37), (.088, 2.44)]), .0525, (.46, .36, .32), 'baffles' if late else None); cradle(k, G, -.25, 1.30, -.13, .27, .12); tubes(k, G, -.20, 1.50, .235, .088); tubes(k, G, -.15, 1.30, -.24, .084); bands(k, G, (.45, 1.10), -.33, .33, .27, .03); guard(k, G, .50, .20, .0)
-    a = lambda y_: .44 - (y_ - .74) * .40
-    for s in (-1, 1): sheet(k, [(a(b), b, s * c) for c, b in [(.24, .74), (.62, .74), (.62, 1.54), (.56, 1.64), (.46, 1.69), (.24, 1.69)]], (1, .4, 0), both=False); sheet(k, [(a(.74), .74, s * .62), (a(.74) - .16, .74, s * .98), (a(1.38) - .15, 1.38, s * .95), (a(1.54), 1.54, s * .62)], (1, .4, s * .4), both=False); k.rod([(a(1.1) - .02, 1.1, s * .56), (-.1, .72, s * .36)], .02, seg=6); [k.cyl('z', .014, .10, a(1.18) + .014, 1.18, s * q, seg=8) for q in (.32, .54)]; k.cyl('y', .058, .58, .18, 1.0, s * .27, seg=16)
-    sheet(k, [(a(1.44), 1.44, .24), (a(1.44), 1.44, -.24), (a(1.69), 1.69, -.24), (a(1.69), 1.69, .24)], (1, .4, 0), both=False, holes=False); sheet(k, [(.42, .73, .62), (.42, .73, -.62), (.42, .28, -.54), (.42, .28, .54)], (1, 0, 0), both=False); sight(k, -.10, 1.48, -.30); handwheel(k, -.34, 1.02, -.34, .14); handwheel(k, -.34, 1.02, .34, .14); ammo(k, -1.9, 1.75, .058, .68, n=4); return info(muzzle=[2.60 if late else 2.30, 1.84 if late else 1.76, 0], views=[(.72, .24, 9, 0, .8), (2.5, .4, 9, 0, .8), (0, .1, 7, 0, .9), (1.57, .05, 9, 0, .8)])
+    """the 10.5 cm leFH 18 over two angled photographs and one from the side; late: the 18M with its muzzle brake"""
+    y = wheel(k, .65, .11, 'alloy', z=.85); axle(k, y, .85, .06, w=.34, h=.16); trails(k, 3.2, .80, y - .07, .098, box=True, z0=.30, spade=.46)
+    for s in (-1, 1): k.box(.30, .30, .16, -.02, y - .03, s * .34, bevel=.02); k.cyl('y', .05, .40, -.05, y - .05, s * .30, seg=14)
+    # the upper carriage turns on the pivot; the gun lies in it on its trunnions
+    k.lathe([(.24, 0), (.26, .03), (.26, .09), (.20, .11), (0, .11)], 'y', .0, y + .05, 0, seg=24)
+    for s in (-1, 1): k.prism(rounded([(-.34, .74), (.20, .74), (.14, .92), (.06, 1.04), (-.06, 1.04), (-.20, .94)], .05), s * .185 - .02, s * .185 + .02, bevel=.01); k.cyl('z', .060, .05, 0, .98, s * .215, seg=18); k.bolts((-.28, .79, s * .205), (.14, .79, s * .205), 5, (0, 0, s), .012)
+    t = .20; G = lay(0, .98, t) @ X((-.40, .236, 0))
+    barrel(k, G, t, [(.105, 0), (.105, .88), (.088, .92), (.084, 1.34), (.078, 1.37), (.075, 1.90), (.068, 1.94), (.066, 2.28 if late else 2.30)] + ([] if late else [(.072, 2.32), (.072, 2.45)]), .0525, (.42, .27, .25), 'baffles' if late else None)
+    tubes(k, G, 0, 1.46, .225, .060); k.to(k.group, move=None)
+    # cradle: an open trough far out behind for the recoiling breech, closed in front, the buffer's head beyond it
+    for s in (-1, 1): k.loft([[V((x, yy, s * (.085 + d))) for d, yy in ((0, -h0), (0, -.145), (.03, -.145), (.03, -h0))] for x, h0 in ((-1.10, -.30 * -1 + .02), (-.3, .36), (.5, .36))], at=G, bevel=.005, angle=25); k.box(1.62, .016, .07, -.30, -.140, s * .10, at=G, bevel=.004); rivets(k, G @ V((-1.02, -.29, s * .115)), G @ V((.3, -.30, s * .115)), .12, n=G.to_3x3() @ V((0, 0, s)), both=False)
+    k.box(1.5, .016, .20, -.30, -.345, 0, at=G, bevel=.004); k.box(.05, .20, .24, -1.09, -.24, 0, at=G, bevel=.008)
+    k.loft([[V((x, yy, c)) for c, yy in ((-.115, -.14), (-.115, -h0 + .03), (-.08, -h0), (.08, -h0), (.115, -h0 + .03), (.115, -.14))] for x, h0 in ((.3, .345), (1.0, .315), (1.52, .285))], at=G, bevel=.008, angle=25); [rivets(k, G @ V((.5, -yy, s * .116)), G @ V((1.48, -yy + .01, s * .116)), .09, n=G.to_3x3() @ V((0, 0, s)), both=False) for s in (-1, 1) for yy in (.165, .275)]
+    k.lathe([(0, 1.45), (.068, 1.45), (.068, 1.58), (.062, 1.60), (.062, 1.72), (.050, 1.755), (0, 1.755)], 'x', 0, -.205, 0, seg=24, at=G); k.lathe([(.022, 1.75), (.030, 1.755), (.030, 1.785), (.016, 1.79), (0, 1.77)], 'x', 0, -.205, 0, 'steel', seg=14, at=G); k.box(.20, .05, .22, 1.30, -.115, 0, at=G, bevel=.008); [k.cyl('y', .014, .03, 1.23 + i * .07, -.08, s * .075, 'steel', seg=8, at=G) for i in range(3) for s in (-1, 1)]
+    for s in (-1, 1): k.rod([G @ V(p) for p in ((1.16, -.24, s * .128), (1.16, -.06, s * .135), (1.13, .06, s * .125), (1.09, .165, s * .075), (1.09, .19, s * .055))], .015, seg=8); k.box(.10, .14, .016, 1.16, -.21, s * .124, at=G, bevel=.004)
+    k.box(.05, .03, .16, 1.09, .165, 0, at=G, bevel=.006); guard(k, G, .42, .17, .0)
+    for s in (-1, 1): k.lathe([(0, .62), (.062, .62), (.062, 1.16), (.052, 1.20), (0, 1.21)], 'y', -.14, 0, s * .30, seg=18); k.rod([(-.14, 1.20, s * .30), (-.06, 1.24, s * .23)], .018, 'steel', seg=8)
+    # the shield: one leaning middle plate with the gun's arch, two wings folded far back, and the apron with its flap
+    cs, sn = .941, .339; P = Matrix(((0, -sn, cs, .358), (0, cs, sn, .605), (-1, 0, 0, 0), (0, 0, 0, 1))); q = lambda z, yy: (z, (yy - .605) / cs)
+    half = [(.0, 1.795), (.07, 1.787), (.14, 1.765), (.21, 1.735), (.28, 1.722), (.36, 1.718), (.445, 1.712), (.475, 1.03), (.472, 1.012), (.40, 1.012), (.365, 1.005), (.345, .985), (.338, .955), (.345, .90), (.372, .76), (.374, .70), (.355, .66), (.315, .605)]
+    hole = [(.0, 1.715), (.035, 1.706), (.062, 1.682), (.082, 1.64), (.095, 1.58), (.145, .765), (.14, .755)]
+    out = lambda h: [q(*p) for p in h] + [q(-z, yy) for z, yy in reversed(h) if z]
+    win = [[q(z, yy) for z, yy in ((.30, 1.42), (.30, 1.62), (.43, 1.62), (.445, 1.42))]] # the layer's window, on the left, its lid up
+    k.sheet(out(half), [out(hole)] + win, .010, bevel=.003, at=P)
+    N = P.to_3x3() @ V((0, 0, 1)); at = lambda z, yy, o=.005: P @ V((*q(z, yy), o))
+    for s in (-1, 1):
+        for a, b, n in (((.06, 1.76), (.42, 1.69), 7), ((.11, 1.60), (.165, .80), 12), ((.45, 1.66), (.455, 1.05), 7)): rivets(k, at(-s * a[0], a[1]), at(-s * b[0], b[1]), .07, n=N, both=False)
+        f, g = V((-.01, 1.712, s * .445)), V((.215, 1.012, s * .475)); w = V((-.34, 1.60, s * .635)); u = (g - f).normalized(); n = (g - f).cross(w - f).normalized(); n = n if n.z * s > 0 else -n; c = u.cross(n); c = c if c.z * s > 0 else -c; m = Matrix((((c.x, -u.x, 0, f.x)), (c.y, -u.y, 0, f.y), (c.z, -u.z, 0, f.z), (0, 0, 0, 1))); nn = V((m[0][0], m[1][0], m[2][0])).cross(V((m[0][1], m[1][1], m[2][1]))); m = Matrix(((m[0][0], m[0][1], nn.x, f.x), (m[1][0], m[1][1], nn.y, f.y), (m[2][0], m[2][1], nn.z, f.z), (0, 0, 0, 1))); inv = m.inverted()
+        W = [(-.01, 1.712, .445), (-.19, 1.705, .535), (-.30, 1.69, .59), (-.345, 1.65, .622), (-.345, 1.58, .635), (-.28, 1.47, .62), (-.10, 1.30, .575), (.01, 1.15, .555), (.04, 1.07, .55), (.09, 1.025, .538), (.215, 1.012, .475)]; L = [(inv @ V((a, b, s * d))).xy for a, b, d in W]; k.sheet([(p.x, p.y) for p in L], [], .010, bevel=.003, at=m)
+        o = nn if nn.z * s > 0 or nn.x > 0 else -nn
+        for a, b in (((-.03, 1.66, .46), (-.28, 1.64, .60)), ((.03, 1.13, .535), (-.10, 1.33, .57))): e = [m @ V(((inv @ V((x_, y_, s * z_))).x, (inv @ V((x_, y_, s * z_))).y, 0)) + o * .005 for x_, y_, z_ in (a, b)]; rivets(k, *e, .08, n=o, both=False)
+        k.rod([(-.10, .78, s * .26), (.10, 1.24, s * .33)], .018, seg=6); k.rod([(.02, .72, s * .36), (.28, .76, s * .33)], .018, seg=6)
+    k.sheet([(-.07, 0), (.07, 0), (.065, .19), (-.065, .19)], [], .008, bevel=.002, at=Matrix(((0, .97, .24, .0), (0, -.24, .97, 1.625), (1, 0, 0, -.37), (0, 0, 0, 1)))) # the lid
+    a, b = at(.36, 1.42, .06), at(.36, 1.05, .06); a.z, b.z = .355, .355; d = b - a; k.lathe([(0, 0), (.055, 0), (.055, d.length), (0, d.length)], 'x', 0, 0, 0, seg=18, at=X(a) @ Matrix.Rotation(math.atan2(d.y, d.x), 4, 'Z')); k.lathe([(.056, .02), (.060, .024), (.060, .05), (.056, .054)], 'x', 0, 0, 0, seg=18, at=X(a) @ Matrix.Rotation(math.atan2(d.y, d.x), 4, 'Z'))
+    sheet(k, [(.20, .60, .46), (.20, .60, -.46), (.24, .40, -.53), (.24, .40, .53)], (1, .2, 0), both=False); sheet(k, [(.245, .39, .53), (.245, .39, -.53), (.42, .14, -.53), (.42, .14, .53)], (1, .7, 0), both=False, holes=False); [k.cyl('z', .012, .10, .25, .395, z, 'steel', seg=8) for z in (-.44, 0, .44)]
+    sight(k, -.16, 1.50, -.34); handwheel(k, -.30, .96, -.36, .13); handwheel(k, -.34, .90, .36, .12); k.box(.14, .16, .10, -.16, .92, -.27, bevel=.02); k.box(.12, .14, .10, -.20, .90, .27, bevel=.02)
+    ammo(k, -1.9, 1.75, .058, .68, n=4); m = G @ V((2.72 if late else 2.45, 0, 0)); return info(muzzle=[m.x, m.y, 0], size=1536, views=[(.72, .24, 9, 0, .8), (2.5, .4, 9, 0, .8), (0, .1, 7, 0, .9), (1.57, .05, 9, 0, .8)])
 
 
 def lefh_early(k): return lefh(k, False)
@@ -327,17 +367,28 @@ def gun75(k): # the French field gun of 1897, which half of Europe still used
 
 # ---- 15 cm Nebelwerfer 41
 def werfer(k):
-    y = wheel(k, .37, .14, 'holes', lugs=24, z=.64); axle(k, y, .64, .04, w=.34, h=.16); trails(k, 2.0, .42, y + .05, .048, spade=.32); [k.rod([(.14, .43, s * .30), (.72, .13, s * .05)], .034, seg=12) for s in (-1, 1)]; k.rod([(.43, .28, .17), (.43, .28, -.17)], .016, seg=8); k.lathe([(0, 0), (.16, 0), (.16, .02), (.07, .06), (.05, .16), (0, .16)], 'y', .76, 0, 0, seg=20); k.box(.46, .10, .52, .02, .46, 0, bevel=.02)
-    for s in (-1, 1): k.prism(rounded([(-.24, .46), (.26, .46), (.08, .98), (-.08, .98)], .04), s * .335 - .014, s * .335 + .014, bevel=.008); k.cyl('z', .06, .05, 0, .95, s * .345, seg=18); k.rod([(.30, .42, s * .24), (.06, .80, s * .335)], .018, seg=6)
-    t = .55; G = lay(0, .98, t); P = [(math.cos(a + PI / 6) * .198, math.sin(a + PI / 6) * .198) for a in T.ring(6)]
+    """the 15 cm Nebelwerfer 41 over photographs from the front and the side: six tubes that reach far forward of their trunnions, on the light carriage of the 3.7 cm gun"""
+    y = wheel(k, .40, .145, 'dish', rim=.285, lugs=26, z=.62); axle(k, y, .62, .035, w=.20, h=.10); trails(k, 2.0, .42, y + .03, .046, spade=.32)
+    # the stand in front: a flat round foot on two arms
+    k.lathe([(0, 0), (.19, 0), (.20, .012), (.19, .030), (.12, .038), (.05, .055), (0, .055)], 'y', .98, 0, 0, seg=28); k.cyl('z', .020, .22, .95, .075, 0, seg=12); [k.rod([(.34, .40, s * .30), (.94, .075, s * .09)], .034, seg=12) for s in (-1, 1)]; [k.box(.05, .07, .014, .95, .06, s * .04, bevel=.003) for s in (-1, 1)]
+    # the carriage: a hollow beam across with two slots, a deck, a stay on each side
+    k.sheet(rounded([(-.34, -.065), (.34, -.065), (.36, .065), (-.36, .065)], .02), [rounded([(s * .14 - .07, -.022), (s * .14 + .07, -.022), (s * .14 + .07, .022), (s * .14 - .07, .022)], .02, 3) for s in (-1, 1)], .014, bevel=.003, at=X((.34, .44, 0)) @ Matrix.Rotation(PI / 2, 4, 'Y')); k.box(.50, .016, .66, .10, .50, 0, bevel=.004); [k.box(.46, .12, .014, .11, .44, s * .32, bevel=.004) for s in (-1, 1)]; k.cyl('z', .028, .74, .30, .545, 0, seg=14); [k.lathe([(0, -.03), (.05, -.03), (.05, .03), (0, .03)], 'z', .34, .41, s * .37, seg=16) for s in (-1, 1)]
+    for s in (-1, 1): k.sheet(rounded([(-.30, .50), (.20, .50), (.02, 1.02), (-.12, 1.02)], .03), [rounded([(-.17, .57), (.06, .57), (-.02, .84), (-.09, .84)], .02)], .018, bevel=.004, at=X((0, 0, s * .345))); k.box(.05, .012, .05, -.05, .78, s * .345, bevel=.003); k.cyl('z', .055, .06, -.05, .97, s * .36, seg=18); k.rod([(.20, .53, s * .345), (.0, 1.0, s * .345)], .020, seg=8)
+    t = .55; G = lay(-.05, .97, t); P = [(math.cos(a + PI / 6) * .188, math.sin(a + PI / 6) * .188) for a in T.ring(6)]
     for b, c in P:
-        k.lathe([(.088, -.52), (.094, -.51), (.094, -.46), (.089, -.45), (.089, .74), (.094, .75), (.094, .79), (.088, .80), (.081, .80), (.081, .30), (0, .30)], 'x', 0, b, c, seg=22, at=G); k.lathe([(0, -.28), (.081, -.28), (.081, -.52), (.088, -.52)], 'x', 0, b, c, 'dark', seg=16, at=G); k.cyl('x', .078, .004, .36, b, c, 'black', seg=14, at=G, bevel=0)
-        k.box(.08, .03, .035, -.42, b * 1.5, c * 1.5, 'steel', at=G, bevel=.006)
-    for x in (-.30, .10, .56): k.lathe([(.292, -.022), (.306, -.022), (.306, .022), (.292, .022)], 'x', x, 0, 0, 'steel', seg=32, at=G); k.cyl('x', .11, .03, x, 0, 0, seg=16, at=G)
-    k.box(.28, .10, .62, .0, -.30, 0, at=G, bevel=.015); handwheel(k, -.14, .80, -.42, .10); handwheel(k, -.26, .66, -.36, .09, 'x'); sight(k, -.08, 1.04, -.40)
+        k.lathe([(.0795, -.33), (.088, -.33), (.088, -.28), (.084, -.27), (.084, .97), (.0795, .97), (.0795, .20), (0, .20)], 'x', 0, b, c, seg=26, at=G); k.cyl('x', .078, .004, .24, b, c, 'black', seg=16, at=G, bevel=0); k.cyl('x', .079, .006, -.30, b, c, 'dark', seg=18, at=G, bevel=0)
+        for a in (PI / 2, PI * 7 / 6, PI * 11 / 6): k.box(.72, .010, .006, .60, b + .074 * math.sin(a), c + .074 * math.cos(a), 'steel', at=G, bevel=0) # the three rails inside
+        n = V((0, b, c)).normalized(); [k.cyl('y', .006, .010, 0, 0, 0, 'steel', seg=6, at=G @ X((x, b + n.y * .084, c + n.z * .084)) @ V((0, 1, 0)).rotation_difference(n).to_matrix().to_4x4()) for x in (.45, .62, .79, .93)] if k.hi else 0
+        k.rod([G @ V((-.30, b + n.y * .05, c + n.z * .05)), G @ V((-.40, b + n.y * .07, c + n.z * .07))], .010, 'steel', seg=6); k.box(.05, .03, .04, -.34, b + n.y * .085, c + n.z * .085, 'steel', at=G, bevel=.006)
+    H = [(math.cos(a) * r, math.sin(a) * r) for a, r in [(i * PI / 18, .289 if i % 6 == 3 else .285 if i % 6 in (2, 4) else .274 if i % 6 else .264) for i in range(36)]]
+    for x in (.34, -.12): k.sheet([(c, b) for b, c in [(q[1], q[0]) for q in H]], [circle(.083, 20, c, b) for b, c in P], .014, bevel=.003, at=G @ X((x, 0, 0)) @ Matrix.Rotation(-PI / 2, 4, 'Y'))
+    for s in (-1, 1): k.box(.30, .20, .05, -.06, .0, s * .292, at=G, bevel=.012)
+    # the box that holds the wires for the electric firing, its leads to the tubes
+    k.box(.30, .24, .11, -.13, .02, -.355, at=G, bevel=.014); k.box(.24, .18, .006, -.13, .02, -.413, at=G, bevel=.002); [k.rod([G @ V((-.02 + i * .03, .14, -.34)), G @ V((.10, .20 + i * .03, -.25 + i * .05)), G @ V((-.20, .27, -.12 + i * .10))], .007, 'dark', seg=5) for i in range(3)]
+    k.prism([(-.05 + r * math.cos(a), .97 + r * math.sin(a)) for r, q in ((.42, 1), (.36, -1)) for a in [math.radians(x) for x in range(-130, -64, 8)][::q]], -.016, .016, 'steel', bevel=.003); handwheel(k, -.22, .66, -.42, .09); handwheel(k, -.28, .56, -.40, .08, 'x'); sight(k, -.14, 1.16, -.45); k.rod([(-.14, 1.12, -.45), (-.14, .97, -.44), (-.05, .97, -.38)], .014, 'steel', seg=6)
     for i in range(3): k.crate(-1.45, i * .22, 1.2, 1.15, .22, .42, yaw=.04 * (1 - i))
     for i in range(4): m = X((-1.95 + (i % 2) * .05, .08, .55 + i * .19 - .35)); k.lathe([(0, 0), (.055, 0), (.074, .05), (.074, .60), (.076, .62), (.076, .80), (.05, .92), (.015, .98), (0, .98)], 'x', 0, 0, 0, 'shot', seg=16, at=m @ X((-.4, 0, 0))); k.lathe([(.0765, .64), (.0765, .67)], 'x', 0, 0, 0, 'yellow', seg=16, at=m @ X((-.4, 0, 0)))
-    return info(muzzle=[.70, 1.40, 0], views=[(.72, .24, 6.5, -.3, .7), (2.5, .4, 6.5, -.3, .7), (0, .1, 5, 0, .8), (1.57, .05, 6.5, -.3, .7)])
+    return info(muzzle=[.78, 1.48, 0], views=[(.72, .24, 6.5, -.3, .7), (2.5, .4, 6.5, -.3, .7), (0, .1, 5, 0, .8), (1.57, .05, 6.5, -.3, .7)])
 
 
 # ---- 8.8 cm Flak on its cross
@@ -348,15 +399,27 @@ def flak88(k):
     k.lathe([(.52, .24), (.55, .30), (.55, .48), (.48, .54), (.40, .58), (.30, .92), (.34, .98), (.34, 1.06), (0, 1.06)], 'y', 0, 0, 0, seg=32); [k.box(.18, .36, .022, .39, .70, 0, at=Matrix.Rotation(a, 4, 'Y'), rz=.25, bevel=.006) for a in T.ring(8)]; [k.bolts((.51 * math.cos(a), .52, .51 * math.sin(a)), (.51 * math.cos(a), .52, .51 * math.sin(a)), 1, (0, 1, 0), .014) for a in T.ring(16)]
     ammo(k, -1.75, 1.7, .052, .94, n=3, spent=0); k.crate(-.9, 0, -1.65, 1.05, .28, .42, yaw=.1)
     k.to('main', 'turret'); k.lathe([(.37, .0), (.40, .03), (.40, .12), (.30, .14), (0, .14)], 'y', 0, 0, 0, seg=30)
-    for s in (-1, 1): k.prism(rounded([(-.52, .06), (.42, .06), (.36, .34), (.12, .86), (-.14, .86), (-.48, .44)], .05), s * .27 - .035, s * .27 + .035, bevel=.014); k.cyl('z', .10, .06, -.02, .74, s * .32, seg=22); k.bolts((-.40, .14, s * .306), (.32, .14, s * .306), 7, (0, 0, s), .013); k.lathe([(0, -.30), (.075, -.30), (.078, -.27), (.078, .60), (.055, .66), (.03, .67), (.03, .86), (0, .86)], 'x', .10, .34, s * .40, seg=20)
-    t = .14; G = lay(-.15, .74, t); barrel(k, G, t, [(.150, 0), (.150, .90), (.134, .94), (.128, 1.70), (.112, 1.74), (.104, 2.90), (.088, 2.94), (.066, 4.28), (.072, 4.30), (.072, 4.40)], .044, (.60, .40, .38)); cradle(k, G, -.45, 1.75, -.14, .32, .14); tubes(k, G, -.10, 1.85, .245, .098); tubes(k, G, .0, 1.45, -.265, .092); bands(k, G, (.25, .95, 1.55), -.36, .345, .30, .032); guard(k, G, .75, .23, .0)
-    # the shield that ground troops asked for: two tall leaves with a slot between, wings folded back
-    f = lambda y_: .98 - (y_ + .14) * .24
-    for s in (-1, 1): sheet(k, [(f(-.14), -.14, s * .20), (f(-.14), -.14, s * .88), (f(1.38), 1.38, s * .58), (f(1.38), 1.38, s * .20)], (1, .24, 0), t=.011, both=False); sheet(k, [(f(-.14), -.14, s * .88), (f(-.14) - .44, -.14, s * 1.10), (f(1.05) - .38, 1.05, s * .86), (f(1.08), 1.08, s * .645)], (1, .2, s * 1.6), t=.011, both=False); k.rod([(.30, .30, s * .30), (f(.4) - .03, .42, s * .42)], .026, seg=8); k.rod([(.30, .70, s * .28), (f(.9) - .03, .92, s * .36)], .022, seg=8); [k.box(.03, .05, .09, f(q) + .014, q, s * .80 * (1 - q * .12), 'steel', bevel=.006) for q in (.1, .75)]
-    sheet(k, [(f(-.14), -.14, .20), (f(-.14), -.14, -.20), (f(.30), .30, -.20), (f(.30), .30, .20)], (1, .24, 0), t=.011, both=False, holes=False)
-    handwheel(k, -.42, .52, .46, .16); handwheel(k, -.06, .40, .48, .14); k.box(.16, .22, .10, -.28, .50, .38, bevel=.02); k.box(.14, .18, .10, -.06, .44, .38, bevel=.02); sight(k, -.30, .98, .40)
+    for s in (-1, 1): k.prism(rounded([(-.52, .06), (.42, .06), (.40, .40), (.20, .62), (.06, 1.03), (-.26, 1.03), (-.36, .66), (-.50, .44)], .05), s * .27 - .035, s * .27 + .035, bevel=.014); k.cyl('z', .10, .06, -.10, .92, s * .32, seg=22); k.bolts((-.40, .14, s * .306), (.32, .14, s * .306), 7, (0, 0, s), .013)
+    # the two spring cylinders that balance the gun lie side by side under it and stick out through the shield
+    for s in (-1, 1): k.lathe([(0, .36), (.085, .36), (.094, .40), (.094, 1.02), (.090, 1.04), (.090, 1.47), (.078, 1.50), (0, 1.50)], 'x', 0, .525, s * .16, seg=24); k.lathe([(.095, 1.02), (.100, 1.025), (.100, 1.06), (.091, 1.07)], 'x', 0, .525, s * .16, seg=24); k.box(.12, .22, .12, .36, .50, s * .16, bevel=.02); k.rod([(.34, .56, s * .16), (-.02, .66, s * .10)], .022, 'steel', seg=8)
+    k.prism([(-.10 + r * math.cos(a), .92 + r * math.sin(a)) for r, q in ((.62, 1), (.54, -1)) for a in [math.radians(x) for x in range(-160, -84, 8)][::q]], -.03, .03, 'steel', bevel=.004)
+    t = .06; G = lay(-.25, .911, t); barrel(k, G, t, [(.140, 0), (.140, .55), (.122, .60), (.114, 2.16), (.121, 2.17), (.121, 2.24), (.108, 2.25), (.096, 2.60), (.098, 2.61), (.098, 2.92), (.074, 2.95), (.062, 4.445)], .044, (.49, .40, .38)); cradle(k, G, -.45, 1.50, -.15, .30, .13); tubes(k, G, -.20, 1.46, .285, .108); tubes(k, G, .0, 1.86, -.245, .086)
+    k.box(.34, .07, .22, 1.42, -.135, 0, at=G, bevel=.01); [k.cyl('y', .016, .03, 1.32 + i * .10, -.09, s * .08, 'steel', seg=8, at=G) for i in range(3) for s in (-1, 1)]
+    for s in (-1, 1): k.rod([G @ V(p) for p in ((1.20, -.20, s * .135), (1.20, 0, s * .15), (1.20, .17, s * .135), (1.20, .30, s * .116))], .014, seg=8)
+    k.to(k.group); guard(k, G, .75, .23, .0)
+    # the shield of the ground troops: a leaning plate in two halves with a slot for the gun that widens round the spring cylinders, and a wing on each side
+    cs, sn = .967, .255; P = Matrix(((0, -sn, cs, 1.0), (0, cs, sn, -.235), (-1, 0, 0, 0), (0, 0, 0, 1))); at = lambda z, yy, o=.006: P @ V((-z, (yy + .235) / cs, o)); N = P.to_3x3() @ V((0, 0, 1))
+    half = [(.0, .83), (.93, .83), (.87, 2.41), (.25, 2.40), (.258, 2.04), (.222, 1.91), (.18, 1.83), (.17, 1.79), (.23, 1.755), (.275, 1.69), (.295, 1.59), (.275, 1.50), (.215, 1.43), (.14, 1.43), (.14, 1.365), (.112, 1.36), (.112, 1.18), (.0, 1.18)]; half = [(z, (yy - .825) / cs) for z, yy in half]
+    k.sheet(half[:] + [(-z, yy) for z, yy in reversed(half) if z], [], .012, bevel=.003, at=P); k.box(.004, .345, .006, 0, 0, 0, 'black', at=Matrix(((cs, -sn, 0, at(0, -.06).x), (sn, cs, 0, at(0, -.06).y), (0, 0, 1, 0), (0, 0, 0, 1))), bevel=0)
+    for z in (-.06, -.10, .06, .10): rivets(k, at(z, -.20), at(z, .09), .07, n=N, both=False)
+    for s in (-1, 1):
+        rivets(k, at(s * .33, .62), at(s * .33, -.10), .11, n=N, both=False); [k.box(.03, .07, .012, *at(s * z, 1.29, .015), bevel=.003) for z in (.36, .72)]
+        A, B, C, E = V((1.0, -.235, s * .955)), V((.444, -.18, s * 1.242)), V((.489, 1.34, s * .935)), V((.590, 1.347, s * .890)); n = (B - A).cross(E - A).normalized(); n = n if n.z * s > 0 else -n; slab(k, [A, B, C, E], .011, both=False, n=n, sink=.011, bevel=.003)
+        for q in (.03, .34, .62, .94): p = A.lerp(E, q); k.cyl('y', .012, .10, p.x - .004, p.y, p.z - s * .012, 'steel', seg=8); rivets(k, p + (B - A).normalized() * .03 + n * .003, p + (B - A).normalized() * .09 + n * .003, .05, n=n, both=False)
+        k.rod([(.34, .30, s * .30), (.93, .02, s * .52)], .024, seg=8); k.rod([(.16, .70, s * .31), (.68, .95, s * .62)], .022, seg=8)
+    handwheel(k, -.42, .52, .46, .16); handwheel(k, -.06, .40, .48, .14); k.box(.16, .22, .10, -.28, .50, .38, bevel=.02); k.box(.14, .18, .10, -.06, .44, .38, bevel=.02); sight(k, -.30, 1.10, .40)
     for s in (-1, 1): k.box(.46, .03, .30, -.48, .06, s * .60, bevel=.008); k.rod([(-.30, .02, s * .30), (-.40, .04, s * .58)], .03, seg=8); k.rod([(-.70, .07, s * .60), (-.86, .30, s * .60)], .02, seg=8); k.lathe([(0, .30), (.14, .30), (.16, .33), (.13, .345), (0, .335)], 'y', -.88, 0, s * .60, seg=18)
-    k.to('main', 'body'); return info(pivot=[0, 1.10, 0], muzzle=[4.20, 1.34, 0], size=1536, views=[(.72, .24, 11.5, .6, 1), (2.5, .4, 11.5, .6, 1), (0, .1, 9, 0, 1), (1.57, .05, 11.5, .6, 1)])
+    k.to('main', 'body'); return info(pivot=[0, 1.10, 0], muzzle=[4.19, 1.18, 0], size=1536, views=[(.72, .24, 11.5, .6, 1), (2.5, .4, 11.5, .6, 1), (0, .1, 9, 0, 1), (1.57, .05, 11.5, .6, 1)])
 
 
 def jack(k, m, x): k.lathe([(0, 0), (.19, 0), (.20, .02), (.10, .05), (.045, .07), (.030, .08), (.030, .22), (.062, .24), (.062, .56), (.04, .58), (0, .58)], 'y', x, 0, 0, seg=20, at=m); k.rod([m @ V((x - .09, .62, 0)), m @ V((x + .09, .62, 0))], .012, 'steel', seg=6); k.cyl('y', .014, .06, x, .60, 0, 'steel', seg=8, at=m)
