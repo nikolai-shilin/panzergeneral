@@ -34,6 +34,8 @@ MODELS = {
     **{i: ('german_planes', f) for i, f in dict(g_he111='he111', g_ju88='ju88', g_do17='do17', g_hs129='hs129', g_hs123='hs123', g_me262='me262').items()},
     **{i: ('german_planes2', f) for i, f in dict(g_109f='bf109f', g_190d='fw190d', g_me410='me410', g_ar234='ar234', g_do217='do217', g_fw189='fw189').items()},
     **{i: ('german_planes3', f) for i, f in dict(g_ju188='ju188', g_he177='he177', g_hs126='hs126', g_he162='he162', g_87g='ju87g', g_190f='fw190f').items()},
+    **{i: ('german_planes4', f) for i, f in dict(g_ju52='ju52', g_fi156='fi156', g_ta152='ta152', g_me163='me163', g_ar196='ar196', g_fw200='fw200').items()},
+    **{i: ('german8', f) for i, f in dict(g_karl='karl', g_nbfz='nbfz', g_emil='emil', g_flam2='flamm2', g_2521='drilling').items()}, 'g_221': ('cars', 'sd221'),
     **{i: ('german7', f) for i, f in dict(g_flam='flamm', g_stuig='stuig', g_38f='flak38t', g_2522='pakwagen', g_2341='kanone2341', g_lor='lorraine15').items()},
     **{i: ('german6', f) for i, f in dict(g_pz3n='pz3n', g_stuh='stuh', g_ost='ostwind', g_71='sd7', g_2343='kanone234', g_250='sd250').items()},
     'u_dd': ('ships', 'destroyer'), 'lcvp': ('ships', 'lcvp'),

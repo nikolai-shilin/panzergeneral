@@ -180,6 +180,18 @@ Every model is measured against these figures with `python tools/blender/sizes.p
 | He 177 (`g_he177`) | 20.40 |  | 31.44 |  | [Heinkel He 177](https://en.wikipedia.org/wiki/Heinkel_He_177_Greif) |
 | Hs 126 (`g_hs126`) | 10.85 |  | 14.50 |  | [Henschel Hs 126](https://en.wikipedia.org/wiki/Henschel_Hs_126) |
 | He 162 (`g_he162`) | 9.05 |  | 7.20 |  | [Heinkel He 162](https://en.wikipedia.org/wiki/Heinkel_He_162) |
+| Karl 60 cm (`g_karl`) | 11.15 |  | 3.16 | 4.38 | [Karl-Gerät](https://en.wikipedia.org/wiki/Karl-Ger%C3%A4t) |
+| Neubaufahrzeug (`g_nbfz`) | 6.60 |  | 2.90 | 2.90 | [Neubaufahrzeug](https://en.wikipedia.org/wiki/Neubaufahrzeug) |
+| Sturer Emil (`g_emil`) |  | 9.70 | 3.16 | 2.70 | [Sturer Emil](https://en.wikipedia.org/wiki/Sturer_Emil) |
+| Flammpanzer II (`g_flam2`) | 4.90 |  | 2.40 | 1.85 | [Panzer II](https://en.wikipedia.org/wiki/Panzer_II) |
+| Sd.Kfz. 221 (`g_221`) | 4.80 |  | 1.95 | 1.80 | [Leichter Panzerspähwagen](https://en.wikipedia.org/wiki/Leichter_Panzersp%C3%A4hwagen) |
+| Sd.Kfz. 251/21 (`g_2521`) | 5.80 |  | 2.10 |  | [Sd.Kfz. 251](https://en.wikipedia.org/wiki/Sd.Kfz._251) |
+| Ju 52 (`g_ju52`) | 18.90 |  | 29.25 |  | [Junkers Ju 52](https://en.wikipedia.org/wiki/Junkers_Ju_52) |
+| Fw 200 Condor (`g_fw200`) | 23.45 |  | 32.85 |  | [Focke-Wulf Fw 200](https://en.wikipedia.org/wiki/Focke-Wulf_Fw_200_Condor) |
+| Ar 196 (`g_ar196`) | 11.00 |  | 12.40 |  | [Arado Ar 196](https://en.wikipedia.org/wiki/Arado_Ar_196) |
+| Fi 156 Storch (`g_fi156`) | 9.90 |  | 14.25 |  | [Fieseler Fi 156](https://en.wikipedia.org/wiki/Fieseler_Fi_156_Storch) |
+| Ta 152 H (`g_ta152`) | 10.82 |  | 14.44 |  | [Focke-Wulf Ta 152](https://en.wikipedia.org/wiki/Focke-Wulf_Ta_152) |
+| Me 163 Komet (`g_me163`) | 5.70 |  | 9.30 |  | [Messerschmitt Me 163](https://en.wikipedia.org/wiki/Messerschmitt_Me_163_Komet) |
 
 ## What stays different, and why
 
@@ -192,3 +204,4 @@ Every model is measured against these figures with `python tools/blender/sizes.p
 - Towed guns stand ready to fire with the trails apart, so they are not as long as on the road. They were compared by barrel, shield and wheels.
 - The Spitfire is a Mk IX. The three-view drawing we have is a Mk V, whose nose is 35 cm shorter.
 - The StuIG 33B is measured with its mudguards and exhaust boxes, the Flakpanzer 38(t) with the room that reaches out behind its tracks; the Ju 188, He 177 and He 162 with the guns or the tube in the nose and tail.
+- Karl is drawn with its barrel raised, as for firing, so it stands higher than published; the Me 163 is measured with the small propeller in its nose; the Sd.Kfz. 221 with one wire lid of its turret folded up. The open hatch and the two flame drums make the Flammpanzer II 14 cm higher and 13 cm longer; the Sturer Emil comes out 27 cm longer than published, by its barrel and the hook at its back.
