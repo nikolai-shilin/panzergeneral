@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import { statSync } from 'node:fs';
 import * as THREE from 'three';
 import { groundDetail, Meadow } from '../lib/three/meadow.js';
-import { Ways } from '../lib/three/ways.js';
+import { Ways, ditches } from '../lib/three/ways.js';
+import { tree, growing, yearOf, inSeason } from '../lib/three/trees.js';
+import { SCENARIOS } from '../lib/game/data.js';
 import { Fields, seasonOf, PASTURE, WHEAT, STUBBLE, ROOTS, HAY, YOUNG } from '../lib/three/fields.js';
 
 test('the grain of the ground lights as much as it darkens, and repeats without a seam', () => {
@@ -37,4 +39,16 @@ test('grass near the camera: only what stands is drawn, and it stays right while
     m.update(x, z, 10); let want = 0; for (let i = 0; i < 900; i++) if (grows(m.at[i * 2], m.at[i * 2 + 1])) { want++; const s = m.slot[i]; assert.equal(m.own[s], i); assert.ok(Math.abs(M[s * 16 + 12] - m.at[i * 2]) < 1e-4 && Math.abs(M[s * 16 + 14] - m.at[i * 2 + 1]) < 1e-4); } else assert.equal(m.slot[i], -1);
     assert.equal(m.mesh.count, want); assert.ok(want > 300 && want < 900);
   }
+});
+test('the woods follow the date of a battle', () => {
+  const at = (id) => yearOf(SCENARIOS[id].sun, SCENARIOS[id].style, !!SCENARIOS[id].snow);
+  for (const [id, want] of [['prokhorovka', ''], ['omaha', ''], ['overloon', 'gold'], ['vyazma', 'gold'], ['goch', 'bare'], ['kvam', 'bare'], ['sedan', 'fresh'], ['bastogne', 'winter'], ['alamein', ''], ['cassino', '']]) assert.equal(at(id), want, id);
+  for (const id of Object.keys(SCENARIOS)) { const sc = SCENARIOS[id], list = inSeason(growing({ snow: !!sc.snow, style: sc.style, lat: sc.sun.lat }), at(id)); assert.ok(Math.abs(list.reduce((s, k) => s + k[1], 0) - 1) < 1e-9 && list.every((k) => /^#[0-9a-f]{6}$/.test(k[2]) && /^#[0-9a-f]{6}$/.test(k[3])), id); }
+  assert.notDeepEqual(tree('oak', 0, false, 'far', true).attributes.uv.array, tree('oak', 0, false, 'far').attributes.uv.array); assert.deepEqual(tree('spruce', 0, false, 'far', true).attributes.position.array, tree('spruce', 0, false, 'far').attributes.position.array);
+});
+test('the banks of an anti-tank ditch lie on the land, face up and leave roads free', () => {
+  const land = (x, z) => 0.1 * x + 0.05 * z, P = ditches([[[0, 0], [4, 1]]], land, () => true).attributes.position; let top = 0;
+  for (let i = 0; i < P.count; i++) { const h = P.getY(i) - land(P.getX(i), P.getZ(i)); assert.ok(h > -0.2 && h < 0.5, String(h)); top = Math.max(top, h); } assert.ok(top > 0.15);
+  let up = 0; for (let i = 0; i < P.count; i += 3) { const [a, b, c] = [0, 1, 2].map((k) => new THREE.Vector3().fromBufferAttribute(P, i + k)); if (b.sub(a).cross(c.sub(a)).y > 0) up++; } assert.equal(up, P.count / 3);
+  const Q = ditches([[[0, 0], [4, 1]]], land, () => false).attributes.position; for (let i = 0; i < Q.count; i++) assert.ok(Q.getY(i) - land(Q.getX(i), Q.getZ(i)) < 0.001); assert.equal(ditches([], land, () => true), null);
 });
