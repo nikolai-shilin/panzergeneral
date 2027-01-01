@@ -7,8 +7,8 @@ sgn = lambda v: 1 if v >= 0 else -1
 
 
 # ---- wheels
-def wheels(k, r, front, rear, w=.2, gauge=.8, rims=.27, holes=6, drive=True, block=26, dual=True):
-    """front: the places of the steered axles, rear: of the driven ones, on double tyres"""
+def wheels(k, r, front, rear, w=.2, gauge=.8, rims=.27, holes=6, drive=True, block=26, dual=True, small=False):
+    """front: the places of the steered axles, rear: of the driven ones, on double tyres; small: a deep disc with small holes near its rim"""
     def tyre(z, lugs=True):
         h = w / 2; k.lathe([(rims - .01, -h * .62), (rims + .03, -h * .78), (r * .8, -h), (r * .93, -h * .92), (r * .985, -h * .7), (r, -h * .3), (r, h * .3), (r * .985, h * .7), (r * .93, h * .92), (r * .8, h), (rims + .03, h * .78), (rims - .01, h * .62)], 'z', 0, 0, z, 'rubber', seg=30, angle=60)
         n = block if k.hi or lugs else 0
@@ -18,7 +18,7 @@ def wheels(k, r, front, rear, w=.2, gauge=.8, rims=.27, holes=6, drive=True, blo
     def disc(z, bow): # the pressed disc with its openings, the rim round it, the hub and nuts
         k.lathe([(rims + .018, w * .36), (rims, w * .37), (rims - .012, w * .3), (rims - .02, w * .1), (rims - .02, -w * .3), (rims, -w * .36)], 'z', 0, 0, z, seg=26)
         a, b = z + w * .12, z + w * .12 + bow; f = lambda q: a + (b - a) * smooth(rims - q, .0, rims * .5); ring = [rims - .015, rims * .84, rims * .72, rims * .6, rims * .48]; n = (holes or 4) * 6
-        v, fc = [], []; cut = lambda i, j: holes and j in (1, 2) and i % 6 in (1, 2, 3)
+        v, fc = [], []; cut = lambda i, j: holes and ((j == 1 and i % 6 in (1, 2)) if small else j in (1, 2) and i % 6 in (1, 2, 3))
         for q in ring:
             for i in range(n): t = 2 * PI * i / n; v.append(V((q * math.cos(t), q * math.sin(t), f(q))))
         for j in range(len(ring) - 1):
