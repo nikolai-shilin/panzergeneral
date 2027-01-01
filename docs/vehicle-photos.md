@@ -976,7 +976,7 @@ a longer and thinner gun, a lower hull, a longer nose and tail; its gun mask, a 
 photographs from close by: those of the Jagdpanther (`german2.mask_jpth`), Brummbär and Jagdtiger were wrong and were made again; those of the
 Ferdinand, Tiger I and II, Panther, StuG III G and Marder III were left as they are.
 
-Less sure: the back of the Sturmtiger (its camera could not be found, so it was built by eye), and the Hummel, which follows the
+Less sure: the Hummel, which follows the
 photographs at Saumur and comes out 26 cm shorter and 19 cm lower than the published size.
 
 - [Jagdpanzer IV Tank Destroyer pic01](https://commons.wikimedia.org/wiki/File:Jagdpanzer_IV_Tank_Destroyer_pic01.JPG)
@@ -1012,3 +1012,66 @@ photographs at Saumur and comes out 26 cm shorter and 19 cm lower than the publi
 - [Jagdtiger (s-n 305083) – Patriot Museum, Kubinka (38294634781)](https://commons.wikimedia.org/wiki/File:Jagdtiger_%28s-n_305083%29_%E2%80%93_Patriot_Museum,_Kubinka_%2838294634781%29.jpg)
 - [Sd.Kfz 234-2 side view](https://commons.wikimedia.org/wiki/File:Sd.Kfz_234-2_side_view.jpg)
 - [Sd.Kfz 234-2 front-diagonal view](https://commons.wikimedia.org/wiki/File:Sd.Kfz_234-2_front-diagonal_view.jpg)
+
+## Looked at on 1 January 2027: the German types that had been compared only by eye
+
+- **Sd.Kfz. 231** (`german3.py`) and **Sd.Kfz. 222** (`cars.sd222`) lie on a side and a top plan; details from the photographs.
+- **Panzerjäger I** (`second_axis.panzerjaeger`): the hull of the Panzer I B with five wheels (`museum.pz1_low(k, True)`, shared with the Bison) and an
+  open-fronted shield. Only one clear photograph of it was found, from the side.
+- **Wirbelwind** (`second_axis.wirbelwind`): a nine-sided turret measured on five photographs at once. The slanting boxes and the back plate of the
+  Panzer IV's engine room (`museum.pz4`) came from the same pictures, so the Panzer IV D, F, H and the Ostwind have them too.
+- **8.8 cm Flak, leFH 18, Nebelwerfer 41** (`guns.py`): shield, recoil gear and carriage measured on two to four photographs.
+- **Sturmtiger**: its back after a photograph from straight behind. **Early Sd.Kfz. 251**: the locker and the mudguards behind.
+- **Hummel, Wespe**: compared again, their hulls left as they are.
+
+Less sure: the back of the Luchs, of which no photograph was found.
+
+- [Sdkfz222-plan](https://commons.wikimedia.org/wiki/File:Sdkfz222-plan.gif)
+- [Sdkfz231(8-Rad)-plan](https://commons.wikimedia.org/wiki/File:Sdkfz231%288-Rad%29-plan.gif)
+- [SdKfz222](https://commons.wikimedia.org/wiki/File:SdKfz222.jpg)
+- [SdKfz. 222 Leichter Panzerspähwagen pic1](https://commons.wikimedia.org/wiki/File:SdKfz._222_Leichter_Panzersp%C3%A4hwagen_pic1.JPG)
+- [SdKfz. 222 Leichter Panzerspähwagen pic2](https://commons.wikimedia.org/wiki/File:SdKfz._222_Leichter_Panzersp%C3%A4hwagen_pic2.JPG)
+- [SdKfz. 222 Leichter Panzerspähwagen pic3](https://commons.wikimedia.org/wiki/File:SdKfz._222_Leichter_Panzersp%C3%A4hwagen_pic3.JPG)
+- [SdKfz. 222 Leichter Panzerspähwagen pic6](https://commons.wikimedia.org/wiki/File:SdKfz._222_Leichter_Panzersp%C3%A4hwagen_pic6.JPG)
+- [SdKfz. 222 Leichter Panzerspähwagen pic7](https://commons.wikimedia.org/wiki/File:SdKfz._222_Leichter_Panzersp%C3%A4hwagen_pic7.JPG)
+- [Sd.Kfz. 222, Kubinka tank museum](https://commons.wikimedia.org/wiki/File:Sd.Kfz._222,_Kubinka_tank_museum.jpg)
+- [The British Army in North Africa 1941 E3776](https://commons.wikimedia.org/wiki/File:The_British_Army_in_North_Africa_1941_E3776.jpg)
+- [The British Army in Italy 1944 NA11444](https://commons.wikimedia.org/wiki/File:The_British_Army_in_Italy_1944_NA11444.jpg)
+- [SdKfz 231 Type GS pic1](https://commons.wikimedia.org/wiki/File:SdKfz_231_Type_GS_pic1.JPG)
+- [SdKfz 231 Type GS pic2](https://commons.wikimedia.org/wiki/File:SdKfz_231_Type_GS_pic2.JPG)
+- [SdKfz 231 Type GS pic3](https://commons.wikimedia.org/wiki/File:SdKfz_231_Type_GS_pic3.JPG)
+- [SdKfz 231 Type GS pic4](https://commons.wikimedia.org/wiki/File:SdKfz_231_Type_GS_pic4.JPG)
+- [SdKfz 231 Type GS pic6](https://commons.wikimedia.org/wiki/File:SdKfz_231_Type_GS_pic6.JPG)
+- [SdKfz 231 Type GS pic7](https://commons.wikimedia.org/wiki/File:SdKfz_231_Type_GS_pic7.JPG)
+- [SdKfz 232](https://commons.wikimedia.org/wiki/File:SdKfz_232.jpg)
+- [Sd Kfz 233 - IWM (STT 3402)](https://commons.wikimedia.org/wiki/File:Sd_Kfz_233_-_IWM_%28STT_3402%29.jpg)
+- [Panzerjäger I in Tripoli, Libya, 1941 - IWM (STT 3424)](https://commons.wikimedia.org/wiki/File:Panzerj%C3%A4ger_I_in_Tripoli,_Libya,_1941_-_IWM_%28STT_3424%29.jpg)
+- [Panzer I Ausf B (SdKfz 101) (23010653853)](https://commons.wikimedia.org/wiki/File:Panzer_I_Ausf_B_%28SdKfz_101%29_%2823010653853%29.jpg)
+- [Panzer I Ausf.B ‘317 red’ - Patriot Museum, Kubinka (38415162576)](https://commons.wikimedia.org/wiki/File:Panzer_I_Ausf.B_%E2%80%98317_red%E2%80%99_-_Patriot_Museum,_Kubinka_%2838415162576%29.jpg)
+- [Wirbelwind CFB Borden 1](https://commons.wikimedia.org/wiki/File:Wirbelwind_CFB_Borden_1.jpg)
+- [Wirbelwind CFB Borden 2](https://commons.wikimedia.org/wiki/File:Wirbelwind_CFB_Borden_2.jpg)
+- [Wirbelwind CFB Borden 3](https://commons.wikimedia.org/wiki/File:Wirbelwind_CFB_Borden_3.jpg)
+- [Wirbelwind CFB Borden 4](https://commons.wikimedia.org/wiki/File:Wirbelwind_CFB_Borden_4.jpg)
+- [Wirbelwind CFB Borden 5](https://commons.wikimedia.org/wiki/File:Wirbelwind_CFB_Borden_5.jpg)
+- [Wirbelwind turret CFB Borden 2](https://commons.wikimedia.org/wiki/File:Wirbelwind_turret_CFB_Borden_2.jpg)
+- [Flakpanzer IV Wirbelwind Ausf. G](https://commons.wikimedia.org/wiki/File:Flakpanzer_IV_Wirbelwind_Ausf._G.jpg)
+- [FLAK36-37L56](https://commons.wikimedia.org/wiki/File:FLAK36-37L56.jpg)
+- [8.8 cm Flak 36 U.S. Army Armor & Cavalry Collection](https://commons.wikimedia.org/wiki/File:8.8_cm_Flak_36_U.S._Army_Armor_%26_Cavalry_Collection.jpg)
+- [8.8 cm Flak 18-36-37 3](https://commons.wikimedia.org/wiki/File:8.8_cm_Flak_18-36-37_3.jpg)
+- [8,8-cm-Flugabwehrkanone 37.8.8 cm anti-aircraft cannon 37](https://commons.wikimedia.org/wiki/File:8,8-cm-Flugabwehrkanone_37.8.8_cm_anti-aircraft_cannon_37.JPG)
+- [Bundesarchiv Bild 101I-443-1574-26, Nordafrika, Flakgeschütz](https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-443-1574-26,_Nordafrika,_Flakgesch%C3%BCtz.jpg)
+- [10.5 cm leFH 18 MWP 04](https://commons.wikimedia.org/wiki/File:10.5_cm_leFH_18_MWP_04.jpg)
+- [10.5 cm leFH 18 MWP 01](https://commons.wikimedia.org/wiki/File:10.5_cm_leFH_18_MWP_01.jpg)
+- [Lekka haubica polowa FH-18](https://commons.wikimedia.org/wiki/File:Lekka_haubica_polowa_FH-18.jpg)
+- [10.5 cm LFH 18 light field gun (6089394141)](https://commons.wikimedia.org/wiki/File:10.5_cm_LFH_18_light_field_gun_%286089394141%29.jpg)
+- [105 mm howitzer.MPTW](https://commons.wikimedia.org/wiki/File:105_mm_howitzer.MPTW.JPG)
+- [10.5cm leFH 18M howitzer at Musée des Blindés, Saumur, France (53295996183)](https://commons.wikimedia.org/wiki/File:10.5cm_leFH_18M_howitzer_at_Mus%C3%A9e_des_Blind%C3%A9s,_Saumur,_France_%2853295996183%29.jpg)
+- [Nebelwerfer 41 2](https://commons.wikimedia.org/wiki/File:Nebelwerfer_41_2.jpg)
+- [Nebelwerfer and Land Mattress](https://commons.wikimedia.org/wiki/File:Nebelwerfer_and_Land_Mattress.jpg)
+- [German Nebelwerfer 41 rocket launcher front view](https://commons.wikimedia.org/wiki/File:German_Nebelwerfer_41_rocket_launcher_front_view.jpg)
+- [Sturmtiger Rückseite](https://commons.wikimedia.org/wiki/File:Sturmtiger_R%C3%BCckseite.jpg)
+- [Bundesarchiv Bild 101I-801-0664-37, Berlin, Unter den Linden, Schützenpanzer](https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-801-0664-37,_Berlin,_Unter_den_Linden,_Sch%C3%BCtzenpanzer.jpg)
+- [Bundesarchiv Bild 101I-258-1320-07, Südfrankreich, Hafen, Schützenpanzer](https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-258-1320-07,_S%C3%BCdfrankreich,_Hafen,_Sch%C3%BCtzenpanzer.jpg)
+- [Bundesarchiv Bild 101I-219-0583A-07, Russland-Mitte-Süd, Panzerhaubitze "Hummel"](https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-219-0583A-07,_Russland-Mitte-S%C3%BCd,_Panzerhaubitze_%22Hummel%22.jpg)
+- [Hummel (6089409853)](https://commons.wikimedia.org/wiki/File:Hummel_%286089409853%29.jpg)
+- [Sd Kfz 124 "Wespe" (6089760867) (2)](https://commons.wikimedia.org/wiki/File:Sd_Kfz_124_%22Wespe%22_%286089760867%29_%282%29.jpg)
